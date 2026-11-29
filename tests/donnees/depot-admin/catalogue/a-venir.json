@@ -1,0 +1,10 @@
+{
+  "labo": {
+    "titre": "Labo",
+    "promesse": "Des travaux pratiques guidés sur des systèmes réels : mesurer, régler, diagnostiquer."
+  },
+  "maquettes": {
+    "titre": "Maquettes",
+    "promesse": "Des maquettes numériques à manipuler : démonter, animer, mesurer."
+  }
+}

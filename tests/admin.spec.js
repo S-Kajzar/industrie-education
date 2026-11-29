@@ -1,14 +1,18 @@
 // Back-office /admin/ (lot 1d, TRAME § 9 ; lot 1e) : Sveltia CMS servi par le site.
-//   - admin/config.yml : rubriques, chemins existants, aucune clé de données oubliée, listes fermées identiques à
-//     celles de la construction, données au format du back-office ;
+//   - admin/config.yml : rubriques, chemins existants, clés techniques cachées, listes fermées identiques à celles de
+//     la construction ; la conformité des données RÉELLES (clés, format) est contrôlée sans navigateur
+//     (outils/conformite-admin.js, tests/conformite.spec.js) depuis le lot 1f ;
 //   - _site/admin/ : copié depuis le paquet npm, hors du site public (noindex, sitemap, robots.txt, aucun lien) ;
 //   - dans le navigateur, sans GitHub (appels extérieurs bloqués) : script servi par le site, écran de connexion en
 //     français, aucune erreur JavaScript, configuration acceptée par le validateur du paquet lui-même ;
-//   - en mode « dépôt local » (tests/depot-local.js) : chaque fiche s'ouvre, un enregistrement ne change que le champ
-//     modifié, une annale se dépose depuis un téléphone, un fichier de plus de 5 Mo est refusé ;
+//   - en mode « dépôt local » (tests/depot-local.js), sur le dépôt d'essai figé tests/donnees/depot-admin/ (lot 1f) :
+//     chaque fiche s'ouvre, un enregistrement ne change que le champ modifié, une annale se dépose depuis un
+//     téléphone, un fichier de plus de 5 Mo est refusé ; chaque lecture qui suit un enregistrement l'attend
+//     (expect.poll) ;
 //   - lot 1e : rubrique « Dépôt rapide », source obligatoire, crédit et case de risque avec chaque image, rubrique
 //     « Crédits » retirée ; bandeau d'état et champ « Tester le fichier » : tests/bandeau.spec.js.
 // Un vrai enregistrement sur GitHub (API GraphQL) n'est pas joignable depuis les tests : recette de Sébastien.
+// Suite « code » (tests/suites.js) : rien ici ne dépend du contenu réel du dépôt.
 'use strict';
 
 const fs = require('node:fs');
@@ -18,10 +22,17 @@ const { spawnSync } = require('node:child_process');
 const YAML = require('yaml');
 const { test, expect } = require('@playwright/test');
 const {
-  DEPOT, SITE, site, themes, publics, annales, pagesConstruites, fichierDePage, depotFactice, construire, lireJSON,
+  DEPOT, SITE, site, themes, publics, pagesConstruites, fichierDePage, depotFactice, construire,
 } = require('./outils');
-const { configuration, fichiersGeres, formater, aAligner } = require('../outils/format-donnees');
-const { fichiersDuDepot, preparerDepotLocal, lireDepotLocal, listerDepotLocal } = require('./depot-local');
+const { configuration, fichiersGeres, formater } = require('../outils/format-donnees');
+const {
+  DEPOT_ADMIN, lireDepotAdmin, preparerDepotLocal, lireDepotLocal, lireJSONDepotLocal, listerDepotLocal, enregistrerFiche,
+} = require('./depot-local');
+
+// Dépôt d'essai figé (lot 1f) : fiches et catalogue lus là, jamais dans le contenu réel.
+const essai = (rel) => JSON.parse(lireDepotAdmin(rel));
+const ANNALES_ESSAI = fs.readdirSync(path.join(DEPOT_ADMIN, 'annales')).filter((f) => f.endsWith('.json')).sort()
+  .map((f) => essai(`annales/${f}`));
 
 const SOURCE = fs.readFileSync(path.join(DEPOT, 'admin', 'config.yml'), 'utf8');
 const CONFIG = configuration();
@@ -92,27 +103,14 @@ test.describe('admin/config.yml', () => {
     }(CONFIG.collections.flatMap((c) => [...(c.fields || []), ...(c.files || []).flatMap((f) => f.fields)])));
   });
 
-  test('aucune clé des fichiers de données n’est absente de la configuration ; clés techniques en champs cachés', () => {
-    const oubliees = [];
-    const verifier = (objet, champs, ou) => {
-      for (const [cle, v] of Object.entries(objet)) {
-        const c = champ(champs, cle);
-        if (!c) { oubliees.push(`${ou} : « ${cle} »`); continue; }
-        if (c.widget === 'object' && c.fields && v && typeof v === 'object') verifier(v, c.fields, `${ou} › ${cle}`);
-        if (c.widget === 'list' && c.fields && Array.isArray(v)) v.forEach((x) => verifier(x, c.fields, `${ou} › ${cle}`));
-      }
-    };
-    for (const [fichier, champs, liste] of fichiersGeres(CONFIG)) {
-      const donnees = lireJSON(fichier);
-      for (const objet of liste ? donnees : [donnees]) verifier(objet, champs, fichier);
-    }
-    expect(oubliees, 'clés perdues au premier enregistrement').toEqual([]);
+  test('clés techniques en champs cachés ; chaque fichier de données relève d’une seule rubrique', () => {
+    // Les clés des données réelles sont comparées à la configuration sans navigateur : tests/conformite.spec.js.
     const caches = (champs) => champs.filter((c) => c.widget === 'hidden').map((c) => c.name);
     expect(caches(collection('annales').fields)).toEqual(TECHNIQUES.annales);
     expect(caches(collection('contenus').fields)).toEqual(TECHNIQUES.contenus);
     expect(caches(collection('reglages').files[0].fields)).toEqual(TECHNIQUES.reglages);
     // Les fichiers modifiés par le back-office le sont chacun par une seule rubrique.
-    const fichiers = fichiersGeres(CONFIG).map(([f]) => f);
+    const fichiers = fichiersGeres(CONFIG, DEPOT_ADMIN).map(([f]) => f);
     expect(new Set(fichiers).size).toBe(fichiers.length);
   });
 
@@ -209,10 +207,6 @@ test.describe('admin/config.yml', () => {
     expect(CONFIG.site_url).toBe(`${site.origine}${site.base}`);
     const base = site.base.replace(/^\//, '');
     for (const c of [collection('annales'), collection('contenus')]) expect(c.preview_path.startsWith(base), c.name).toBe(true);
-  });
-
-  test('les fichiers de données sont au format du back-office (outils/format-donnees.js)', () => {
-    expect(aAligner().map((x) => x.fichier), 'lancer « node outils/format-donnees.js --ecrire »').toEqual([]);
   });
 });
 
@@ -343,15 +337,16 @@ test.describe('/admin/ dans le navigateur', () => {
     const avertissements = [];
     page.on('console', (m) => { if (m.type() === 'warning') avertissements.push(m.text()); });
     await entrerEnLocal(page);
+    // Chaque fiche du dépôt d'essai, de chaque rubrique (le contenu réel est contrôlé sans navigateur).
     const fiches = [
-      ...annales({ toutes: true }).map((a) => `annales/entries/${a.id}`),
-      ...fs.readdirSync(path.join(DEPOT, 'contenus'), { recursive: true }).filter((f) => f.endsWith('contenu.json'))
+      ...ANNALES_ESSAI.map((a) => `annales/entries/${a.id}`),
+      ...fs.readdirSync(path.join(DEPOT_ADMIN, 'contenus'), { recursive: true }).filter((f) => f.endsWith('contenu.json'))
         .map((f) => `contenus/entries/${f.split(path.sep).slice(0, 2).join('/')}/contenu`),
-      ...lireJSON('catalogue/notions.json').map((_, i) => `notions/entries/${i}`),
-      ...themes.map((_, i) => `themes/entries/${i}`),
+      ...essai('catalogue/notions.json').map((_, i) => `notions/entries/${i}`),
+      ...essai('catalogue/themes.json').map((_, i) => `themes/entries/${i}`),
       'accueil/entries/a-la-une', 'accueil/entries/a-venir', 'reglages/entries/reglages',
     ];
-    expect(fiches.length).toBeGreaterThan(20);
+    expect(fiches.length).toBeGreaterThan(12);
     for (const fiche of [...fiches, 'depot-rapide/new']) {
       await page.goto(`${adresse}#/collections/${fiche}`);
       await expect(page.getByRole('button', { name: 'Enregistrer', exact: true }), fiche).toBeVisible();
@@ -366,24 +361,23 @@ test.describe('/admin/ dans le navigateur', () => {
   test('enregistrement : seul le champ modifié change, au format de outils/format-donnees.js', async ({ browser, baseURL }) => {
     const { contexte, page, erreurs, adresse } = await ouvrirAdmin(browser, baseURL, { locale: 'fr-FR' });
     await entrerEnLocal(page);
-    const geres = Object.fromEntries(fichiersGeres(CONFIG).map(([f, champs, liste]) => [f, { champs, liste }]));
-    const annale = annales({ toutes: true })[0];
+    const geres = Object.fromEntries(fichiersGeres(CONFIG, DEPOT_ADMIN).map(([f, champs, liste]) => [f, { champs, liste }]));
     const CAS = [
-      [`annales/${annale.id}.json`, `annales/entries/${annale.id}`, 'Durée conseillée (en minutes)', '301', (d) => { d.duree_min = 301; }],
-      ['contenus/statique/cadre-velo/contenu.json', 'contenus/entries/statique/cadre-velo/contenu', 'Titre', 'Cadre (essai)', (d) => { d.titre = 'Cadre (essai)'; }],
+      ['annales/annale-essai.json', 'annales/entries/annale-essai', 'Durée conseillée (en minutes)', '301', (d) => { d.duree_min = 301; }],
+      ['contenus/essai/repris-essai/contenu.json', 'contenus/entries/essai/repris-essai/contenu', 'Titre', 'Repris (modifié)', (d) => { d.titre = 'Repris (modifié)'; }],
       ['site.json', 'reglages/entries/reglages', 'Adresse de contact', 'contact@exemple.fr', (d) => { d.contact = 'contact@exemple.fr'; }],
       ['catalogue/notions.json', 'notions/entries/1', 'Libellé affiché', 'Dynamique (essai)', (d) => { d[1].nom = 'Dynamique (essai)'; }],
       ['catalogue/themes.json', 'themes/entries/0', 'Nom court (bandeau des cartes)', 'Méca', (d) => { d[0].court = 'Méca'; }],
       ['catalogue/a-venir.json', 'accueil/entries/a-venir', 'Titre', 'Labo (essai)', (d) => { d.labo.titre = 'Labo (essai)'; }],
     ];
     for (const [fichier, fiche, libelle, valeur, modifier] of CAS) {
-      const avant = await lireDepotLocal(page, fichier);
+      // Valeur avant : celle du dépôt d'essai (aucune lecture de l'OPFS pendant un enregistrement).
+      const avant = lireDepotAdmin(fichier);
       await page.goto(`${adresse}#/collections/${fiche}`);
       await expect(page.locator('section[data-key-path]').first()).toBeVisible();
       const saisie = await reveler(page, page.getByRole('textbox', { name: libelle, exact: true }).or(page.getByRole('spinbutton', { name: libelle, exact: true })).first());
       await saisie.fill(valeur);
-      await page.getByRole('button', { name: 'Enregistrer', exact: true }).click();
-      await expect(page.getByText('Entrée enregistrée.')).toBeVisible();
+      await enregistrerFiche(page);
       const donnees = JSON.parse(avant);
       modifier(donnees);
       const attendu = formater(JSON.stringify(donnees), geres[fichier].champs, geres[fichier].liste);
@@ -426,11 +420,11 @@ test.describe('/admin/ dans le navigateur', () => {
       await page.getByRole('textbox', { name: 'Adresse du document d’origine', exact: true }).or(page.getByRole('textbox', { name: 'Adresse du document d\'origine', exact: true })).first()
         .fill('https://sti.eduscol.education.fr/sujet.docx');
       await (await reveler(page, page.getByText('CC BY-NC-SA 2.0 FR (éduscol STI)', { exact: true }).first())).click();
-      await page.getByRole('button', { name: 'Enregistrer', exact: true }).click();
-      await expect(page.getByText('Entrée enregistrée.')).toBeVisible();
-      expect(await listerDepotLocal(page, 'medias/depots')).toContain('sujet-pont-roulant.html');
-      const fiche = JSON.parse(await lireDepotLocal(page, 'annales/pont-roulant-essai.json'));
-      expect(fiche).toEqual({
+      await enregistrerFiche(page);
+      // Écriture de Sveltia peut-être en cours : on attend le fichier et la fiche complète.
+      await expect.poll(() => listerDepotLocal(page, 'medias/depots')).toContain('sujet-pont-roulant.html');
+      await expect.poll(async () => (await listerDepotLocal(page, 'annales')).includes('pont-roulant-essai.json')).toBe(true);
+      await expect.poll(() => lireJSONDepotLocal(page, 'annales/pont-roulant-essai.json')).toEqual({
         id: 'pont-roulant-essai', titre: 'Pont roulant d’essai', presentation: 'Sujet factice déposé depuis un téléphone.',
         fichier: '/medias/depots/sujet-pont-roulant.html', publics: ['bts-ms'], theme: 'mecanique',
         afficher_origine: false,
@@ -449,10 +443,10 @@ test.describe('/admin/ dans le navigateur', () => {
   test('notions : le champ propose les libellés de catalogue/notions.json', async ({ browser, baseURL }) => {
     const { contexte, page, adresse } = await ouvrirAdmin(browser, baseURL, { locale: 'fr-FR' });
     await entrerEnLocal(page);
-    const annale = annales({ toutes: true })[0];
+    const annale = essai('annales/annale-essai.json');
     await page.goto(`${adresse}#/collections/annales/entries/${annale.id}`);
     const notions = page.locator('section[data-key-path="notions"]');
-    const noms = Object.fromEntries(lireJSON('catalogue/notions.json').map((n) => [n.id, n.nom]));
+    const noms = Object.fromEntries(essai('catalogue/notions.json').map((n) => [n.id, n.nom]));
     for (const id of annale.notions) await expect(notions.getByText(noms[id], { exact: true })).toBeVisible();
     await notions.getByRole('combobox').first().click();
     const proposees = await page.getByRole('option').allInnerTexts();

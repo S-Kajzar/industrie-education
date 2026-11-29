@@ -1,0 +1,31 @@
+{
+  "id": "annale-essai",
+  "titre": "Annale d’essai complète",
+  "presentation": "Fiche d’essai figée : tous les champs d’une annale relue, pour les tests du back-office.",
+  "fichier": "/medias/depots/annale-essai.html",
+  "publics": [
+    "bts-ms"
+  ],
+  "theme": "mecanique",
+  "notions": [
+    "statique",
+    "dynamique"
+  ],
+  "requetes": [
+    "exercice statique corrigé"
+  ],
+  "duree_min": 240,
+  "origine": {
+    "diplome": "BTS Maintenance des systèmes",
+    "epreuve": "E4",
+    "session": 2014
+  },
+  "afficher_origine": false,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sujet-essai.docx",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-11-20"
+}

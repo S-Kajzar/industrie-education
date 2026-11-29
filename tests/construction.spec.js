@@ -9,7 +9,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { test, expect } = require('@playwright/test');
-const { DEPOT, depotFactice, construire, site } = require('./outils');
+const { DEPOT, depotFactice, construire, site, lireEssai } = require('./outils');
 
 const collection = (titre) => ({ titre, theme: 'mecanique', publics: ['si'], description: 'Collection factice.' });
 const contenu = (id, autres = {}) => ({ id, titre: `Contenu ${id}`, type: 'cours', niveau: 1, description: 'Contenu factice pour les tests.', mode: 'natif', ...autres });
@@ -149,7 +149,7 @@ test('le dépôt factice, sans erreur, se construit', () => {
 test('Umami : script inséré sur chaque page, contenus repris compris, quand site.json donne un identifiant', () => {
   const IDENTIFIANT = '0f3c4b5a-1234-4cde-9abc-0123456789ab';
   avecDepot((ecrire) => {
-    const site = JSON.parse(fs.readFileSync(path.join(DEPOT, 'site.json'), 'utf8'));
+    const site = lireEssai('site.json');
     ecrire('site.json', { ...site, umami: IDENTIFIANT });
     ecrire('contenus/essai/trois/contenu.json', contenu('trois', { mode: 'repris' }));
     ecrire('contenus/essai/trois/index.html', REPRIS);
@@ -169,7 +169,7 @@ const MENTIONS = {
 
 test('indexable : robots.txt ouvert avec le sitemap, plus de noindex', () => {
   avecDepot((ecrire) => {
-    const site = JSON.parse(fs.readFileSync(path.join(DEPOT, 'site.json'), 'utf8'));
+    const site = lireEssai('site.json');
     ecrire('site.json', { ...site, ...MENTIONS, indexable: true });
   }, (resultat, racine) => {
     expect(resultat.status, resultat.stderr).toBe(0);
@@ -184,7 +184,7 @@ test('indexable : robots.txt ouvert avec le sitemap, plus de noindex', () => {
 
 test('umami_script : adresse https complète exigée ; l’adresse donnée remplace celle par défaut', () => {
   const IDENTIFIANT = '0f3c4b5a-1234-4cde-9abc-0123456789ab';
-  const reglages = () => JSON.parse(fs.readFileSync(path.join(DEPOT, 'site.json'), 'utf8'));
+  const reglages = () => lireEssai('site.json');
   for (const mauvaise of ['http://cloud.umami.is/script.js', 'cloud.umami.is/script.js', 'https://']) {
     avecDepot((ecrire) => ecrire('site.json', { ...reglages(), umami: IDENTIFIANT, umami_script: mauvaise }), (resultat) => {
       expect(resultat.status, mauvaise).toBe(1);

@@ -1,0 +1,12 @@
+{
+  "id": "exercice-essai",
+  "titre": "Exercice d’essai",
+  "type": "exercice",
+  "niveau": 2,
+  "duree_min": 20,
+  "description": "Exercice natif d’essai, figé pour les tests du back-office.",
+  "notions": [
+    "dynamique"
+  ],
+  "mode": "natif"
+}

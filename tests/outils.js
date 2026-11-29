@@ -107,8 +107,10 @@ const estRepris = (chemin) => contenus().some((c) => c.chemin === chemin && (c.m
 // Fichier autonome publié tel quel (contenu repris ou annale) : exclu de la limite de 1 Mo (TRAME § 8).
 const estAutonome = (chemin) => estRepris(chemin) || annales().some((a) => a.chemin === chemin);
 
-// Dépôt factice minimal (site.json et catalogue/ du vrai dépôt, une collection « essai » de trois contenus natifs),
-// modifiable par une fonction avant la construction.
+// Dépôt factice minimal, modifiable par une fonction avant la construction : site.json et catalogue/ du dépôt d'essai
+// figé (tests/donnees/depot-admin/, lot 1f : jamais les réglages ni le catalogue réels, que /admin/ modifie), une
+// collection « essai » de trois contenus natifs.
+const DONNEES_ESSAI = path.join(__dirname, 'donnees', 'depot-admin');
 function depotFactice(modifier) {
   const racine = fs.mkdtempSync(path.join(os.tmpdir(), 'industrie-education-'));
   const ecrire = (fichier, donnees) => {
@@ -116,8 +118,8 @@ function depotFactice(modifier) {
     fs.mkdirSync(path.dirname(cible), { recursive: true });
     fs.writeFileSync(cible, typeof donnees === 'string' ? donnees : `${JSON.stringify(donnees, null, 2)}\n`);
   };
-  ecrire('site.json', fs.readFileSync(path.join(DEPOT, 'site.json'), 'utf8'));
-  fs.cpSync(path.join(DEPOT, 'catalogue'), path.join(racine, 'catalogue'), { recursive: true });
+  ecrire('site.json', fs.readFileSync(path.join(DONNEES_ESSAI, 'site.json'), 'utf8'));
+  fs.cpSync(path.join(DONNEES_ESSAI, 'catalogue'), path.join(racine, 'catalogue'), { recursive: true });
   ecrire('contenus/essai/collection.json', {
     titre: 'Essai', theme: 'mecanique', publics: ['si'], description: 'Collection factice.',
   });
@@ -168,6 +170,9 @@ async function stylesDuCorps(browser, adresse, apres) {
   return styles;
 }
 
+// Fichier JSON du dépôt d'essai figé (réglages et catalogue des dépôts factices).
+const lireEssai = (fichier) => JSON.parse(fs.readFileSync(path.join(DONNEES_ESSAI, fichier), 'utf8'));
+
 function construire(racine, env = {}) {
   return spawnSync('python3', [path.join(DEPOT, 'outils', 'construire.py'), '--racine', racine,
     '--sortie', path.join(racine, '_site')], { encoding: 'utf8', env: { ...process.env, ...env } });
@@ -176,4 +181,5 @@ function construire(racine, env = {}) {
 module.exports = {
   DEPOT, SITE, site, themes, publics, collections, contenus, annales, etat, cartesCatalogue, themeActif, themesActifs, pagesAttendues,
   pagesConstruites, fichierDePage, estRepris, estAutonome, depotFactice, construire, servirSite, stylesDuCorps, lireJSON,
+  DONNEES_ESSAI, lireEssai,
 };
