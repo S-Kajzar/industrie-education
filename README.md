@@ -35,8 +35,10 @@ npm run chaine                      # contrôle 20/20 des annales (outils/verifi
 python3 outils/importer.py          # importe les fichiers HTML de medias/import/ (l'Action le fait, avec --commit)
 python3 outils/annale.py F.html     # contrôle un fichier autonome (ou une fiche d'annale .json) avant dépôt
 npm run servir                      # http://127.0.0.1:4173/industrie-education/, comme GitHub Pages
-npm test                            # chaîne (20/20 + construction), puis tous les tests (sans réseau)
+npm test                            # suite complète : chaîne (20/20 + construction), puis tous les tests (sans réseau)
+npm run test:publication            # chaîne, puis la suite « publication » seule (tests du site construit)
 node outils/format-donnees.js       # vérifie que les données sont au format du back-office (--ecrire pour aligner)
+node outils/conformite-admin.js     # compare les données à admin/config.yml (clés, format), sans navigateur
 ```
 
 `python3 outils/construire.py --resume FICHIER.md` écrit en plus le résumé de publication : « À corriger » d'abord
@@ -102,8 +104,12 @@ outils/importer.py       import des fichiers déposés : fiches en brouillon, no
 outils/verifier-annales.js, annale-parfaite.js   contrôle 20/20 des annales avant la construction
 outils/chaine.js         chaîne de publication : contrôle 20/20, puis construction
 outils/format-donnees.js format des JSON écrit par le back-office (alignement des données)
-tests/                   tests Playwright (npm test) et serveur local
-.github/workflows/       publication sur GitHub Pages
+outils/conformite-admin.js  conformité des données au back-office, signalée dans le résumé (lot 1f)
+outils/suite-tests.js    choix de la suite de tests de la publication : « publication » ou complète (lot 1f)
+outils/rapport-tests.js  rapport des tests : échec expliqué, tests instables signalés (lot 1f)
+tests/                   tests Playwright (npm test) et serveur local ; tests/suites.js : suites « publication »
+                         et « code » ; tests/donnees/depot-admin/ : dépôt d'essai figé des tests de /admin/
+.github/workflows/       publier.yml (publication sur GitHub Pages), verifier.yml (« Vérifier le code »)
 ```
 
 Licences des fichiers tiers copiés dans le dépôt : Barlow Condensed (SIL Open Font License 1.1,

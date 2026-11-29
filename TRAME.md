@@ -184,6 +184,7 @@ Chaque lot : une session Claude Code, des tests verts, une pull request, une `NO
 | **1c Préproduction montrable** | Corrections du lot 1b (fiche d'annale compacte, filières et thèmes cohérents, notions avec libellés, mentions légales) ; source et licence des annales ; vérification automatique « annale parfaite » ; mesure d'audience (adresse du script, 5 événements) ; résumé de publication ; pages Labo et Maquettes « à venir » ; back-office réordonné. Prompt : `prompts/LOT-1C.md` | **livré** (PR n° 4) |
 | **1d Back-office sur le site** | Sveltia CMS à l'adresse `/admin/`, à la place de Pages CMS : connexion par jeton, rubriques reprises, notions choisies dans la liste, une rubrique pour toutes les collections, format des données aligné, guide réécrit. Prompt : `prompts/LOT-1D.md` | **livré** (PR n° 6) |
 | **1e Publication fiable et dépôt en un geste** | Une erreur de contenu retient seulement sa fiche ; contrôles dès la saisie ; crédit saisi avec l'image ou case de risque ; brouillons jamais bloquants ; bandeau d'état dans `/admin/` et résumé « À corriger » ; dépôt rapide de 1 à 10 fichiers, import avec le bloc de métadonnées, nouvelle version à valider. Prompt : `prompts/LOT-1E.md` | **livré** (PR n° 9) |
+| **1f Publication à l'abri des tests instables** | Lectures du dépôt local des tests de `/admin/` fiabilisées (nouvelles tentatives, attentes explicites) ; tests de `/admin/` sur un dépôt d'essai figé ; conformité des données réelles sans navigateur, signalée sans bloquer ; deux suites (« publication » à chaque enregistrement de contenu, complète dès que le code change, workflow « Vérifier le code » sur les pull requests) ; une nouvelle tentative en CI, tests instables signalés ; échec d'un test expliqué dans le résumé et le bandeau. Prompt : `prompts/LOT-1F.md` | **livré** (PR à venir) |
 | **2 Annales** | Amélioration du gabarit d'exercice (tracés en priorité) **dans le projet Claude**, puis re-dépôt des annales ; côté site : filtres de l'index des annales | plus tard |
 | **3 Qualité + maillage** | Une page par contenu pour les gros dépôts ; notions et blocs de maillage ; mode projection ; Signaler relié à un formulaire ; checklist qualité | à faire |
 | **4 Méthodes** | Gabarits `methodes` / `article` ; publication programmée (`quotidien.yml`) ; `prompts/METHODE.md` ; 4 premiers articles relus (§ 12.4) | à faire |
@@ -258,6 +259,14 @@ statut `relu` est posé par Sébastien seul, depuis le back-office. Chaque publi
 dans le récapitulatif de l'Action : « À corriger » d'abord, puis les images à régulariser et le tableau de bord
 (comptes seulement). Attention : le dépôt étant public, un fichier au statut `brouillon` est invisible sur le site mais
 lisible sur GitHub.
+
+Tests de la publication (lot 1f) : un enregistrement de contenu seul ne relance que les tests du site construit (suite
+« publication ») ; dès qu'un commit touche au code depuis la dernière mise en ligne, la suite complète tourne avant la
+mise en ligne. En intégration continue, chaque test a droit à une nouvelle tentative : un test réussi à la seconde est
+« instable », signalé dans le résumé et le bandeau sans rien bloquer. Un test en échec arrête la publication ; le résumé
+et le bandeau donnent son nom, la catégorie (code, et non contenu) et quoi faire (relancer l'exécution, puis, si
+l'échec se répète, transmettre le résumé à une session Claude Code). Les fichiers de données sont comparés à
+`admin/config.yml` sans navigateur : un écart est signalé dans le résumé, sans bloquer.
 
 ## 10. Illustrations
 

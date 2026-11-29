@@ -53,7 +53,8 @@ ouvrez l'adresse sur le téléphone et collez le jeton depuis votre gestionnaire
 
 ### Après chaque enregistrement
 
-Comptez **environ 3 minutes** avant que la préproduction soit à jour. Le **bandeau d'état**, en haut du
+Comptez **environ 2 à 3 minutes** avant que la préproduction soit à jour (un enregistrement de contenu ne relance que
+les tests du site construit, depuis le lot 1f). Le **bandeau d'état**, en haut du
 back-office, le dit sans aller sur GitHub (partie 8) :
 
 - **Publication en cours** : GitHub importe, contrôle, construit et teste ;
@@ -295,7 +296,7 @@ interrogations à 60 par heure). Il interroge GitHub sans votre jeton.
 |---|---|
 | **Publication en cours** | GitHub travaille ; lien « voir l'avancement » |
 | **En ligne depuis hh:mm** | La dernière publication a réussi ; c'est l'heure de la version en ligne |
-| **Échec : voir le détail** | Une erreur de code a arrêté la publication ; le site en ligne n'a pas changé (partie 9) |
+| **Échec : voir le détail** | Une erreur de code a arrêté la publication ; le site en ligne n'a pas changé. Dessous : l'étape en cause, le nom du test s'il s'agit d'un test, et quoi faire (partie 9) |
 | (état de GitHub indisponible) | GitHub ne répond pas pour le moment ; l'heure affichée reste juste |
 | **N fiches retenues** | Fiches « Relu » non publiées à cause d'une erreur de contenu ; le reste du site est en ligne |
 | **N images à régulariser** | Images publiées sans crédit, case de risque cochée |
@@ -308,7 +309,8 @@ dans le back-office et la correction en une phrase ; « ouvrir la fiche » mène
 - les **avertissements des brouillons** (champs à compléter, 20/20 non atteint…) : rien n'est publié, rien n'est
   bloqué ;
 - les **images non publiées** faute de crédit, les **images orphelines** ;
-- les **fichiers déposés non importés**, les **notions proposées**, et le reste (« à la une »…).
+- les **fichiers déposés non importés**, les **notions proposées**, et le reste (« à la une »…), dont les **tests
+  instables** : réussis à la seconde tentative, ils n'ont rien bloqué (partie 9).
 
 Le même résumé est écrit par GitHub à chaque publication : onglet **Actions** → dernière exécution de **Publier le
 site** → **Summary**. Il commence par **À corriger**, puis **Images à régulariser**, le rapport d'import et le
@@ -317,6 +319,11 @@ tableau de bord éditorial (publiés, brouillons, poids de l'accueil, mentions l
 **Être prévenu par e-mail d'un échec** (une fois) : sur GitHub, photo de profil → **Settings** → **Notifications** →
 rubrique **Actions** → cochez **Email** et **Only notify for failed workflows**. Vous recevez alors un courriel à
 chaque publication arrêtée, et seulement dans ce cas.
+
+**« Vérifier le code »** (lot 1f) est un second workflow : il lance tous les tests sur chaque pull request et sur chaque
+modification du code poussée sur `main`. Il ne publie rien et n'empêche pas la publication ; son échec apparaît comme
+une croix rouge sur la pull request ou le commit, et dans le même courriel. C'est un signal pour une session Claude
+Code, pas pour vos fiches.
 
 ---
 
@@ -345,6 +352,29 @@ change pas. Le **Summary** de l'exécution affiche « Publication arrêtée » ;
 détail. Une seule erreur de contenu ne peut pas en être la cause. Exception : **« « indexable » ne peut pas valoir
 true … »** : remplissez les mentions légales citées, dans **Réglages du site**. Pour tout le reste, transmettez le
 message tel quel dans une session Claude Code.
+
+### La publication s'arrête sur un test (« Arrêt sur un test »)
+
+Le bandeau affiche **« Arrêt sur un test : « nom du test » »** et **« Catégorie : code, et non contenu »** ; le
+**Summary** de l'exécution commence par **« Publication arrêtée : un test a échoué »**, avec le même nom. Vos fiches
+ne sont pas en cause : le test vérifie le code ou le site construit, et un test peut parfois échouer seul (par exemple
+une lecture trop rapide dans le navigateur de test). Le site en ligne n'a pas changé.
+
+1. **Relancez l'exécution** : lien « ouvrir sur GitHub » du bandeau (ou onglet **Actions** → l'exécution en rouge),
+   puis bouton **Re-run failed jobs** en haut à droite. Le bandeau passe à « Publication en cours », puis « En ligne ».
+2. **Si l'échec se répète** : ouvrez le **Summary** de l'exécution, copiez tout son texte et transmettez-le dans une
+   session Claude Code, qui corrigera le code.
+
+Un test qui ne réussit qu'à sa seconde tentative ne bloque rien : il apparaît dans le Summary (« Tests instables : … »)
+et dans le bandeau parmi les **autres points à corriger**. Rien à faire pour publier ; s'il revient souvent, transmettez
+le Summary dans une session Claude Code.
+
+### « Données à aligner sur le back-office »
+
+Ce paragraphe du Summary signale un fichier de données modifié à la main sur GitHub : une clé que le back-office ne
+connaît pas (elle serait perdue au premier enregistrement depuis `/admin/`) ou un format différent (le premier
+enregistrement réécrirait tout le fichier). La publication n'est pas arrêtée. Transmettez le paragraphe dans une
+session Claude Code.
 
 ### Annuler une modification
 
