@@ -1,7 +1,7 @@
 # Note de livraison — lot 1f : publication à l'abri des tests instables
 
 Branche `claude/gifted-mccarthy-1rs5w8`, repartie de `main` (`6eafc82`, après le lot 1e, PR n° 9, et les
-enregistrements du 29/11) ; pull request à suivre. Prompt : `prompts/LOT-1F.md`. `npm test` (suite complète) :
+enregistrements du 29/11) ; pull request n° 10. Prompt : `prompts/LOT-1F.md`. `npm test` (suite complète) :
 **359 tests, tous verts** (environ 2 minutes, contrôle 20/20 compris, sans réseau) : 250 dans la suite
 « publication », 109 dans la suite « code ».
 
