@@ -1,238 +1,229 @@
-# Note de livraison — lot 1e : publication fiable et dépôt en un geste
+# Note de livraison — lot 1f : publication à l'abri des tests instables
 
-Branche `claude/gifted-mccarthy-1rs5w8`, repartie de `main` (`2d3949b`, après le lot 1d et ses correctifs, PR n° 6
-et n° 7) ; pull request n° 9. Prompt : `prompts/LOT-1E.md`. `npm test` : **343 tests, tous verts** (environ 2 minutes, contrôle 20/20 compris, sans réseau).
+Branche `claude/gifted-mccarthy-1rs5w8`, repartie de `main` (`6eafc82`, après le lot 1e, PR n° 9, et les
+enregistrements du 29/11) ; pull request n° 10. Prompt : `prompts/LOT-1F.md`. `npm test` (suite complète) :
+**359 tests, tous verts** (environ 2 minutes, contrôle 20/20 compris, sans réseau) : 250 dans la suite
+« publication », 109 dans la suite « code ».
 
-**Aucune nouvelle dépendance** dans `package.json` ni `requirements.txt`. Un module déjà installé avec
-`@sveltia/cms` est désormais servi par le site : **Immutable.js** 5.2.1 (MIT). Sveltia le charge depuis unpkg.com
-dès qu'un champ personnalisé s'affiche (« Tester le fichier ») ; comme la translittération et exifr au lot 1d, la
-table d'import le sert depuis `/admin/modules/`, avec sa licence.
+**Aucune nouvelle dépendance** : `yaml` (déjà en `devDependencies`) lit les workflows dans les tests ; la commande
+`gh`, préinstallée sur les machines de GitHub, lit la dernière exécution réussie.
 
 ## Point de départ
 
-Le 27/11, `main` était encore bloqué par la fiche d'essai `test-abc` : relue, avec une présentation de 13 caractères,
-elle faisait échouer un test de page (« description de plus de 20 caractères ») et tout le site restait figé. Avec ce
-lot, la même fiche est **retenue** : elle n'est pas publiée, elle est listée « À corriger » avec le champ et la
-correction, et tout le reste part en ligne. L'image d'essai `medias/cartes/toyota-rav4-trail-2023-1.jpg`, que plus
-aucune fiche ne cite, est signalée « image orpheline ».
+L'exécution n° 20 (29/11, 14:17) : première tentative en échec sur `tests/bandeau.spec.js:191` (« Valider la nouvelle
+version »), `NotReadableError` dans `lireDepotLocal` (`tests/depot-local.js:47`) ; relancée à la main, seconde
+tentative verte. La fiche était lue dans l'OPFS juste après « Entrée enregistrée. », pendant que Sveltia l'écrivait.
+
+En corrigeant, une **seconde concurrence** est apparue dans les mêmes tests : Sveltia referme la fiche et revient à la
+liste **0 à 250 ms après** « Entrée enregistrée. ». Une navigation lancée dans cet intervalle (aller à la fiche
+suivante) est annulée par ce retour, et le test cherche un champ qui n'est plus affiché. Avec le contenu réel, le temps
+de lecture des gros fichiers masquait ce risque ; avec le dépôt d'essai, il échouait à coup sûr. Il est corrigé de la
+même manière (attente explicite).
 
 ## Fait
 
-1. **Une fiche retenue plutôt qu'un site bloqué (option A)**, `outils/construire.py` :
-   - chaque fiche est contrôlée **en entier** : toutes ses erreurs sont notées, chacune avec le **nom du champ dans
-     /admin/** et la **correction en une phrase** (classe `Controle`, tables `CHAMPS_ANNALE` et `CHAMPS_CONTENU`) ;
-   - une fiche « relu » fautive est **retenue** : pas de page, absente du sitemap, de l'accueil, des listes, de « Pour
-     réviser », de la une et du catalogue, aucun lien vers elle ; une collection dont `collection.json` est invalide
-     est retenue avec ses contenus ;
-   - une fiche **déjà en ligne** qui devient invalide est retirée et signalée « Retirée du site » : la construction
-     compare avec l'état de la version en ligne (`--precedent`, que l'Action télécharge) ;
-   - une **erreur de structure ou de code** arrête toujours la construction : `site.json`, `catalogue/`, gabarit,
-     programme (le résumé dit alors « Publication arrêtée », à transmettre à une session Claude Code) ;
-   - classement complet ci-dessous (« Erreurs de contenu, erreurs de code »).
-2. **Contrôles dès la saisie (option B)**, `admin/config.yml` :
-   - source d'une annale **obligatoire dès la création** : éditeur, adresse `https://…` (motif), licence ;
-   - titre d'annale de 70 caractères au plus, présentation de 20 à 300, description de contenu de 20 au moins : motifs
-     avec un message en français qui dit quoi faire ;
-   - image : texte alternatif et crédit facultatifs, case de risque.
-3. **Crédit saisi avec l'image (option B et décisions du 27/11)** :
-   - chaque champ image (cartes des contenus et annales, planches de l'accueil, des thèmes, de Labo et Maquettes) est
-     un objet `fichier`, `alt`, `licence`, `source`, `auteur`, `reference_autorisation`, `risque_accepte` ;
-   - trois cas à la construction (classe `Images`), conformes au tableau du prompt ; une licence hors liste n'est
-     jamais publiée, même case cochée ; une image introuvable ou illisible n'est pas publiée ; **une image ne retient
-     jamais sa fiche** ;
-   - `/credits/` est produit à partir des fiches (une entrée par fichier, avec ses usages), sans les images à
-     régulariser ;
-   - **`medias/CREDITS.json` supprimé** (voir « Choix ») ; rubrique « Images et crédits » retirée de /admin/ ;
-   - **image orpheline** (téléversée, citée par aucune fiche, brouillons compris) signalée, sans rien bloquer.
-4. **Un brouillon ne bloque jamais (option C)** : un brouillon passe les mêmes contrôles qu'une fiche publiée, mais ce
-   ne sont que des **avertissements** ; une fiche **illisible** (JSON invalide) est ignorée et signalée, quel que
-   soit son statut. Le contrôle 20/20 d'un brouillon est un avertissement. Aucun test ne traite plus un brouillon
-   comme s'il était publié.
-5. **Échec visible tout de suite (option E)** :
-   - **bandeau d'état** en haut de /admin/ (`admin/admin.js`, `admin/admin.css`) : « Publication en cours », « En
-     ligne depuis hh:mm » ou « Échec : voir le détail » ; nombre de fiches retenues, d'images à régulariser, de
-     nouvelles versions à relire et des autres points, chacun relié à sa liste avec les corrections ; bouton
-     « Actualiser » ;
-   - sources : `_site/admin/etat.json`, écrit par la construction, et l'**API publique de GitHub, sans jeton** (la
-     dernière exécution de « Publier le site » sur `main`, hors exécutions annulées par la file d'attente) ;
-     interrogée au chargement, au retour sur l'onglet, 20 secondes après un enregistrement (événement `postSave` de
-     Sveltia) et sur « Actualiser », au plus une fois toutes les 20 secondes, jamais en continu ;
-   - **résumé de publication** (`--resume`) : il commence par « À corriger » (fiches retenues, avertissements des
-     brouillons et des nouvelles versions, images non publiées, images orphelines, fichiers non importés, notions
-     proposées, autres), puis « Images à régulariser », le rapport d'import et le tableau de bord éditorial ;
-   - guide : alerte e-mail d'échec de GitHub.
-6. **Dépôt en un geste** :
-   - rubrique **Dépôt rapide** : 1 à 10 fichiers HTML en un enregistrement, sans rien saisir (voir « Choix ») ;
-   - **`outils/importer.py`**, lancé par l'Action avant la construction : contrôles de `outils/annale.py`, bloc de
-     métadonnées ou extraction déterministe, fiche **toujours en brouillon**, fichier rangé dans
-     `medias/depots/<id>.html` sans être modifié, notions inconnues dans `notions_proposees`, un seul commit
-     (« Import : 3 fiches créées en brouillon »), un fichier en échec n'empêche pas les autres ; les fiches créées sont
-     alignées sur le format du back-office (`node outils/format-donnees.js --fiches`) ;
-   - **nouvelle version** d'une fiche existante (même identifiant) : rangée dans `medias/a-relire/<id>.html`, champ
-     caché `nouvelle_version` ; la version en ligne reste en ligne ; la case « Valider la nouvelle version » cochée et
-     enregistrée, l'import suivant remplace l'ancien fichier (même chemin) et supprime le nouveau de `a-relire/` ;
-   - **« Télécharger pour tester »** dans chaque fiche (voir « Choix ») ;
-   - format du bloc documenté dans **`production/FICHE-INTEGREE.md`** (référence du projet Claude) et TRAME § 11.
-7. **Workflow** `.github/workflows/publier.yml` : permission `contents: write` (et rien d'autre) pour le commit de
-   l'import ; file d'attente `concurrency` (une publication à la fois, aucune interrompue) ; chaque exécution travaille
-   sur la **dernière version de `main`** ; étapes : import, état de la version en ligne, chaîne (20/20 puis
-   construction), tests, mise en ligne. La double construction de l'ancien workflow (écart n° 15 du lot 1c) disparaît.
-8. **`outils/annale.py`** : un fichier déposé seul ne doit contenir **aucun lien vers une page absente** (adresse
-   relative ou chemin absolu) et **chaque ancre** `#…` doit viser un identifiant du fichier. Sans ce contrôle, un lien
-   cassé dans une annale faisait échouer le test des liens et bloquait tout le site.
-9. **Tests indépendants du contenu réel** : le test de l'annale de référence porte sur un site d'essai construit avec
-   une fiche, un catalogue et un contenu lié **figés** ; un choix fait dans /admin/ (`afficher_origine`, filières,
-   libellé d'une notion) ne peut plus faire échouer un test. Une filière inactive visée par une page publiée est
-   signalée par la construction (autrefois un test bloquant). `outils/annale.py` est testé sur des fiches d'essai.
-10. **Documentation** : `CLAUDE.md` (règle « Images », import, commandes, checklist), `TRAME.md` (§ 2, 4, 5, 7, 9,
-    10, 11, 13), `README.md`, `GUIDE-BACK-OFFICE.md` (dépôt rapide, test d'un brouillon, nouvelle version, crédit et
-    case de risque, bandeau, « À corriger », alerte e-mail), `prompts/LOT-1E.md`.
+### 1. Tests fautifs corrigés (`tests/depot-local.js`)
 
-## L'enchaînement de la publication
+- `lireDepotLocal` et `listerDepotLocal` réessaient sur `NotReadableError` (et les erreurs voisines d'un fichier en
+  cours d'écriture) toutes les 100 ms, **5 secondes au plus**, puis échouent avec un message clair : « Lecture de
+  annales/essai-version.json : toujours illisible dans le dépôt local du navigateur (OPFS) après 5 s et N essais.
+  Sveltia n'a pas fini d'écrire le fichier, ou l'écriture a échoué. Dernière erreur : … ». Une autre erreur (fichier
+  absent) n'est pas réessayée.
+- `lireJSONDepotLocal` rend `null` tant que le JSON est incomplet, pour `expect.poll`.
+- `enregistrerFiche` : clic sur « Enregistrer », « Entrée enregistrée. », puis **retour de Sveltia à la liste**
+  attendu avant de rendre la main.
+- `admin.spec.js` et `bandeau.spec.js` : **chaque lecture qui suit un enregistrement passe par `expect.poll`** (titre
+  modifié, case validée, fichier téléversé, fiche créée depuis le téléphone) ; la valeur « avant » d'un enregistrement
+  est lue dans le dépôt d'essai, plus dans l'OPFS.
 
-Le plus simple trouvé, sans construction candidate :
+### 2. Tests du back-office sur un dépôt d'essai figé
 
-1. **Import** (`outils/importer.py --commit`) : fiches créées en brouillon, nouvelles versions rangées ou validées,
-   un commit poussé sur `main`. Un commit fait avec le jeton de l'Action ne relance pas l'Action : l'import est
-   construit et publié **dans la même exécution**.
-2. **État en ligne** : l'Action télécharge `admin/etat.json` de la préproduction (pour repérer une fiche « retirée »).
-3. **Contrôle 20/20** (`outils/verifier-annales.js`, code commun avec le test : `outils/annale-parfaite.js`) : chaque
-   fichier d'annale du dépôt est ouvert **tel quel** dans Chromium, une copie entièrement juste est remplie dans les
-   deux modes. Résultat dans `.cache/verifications.json`. Ce contrôle n'échoue jamais pour une annale ; seule une
-   panne du navigateur l'arrête.
-4. **Construction** (`outils/construire.py --verifications …`) : une annale **relue** sous 20/20 est retenue ; un
-   brouillon ou une nouvelle version reçoit un avertissement. Les étapes 3 et 4 forment `outils/chaine.js`, que
-   `npm test` lance aussi.
-5. **Tests** : le test « annale parfaite » vérifie les annales **publiées**, sur leur page enveloppée. S'il échoue,
-   c'est l'enveloppe du site qui casse une annale : erreur de code.
+- `tests/donnees/depot-admin/` : réglages (`site.json`) et catalogue (copie figée du 29/11), **deux annales** (une
+  relue complète, un brouillon), **trois contenus** d'une collection `essai` (natif, exercice, repris), leurs fichiers
+  HTML de quelques centaines d'octets, dossiers de médias vides. Plus aucun fichier du contenu réel n'est copié dans le
+  navigateur (avant : jusqu'à 2,9 Mo par fichier).
+- Les tests de l'interface (chaque fiche de chaque rubrique s'ouvre, un enregistrement ne change que le champ modifié,
+  dépôt depuis un téléphone, notions proposées, « Tester le fichier ») y travaillent.
+- Les dépôts factices des tests de construction (`depotFactice`) partent aussi de ces réglages et de ce catalogue
+  figés, et non plus de `site.json` et `catalogue/` réels, que `/admin/` modifie.
+- **Conformité des données réelles, sans navigateur** : `outils/conformite-admin.js` compare chaque fichier que
+  `/admin/` modifie à `admin/config.yml` (JSON lisible, objet ou liste, aucune clé inconnue, format du back-office). Il
+  remplace l'ouverture de chaque fiche réelle dans Sveltia et deux tests de `admin.spec.js` (« aucune clé absente de la
+  configuration », « format du back-office »). Dans « Publier le site », une étape écrit « Données à aligner sur le
+  back-office (n'arrêtent pas la publication) » dans le résumé s'il y a des écarts ; elle ne peut pas échouer. Le test
+  `conformite.spec.js` (suite « code ») vérifie le contrôle sur le dépôt d'essai (conforme, puis chaque sorte d'écart
+  détectée) et le lance sur les données réelles en notant les écarts en annotation, sans échouer (règle du lot 1e).
 
-Une construction seule (`python3 outils/construire.py`) n'a pas le résultat du 20/20 : elle publie l'annale relue,
-et c'est la chaîne qui l'exclut (testé).
+### 3. Deux suites de tests
 
-## Erreurs de contenu, erreurs de code
+- `tests/suites.js` : la liste des fichiers de chaque suite, avec une ligne de justification chacun ;
+  `playwright.config.js` en fait deux projets, `publication` et `code`. `npm test` lance la suite complète,
+  `npm run test:publication` la suite « publication ».
+- Deux fichiers mixtes sont scindés : le contrôle 20/20 **avant construction**, sur fichiers factices, passe de
+  `annale-parfaite.spec.js` à `chaine.spec.js` ; le site factice **avec Umami** passe de `requetes.spec.js` à
+  `umami.spec.js`.
+- **« Publier le site »** :
+  - récupère l'historique complet (`fetch-depth: 0`) ;
+  - nouvelle étape « Choisir la suite de tests » : `outils/suite-tests.js` compare `main` au commit de la **dernière
+    exécution réussie** de « Publier le site » (API, permission `actions: read` ajoutée). Rien dans `admin/`,
+    `outils/`, `gabarits/`, `statique/`, `tests/`, `production/`, `package.json`, `package-lock.json`,
+    `playwright.config.js`, `requirements.txt`, `.github/` : suite « publication ». Sinon, ou sans mise en ligne
+    réussie connue, ou lancée à la main : suite complète. Le résumé l'écrit (« Tests : suite « publication » (site
+    construit), contenu seul depuis la dernière mise en ligne (depuis 6eafc82). ») ;
+  - **garde-fou** : la comparaison part de la dernière mise en ligne, pas du commit précédent. Une exécution annulée
+    par la file d'attente (commit de code A), puis une exécution pour un commit de contenu B, publie le code de A :
+    elle voit A dans la différence et lance la suite complète. Un code non testé ne part jamais en ligne.
+- **« Vérifier le code »** (`.github/workflows/verifier.yml`) : `npm test` complet sur chaque pull request vers `main`,
+  et sur une poussée vers `main` qui touche aux mêmes chemins (les deux listes sont comparées par un test). Lecture
+  seule (`contents: read`), aucun déploiement, aucun commit ; une nouvelle poussée remplace la vérification en cours.
+  Il n'empêche pas la publication : une croix rouge sur la pull request ou le commit, et le courriel d'échec.
 
-| Contrôle | Catégorie | Effet |
-|---|---|---|
-| Fiche illisible (JSON invalide, fichier `contenu.json` manquant) | contenu | ignorée, signalée (quel que soit le statut) |
-| Identifiant invalide, différent du nom du fichier, réservé, en double | contenu | fiche retenue (la seconde, pour un doublon) |
-| Titre manquant ; présentation (annale) ou description (contenu) manquante, de moins de 20 caractères ; présentation de plus de 300 | contenu | fiche retenue |
-| Type, niveau, durée, filière, thème, notion inconnus ou invalides ; statut inconnu (traité comme brouillon) | contenu | fiche retenue |
-| Source d'annale absente ou invalide (éditeur, adresse, licence, référence d'autorisation) | contenu | fiche retenue |
-| Fichier autonome : introuvable, plus de 5 Mo, pas en UTF-8, document incomplet, ressource extérieure, `<base>`, lien vers une page absente, ancre sans cible, enveloppe impossible ; contenu natif avec `<html>` | contenu | fiche retenue |
-| Annale relue sous 20/20 | contenu | fiche retenue |
-| `collection.json` invalide, nom de collection réservé ou invalide | contenu | collection retenue avec ses contenus |
-| Image sans crédit complet ni case, licence hors liste, image introuvable ou illisible | image | image non publiée, fiche publiée |
-| Image sans crédit, case cochée | image | image publiée, « à régulariser » |
-| Contenu « à la une » non publié, « ordre » d'une collection qui cite un inconnu, filière inactive visée | alerte | signalé, sans effet sur la publication |
-| Fichier déposé refusé à l'import, notion proposée, image orpheline | alerte | signalé |
-| `site.json` (base, origine, titres d'accueil, Umami, `indexable` sans mentions légales), `catalogue/` (thèmes, publics, notions, à venir, à la une illisible) | structure | construction arrêtée |
-| Gabarit, programme, paquet du back-office absent | code | construction arrêtée |
-| Test de page, de lien, de requêtes, de poids, d'enveloppe | code | publication arrêtée |
+### 4. Nouvelle tentative en intégration continue
 
-## Règles que Sveltia ne sait pas exiger, contrôlées par la construction
+- `retries: 1` quand `CI` est défini, `0` en local. En CI, Playwright écrit aussi `.cache/resultats-tests.json`.
+- `outils/rapport-tests.js`, nouvelle étape « Rapport des tests » (après les tests, qu'ils aient réussi ou non) :
+  un test réussi à la seconde tentative est listé dans le résumé (« Tests instables : `fichier:ligne` › nom. ») et
+  ajouté à `_site/admin/etat.json` parmi les « autres » points à corriger, avant la mise en ligne : le bandeau le
+  compte dans « N autres points à corriger », avec sa correction (« Rien à faire pour publier… »).
 
-- La **référence d'autorisation** quand la licence est « autorisation écrite » (source d'une annale, crédit d'une
-  image) : Sveltia n'a pas de règle conditionnelle.
-- Le **crédit complet ou la case cochée** d'une image (même raison).
-- Une **notion inconnue** (fiche importée ou modifiée sur GitHub ; dans /admin/, les notions se choisissent dans la
-  liste).
-- L'**identifiant unique sur tout le site** et égal au nom du fichier de la fiche.
-- Une licence d'image ou de source **hors liste** (fichier modifié sur GitHub).
-- Le **fichier autonome** (ressources extérieures, liens, ancres, structure) et le **20/20**.
-- L'existence d'une **image** ou d'un **fichier HTML** cité, d'un contenu **à la une**.
-- Le **titre de 70 caractères au plus** n'est exigé que dans /admin/ (motif), pas par la construction.
+### 5. Message d'échec utile
 
-## Choix faits pendant le lot
+- **Résumé** : « ## Publication arrêtée : un test a échoué », « **Catégorie : code, et non contenu.** … », la liste des
+  tests en échec (`fichier:ligne` › nom : première ligne de l'erreur), puis « Que faire : 1. Relancez l'exécution :
+  onglet Actions de GitHub → cette exécution → bouton Re-run failed jobs. 2. Si l'échec se répète : copiez ce résumé
+  (toute cette page) dans une session Claude Code, qui corrigera le code. » Tests qui n'ont pas pu se lancer : même
+  explication.
+- **Bandeau de `/admin/`** (« Échec : voir le détail ») : il lit l'étape en échec de l'exécution, puis, pour une étape de
+  tests, les annotations du test en échec (API publique, sans jeton, deux requêtes au plus par exécution en échec,
+  gardées en mémoire). Il affiche « Arrêt sur un test : « [publication] › … » », « Catégorie : code, et non contenu.
+  Vos fiches ne sont pas en cause ; le site en ligne n'a pas changé. », puis les deux actions numérotées. Échec pendant
+  la construction : « erreur de code ou de structure… le résumé dit quoi corriger » ; autre étape : « incident
+  technique probable », avec les deux actions.
+- **Guide** (`GUIDE-BACK-OFFICE.md`, partie 9) : « La publication s'arrête sur un test », « Données à aligner sur le
+  back-office » ; partie 8 : tests instables et « Vérifier le code ».
 
-- **`medias/CREDITS.json` supprimé**, plutôt que produit par la construction : il était vide (`[]`), la migration
-  n'avait donc rien à reporter dans les fiches ; un fichier produit et non versionné n'aurait servi à personne, la
-  page `/credits/`, le résumé et `etat.json` portant déjà l'information.
-- **Dépôt rapide = une collection d'entrées** (`medias/import/`, une entrée par dépôt, champ fichier
-  `multiple: true`, 1 à 10) : c'est le seul moyen de Sveltia qui téléverse plusieurs fichiers **en un seul
-  enregistrement**, depuis le formulaire habituel, sur téléphone aussi. Chaque dépôt crée une **nouvelle** entrée :
-  deux dépôts successifs ne se marchent pas dessus ; l'import supprime l'entrée. Sveltia envoie un fichier lourd dans
-  un commit à part (lot 1d) : l'import traite les fichiers présents dans `medias/import/`, quelle que soit l'entrée.
-- **Nouvelle version rangée à part**, dans `medias/a-relire/<id>.html` : jamais lue par la construction, donc jamais
-  publiée ; à la validation, son contenu remplace l'ancien fichier **au même chemin** (l'adresse ne change pas).
-- **« Télécharger pour tester »** : un champ personnalisé (`widget: telecharger`) affiche le lien dans la fiche. Le
-  fichier est récupéré par l'API publique de GitHub (`/contents/…`, `Accept: application/vnd.github.raw`, sans jeton)
-  et **enregistré sur l'ordinateur** sous `<id>.html`, en HTML. Il n'est jamais ouvert dans l'onglet de /admin/ : il
-  y aurait accès au jeton de Sveltia. Ni archive ni artefact d'Action nécessaires.
-- **Case « Valider la nouvelle version »** rendue par ce même champ, seulement quand une nouvelle version attend :
-  une case ordinaire de Sveltia écrivait `"valider_nouvelle_version": false` dans chaque fiche à chaque
-  enregistrement (essai). Décochée, rien n'est écrit.
-- **Fichier d'état public** : `/admin/etat.json` (hors site public, `noindex`, interdit dans `robots.txt`) contient
-  des chemins, des titres et des messages, tous déjà lisibles dans le dépôt public ; aucune donnée personnelle.
+### 6. Documentation
+
+`CLAUDE.md` (commandes des deux suites, checklist : chaque nouveau test classé dans `tests/suites.js`), TRAME § 7
+(ligne « 1f ») et § 9 (tests de la publication), guide, cette note.
+
+## Classement des tests
+
+Règle : **publication** = vérifie le site construit avec le contenu réel (ce qu'un enregistrement de fiche peut
+changer) ; **code** = ne dépend que du code, sur des données d'essai, des dépôts factices ou des réponses simulées.
+
+| Fichier | Suite | Tests | Justification |
+|---|---|---|---|
+| `pages.spec.js` | publication | 73 | Chaque page construite : `h1`, `lang`, titre, description, focus, sans JavaScript |
+| `liens.spec.js` | publication | 1 | Liens de chaque page construite |
+| `requetes.spec.js` | publication | 38 | Aucune requête tierce sur chaque page construite (sans Umami) |
+| `poids.spec.js` | publication | 35 | Poids de l'accueil (illustration choisie dans /admin/) et des pages |
+| `indexation.spec.js` | publication | 2 | `noindex`, `robots.txt`, sitemap du site construit |
+| `annale.spec.js` | publication | 7 | Enveloppe de l'annale de référence : son fichier HTML réel, qu'une nouvelle version validée change |
+| `annale-parfaite.spec.js` | publication | 2 | Chaque annale publiée à 20/20, enveloppée |
+| `catalogue.spec.js` | publication | 9 | Filtres et recherche sur les cartes publiées |
+| `contenu.spec.js` | publication | 5 | Contenus natifs publiés |
+| `mobile.spec.js` | publication | 39 | 360 px sur chaque page construite |
+| `repris.spec.js` | publication | 10 | Contenu repris enveloppé |
+| `titre.spec.js` | publication | 20 | Titres de l'accueil (saisis dans Réglages du site) |
+| `projeter.spec.js` | publication | 4 | Calque Projeter sur les pages construites |
+| `mesure.spec.js` | publication | 5 | Événements de mesure sur l'annale et les pages publiées |
+| `admin.spec.js` | code | 20 | `admin/config.yml`, `_site/admin/` copié du paquet, interface de Sveltia sur le dépôt d'essai |
+| `bandeau.spec.js` | code | 11 | `admin/admin.js`, état et API simulés, dépôt d'essai |
+| `import.spec.js` | code | 4 | `outils/importer.py` sur dépôts factices |
+| `construction.spec.js` | code | 19 | Règles de `outils/construire.py` sur dépôts factices |
+| `images-annales.spec.js` | code | 20 | Images, crédits, annales et dépôts sur un site factice illustré |
+| `chaine.spec.js` | code | 1 | Contrôle 20/20 avant construction, fichiers factices (venu de `annale-parfaite.spec.js`) |
+| `umami.spec.js` | code | 1 | Site factice avec Umami configuré (venu de `requetes.spec.js`) |
+| `coherence.spec.js` | code | 19 | Règles de construction (filières, notions, thèmes « Bientôt », mentions, sources) : surtout des dépôts factices ; ses vérifications du site réel portent sur le rendu de ces règles, pas sur un contenu (écart n° 1) |
+| `conformite.spec.js` | code | 3 | Contrôle de conformité au back-office : code testé sur le dépôt d'essai ; données réelles en annotation seulement |
+| `outils-ci.spec.js` | code | 11 | Classement, choix de la suite, workflows lus en YAML, rapport des tests, nouvelles tentatives de l'OPFS |
+
+## Durée de « Construire et tester » (enregistrement de contenu seul)
+
+| Mesure | Chaîne (20/20 + construction) | Tests | Total |
+|---|---|---|---|
+| **Avant**, GitHub, exécutions n° 16, 18, 19, 20 (2e tentative), toutes de contenu seul | 10 à 17 s (moyenne 14 s) | 85 à 108 s (moyenne 100 s) | **114 s** en moyenne |
+| **Avant**, ici, mêmes réglages qu'en CI (4 cœurs, 2 processus, `CI` défini) | 20,1 s | 97,0 s (343 tests) | **117,1 s** |
+| **Après**, ici, mêmes réglages, suite « publication » | 19,6 s | 58,2 s (250 tests) | **77,8 s** (**–34 %** ; tests seuls –40 %) |
+
+La chaîne ne change pas : elle contrôle le contenu (20/20 de chaque annale, construction). Sur GitHub, le gain
+attendu est du même ordre (environ 114 s → 75 s) ; il se lira dans le résumé du premier enregistrement après la fusion
+(« Tests (suite « publication ») : N réussis, en N s. »). Les nouvelles étapes coûtent environ 1 s ; l'historique
+complet ajoute quelques secondes à la récupération du dépôt, hors chaîne et tests.
 
 ## Testé
 
-| Exigence | Test |
-|---|---|
-| Fiche relue sans source, notion inconnue (avec les identifiants proches), annale relue sous 20/20, identifiant en double ou différent du dossier, type ou public inconnu, collection invalide, document sans `<body>`, description trop courte, JSON illisible : fiche retenue, site construit, ni page, ni sitemap, ni lien ; toutes les erreurs listées avec champ et correction | `tests/construction.spec.js`, `tests/coherence.spec.js`, `tests/annale-parfaite.spec.js` |
-| Aucun lien cassé, sur le site réel (fiche `test-abc` retenue) | `tests/liens.spec.js` (suite complète) |
-| Trois cas d'image (crédit complet, case cochée, ni l'un ni l'autre), licence hors liste, autorisation sans référence, image introuvable, alt vide = décorative : publication ou non de l'image, `/credits/`, signalement ; fiche publiée dans tous les cas | `tests/images-annales.spec.js` |
-| `/credits/` construit à partir des fiches, sans les images à régulariser ; image orpheline signalée | `tests/images-annales.spec.js` |
-| Erreur de code simulée (gabarit cassé) : construction arrêtée, rien n'est publié, « Publication arrêtée » dans le résumé | `tests/construction.spec.js` |
-| Fiche en ligne devenue invalide : retirée et signalée comme telle | `tests/construction.spec.js` |
-| Brouillon invalide : avertissement seulement ; brouillon sous 20/20 : avertissement | `tests/coherence.spec.js`, `tests/annale-parfaite.spec.js` |
-| Résumé : « À corriger » en tête, puis images à régulariser, tableau de bord ; fiche illisible signalée sans arrêter | `tests/coherence.spec.js` |
-| Configuration de /admin/ : source obligatoire ; champs d'image facultatifs, case de risque décochée par défaut, même libellé et même aide partout ; listes fermées identiques à la construction ; rubrique « Crédits » absente ; « Dépôt rapide » présente ; champs techniques cachés | `tests/admin.spec.js` |
-| /admin/ en mode dépôt local : chaque fiche s'ouvre (dont « Dépôt rapide »), un enregistrement ne change que le champ modifié, dépôt d'une annale sur téléphone avec la source obligatoire ; seul hôte extérieur jsDelivr, plus l'API de GitHub pour le bandeau, sans jeton | `tests/admin.spec.js` |
-| Bandeau : trois états à partir d'un fichier d'état et d'une réponse d'API simulés, API indisponible, comptes reliés aux listes avec corrections, une seule requête au chargement, aucun en-tête `Authorization`, interface de Sveltia sous le bandeau | `tests/bandeau.spec.js` |
-| « Télécharger pour tester » (fichier et nouvelle version) ; case de validation : décochée, rien n'est écrit ; cochée, `true` | `tests/bandeau.spec.js` |
-| Import : avec bloc (fiche identique au bloc), sans bloc (titre, présentation, durée extraits de la vraie annale ; reste à compléter), fichier invalide (laissé, signalé, les autres importés), notion inconnue (proposée, non créée), exercice dans sa collection, sans collection (refusé), jamais « relu », nouvelle version (l'ancienne reste publiée jusqu'à la validation, puis remplacée), un seul commit poussé (`--commit`, dépôt Git d'essai) | `tests/import.spec.js` |
-| Fichiers de données au format du back-office, fiches importées comprises | `tests/admin.spec.js`, `tests/import.spec.js` |
-| Tous les tests des lots précédents, dont aucune requête tierce hors /admin/, poids de l'accueil, un seul `h1` | suite complète |
-
-**Non testé ici** (pas d'accès à GitHub depuis les tests) : un vrai enregistrement par /admin/, un vrai dépôt rapide
-suivi de l'import et du commit par l'Action, la permission d'écriture de l'Action, l'API réelle de GitHub (le
-bandeau et le téléchargement sont testés avec des réponses simulées), l'alerte e-mail. C'est la recette.
+- `npm test` : **359 tests verts**. Suite « publication » seule (`npx playwright test --project=publication`) :
+  250 verts ; suite « code » : 109.
+- **Tests du back-office répétés 20 fois de suite** (`npx playwright test tests/admin.spec.js tests/bandeau.spec.js
+  --repeat-each=20`, 2 processus, sans nouvelle tentative) : **620 exécutions, toutes vertes** (31 tests : 20 de `admin.spec.js`, 11 de `bandeau.spec.js`, chacun 20 fois),
+  en 4 min 11 s, sans aucune nouvelle tentative (`retries` vaut 0 en local). Avant la correction, la seconde
+  concurrence (retour de Sveltia à la liste) faisait échouer « enregistrement : seul le champ modifié change » à chaque
+  passage sur le dépôt d'essai.
+- Choix de la suite sur l'historique réel : depuis `8e1d037` ou `b37cca0` (enregistrements du 29/11) → suite
+  « publication » ; depuis `2c09a1f` ou `2d3949b` (avant la fusion du lot 1e) → suite complète (`admin/`, `outils/`,
+  `.github/`… modifiés). Un dépôt git d'essai vérifie le cas « exécution annulée » dans `outils-ci.spec.js`.
+- Workflows : **lus en YAML par `outils-ci.spec.js`** (déclencheurs, permissions, ordre des étapes, commande de test
+  selon la suite, garde-fou, chemins identiques à ceux de `outils/suite-tests.js`, aucune étape de publication dans
+  « Vérifier le code »). Ils ne peuvent pas tourner depuis cette session : leur premier passage réel est la recette.
+- Rapport des tests : un échec, un test instable et l'absence de rapport, sur des rapports JSON construits par le test ;
+  le rapport réel de la mesure « avant » (343 tests) donne « Tests (suite complète) : 343 réussis, en 96 s. ».
+- Bandeau : échec sur un test (nom, catégorie, deux actions, deux requêtes sans jeton, une seule fois), échec de
+  construction, test instable compté parmi les autres points, sur des réponses simulées reprises de l'exécution n° 20.
 
 ## Recette à faire par Sébastien
 
-Sur <https://s-kajzar.github.io/industrie-education/admin/>, une fois la pull request fusionnée et publiée (la
-première publication retient `test-abc`, voir plus haut) :
-
-1. **Dépôt de 3 fichiers en un enregistrement** : **Dépôt rapide** → **Nouveau** → choisir ensemble la copie de test
-   de 2,9 Mo, un fichier sans bloc de métadonnées (par exemple une annale déjà produite) et un fichier volontairement
-   invalide (une copie dans laquelle on ajoute `<script src="https://exemple.com/x.js"></script>` dans le `<head>`)
-   → **Enregistrer**.
-2. **Vérifier les 3 résultats** (environ 3 minutes) : deux fiches en brouillon dans **Annales** ; le fichier invalide
-   dans **Ressources → Dépôt rapide : fichiers en attente** ; le bandeau (« Publication en cours », puis « En ligne
-   depuis… ») et **À corriger** (fichier refusé avec sa raison, champs à compléter des brouillons). Sur GitHub, un
-   seul commit « Import : 2 fiches créées en brouillon ». Supprimer ensuite le fichier invalide.
-3. **Fiche retenue** : /admin/ refuse désormais d'enregistrer une annale sans source ; pour l'essai, passer par
-   GitHub : ouvrir `annales/<id>.json` de la fiche importée **sans bloc** (elle n'a pas de source) → crayon
-   (**Edit**) → remplacer `"brouillon"` par `"relu"` → **Commit changes**. La fiche est **retenue** (non publiée,
-   listée dans le bandeau avec « Source et licence du sujet »), et le reste du site part en ligne.
-4. **Télécharger un brouillon et le tester** : dans la fiche, **Tester le fichier** → **Télécharger pour tester** ;
-   ouvrir le fichier téléchargé, le parcourir en entraînement.
-5. **Nouvelle version** : déposer dans **Dépôt rapide** une nouvelle version de l'annale en ligne (même identifiant) ;
-   vérifier que l'ancienne reste visible sur le site et que la fiche affiche « Nouvelle version à relire » ; la
-   télécharger, puis cocher **Valider la nouvelle version** et enregistrer ; vérifier la page après publication.
-6. **Images** :
-   - ajouter une image avec son crédit : publiée, citée sur la page Crédits ;
-   - ajouter une image sans crédit, case cochée : elle s'affiche et figure dans « Images à régulariser » ;
-   - ajouter une image sans crédit ni case cochée : la fiche s'affiche avec le bandeau typographique, l'image est
-     signalée dans « À corriger ».
-7. **Alerte e-mail** : l'activer (guide, partie 8).
-8. **Ménage** : supprimer la fiche `test-abc`, ses fichiers (`medias/depots/test-taille-3mo.html`) et l'image
-   orpheline `medias/cartes/toyota-rav4-trail-2023-1.jpg`, ainsi que les fiches d'essai de la recette.
-
-Pendant la recette, noter dans l'onglet Réseau les hôtes contactés : par rapport au lot 1d, seul `api.github.com`
-s'ajoute pour le bandeau et le téléchargement, **sans en-tête `Authorization`**.
+1. Sur la pull request : la coche **« Vérifier le code / Tests complets »** apparaît et passe au vert.
+2. Après la fusion : la première publication (code modifié) lance la **suite complète** ; son résumé le dit
+   (« Tests : suite complète (code et site), code modifié : … »).
+3. Enregistrer une fiche dans `/admin/` : la publication suivante dit « Tests : suite « publication » (site
+   construit), contenu seul… » ; noter la durée de « Construire et tester » (attendu : environ 40 s de moins qu'avant).
+4. Facultatif : déposer un brouillon de contenu sur une branche et ouvrir une pull request : seule « Vérifier le
+   code » tourne (« Publier le site » ne tourne que sur `main`).
 
 ## À faire par Sébastien
 
 1. **Recette** ci-dessus.
-2. **Transmettre `production/FICHE-INTEGREE.md` au projet Claude « Exercices interactifs »**, pour qu'il ajoute le
-   bloc de métadonnées à chaque fichier produit.
-3. Si l'import échoue avec « l'import n'a pas pu être poussé sur main » : vérifier que l'Action peut écrire
-   (*Settings* → *Actions* → *General* → *Workflow permissions* : le workflow demande lui-même `contents: write`, mais
-   une règle de l'organisation ou une protection de `main` peut l'en empêcher).
-4. **Trancher** les écarts ci-dessous et ceux des annexes.
+2. Le courriel « Only notify for failed workflows » (partie 8 du guide) couvre aussi « Vérifier le code » : rien à
+   régler.
+3. **Trancher** les écarts ci-dessous et ceux des annexes.
 
 ## Écarts avec TRAME, DESIGN, CLAUDE.md et le prompt
+
+1. **`coherence.spec.js` dans la suite « code »** : absent de la liste « publication » du prompt. Il teste surtout
+   des règles de construction sur des dépôts factices ; ses quelques vérifications du site réel (libellés de notions,
+   thèmes « Bientôt », ligne de crédit de chaque annale) portent sur le rendu de ces règles. Elles ne tournent donc plus
+   à chaque enregistrement de contenu. **À valider.**
+2. **Dépôts factices sur les réglages et le catalogue figés** (`depotFactice`) : non demandé, mais même règle que le
+   § 2 ; un changement de `site.json` ou du catalogue dans `/admin/` ne peut plus faire échouer un test de code.
+3. **« Chaque fiche réelle s'ouvre dans Sveltia »** n'est plus vérifié dans le navigateur : la comparaison sans
+   navigateur couvre les clés et le format, pas une valeur d'un type inattendu pour un widget (la construction contrôle
+   les types des champs publiés). **À valider.**
+4. **Base de comparaison** : le commit de la dernière exécution réussie de « Publier le site », lu par l'API (permission
+   `actions: read`). L'API indisponible → suite complète (plus lent, jamais moins sûr).
+5. **Poussée de code sur `main`** : la suite complète tourne deux fois (« Vérifier le code » et le garde-fou de
+   « Publier le site »). C'est voulu par le prompt ; coût : quelques minutes d'Actions par modification de code.
+6. **Tests instables de « Vérifier le code »** : listés dans le résumé de cette vérification, pas dans le bandeau (qui ne
+   lit que « Publier le site »).
+7. **Nom du test dans le bandeau** : tiré des annotations de GitHub (première ligne du message de Playwright, préfixée
+   du projet, par exemple « [code] › bandeau.spec.js:191:3 › … ») ; GitHub en garde 10 par étape.
+8. **Ordre du résumé** : « À corriger » reste en tête ; la ligne de la suite choisie et le rapport des tests (arrêt,
+   instables) viennent après, dans l'ordre des étapes.
+9. **Rapport des tests absent** (tests jamais lancés) : expliqué comme un échec de test seulement si l'étape de tests a
+   tourné ; un échec plus tôt (construction) garde son propre message.
+10. **`retries: 1` aussi pour la suite complète et pour « Vérifier le code »** (`CI` y est défini) : un test instable de
+    code ne bloque pas non plus une publication de code ; il est signalé de la même manière.
+11. **Avertissement de l'Action** sur `actions/cache@v4` (Node.js 20) : toujours là (annexe B, n° 13), repris dans
+    « Vérifier le code ».
+
+---
+
+# Annexe A : écarts du lot 1e encore ouverts
+
+Ceux du lot 1e (NOTE de la PR n° 9), tous encore ouverts. Le n° 12 (tests de page bloquants) est atténué : un contenu
+imprévu qui casse une page arrête toujours la publication, mais le résumé et le bandeau le disent désormais (test en
+échec, catégorie code, relancer puis transmettre).
 
 1. **Champ `collection` ajouté au bloc de métadonnées** (exercices) : le format 1 ne dit pas où ranger un exercice ;
    sans collection connue, le fichier est refusé et signalé. **À valider.**
@@ -266,11 +257,9 @@ s'ajoute pour le bandeau et le téléchargement, **sans en-tête `Authorization`
 13. **Requêtes d'élèves** (`requetes`) : stockées dans les fiches et ajoutées au texte de recherche du catalogue ;
     `pistes_image` est seulement affiché dans /admin/.
 
----
+# Annexe B : écarts du lot 1d encore ouverts
 
-# Annexe A : écarts du lot 1d encore ouverts
-
-Ceux du lot 1d (NOTE de la PR n° 6), toujours ouverts. Le n° 15 de l'annexe B (double construction dans l'Action) est résolu par le lot 1e.
+Ceux du lot 1d (NOTE de la PR n° 6), toujours ouverts. Le n° 15 de l'annexe C (double construction dans l'Action) est résolu par le lot 1e.
 
 1. **Titres et planche de l'accueil déplacés de la rubrique « Accueil » vers « Réglages du site »**.
    - Ils sont dans `site.json`, comme les réglages. Avec deux rubriques sur ce même fichier, Sveltia réécrivait, en
@@ -309,7 +298,7 @@ Ceux du lot 1d (NOTE de la PR n° 6), toujours ouverts. Le n° 15 de l'annexe B 
 12. **« À la une »** : reste une liste d'identifiants (l'ordre d'affichage compte), et non une relation.
 13. **Avertissement de l'Action** sur `actions/cache@v4` (Node.js 20, voir le correctif du lot 1c) : inchangé.
 
-# Annexe B : écarts du lot 1c encore ouverts
+# Annexe C : écarts du lot 1c encore ouverts
 
 À trancher : **n° 1** annales sur les pages de filière et de thème ; **n° 2** bandeau des cartes tramé ; **n° 9**
 `catalogue/a-venir.json` en objet `{labo, maquettes}` sans date ; **n° 11** titre « Crédits ».
@@ -339,7 +328,7 @@ Pour information :
 - dans le projet Claude, `id` ou `name` des champs du gabarit et ligne de crédit dans le fichier ;
 - autorisation de la DGESCO (TRAME § 13).
 
-# Annexe C : écarts du lot 1b encore ouverts
+# Annexe D : écarts du lot 1b encore ouverts
 
 - **n° 2 `catalogue/a-la-une.json`** en `{"contenus": […]}` (l'ancien format reste accepté). **À valider.**
 - **n° 3 Bandeau des cartes en 16/9** au lieu de 16/7. **À trancher.**
@@ -359,7 +348,7 @@ Pour information :
 
 Les limites de Pages CMS de l'annexe A du lot 1c sont traitées au point 3 de « Fait » ci-dessus.
 
-# Annexe D : écarts du lot 0 encore ouverts (TRAME § 13)
+# Annexe E : écarts du lot 0 encore ouverts (TRAME § 13)
 
 - **n° 2 Liens d'origine des contenus repris** : `cadre-velo.html` cite `cours-statique-analytique.html`, cassé
   tant que le cours n'est pas repris (exception de `tests/liens-connus.json`). **À trancher pour le lot 1.**

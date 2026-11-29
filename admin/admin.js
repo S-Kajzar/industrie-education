@@ -8,6 +8,10 @@
  *        60 requêtes par heure et par adresse IP. Le bandeau interroge au chargement, au retour sur l'onglet, environ
  *        20 secondes après un enregistrement et sur le bouton « Actualiser », jamais en continu, et au plus une fois
  *        toutes les 20 secondes.
+ *    Lot 1f : publication en échec, l'étape en cause et, pour un test, son nom (annotations de l'exécution, API
+ *    publique, deux requêtes au plus par exécution en échec) ; le bandeau explique alors la catégorie (code, et non
+ *    contenu) et quoi faire : relancer l'exécution (« Re-run failed jobs »), puis, si l'échec se répète, transmettre le
+ *    résumé à une session Claude Code. Les tests instables arrivent par etat.json, parmi les « autres » points.
  * 2. Champ « Tester le fichier » (widget telecharger, champ valider_nouvelle_version) des fiches d'annale et de
  *    contenu : « Télécharger pour tester » enregistre le fichier HTML sur l'ordinateur, prêt à ouvrir en local. Il
  *    n'est jamais ouvert dans cet onglet : un fichier ouvert ici aurait accès au jeton de Sveltia. Le contenu vient de
@@ -81,6 +85,65 @@
     }).catch(function () { return null; });
   }
 
+  // Exécution en échec : étape en cause et noms des tests en échec ({ etape, tests }), une seule fois par exécution.
+  var echecs = {};
+  var ETAPE_TESTS = /^Tester/;
+  var ETAPE_CONSTRUCTION = /construction/i;
+
+  function nomTest(annotation) {
+    var premiere = String(annotation.message || '').split('\n').map(function (l) { return l.trim(); })
+      .filter(Boolean)[0] || '';
+    return premiere.replace(/^\d+\)\s*/, '') || annotation.title || '';
+  }
+
+  function lireEchec(run) {
+    if (!run || !run.jobs_url) return Promise.resolve(null);
+    var cle = run.id || run.jobs_url;
+    if (echecs[cle]) return echecs[cle];
+    var options = { headers: { Accept: 'application/vnd.github+json' }, credentials: 'omit', cache: 'no-store' };
+    var json = function (r) { return r.ok ? r.json() : null; };
+    echecs[cle] = fetch(run.jobs_url, options).then(json).then(function (donnees) {
+      var job = ((donnees && donnees.jobs) || []).filter(function (j) { return j.conclusion === 'failure'; })[0];
+      if (!job) return null;
+      var etape = (job.steps || []).filter(function (s) { return s.conclusion === 'failure'; })[0];
+      var echec = { etape: etape ? etape.name : '', tests: [] };
+      if (!etape || !ETAPE_TESTS.test(etape.name) || !job.check_run_url) return echec;
+      return fetch(job.check_run_url + '/annotations?per_page=50', options).then(json).then(function (annotations) {
+        (annotations || []).forEach(function (a) {
+          var nom = a.annotation_level === 'failure' && a.path !== '.github' ? nomTest(a) : '';
+          if (nom && echec.tests.indexOf(nom) < 0) echec.tests.push(nom);
+        });
+        return echec;
+      }).catch(function () { return echec; });
+    }).catch(function () { return null; });
+    return echecs[cle];
+  }
+
+  // Explication d'un échec, en français : catégorie et actions dans l'ordre.
+  function explicationEchec(echec) {
+    if (!echec) return null;
+    var relancer = el('li', {}, ['Relancez l’exécution : sur GitHub, onglet ', el('strong', { texte: 'Actions' }),
+      ' → cette exécution → bouton ', el('strong', { texte: 'Re-run failed jobs' }), '.']);
+    var transmettre = el('li', { texte: 'Si l’échec se répète : transmettez le résumé de l’exécution (Summary) à une session Claude Code.' });
+    var lignes;
+    if (ETAPE_TESTS.test(echec.etape)) {
+      lignes = [el('p', {}, [el('strong', { texte: echec.tests.length > 1 ? 'Arrêt sur des tests : ' : 'Arrêt sur un test : ' }),
+        echec.tests.length ? echec.tests.slice(0, 3).map(function (n) { return '« ' + n + ' »'; }).join(', ')
+          + (echec.tests.length > 3 ? ' et ' + (echec.tests.length - 3) + ' autres' : '') + '.' : 'voir le détail sur GitHub.']),
+        el('p', {}, [el('strong', { texte: 'Catégorie : code, et non contenu.' }),
+          ' Vos fiches ne sont pas en cause ; le site en ligne n’a pas changé.'])];
+    } else if (ETAPE_CONSTRUCTION.test(echec.etape)) {
+      lignes = [el('p', {}, [el('strong', { texte: 'Arrêt pendant la construction : ' }),
+        'erreur de code ou de structure (gabarit, réglages du site, catalogue). Le résumé de l’exécution (Summary) dit quoi corriger.'])];
+      relancer = null;
+    } else {
+      lignes = [el('p', {}, [el('strong', { texte: 'Arrêt à l’étape « ' + (echec.etape || '?') + ' » : ' }),
+        'incident technique probable (installation, GitHub), sans rapport avec le contenu.'])];
+    }
+    return el('div', { class: 'etat-explication', 'data-echec': ETAPE_TESTS.test(echec.etape) ? 'test' : 'autre' },
+      lignes.concat([el('ol', {}, [relancer, transmettre])]));
+  }
+
   function statut(etat, run) {
     if (run && run.status !== 'completed') {
       return { classe: 'en-cours', texte: 'Publication en cours', lien: run.html_url, libelle: 'voir l’avancement' };
@@ -148,7 +211,7 @@
     ];
   }
 
-  function afficher(etat, run) {
+  function afficher(etat, run, echec) {
     var s = statut(etat, run);
     var a = (etat && etat.a_corriger) || {};
     var comptes = (etat && etat.comptes) || {};
@@ -171,6 +234,7 @@
       el('button', { type: 'button', class: 'etat-actualiser', texte: 'Actualiser', onclick: function () { actualiser(true); } }),
     ]);
     var details = [];
+    if (s.classe === 'echec' && echec) details.push(explicationEchec(echec));
     if (aCorriger) {
       details.push(el('details', { id: 'etat-a-corriger' }, [el('summary', { texte: 'À corriger (' + aCorriger + ')' })].concat(listeACorriger(a))));
     }
@@ -204,7 +268,11 @@
 
   function actualiser(force) {
     if (force) dernierAppel = 0;
-    return Promise.all([lireEtat(), lireExecution()]).then(function (resultats) { afficher(resultats[0], resultats[1]); });
+    return Promise.all([lireEtat(), lireExecution()]).then(function (resultats) {
+      var run = resultats[1];
+      var echoue = run && run.status === 'completed' && run.conclusion && run.conclusion !== 'success';
+      return (echoue ? lireEchec(run) : Promise.resolve(null)).then(function (echec) { afficher(resultats[0], run, echec); });
+    });
   }
 
   function installerBandeau() {

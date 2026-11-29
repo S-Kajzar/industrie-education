@@ -15,7 +15,7 @@ const path = require('node:path');
 const { test, expect } = require('@playwright/test');
 const {
   DEPOT, SITE, site, themes, annales, themeActif, pagesConstruites, fichierDePage,
-  depotFactice, construire, lireJSON,
+  depotFactice, construire, lireJSON, lireEssai,
 } = require('./outils');
 
 const NOTIONS = lireJSON('catalogue/notions.json');
@@ -171,7 +171,7 @@ test.describe('mentions légales', () => {
       ['Adresse de contact', (s) => { s.contact = ''; }],
     ]) {
       avecDepot((ecrire) => {
-        const reglages = { ...lireJSON('site.json'), ...structuredClone(COMPLETES), indexable: true };
+        const reglages = { ...lireEssai('site.json'), ...structuredClone(COMPLETES), indexable: true };
         modifier(reglages);
         ecrire('site.json', reglages);
       }, (resultat) => {
@@ -181,7 +181,7 @@ test.describe('mentions légales', () => {
         expect(resultat.stderr).toContain(`« ${manque} »`);
       });
     }
-    avecDepot((ecrire) => ecrire('site.json', { ...lireJSON('site.json'), ...COMPLETES, indexable: true }), (resultat) => {
+    avecDepot((ecrire) => ecrire('site.json', { ...lireEssai('site.json'), ...COMPLETES, indexable: true }), (resultat) => {
       expect(resultat.status, resultat.stderr).toBe(0);
     });
   });

@@ -77,8 +77,8 @@ function formater(texte, champs, racineListe) {
   return `${JSON.stringify(sortie, null, 2)}\n`;
 }
 
-function aAligner(depot = DEPOT) {
-  const config = configuration(depot);
+// depot : dépôt dont on lit les données ; config : admin/config.yml du code (lot 1f : un dépôt d'essai n'a pas le sien).
+function aAligner(depot = DEPOT, config = configuration()) {
   return fichiersGeres(config, depot).map(([fichier, champs, racineListe]) => {
     const texte = fs.readFileSync(path.join(depot, fichier), 'utf8');
     return { fichier, texte, attendu: formater(texte, champs, racineListe) };

@@ -1,0 +1,19 @@
+{
+  "nom": "industrie.education",
+  "base": "/industrie-education/",
+  "origine": "https://s-kajzar.github.io",
+  "hebergeur": {
+    "nom": "GitHub, Inc.",
+    "adresse": "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis"
+  },
+  "umami_script": "https://cloud.umami.is/script.js",
+  "indexable": false,
+  "titres_accueil": {
+    "cours": "Comprendre\ncomment ça marche.",
+    "matin": "Bien réveillé ?\nUn exercice avant le cours.",
+    "midi": "Pause midi.\nCinq minutes, un exercice.",
+    "soir": "Ce soir,\non s’entraîne.",
+    "nuit": "Encore debout ?\nUn dernier pour la route.",
+    "week-end": "Le week-end aussi,\nça tourne."
+  }
+}

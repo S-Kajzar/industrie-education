@@ -57,12 +57,21 @@ python3 outils/construire.py        # écrit _site/ (sans le contrôle 20/20)
 node outils/chaine.js               # contrôle 20/20 des annales, puis construction (comme l'Action)
 python3 outils/importer.py          # importe les fichiers de medias/import/ (l'Action le fait, avec --commit)
 python3 -m http.server -d _site 8000
-npm test                            # chaîne (20/20 + construction), puis tous les tests
+npm test                            # suite complète : chaîne (20/20 + construction), puis tous les tests
+npm run test:publication            # chaîne, puis la suite « publication » seule (site construit)
+npx playwright test --project=code  # suite « code » seule (après une chaîne ou une construction)
 ```
+
+Deux suites de tests (lot 1f, `tests/suites.js`) : « publication » vérifie le site construit avec le contenu réel ;
+« code » vérifie le code sur des données d'essai (`/admin/`, bandeau, import, construction, outils de l'intégration
+continue). « Publier le site » lance la suite « publication » pour un commit de contenu seul, la suite complète dès
+que le code change ; « Vérifier le code » lance la suite complète sur chaque pull request et chaque poussée de code.
 
 ## Checklist avant de livrer
 
 - [ ] Tests verts (`npm test`), y compris : aucun lien cassé, aucune requête tierce, poids de l'accueil.
+- [ ] Chaque nouveau fichier de tests est classé « publication » ou « code » dans `tests/suites.js` (lot 1f) ; les tests
+      de `/admin/` travaillent sur le dépôt d'essai figé `tests/donnees/depot-admin/`, jamais sur le contenu réel.
 - [ ] Aucun test ne dépend d'un choix éditorial modifiable dans `/admin/` (lot 1e) : une erreur de contenu retient sa
       fiche (construction), elle ne fait jamais échouer un test.
 - [ ] Chaque page : un seul `h1`, `lang="fr"`, focus visible, lisible à 360 px.

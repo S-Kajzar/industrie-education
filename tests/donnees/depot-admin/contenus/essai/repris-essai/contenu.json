@@ -1,0 +1,12 @@
+{
+  "id": "repris-essai",
+  "titre": "Contenu repris d’essai",
+  "type": "exercice",
+  "niveau": 2,
+  "description": "Contenu repris d’essai, figé pour les tests du back-office.",
+  "notions": [
+    "pfs"
+  ],
+  "mode": "repris",
+  "source": "S-Kajzar/ESSAI : essai.html"
+}

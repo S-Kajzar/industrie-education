@@ -1,13 +1,34 @@
 // Lot 1e : bandeau d'état de la publication et champ « Tester le fichier » de /admin/ (admin/admin.js).
 // Aucune requête réelle : le fichier d'état (admin/etat.json) et l'API de GitHub sont simulés ; tout autre hôte est
-// bloqué. Le bandeau n'utilise jamais le jeton de Sveltia (aucun en-tête Authorization).
+// bloqué. Le bandeau n'utilise jamais le jeton de Sveltia (aucun en-tête Authorization). Suite « code » (lot 1f) :
+// le dépôt local est le dépôt d'essai figé (tests/donnees/depot-admin/), plus les fichiers propres à chaque test.
 'use strict';
 
 const { test, expect } = require('@playwright/test');
-const { fichiersDuDepot, preparerDepotLocal, lireDepotLocal } = require('./depot-local');
+const { fichiersDuDepot, preparerDepotLocal, lireJSONDepotLocal, enregistrerFiche } = require('./depot-local');
 
 const API_RUNS = /^https:\/\/api\.github\.com\/repos\/S-Kajzar\/industrie-education\/actions\/workflows\/publier\.yml\/runs\?/;
 const API_CONTENU = /^https:\/\/api\.github\.com\/repos\/S-Kajzar\/industrie-education\/contents\//;
+// Lot 1f : détail d'une exécution en échec (étapes, puis annotations du test en échec).
+const API_DETAIL = /^https:\/\/api\.github\.com\/repos\/S-Kajzar\/industrie-education\/(actions\/runs\/\d+\/jobs|check-runs\/\d+\/annotations)/;
+const JOBS_ECHEC = 'https://api.github.com/repos/S-Kajzar/industrie-education/actions/runs/3/jobs';
+const ANNOTATIONS = 'https://api.github.com/repos/S-Kajzar/industrie-education/check-runs/99';
+// Réponses de l'API pour un échec sur un test, comme l'exécution n° 20 du 29/11 (étape « Tester le site construit »).
+const DETAIL_TEST = {
+  [JOBS_ECHEC]: { jobs: [{ name: 'Construire et tester', conclusion: 'failure', check_run_url: ANNOTATIONS,
+    steps: [{ name: 'Contrôle 20/20, construction et résumé de publication', conclusion: 'success' },
+      { name: 'Tester le site construit', conclusion: 'failure' }] }] },
+  [`${ANNOTATIONS}/annotations`]: [
+    { annotation_level: 'warning', path: '.github', title: '', message: 'Node.js 20 is deprecated.' },
+    { annotation_level: 'failure', path: '.github', title: '', message: 'Process completed with exit code 1.' },
+    { annotation_level: 'failure', path: 'tests/depot-local.js', title: 'tests/bandeau.spec.js:191:3 › champ',
+      message: '  1) [code] › bandeau.spec.js:191:3 › champ « Tester le fichier » › « Valider la nouvelle version » \n    Error: page.evaluate: NotReadableError' },
+  ],
+};
+const DETAIL_CONSTRUCTION = {
+  [JOBS_ECHEC]: { jobs: [{ name: 'Construire et tester', conclusion: 'failure', check_run_url: ANNOTATIONS,
+    steps: [{ name: 'Contrôle 20/20, construction et résumé de publication', conclusion: 'failure' }] }] },
+};
 
 const ETAT = {
   format: 1,
@@ -35,22 +56,29 @@ const RUNS = {
   'en cours': [{ status: 'in_progress', conclusion: null, html_url: 'https://github.com/S-Kajzar/industrie-education/actions/runs/2' }],
   'échec': [
     { status: 'completed', conclusion: 'cancelled', html_url: 'https://github.com/S-Kajzar/industrie-education/actions/runs/4' },
-    { status: 'completed', conclusion: 'failure', html_url: 'https://github.com/S-Kajzar/industrie-education/actions/runs/3' },
+    { id: 3, status: 'completed', conclusion: 'failure', html_url: 'https://github.com/S-Kajzar/industrie-education/actions/runs/3', jobs_url: JOBS_ECHEC },
   ],
   'en ligne': [{ status: 'completed', conclusion: 'success', html_url: 'https://github.com/S-Kajzar/industrie-education/actions/runs/1' }],
 };
 
 // /admin/ avec un état et une API simulés ; renvoie la page et les requêtes faites vers l'API de GitHub.
-async function ouvrir(browser, baseURL, { runs, etat = ETAT, contenus = {}, viewport = { width: 1280, height: 900 } }) {
+async function ouvrir(browser, baseURL, { runs, etat = ETAT, contenus = {}, detail = DETAIL_TEST, viewport = { width: 1280, height: 900 } }) {
   const contexte = await browser.newContext({ locale: 'fr-FR', timezoneId: 'Europe/Paris', viewport, acceptDownloads: true });
   const origine = new URL(baseURL).origin;
   const api = [];
+  const details = [];
   await contexte.route('**/admin/etat.json', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(etat) }));
   await contexte.route((url) => url.origin !== origine, (route) => {
     const requete = route.request();
     if (API_RUNS.test(requete.url())) {
       api.push({ url: requete.url(), autorisation: requete.headers().authorization });
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ workflow_runs: runs }) });
+    }
+    if (API_DETAIL.test(requete.url())) {
+      details.push({ url: requete.url(), autorisation: requete.headers().authorization });
+      const cle = requete.url().split('?')[0];
+      return detail[cle] ? route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(detail[cle]) })
+        : route.fulfill({ status: 404, body: '{}' });
     }
     if (API_CONTENU.test(requete.url())) {
       api.push({ url: requete.url(), autorisation: requete.headers().authorization, accept: requete.headers().accept });
@@ -64,7 +92,7 @@ async function ouvrir(browser, baseURL, { runs, etat = ETAT, contenus = {}, view
   const erreurs = [];
   page.on('pageerror', (e) => erreurs.push(e.message));
   await page.goto(new URL('admin/', baseURL).href);
-  return { contexte, page, api, erreurs, adresse: new URL('admin/', baseURL).href };
+  return { contexte, page, api, details, erreurs, adresse: new URL('admin/', baseURL).href };
 }
 
 test.describe('bandeau d’état de la publication', () => {
@@ -86,6 +114,47 @@ test.describe('bandeau d’état de la publication', () => {
       await contexte.close();
     });
   }
+
+  test('échec sur un test : nom du test, catégorie code, relancer puis transmettre (lot 1f)', async ({ browser, baseURL }) => {
+    const { contexte, page, details, erreurs } = await ouvrir(browser, baseURL, { runs: RUNS['échec'] });
+    const explication = page.locator('#etat-publication .etat-explication');
+    await expect(explication).toHaveAttribute('data-echec', 'test');
+    await expect(explication).toContainText('Arrêt sur un test : « [code] › bandeau.spec.js:191:3 › champ « Tester le fichier » › « Valider la nouvelle version » ».');
+    await expect(explication).toContainText('Catégorie : code, et non contenu.');
+    const actions = await explication.locator('ol > li').allInnerTexts();
+    expect(actions[0]).toMatch(/^Relancez l’exécution : .*Actions.*Re-run failed jobs/);
+    expect(actions[1]).toMatch(/^Si l’échec se répète : transmettez le résumé .* à une session Claude Code/);
+    // Deux requêtes de détail (étapes, annotations), sans jeton, une seule fois : « Actualiser » ne les refait pas.
+    expect(details.map((d) => d.url.split('?')[0])).toEqual([JOBS_ECHEC, `${ANNOTATIONS}/annotations`]);
+    expect(details.every((d) => d.autorisation === undefined)).toBe(true);
+    await page.getByRole('button', { name: 'Actualiser' }).click();
+    await expect(explication).toBeVisible();
+    expect(details.length).toBe(2);
+    expect(erreurs).toEqual([]);
+    await contexte.close();
+  });
+
+  test('échec pendant la construction : erreur de code ou de structure, renvoi au résumé', async ({ browser, baseURL }) => {
+    const { contexte, page } = await ouvrir(browser, baseURL, { runs: RUNS['échec'], detail: DETAIL_CONSTRUCTION });
+    const explication = page.locator('#etat-publication .etat-explication');
+    await expect(explication).toHaveAttribute('data-echec', 'autre');
+    await expect(explication).toContainText('Arrêt pendant la construction');
+    await expect(explication.locator('ol > li')).toHaveCount(1);
+    await contexte.close();
+  });
+
+  test('test instable : compté parmi les autres points, listé avec les corrections (lot 1f)', async ({ browser, baseURL }) => {
+    const etat = structuredClone(ETAT);
+    etat.a_corriger.autres = [{ objet: 'Test instable', message: '« bandeau d’état › état « en cours » » (bandeau.spec.js:74) a réussi à la seconde tentative.', correction: 'Rien à faire pour publier.' }];
+    etat.comptes.a_corriger += 1;
+    const { contexte, page } = await ouvrir(browser, baseURL, { runs: RUNS['en ligne'], etat });
+    const bandeau = page.locator('#etat-publication');
+    await expect(bandeau.locator('[data-compte="autres"]')).toHaveText('3 autres points à corriger');
+    await expect(bandeau.locator('.etat-explication')).toHaveCount(0);
+    await bandeau.locator('[data-compte="autres"]').click();
+    await expect(bandeau.locator('#etat-a-corriger')).toContainText('Test instable : « bandeau d’état › état « en cours » » (bandeau.spec.js:74) a réussi à la seconde tentative.');
+    await contexte.close();
+  });
 
   test('API indisponible : « En ligne depuis » d’après le fichier d’état, avec une note', async ({ browser, baseURL }) => {
     const contexte = await browser.newContext({ locale: 'fr-FR' });
@@ -190,22 +259,22 @@ test.describe('champ « Tester le fichier »', () => {
 
   test('« Valider la nouvelle version » : décochée, rien n’est écrit ; cochée, true', async ({ browser, baseURL }) => {
     const { contexte, page } = await ouvrirFiche(browser, baseURL);
-    const enregistrer = async () => {
-      await page.getByRole('button', { name: 'Enregistrer', exact: true }).click();
-      await expect(page.getByText('Entrée enregistrée.')).toBeVisible();
-    };
-    // Un enregistrement ordinaire n'ajoute pas la case.
+    // Enregistrement, puis retour de Sveltia à la liste (sinon il annulerait la navigation suivante).
+    const enregistrer = () => enregistrerFiche(page);
+    // Un enregistrement ordinaire n'ajoute pas la case. Lot 1f : la fiche est lue une fois l'écriture de Sveltia
+    // terminée (lireJSONDepotLocal réessaie sur NotReadableError ; expect.poll attend le nouveau titre).
     await page.getByRole('textbox', { name: 'Titre', exact: true }).fill('Annale d’essai (modifiée)');
     await enregistrer();
-    const fiche = JSON.parse(await lireDepotLocal(page, 'annales/essai-version.json'));
-    expect(fiche.titre).toBe('Annale d’essai (modifiée)');
+    await expect.poll(async () => (await lireJSONDepotLocal(page, 'annales/essai-version.json') || {}).titre)
+      .toBe('Annale d’essai (modifiée)');
+    const fiche = await lireJSONDepotLocal(page, 'annales/essai-version.json');
     expect(fiche).not.toHaveProperty('valider_nouvelle_version');
     expect(fiche.nouvelle_version).toEqual(FICHE.nouvelle_version);
     // Cochée puis enregistrée : l'import suivant remplacera le fichier (tests/import.spec.js).
     await page.goto(`${new URL('admin/', baseURL).href}#/collections/annales/entries/essai-version`);
     await page.getByRole('checkbox', { name: 'Valider la nouvelle version' }).check();
-    await page.getByRole('button', { name: 'Enregistrer', exact: true }).click();
-    await expect.poll(async () => JSON.parse(await lireDepotLocal(page, 'annales/essai-version.json')).valider_nouvelle_version).toBe(true);
+    await enregistrer();
+    await expect.poll(async () => (await lireJSONDepotLocal(page, 'annales/essai-version.json') || {}).valider_nouvelle_version).toBe(true);
     await contexte.close();
   });
 });

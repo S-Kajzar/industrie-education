@@ -1,0 +1,15 @@
+{
+  "id": "natif-essai",
+  "titre": "Contenu natif d’essai",
+  "type": "cours",
+  "niveau": 1,
+  "duree_min": 15,
+  "description": "Contenu natif d’essai, figé pour les tests du back-office.",
+  "mots_cles": [
+    "Essai"
+  ],
+  "notions": [
+    "statique"
+  ],
+  "mode": "natif"
+}

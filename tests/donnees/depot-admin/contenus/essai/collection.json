@@ -1,0 +1,13 @@
+{
+  "titre": "Essai",
+  "theme": "mecanique",
+  "publics": [
+    "si"
+  ],
+  "ordre": [
+    "natif-essai",
+    "exercice-essai",
+    "repris-essai"
+  ],
+  "description": "Collection d’essai figée des tests du back-office."
+}
