@@ -25,6 +25,8 @@
 #etat-publication ul{margin:2px 0; padding-left:20px}
 #etat-publication .correction{color:var(--encre-2)}
 #etat-publication .retiree{color:var(--rouge); font-weight:700}
+#etat-publication .etat-explication{margin:6px 0 2px; padding:4px 10px; border-left:var(--rail-carte) solid var(--rouge); background:var(--rouge-pale)}
+#etat-publication .etat-explication p,#etat-publication .etat-explication ol{margin:2px 0}
 .tester-fichier p{margin:4px 0}
 .tester-fichier .tester-bouton{
   min-height:36px; padding:4px 12px; border:var(--trait-fort) solid var(--encre); background:var(--jaune);

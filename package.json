@@ -6,7 +6,8 @@
     "construire": "python3 outils/construire.py",
     "chaine": "node outils/chaine.js",
     "servir": "node tests/serveur.js",
-    "test": "node outils/chaine.js && playwright test"
+    "test": "node outils/chaine.js && playwright test",
+    "test:publication": "node outils/chaine.js && playwright test --project=publication"
   },
   "devDependencies": {
     "@fontsource/barlow-condensed": "5.3.0",
