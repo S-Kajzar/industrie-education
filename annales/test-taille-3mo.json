@@ -3,6 +3,14 @@
   "titre": "Système de levage et de déchargement des sacs de linge",
   "presentation": "Étude d'un système industriel de manutention, dans une blanchisserie. Sujet complet : 5 parties, 5 h de travail conseillées, 39 questions notées (unités comprises) et 4 tracés sur documents réponses, avec les dossiers de présentation et technique intégrés.",
   "fichier": "/medias/depots/test-taille-3mo.html",
+  "image": {
+    "fichier": "/medias/cartes/toyota-rav4-trail-2023-1.jpg",
+    "alt": "333"
+  },
+  "publics": [
+    "si"
+  ],
+  "theme": "mecanique",
   "duree_min": 300,
   "afficher_origine": false,
   "statut": "brouillon",
