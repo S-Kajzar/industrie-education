@@ -1,0 +1,10 @@
+{
+  "id": "index",
+  "titre": "Réseaux informatiques : débit, topologies, routage, adressage IP et encapsulation",
+  "presentation": "Comment une image, une page web ou un message voyagent-ils d'un ordinateur à l'autre ? Cinq applications pour calculer un débit, reconnaître les topologies d'un réseau, suivre des paquets à travers un Internet, exploiter des adresses IP et décrire l'encapsulation TCP/IP/Ethernet : 15 questions et 4 tracés.",
+  "fichier": "/medias/depots/index.html",
+  "duree_min": 75,
+  "afficher_origine": false,
+  "statut": "brouillon",
+  "mis_a_jour": "2026-11-29"
+}
