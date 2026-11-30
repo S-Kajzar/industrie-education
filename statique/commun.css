@@ -306,6 +306,7 @@ body:where(.vitrine,.atelier),.enveloppe-tete,.enveloppe-pied,.enveloppe-fiche,.
 .enveloppe-tete-interieur{display:flex; align-items:center; justify-content:space-between; gap:4px 24px; flex-wrap:wrap; max-width:var(--largeur); margin:0 auto; padding:4px calc(var(--rail, 0px) + 16px) 4px 16px}
 .enveloppe-tete .logo{font-size:1.25rem}
 .enveloppe-tete .logo::before{height:24px}
+.enveloppe-sans-js{flex-basis:100%; margin:0; padding:6px 0; border-top:var(--trait-fort) solid var(--jaune); font-weight:700; color:var(--encre)}
 .enveloppe-pied{max-width:900px; margin:40px auto 0; padding:0 22px 24px; color:var(--encre); font:16px/1.55 var(--f-texte)}
 /* Le rail de documents de la charte (--rail, à droite) est masqué sous 760 px : inutile de lui garder la place. */
 @media (max-width:760px){ .enveloppe-tete-interieur{padding-right:16px} }
