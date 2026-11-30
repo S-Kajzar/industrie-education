@@ -3,11 +3,15 @@
   "titre": "Ajustements",
   "type": "exercice",
   "description": "Exercice corrigé et interactif : Ajustements.",
-  "theme": "systemes",
+  "image": {
+    "fichier": "calculatrice-scientifique-sur-le-papier-de-cahier-18826194.webp",
+    "risque_accepte": false
+  },
   "fichier": "/medias/depots/ajustements.html",
-  "statut": "brouillon",
+  "statut": "relu",
   "source": {
     "editeur": "industrie.education",
     "licence": "oeuvre-personnelle"
-  }
+  },
+  "theme": "systemes"
 }
