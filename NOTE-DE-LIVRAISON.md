@@ -1,7 +1,7 @@
 # Note de livraison — lot 1g : dépôt rapide sans aucune saisie
 
 Branche `claude/gifted-mccarthy-1rs5w8`, repartie de `main` (`4893862`, après le lot 1f, PR n° 10, et les dépôts du
-29/11) ; pull request à suivre. Prompt : `prompts/LOT-1G.md`. `npm test` (suite complète) : **391 tests, tous verts**
+29/11) ; pull request n° 11. Prompt : `prompts/LOT-1G.md`. `npm test` (suite complète) : **391 tests, tous verts**
 (environ 2 min 15 s, contrôle 20/20 compris, sans réseau) : 257 dans la suite « publication », 134 dans la suite
 « code ».
 
