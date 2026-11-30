@@ -4,17 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- ===================================================================
-     GABARIT — exercice interactif autonome (aucune dépendance externe).
+     GABARIT v2 (29/11/2026) — exercice interactif autonome (aucune dépendance
+     externe). Source unique : production/ du dépôt industrie-education.
      À FAIRE pour un nouveau sujet :
        1. remplacer les textes entre crochets et le contenu de démonstration ;
        2. intégrer les images (documents, figures, fonds de DR) en data URI ;
        3. décrire chaque question dans __QCFG__ et chaque tracé dans __SKCFG__ ;
        4. décrire les parties et leurs durées dans __PARTS__ (la durée fixe
           la pondération) ;
-       5. ajouter une entrée DECOR et DR_NAMES par fond de tracé.
+       5. ajouter une entrée DECOR et DR_NAMES par fond de tracé ;
+       6. remplir la fiche intégrée (bloc fiche-industrie-education, juste
+          avant </head>, format de FICHE-INTEGREE.md) et la ligne de crédit
+          en bas de l'accueil ;
+       7. EN DERNIÈRE ÉTAPE : python3 proteger.py brut.html final.html. Les
+          correcteurs et corrections passent dans une charge encodée, que le
+          moteur ne décode qu'à la validation (entraînement) ou à la remise
+          (examen) : réponses illisibles à l'inspection, pas inviolables.
+     Le fichier écrit ici reste « en clair » : le moteur v2 l'accepte aussi
+     (travail et tests), mais le site signale sa publication.
      NE PAS MODIFIER : le bloc <style>, le moteur Grading et le moteur
      applicatif — ils portent la charte graphique et toute la mécanique
-     (modes, chronomètre, notation pondérée, impression, tracés).
+     (modes, chronomètre, notation pondérée, impression, tracés, protection,
+     envoi des résultats).
      =================================================================== -->
 <title>[Titre de l'exercice] — exercice interactif</title>
 <meta name="description" content="[Notions travaillées dans l'exercice.]">
@@ -330,6 +341,7 @@ dl.steps dd{margin:2px 0 0 0}
   .q-row .q-status{display:none!important}
   .q-expl,.q-expl[hidden],.sketch .q-expl[hidden]{display:block!important; background:#fff}
   .q-unit-msg[hidden]{display:none!important}
+  .q-expl[data-chiffre],.selfeval[data-chiffre]{display:none!important}
   .q-input{border:1px solid #555!important}
   .fast-wrap{overflow:visible}
   .fast{min-width:0; grid-template-columns:120px 16px 100px 16px 1fr 12px 160px; font-size:8pt}
@@ -421,6 +433,23 @@ body:not(.mode-training) .only-training,body:not(.mode-exam) .only-exam{display:
 
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
+<!-- FICHE INTÉGRÉE : invisible, lue par le site au dépôt (format : production/FICHE-INTEGREE.md). -->
+<script type="application/json" id="fiche-industrie-education">{
+  "format": 1,
+  "type": "annale",
+  "id": "identifiant-du-sujet",
+  "titre": "[Titre de l'exercice]",
+  "presentation": "[Deux ou trois phrases : le système étudié, les parties, la durée.]",
+  "publics": [],
+  "theme": "",
+  "notions": [],
+  "notions_proposees": [],
+  "duree_min": 60,
+  "origine": {"diplome": "", "epreuve": "", "session": null},
+  "source": {"editeur": "", "url": "", "licence": "", "reference_autorisation": ""},
+  "requetes": [],
+  "pistes_image": []
+}</script>
 </head>
 <body class="no-mode">
 
@@ -490,6 +519,8 @@ body:not(.mode-training) .only-training,body:not(.mode-exam) .only-exam{display:
       </article>
     </div>
     <p class="home-note small">Le mode se choisit une seule fois : pour en changer, recharge la page. Rien n'est enregistré sur l'ordinateur.</p>
+    <!-- LIGNE DE CRÉDIT : une seule, en petit (bloc A des instructions du projet). -->
+    <p class="home-note small home-credit">[Ligne de crédit : D'après un sujet publié par … , licence … . Adaptation : industrie.education.]</p>
   </div>
 </section>
 
@@ -645,7 +676,7 @@ body:not(.mode-training) .only-training,body:not(.mode-exam) .only-exam{display:
                 <canvas role="img" aria-label="Zone de tracé sur le document réponse Q2.3"></canvas></div>
               <div class="sk-foot">
                 <button type="button" class="btn btn-sketch">Valider mon tracé</button>
-                <label class="sk-corr-toggle"><input type="checkbox"> Superposer la correction</label>
+                <label class="sk-corr-toggle"><input type="checkbox" id="corr-sk_q2_3"> Superposer la correction</label>
                 <span class="sk-meas" aria-live="polite"></span><span class="q-status" aria-live="polite"></span>
               </div>
               <div class="sk-print-wrap print-only"><p>Tracé de l'élève</p><img class="sk-print sk-print-student" alt="Tracé de l'élève">
@@ -653,7 +684,7 @@ body:not(.mode-training) .only-training,body:not(.mode-exam) .only-exam{display:
               <div class="selfeval" hidden>
                 <p class="se-title">Auto-évaluation — 3 points sur les 5 de la partie 2</p>
                 <p class="se-lead">Compare ton tracé à la correction ci-dessous, puis coche uniquement ce que ton tracé comporte réellement. Sois honnête : c'est toi qui repères ce qu'il te reste à travailler.</p>
-                <label class="se-item"><input type="checkbox" data-crit="0"><span>Premier critère observable sur le tracé.</span></label><label class="se-item"><input type="checkbox" data-crit="1"><span>Deuxième critère observable sur le tracé.</span></label><label class="se-item"><input type="checkbox" data-crit="2"><span>Troisième critère observable sur le tracé.</span></label>
+                <label class="se-item"><input type="checkbox" data-crit="0" id="crit-sk_q2_3-0"><span>Premier critère observable sur le tracé.</span></label><label class="se-item"><input type="checkbox" data-crit="1" id="crit-sk_q2_3-1"><span>Deuxième critère observable sur le tracé.</span></label><label class="se-item"><input type="checkbox" data-crit="2" id="crit-sk_q2_3-2"><span>Troisième critère observable sur le tracé.</span></label>
                 <div class="se-foot"><button type="button" class="btn btn-self">Valider mon auto-évaluation</button>
                   <span class="se-score" aria-live="polite"></span></div>
                 <p class="print-only se-print"></p>
@@ -992,6 +1023,74 @@ if (typeof module !== "undefined") module.exports = Grading;
   var graded = false;                  // copie corrigée (toujours vrai en entraînement)
   var CONSEIL_MIN = 300;
 
+  // ====================== CHARGE ENCODÉE (gabarit v2) ======================
+  /* Fichier protégé par proteger.py : correcteurs et corrections sont dans
+     <script type="application/json" id="charge-industrie-education">, un objet
+     { v: 2, k: clé du fichier, q: {question}, f: {groupe FAST}, s: {tracé},
+     d: {correction dessinée d'un fond} } dont chaque valeur est encodée à part.
+     Encodage : UTF-8 du JSON, XOR avec un flux mulberry32 amorcé par FNV-1a
+     (clé + ":" + préfixe + identifiant), puis base64. Le moteur ne décode
+     qu'une question validée, un groupe FAST validé, un tracé révélé, ou tout
+     à la remise de la copie ; rien de décodé n'est rangé dans un objet global.
+     C'est un encodage : réponses illisibles à l'inspection, pas inviolables.
+     Sans charge (fichier en clair), le moteur lit __QCFG__ et le DOM comme la v1. */
+  var CHARGE = (function () {
+    var el = document.getElementById("charge-industrie-education");
+    if (!el) return null;
+    try { var c = JSON.parse(el.textContent); return c && c.v === 2 ? c : null; } catch (e) { return null; }
+  })();
+  function graine(texte) {
+    var o = new TextEncoder().encode(texte), h = 0x811c9dc5;
+    for (var i = 0; i < o.length; i++) { h ^= o[i]; h = Math.imul(h, 0x01000193); }
+    return h >>> 0;
+  }
+  function dechiffrer(ident) {
+    var espace = ident.charAt(0), cle = ident.slice(2), b64 = CHARGE[espace] && CHARGE[espace][cle];
+    if (typeof b64 !== "string") return null;
+    var bin = atob(b64), n = bin.length, out = new Uint8Array(n), a = graine(CHARGE.k + ":" + ident), r = 0;
+    for (var i = 0; i < n; i++) {
+      if ((i & 3) === 0) {
+        a = (a + 0x6D2B79F5) | 0;
+        var x = Math.imul(a ^ (a >>> 15), 1 | a);
+        x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+        r = (x ^ (x >>> 14)) >>> 0;
+      }
+      out[i] = bin.charCodeAt(i) ^ ((r >>> ((i & 3) * 8)) & 255);
+    }
+    return JSON.parse(new TextDecoder("utf-8").decode(out));
+  }
+  // Correcteur et correction d'une question : { g: correcteur, e: HTML de .q-expl (null en clair) }
+  function questionSecrete(id) {
+    if (!CHARGE) return { g: QCFG[id].grader, e: null };
+    return dechiffrer("q:" + id) || { g: { type: "?" }, e: null };
+  }
+  // Groupe FAST : { g: {id de case: correcteur}, e: HTML de .q-expl }
+  function groupeSecret(root, ids) {
+    if (!CHARGE) {
+      var g = {}; ids.forEach(function (id) { g[id] = QCFG[id].grader; });
+      return { g: g, e: null };
+    }
+    return dechiffrer("f:" + root.id) || { g: {}, e: null };
+  }
+  function poserCorrection(ex, html) {
+    if (html == null) return;
+    ex.innerHTML = html;
+    ex.removeAttribute("data-chiffre");
+  }
+
+  // ====================== CHAMPS : id ou name ======================
+  // Chaque champ de formulaire porte un id ou un name (y compris dans un fichier v1 mis à niveau).
+  function nommerChamps(racine) {
+    $$("input, select, textarea", racine).forEach(function (champ, i) {
+      if (champ.id || champ.name) return;
+      var sk = champ.closest(".sketch[data-sketch]"), skid = sk ? sk.getAttribute("data-sketch") : "";
+      if (champ.hasAttribute("data-q")) champ.name = "case-" + champ.getAttribute("data-q");
+      else if (champ.hasAttribute("data-crit") && skid) champ.name = "critere-" + skid + "-" + champ.getAttribute("data-crit");
+      else if (champ.closest(".sk-corr-toggle") && skid) champ.name = "superposer-" + skid;
+      else champ.name = "champ-" + (skid ? skid + "-" : "") + i;
+    });
+  }
+
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function fr(x, d) { return G.fmt(x, d); }
@@ -1097,7 +1196,8 @@ if (typeof module !== "undefined") module.exports = Grading;
     if (r.score === 0.5) return r.unit === "wrong" ? "Valeur juste, unité incorrecte : ½ point" : "Valeur juste, unité manquante : ½ point";
     return "Faux";
   }
-  function applyResult(root, id, r) {
+  function applyResult(root, id, r, correction) {
+    poserCorrection($(".q-expl", root), correction);
     state[id] = { validated: true, ok: r.ok, score: r.score, unit: r.unit, value: $(".q-input", root).value };
     var input = $(".q-input", root);
     input.disabled = true;
@@ -1121,11 +1221,13 @@ if (typeof module !== "undefined") module.exports = Grading;
     var root = document.getElementById(id);
     if (!root || MODE !== "training" || (state[id] && state[id].validated)) return;
     var input = $(".q-input", root), msg = $(".q-msg", root);
-    var r = G.grade(input.value, QCFG[id].grader);
+    var secret = questionSecrete(id);
+    var r = G.grade(input.value, secret.g);
     if (r.invalid) { msg.textContent = r.invalid; input.focus(); return; }
     msg.textContent = "";
-    applyResult(root, id, r);
+    applyResult(root, id, r, secret.e);
     afterValidation();
+    envoyerResultat(QCFG[id].label, false);
   }
   function afterValidation() {
     updateScore();
@@ -1166,9 +1268,11 @@ if (typeof module !== "undefined") module.exports = Grading;
     root.__gradeFast = function () { gradeFast(root); };
     function gradeFast(root) {
       var ok = 0;
+      var secret = groupeSecret(root, inputs.map(function (i) { return i.getAttribute("data-q"); }));
+      poserCorrection($(".q-expl", root), secret.e);
       inputs.forEach(function (inp) {
         var id = inp.getAttribute("data-q");
-        var r = inp.value.trim() ? G.grade(inp.value, QCFG[id].grader) : { ok: false, score: 0 };
+        var r = inp.value.trim() ? G.grade(inp.value, secret.g[id] || { type: "?" }) : { ok: false, score: 0 };
         state[id] = { validated: true, ok: !!r.ok, score: r.ok ? 1 : 0, value: inp.value };
         if (r.ok) ok++;
         inp.disabled = true;
@@ -1181,6 +1285,7 @@ if (typeof module !== "undefined") module.exports = Grading;
       $(".q-status", root).textContent = ok + " case" + (ok > 1 ? "s" : "") + " juste" + (ok > 1 ? "s" : "") + " sur " + inputs.length;
       var ex = $(".q-expl", root); ex.hidden = false; ex.classList.add("reveal");
       afterValidation();
+      if (MODE === "training") envoyerResultat($(".q-num", root) ? $(".q-num", root).textContent : root.id, false);
     }
   });
 
@@ -1336,9 +1441,7 @@ if (typeof module !== "undefined") module.exports = Grading;
     tg.addEventListener("change", function () { self.showCorr = tg.checked; self.draw(); });
     var sbtn = $(".btn-self", root);
     if (sbtn) sbtn.addEventListener("click", function () { self.selfAssess(); });
-    $$(".selfeval input[data-crit]", root).forEach(function (cb) {
-      cb.addEventListener("change", function () { dirty = true; self.refreshSelf(); });
-    });
+    this.lierCriteres();
 
     var cv = this.canvas;
     cv.addEventListener("pointerdown", function (e) { self.down(e); });
@@ -1350,6 +1453,36 @@ if (typeof module !== "undefined") module.exports = Grading;
     else this.img.addEventListener("load", function () { self.draw(); });
     if (!this.dec.correction) $(".sk-corr-toggle", root).remove();
   }
+  Sketch.prototype.lierCriteres = function () {
+    var self = this;
+    $$(".selfeval input[data-crit]", this.root).forEach(function (cb) {
+      if (cb.dataset.lie) return;
+      cb.dataset.lie = "1";
+      cb.addEventListener("change", function () { dirty = true; self.refreshSelf(); });
+    });
+  };
+  // Tracé révélé d'un fichier protégé : correction écrite, grille d'auto-évaluation et dessin de correction.
+  Sketch.prototype.devoiler = function () {
+    if (!CHARGE) return;
+    var secret = dechiffrer("s:" + this.id) || {};
+    poserCorrection($(".q-expl", this.root), secret.e);
+    var se = $(".selfeval", this.root);
+    if (se && secret.c != null && se.hasAttribute("data-chiffre")) {
+      var pied = $(".se-foot", se), modele = document.createElement("div");
+      modele.innerHTML = secret.c;
+      while (modele.firstChild) se.insertBefore(modele.firstChild, pied);
+      se.removeAttribute("data-chiffre");
+      this.lierCriteres();
+      nommerChamps(this.root);
+    }
+    if (this.dec.correction === "chiffre") {
+      var dessin = dechiffrer("d:" + this.cfg.bg);
+      if (dessin) {
+        var f = new Function(dessin.p, "arrow", "line", "text", "vlabel", "cross", "dot", "CORR", "TEAL", "PURP", "ORNG", dessin.b);
+        this.dec.correction = function (c) { f(c, arrow, line, text, vlabel, cross, dot, CORR, TEAL, PURP, ORNG); };
+      } else this.dec.correction = null;
+    }
+  };
   Sketch.prototype.setTool = function (t) {
     this.tool = t;
     this.root.classList.toggle("tool-erase", t === "erase");
@@ -1425,7 +1558,7 @@ if (typeof module !== "undefined") module.exports = Grading;
   Sketch.prototype.textAt = function (e, p) {
     var self = this, stage = $(".sk-stage", this.root), r = stage.getBoundingClientRect();
     var inp = document.createElement("input");
-    inp.className = "sk-text"; inp.type = "text"; inp.setAttribute("aria-label", "Texte à placer sur le tracé");
+    inp.className = "sk-text"; inp.type = "text"; inp.name = "texte-" + this.id; inp.setAttribute("aria-label", "Texte à placer sur le tracé");
     inp.style.left = (e.clientX - r.left) + "px"; inp.style.top = (e.clientY - r.top - 12) + "px"; inp.style.color = this.color;
     stage.appendChild(inp); setTimeout(function () { inp.focus(); }, 0);
     var done = false;
@@ -1456,7 +1589,7 @@ if (typeof module !== "undefined") module.exports = Grading;
         else if (s.t === "text") text(ctx, s.s, s.x, s.y, s.c, s.size, "left", "700");
       });
     }
-    if (opts.corr && this.dec.correction) { ctx.save(); ctx.translate(p.l, p.t); this.dec.correction(ctx); ctx.restore(); }
+    if (opts.corr && typeof this.dec.correction === "function") { ctx.save(); ctx.translate(p.l, p.t); this.dec.correction(ctx); ctx.restore(); }
   };
   Sketch.prototype.draw = function () {
     this.paint(this.ctx, { student: true, corr: this.showCorr && this.revealed });
@@ -1493,6 +1626,7 @@ if (typeof module !== "undefined") module.exports = Grading;
       return;
     }
     wait.textContent = "";
+    this.devoiler();
     this.revealed = true; this.root.classList.add("revealed");
     var tg = $(".sk-corr-toggle input", this.root);
     if (tg) { tg.checked = true; this.showCorr = true; }
@@ -1519,6 +1653,7 @@ if (typeof module !== "undefined") module.exports = Grading;
     var pr = $(".se-print", this.root); if (pr) pr.textContent = "Auto-évaluation : " + txt + ".";
     this.root.classList.add(n === this.cfg.pts ? "is-ok" : (n ? "is-half" : "is-ko"));
     updateScore();
+    envoyerResultat(this.cfg.label, MODE === "exam");
   };
 
   Sketch.prototype.toggleFull = function () {
@@ -1534,7 +1669,8 @@ if (typeof module !== "undefined") module.exports = Grading;
   Sketch.prototype.preparePrint = function () {
     $(".sk-print-student", this.root).src = this.snapshot({ student: true, corr: false });
     var pc = $(".sk-print-corr", this.root);
-    if (pc) pc.src = this.dec.correction ? this.snapshot({ student: false, corr: true }) : "";
+    // Fichier protégé : le dessin de correction n'existe qu'une fois le tracé révélé.
+    if (pc) pc.src = typeof this.dec.correction === "function" ? this.snapshot({ student: false, corr: true }) : "";
   };
 
   $$(".sketch[data-sketch]").forEach(function (root) { var s = new Sketch(root); sketches[s.id] = s; });
@@ -1549,11 +1685,12 @@ if (typeof module !== "undefined") module.exports = Grading;
       var id = root.getAttribute("data-q");
       if (state[id] && state[id].validated) return;
       var v = $(".q-input", root).value;
-      var r = v.trim() ? G.grade(v, QCFG[id].grader) : { ok: false, score: 0 };
+      var secret = questionSecrete(id);
+      var r = v.trim() ? G.grade(v, secret.g) : { ok: false, score: 0 };
       if (r.invalid) r = { ok: false, score: 0, empty: !v.trim() };
       if (!v.trim()) r.empty = true;
       $(".q-msg", root).textContent = "";
-      applyResult(root, id, r);
+      applyResult(root, id, r, secret.e);
     });
     $$(".fast-q").forEach(function (root) { if (root.__gradeFast) root.__gradeFast(); });
     Object.keys(sketches).forEach(function (k) {
@@ -1561,6 +1698,7 @@ if (typeof module !== "undefined") module.exports = Grading;
       if (!s.locked) s.validate(); else s.checkReveal();
     });
     updateScore();
+    envoyerResultat(null, true);
     var r = $("#recap");
     if (r) r.scrollIntoView({ block: "start" });
   }
@@ -1607,6 +1745,36 @@ if (typeof module !== "undefined") module.exports = Grading;
     if (tTick) { clearInterval(tTick); tTick = null; }
     renderTimer();
   }
+  // ====================== RÉSULTATS (gabarit v2) ======================
+  /* À chaque validation en entraînement (question, groupe FAST, auto-évaluation
+     d'un tracé), à la remise de la copie en examen (question : null), puis après
+     chaque auto-évaluation de tracé faite après la remise : événement
+     « industrie-education:resultat » sur window, et le même contenu transmis
+     par postMessage à la fenêtre parente si le fichier est dans un cadre.
+     Aucun réseau, aucun stockage, aucune donnée personnelle (ni nom, ni réponse).
+     note_sur_20 : note globale pondérée du récapitulatif (items non validés
+     comptés à zéro) ; termine : copie remise (examen) ou tout validé. */
+  var FICHE_ID = (function () {
+    var el = document.getElementById("fiche-industrie-education");
+    try { var f = el ? JSON.parse(el.textContent) : null; if (f && typeof f.id === "string" && f.id) return f.id; } catch (e) { }
+    var nom = decodeURIComponent((location.pathname || "").split("/").pop() || "");
+    return nom.replace(/\.html?$/i, "") || document.title;
+  })();
+  function envoyerResultat(question, termine) {
+    var stats = partStats(), t = totals(stats), fin = weighted(stats, false);
+    var detail = {
+      id: FICHE_ID, mode: MODE, question: question,
+      note_sur_20: fin === null ? 0 : fin,
+      parties: stats.map(function (s) { return { num: s.num, points: s.possible, obtenus: Math.round(s.earned * 100) / 100 }; }),
+      duree_s: Math.round(elapsedMs() / 1000),
+      termine: !!termine || (MODE === "training" && t.done === t.count)
+    };
+    try { window.dispatchEvent(new CustomEvent("industrie-education:resultat", { detail: detail })); } catch (e) { }
+    try {
+      if (window.parent && window.parent !== window) window.parent.postMessage({ type: "industrie-education:resultat", resultat: detail }, "*");
+    } catch (e) { }
+  }
+
   // ====================== CHOIX DU MODE ======================
   function startMode(mode) {
     MODE = mode;
@@ -1730,6 +1898,8 @@ if (typeof module !== "undefined") module.exports = Grading;
 
   renderTimer();
   updateScore();
+  nommerChamps(document);
+  document.documentElement.setAttribute("data-gabarit", "2");
   window.__app__ = { state: state, sketches: sketches, openDoc: openDoc, closeDoc: closeDoc,
                      partStats: partStats, weighted: weighted, updateScore: updateScore,
                      startMode: startMode, gradeAll: gradeAll, elapsedMs: elapsedMs,
