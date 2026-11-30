@@ -3,11 +3,11 @@
   "titre": "Pied à coulisse et micromètre",
   "type": "exercice",
   "description": "Exercice corrigé et interactif : Pied à coulisse et micromètre.",
-  "theme": "systemes",
   "fichier": "/medias/depots/pied-a-coulisse-et-micrometre.html",
-  "statut": "brouillon",
+  "statut": "relu",
   "source": {
     "editeur": "industrie.education",
     "licence": "oeuvre-personnelle"
-  }
+  },
+  "theme": "systemes"
 }
