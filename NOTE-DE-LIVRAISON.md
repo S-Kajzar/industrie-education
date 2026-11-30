@@ -1,195 +1,253 @@
-# Note de livraison — lot 1f : publication à l'abri des tests instables
+# Note de livraison — lot 1g : dépôt rapide sans aucune saisie
 
-Branche `claude/gifted-mccarthy-1rs5w8`, repartie de `main` (`6eafc82`, après le lot 1e, PR n° 9, et les
-enregistrements du 29/11) ; pull request n° 10. Prompt : `prompts/LOT-1F.md`. `npm test` (suite complète) :
-**359 tests, tous verts** (environ 2 minutes, contrôle 20/20 compris, sans réseau) : 250 dans la suite
-« publication », 109 dans la suite « code ».
+Branche `claude/gifted-mccarthy-1rs5w8`, repartie de `main` (`4893862`, après le lot 1f, PR n° 10, et les dépôts du
+29/11) ; pull request à suivre. Prompt : `prompts/LOT-1G.md`. `npm test` (suite complète) : **391 tests, tous verts**
+(environ 2 min 15 s, contrôle 20/20 compris, sans réseau) : 257 dans la suite « publication », 134 dans la suite
+« code ».
 
-**Aucune nouvelle dépendance** : `yaml` (déjà en `devDependencies`) lit les workflows dans les tests ; la commande
-`gh`, préinstallée sur les machines de GitHub, lit la dernière exécution réussie.
+**Aucune nouvelle dépendance.** L'import appelle le contrôle 20/20 existant (`outils/verifier-annales.js`, Playwright
+déjà installé) ; il lit la liste des noms réservés dans `outils/construire.py`.
 
 ## Point de départ
 
-L'exécution n° 20 (29/11, 14:17) : première tentative en échec sur `tests/bandeau.spec.js:191` (« Valider la nouvelle
-version »), `NotReadableError` dans `lireDepotLocal` (`tests/depot-local.js:47`) ; relancée à la main, seconde
-tentative verte. La fiche était lue dans l'OPFS juste après « Entrée enregistrée. », pendant que Sveltia l'écrivait.
-
-En corrigeant, une **seconde concurrence** est apparue dans les mêmes tests : Sveltia referme la fiche et revient à la
-liste **0 à 250 ms après** « Entrée enregistrée. ». Une navigation lancée dans cet intervalle (aller à la fiche
-suivante) est annulée par ce retour, et le test cherche un champ qui n'est plus affiché. Avec le contenu réel, le temps
-de lecture des gros fichiers masquait ce risque ; avec le dépôt d'essai, il échouait à coup sûr. Il est corrigé de la
-même manière (attente explicite).
+Le 29/11, Sébastien a déposé par « Dépôt rapide » un exercice déjà testé en classe (`index.html`, « Réseaux
+informatiques », filière SI, sans fiche intégrée). L'import en a fait une **annale** d'identifiant **« index »** ; pour
+pouvoir enregistrer, il a dû raccourcir le titre (82 → 70 caractères) et couper la présentation au milieu d'une
+phrase, choisir un thème au hasard (« mecanique ») et inventer une source (éditeur
+`https://sssssssssssssssssssssssssssssssssss`, adresse d'un autre sujet, licence CC BY-NC-SA). Une fois la fiche en
+« relu », l'éditeur (35 caractères sans espace) a fait déborder `/credits/` de 8 px à 360 px : `tests/mobile.spec.js` a
+échoué et l'exécution n° 25 a bloqué toute la publication. La fiche n'a jamais été en ligne : l'exécution n° 24 ne la
+publiait qu'en brouillon.
 
 ## Fait
 
-### 1. Tests fautifs corrigés (`tests/depot-local.js`)
+### 1. Rien d'obligatoire dans `/admin/`
 
-- `lireDepotLocal` et `listerDepotLocal` réessaient sur `NotReadableError` (et les erreurs voisines d'un fichier en
-  cours d'écriture) toutes les 100 ms, **5 secondes au plus**, puis échouent avec un message clair : « Lecture de
-  annales/essai-version.json : toujours illisible dans le dépôt local du navigateur (OPFS) après 5 s et N essais.
-  Sveltia n'a pas fini d'écrire le fichier, ou l'écriture a échoué. Dernière erreur : … ». Une autre erreur (fichier
-  absent) n'est pas réessayée.
-- `lireJSONDepotLocal` rend `null` tant que le JSON est incomplet, pour `expect.poll`.
-- `enregistrerFiche` : clic sur « Enregistrer », « Entrée enregistrée. », puis **retour de Sveltia à la liste**
-  attendu avant de rendre la main.
-- `admin.spec.js` et `bandeau.spec.js` : **chaque lecture qui suit un enregistrement passe par `expect.poll`** (titre
-  modifié, case validée, fichier téléversé, fiche créée depuis le téléphone) ; la valeur « avant » d'un enregistrement
-  est lue dans le dépôt d'essai, plus dans l'OPFS.
+- `admin/config.yml` : `required: false` sur tous les champs éditoriaux (titre, présentation, description, filières,
+  thème, notions, source et ses sous-champs, origine, image, durée…) et plus aucun motif de longueur (titre 70,
+  présentation 20 à 300, description 20). Restent des motifs de **format** seulement : identifiant, adresse
+  `https://` (source, image), courriel, identifiant et adresse Umami ; l'adresse du script Umami devient facultative
+  (la construction applique déjà sa valeur par défaut).
+- **Vérifié dans le paquet** (`@sveltia/cms` 5.0.2, `dist/sveltia-cms.js`) : la validation d'un champ teste le motif
+  (`patternMismatch`), puis, si le champ est vide, remet `patternMismatch`, `tooShort`, `rangeUnderflow` et
+  `typeMismatch` à faux, et `valueMissing` aussi quand le champ n'est pas requis (`T&&M4e(w, …)`). Un champ facultatif
+  vide n'est donc jamais bloqué par son motif. Le test « téléphone » de `admin.spec.js` le confirme dans le navigateur :
+  une annale sans source, adresse vide, s'enregistre.
+- Thème facultatif : Sveltia l'affichait en liste déroulante (cinq thèmes plus « (Aucun) ») ; `dropdown_threshold: 6`
+  garde les boutons radio d'avant.
+- Les contenus gagnent les champs **Thème** et **Filières** (facultatifs, sinon ceux de la collection) : la
+  construction les lisait déjà, mais un enregistrement dans `/admin/` les aurait perdus.
 
-### 2. Tests du back-office sur un dépôt d'essai figé
+### 2. Construction : deux cas seulement retiennent une fiche
 
-- `tests/donnees/depot-admin/` : réglages (`site.json`) et catalogue (copie figée du 29/11), **deux annales** (une
-  relue complète, un brouillon), **trois contenus** d'une collection `essai` (natif, exercice, repris), leurs fichiers
-  HTML de quelques centaines d'octets, dossiers de médias vides. Plus aucun fichier du contenu réel n'est copié dans le
-  navigateur (avant : jusqu'à 2,9 Mo par fichier).
-- Les tests de l'interface (chaque fiche de chaque rubrique s'ouvre, un enregistrement ne change que le champ modifié,
-  dépôt depuis un téléphone, notions proposées, « Tester le fichier ») y travaillent.
-- Les dépôts factices des tests de construction (`depotFactice`) partent aussi de ces réglages et de ce catalogue
-  figés, et non plus de `site.json` et `catalogue/` réels, que `/admin/` modifie.
-- **Conformité des données réelles, sans navigateur** : `outils/conformite-admin.js` compare chaque fichier que
-  `/admin/` modifie à `admin/config.yml` (JSON lisible, objet ou liste, aucune clé inconnue, format du back-office). Il
-  remplace l'ouverture de chaque fiche réelle dans Sveltia et deux tests de `admin.spec.js` (« aucune clé absente de la
-  configuration », « format du back-office »). Dans « Publier le site », une étape écrit « Données à aligner sur le
-  back-office (n'arrêtent pas la publication) » dans le résumé s'il y a des écarts ; elle ne peut pas échouer. Le test
-  `conformite.spec.js` (suite « code ») vérifie le contrôle sur le dépôt d'essai (conforme, puis chaque sorte d'écart
-  détectée) et le lance sur les données réelles en notant les écarts en annotation, sans échouer (règle du lot 1e).
+Voir le tableau de classement ci-dessous. Nouveautés :
 
-### 3. Deux suites de tests
+- `Controle.avertir` et `Controle.doux` : un avertissement ne retient pas la fiche ; une valeur invalide est ignorée.
+- Repli d'affichage : thème absent ou inconnu → thème par défaut des Réglages (« classée provisoirement ») ; filières
+  absentes → aucune (la fiche n'apparaît sur aucune page de filière ; son fil d'Ariane et son titre s'en passent) ;
+  titre absent → l'identifiant ; présentation ou description vide → une phrase générée.
+- **« À compléter »** (`a_corriger.a_completer`) : les fiches publiées avec leurs avertissements, comptées parmi les
+  « autres points » du bandeau et listées dans le résumé (« À compléter (fiches publiées, rien n'est bloqué) »).
+- **« Sources à régulariser »** (`sources_a_regulariser`, `comptes.sources_a_regulariser`) : une annale relue sans
+  source complète est publiée **sans ligne de crédit** et absente de la section « Annales » de `/credits/` ; le bandeau
+  l'affiche comme les images à régulariser (« N sources à régulariser », liste reliée à la fiche), le résumé a sa
+  section « Sources à régulariser ».
+- `outils/annale.py` : la source d'une fiche n'est plus qu'un rappel (« source à régulariser »), jamais un refus.
+- Une collection sans contenu publié n'a plus de page (comme un thème sans contenu) : la collection « exercices »,
+  créée par la migration avec un seul exercice en brouillon, n'apparaît pas en ligne.
 
-- `tests/suites.js` : la liste des fichiers de chaque suite, avec une ligne de justification chacun ;
-  `playwright.config.js` en fait deux projets, `publication` et `code`. `npm test` lance la suite complète,
-  `npm run test:publication` la suite « publication ».
-- Deux fichiers mixtes sont scindés : le contrôle 20/20 **avant construction**, sur fichiers factices, passe de
-  `annale-parfaite.spec.js` à `chaine.spec.js` ; le site factice **avec Umami** passe de `requetes.spec.js` à
-  `umami.spec.js`.
-- **« Publier le site »** :
-  - récupère l'historique complet (`fetch-depth: 0`) ;
-  - nouvelle étape « Choisir la suite de tests » : `outils/suite-tests.js` compare `main` au commit de la **dernière
-    exécution réussie** de « Publier le site » (API, permission `actions: read` ajoutée). Rien dans `admin/`,
-    `outils/`, `gabarits/`, `statique/`, `tests/`, `production/`, `package.json`, `package-lock.json`,
-    `playwright.config.js`, `requirements.txt`, `.github/` : suite « publication ». Sinon, ou sans mise en ligne
-    réussie connue, ou lancée à la main : suite complète. Le résumé l'écrit (« Tests : suite « publication » (site
-    construit), contenu seul depuis la dernière mise en ligne (depuis 6eafc82). ») ;
-  - **garde-fou** : la comparaison part de la dernière mise en ligne, pas du commit précédent. Une exécution annulée
-    par la file d'attente (commit de code A), puis une exécution pour un commit de contenu B, publie le code de A :
-    elle voit A dans la différence et lance la suite complète. Un code non testé ne part jamais en ligne.
-- **« Vérifier le code »** (`.github/workflows/verifier.yml`) : `npm test` complet sur chaque pull request vers `main`,
-  et sur une poussée vers `main` qui touche aux mêmes chemins (les deux listes sont comparées par un test). Lecture
-  seule (`contents: read`), aucun déploiement, aucun commit ; une nouvelle poussée remplace la vérification en cours.
-  Il n'empêche pas la publication : une croix rouge sur la pull request ou le commit, et le courriel d'échec.
+### 3. Import en un geste (`outils/importer.py`)
 
-### 4. Nouvelle tentative en intégration continue
+Pour chaque fichier, chaque valeur vient de la **fiche intégrée**, puis du **formulaire du dépôt**, puis des
+**Réglages** (`site.json` → `depot_rapide`), puis d'une **déduction** :
 
-- `retries: 1` quand `CI` est défini, `0` en local. En CI, Playwright écrit aussi `.cache/resultats-tests.json`.
-- `outils/rapport-tests.js`, nouvelle étape « Rapport des tests » (après les tests, qu'ils aient réussi ou non) :
-  un test réussi à la seconde tentative est listé dans le résumé (« Tests instables : `fichier:ligne` › nom. ») et
-  ajouté à `_site/admin/etat.json` parmi les « autres » points à corriger, avant la mise en ligne : le bandeau le
-  compte dans « N autres points à corriger », avec sa correction (« Rien à faire pour publier… »).
+| Valeur | Déduction (dernier recours) |
+|---|---|
+| Identifiant | Tiré du titre (`h1` de l'accueil), 60 caractères au plus coupés entre deux mots ; jamais un nom générique (`index`, `exercice`, `sujet`, `annale`, `document`, `page`…, liste `NOMS_GENERIQUES`) ; sans titre, le nom du fichier s'il n'est pas générique, sinon `depot-<date>` ; unique sur tout le site (annales, contenus, collections, noms réservés) : `-2`, `-3`… |
+| Titre | Le `h1` complet, jamais tronqué |
+| Présentation / description | Le premier paragraphe de l'accueil, complet ; absent ou de moins de 20 caractères : « Exercice corrigé et interactif : <titre>. 15 questions et 4 tracés, 1 h 15 conseillée. » |
+| Type | Réglages (proposé : exercice), sinon exercice |
+| Collection (exercice) | Réglages (proposée : `exercices`), sinon `exercices` ; créée si elle n'existe pas (`collection.json` : titre, thème et filières du premier exercice, description) |
+| Thème | Fiche intégrée, formulaire, puis **mots-clés** de `catalogue/themes.json` (titre × 3, présentation × 2, titres de parties × 1, mot entier, singulier ou pluriel, sans accents), puis thème par défaut des Réglages ; toujours signalé « à vérifier » |
+| Filières | Fiche intégrée, formulaire, Réglages ; absentes : publiée sans filière, signalé |
+| Notions | Fiche intégrée (identifiants connus ; les autres dans `notions_proposees`), sinon libellés et **synonymes** de `catalogue/notions.json` retrouvés dans le titre, la présentation et les titres de parties, signalées « proposées automatiquement » |
+| Durée | Fiche intégrée, sinon somme des parties du gabarit |
+| Source | Fiche intégrée, formulaire, Réglages (industrie.education, œuvre personnelle) |
+| Origine | Fiche intégrée seulement (annale) |
 
-### 5. Message d'échec utile
+- **Case « Déjà relus et testés : publier dès l'import »** (champ `deja_relus` du formulaire) : après l'import, les
+  fichiers concernés passent le contrôle 20/20 (`node outils/verifier-annales.js --fichiers …`, nouvelle option) ;
+  réussi → `relu` ; échoué ou impossible → brouillon, avec « **Attention** : … la fiche reste en brouillon » dans le
+  rapport. Un exercice hors gabarit interactif n'a pas de 20/20 : « contrôle 20/20 sans objet », relu.
+- **Nouvelle version** : seulement quand la fiche intégrée donne explicitement l'`id` d'une fiche existante ; un
+  identifiant déduit est rendu unique (nouvelle fiche, écart n° 5).
+- Rapport : « Fiche créée en ligne (« Relu ») » ou « en brouillon », « À compléter dans /admin/ : thème proposé
+  automatiquement « numerique » : à vérifier ; filières (publiée sans filière) », source appliquée, collection créée.
+  Message de commit : « Import : 3 fiches créées (toutes en ligne) », « … (2 en ligne, 1 en brouillon) », « … en
+  brouillon ».
+- `--reimporter annales/<id>.json` (ajout) : remet le fichier d'une fiche dans `medias/import/` avec ses filières et
+  supprime la fiche ; l'import la recrée selon les règles actuelles, en brouillon. Sert à la migration (§ 5).
 
-- **Résumé** : « ## Publication arrêtée : un test a échoué », « **Catégorie : code, et non contenu.** … », la liste des
-  tests en échec (`fichier:ligne` › nom : première ligne de l'erreur), puis « Que faire : 1. Relancez l'exécution :
-  onglet Actions de GitHub → cette exécution → bouton Re-run failed jobs. 2. Si l'échec se répète : copiez ce résumé
-  (toute cette page) dans une session Claude Code, qui corrigera le code. » Tests qui n'ont pas pu se lancer : même
-  explication.
-- **Bandeau de `/admin/`** (« Échec : voir le détail ») : il lit l'étape en échec de l'exécution, puis, pour une étape de
-  tests, les annotations du test en échec (API publique, sans jeton, deux requêtes au plus par exécution en échec,
-  gardées en mémoire). Il affiche « Arrêt sur un test : « [publication] › … » », « Catégorie : code, et non contenu.
-  Vos fiches ne sont pas en cause ; le site en ligne n'a pas changé. », puis les deux actions numérotées. Échec pendant
-  la construction : « erreur de code ou de structure… le résumé dit quoi corriger » ; autre étape : « incident
-  technique probable », avec les deux actions.
-- **Guide** (`GUIDE-BACK-OFFICE.md`, partie 9) : « La publication s'arrête sur un test », « Données à aligner sur le
-  back-office » ; partie 8 : tests instables et « Vérifier le code ».
+### 4. Formulaire « Dépôt rapide », Réglages, Thèmes, Notions
 
-### 6. Documentation
+- **Dépôt rapide** : seul le champ Fichiers (1 à 10) est requis ; facultatifs : type, filières, thème, collection,
+  source (éditeur, adresse, licence), case « Déjà relus et testés : publier dès l'import » (décochée).
+- **Réglages du site → Valeurs par défaut du dépôt rapide** : type, filières, thème, collection, source. Valeurs
+  posées : exercice, aucune filière, thème « systemes » (écart n° 3), collection `exercices`, source industrie.education
+  en œuvre personnelle.
+- **Thèmes → Mots-clés** (liste de départ, modifiable) ; **Notions → Synonymes** (facultatifs ; posés pour statique,
+  cinématique graphique, roulements, liaisons, PFS, solide soumis à deux forces).
+- `CLAUDE.md` : « l'import ne pose `relu` que si Sébastien a coché cette case dans le dépôt (et si le fichier passe
+  les contrôles et le 20/20) ; Claude ne la coche jamais ».
 
-`CLAUDE.md` (commandes des deux suites, checklist : chaque nouveau test classé dans `tests/suites.js`), TRAME § 7
-(ligne « 1f ») et § 9 (tests de la publication), guide, cette note.
+### 5. Aucun texte ne casse une page
 
-## Classement des tests
+- `commun.css` : jeton `--coupure: anywhere`, hérité par tout le site (`body.vitrine`, `body.atelier`) et par les
+  pièces de l'enveloppe (en-tête, fiche, pied, calque Projeter), jamais par le corps d'un fichier autonome ;
+  `min-width: 0` sur les éléments des grilles et des flex communs (cartes, fiches, listes, en-têtes de groupe, fil
+  d'Ariane…). Cartes : titre tronqué à 4 lignes, collection et sous-titre à 2 (jetons `--lignes-carte-titre`,
+  `--lignes-carte-texte`), la page garde le texte entier.
+- `<title>` : titre raccourci entre deux mots (`couper`, 60 caractères au plus, « … »), puis le suffixe du site ; meta
+  description : 160 caractères au plus, coupée en fin de phrase (si une phrase remplit au moins les deux tiers) ou
+  entre deux mots. Pour une annale, même règle sur son titre avant « : sujet corrigé interactif (filières) ».
+- Fiche d'annale et page Crédits : sans filière ni source, plus de surtitre « · » vide, de « Filière : » vide ni de
+  ligne de crédit vide.
 
-Règle : **publication** = vérifie le site construit avec le contenu réel (ce qu'un enregistrement de fiche peut
-changer) ; **code** = ne dépend que du code, sur des données d'essai, des dépôts factices ou des réponses simulées.
+### 6. Migration de la fiche « index »
 
-| Fichier | Suite | Tests | Justification |
-|---|---|---|---|
-| `pages.spec.js` | publication | 73 | Chaque page construite : `h1`, `lang`, titre, description, focus, sans JavaScript |
-| `liens.spec.js` | publication | 1 | Liens de chaque page construite |
-| `requetes.spec.js` | publication | 38 | Aucune requête tierce sur chaque page construite (sans Umami) |
-| `poids.spec.js` | publication | 35 | Poids de l'accueil (illustration choisie dans /admin/) et des pages |
-| `indexation.spec.js` | publication | 2 | `noindex`, `robots.txt`, sitemap du site construit |
-| `annale.spec.js` | publication | 7 | Enveloppe de l'annale de référence : son fichier HTML réel, qu'une nouvelle version validée change |
-| `annale-parfaite.spec.js` | publication | 2 | Chaque annale publiée à 20/20, enveloppée |
-| `catalogue.spec.js` | publication | 9 | Filtres et recherche sur les cartes publiées |
-| `contenu.spec.js` | publication | 5 | Contenus natifs publiés |
-| `mobile.spec.js` | publication | 39 | 360 px sur chaque page construite |
-| `repris.spec.js` | publication | 10 | Contenu repris enveloppé |
-| `titre.spec.js` | publication | 20 | Titres de l'accueil (saisis dans Réglages du site) |
-| `projeter.spec.js` | publication | 4 | Calque Projeter sur les pages construites |
-| `mesure.spec.js` | publication | 5 | Événements de mesure sur l'annale et les pages publiées |
-| `admin.spec.js` | code | 20 | `admin/config.yml`, `_site/admin/` copié du paquet, interface de Sveltia sur le dépôt d'essai |
-| `bandeau.spec.js` | code | 11 | `admin/admin.js`, état et API simulés, dépôt d'essai |
-| `import.spec.js` | code | 4 | `outils/importer.py` sur dépôts factices |
-| `construction.spec.js` | code | 19 | Règles de `outils/construire.py` sur dépôts factices |
-| `images-annales.spec.js` | code | 20 | Images, crédits, annales et dépôts sur un site factice illustré |
-| `chaine.spec.js` | code | 1 | Contrôle 20/20 avant construction, fichiers factices (venu de `annale-parfaite.spec.js`) |
-| `umami.spec.js` | code | 1 | Site factice avec Umami configuré (venu de `requetes.spec.js`) |
-| `coherence.spec.js` | code | 19 | Règles de construction (filières, notions, thèmes « Bientôt », mentions, sources) : surtout des dépôts factices ; ses vérifications du site réel portent sur le rendu de ces règles, pas sur un contenu (écart n° 1) |
-| `conformite.spec.js` | code | 3 | Contrôle de conformité au back-office : code testé sur le dépôt d'essai ; données réelles en annotation seulement |
-| `outils-ci.spec.js` | code | 11 | Classement, choix de la suite, workflows lus en YAML, rapport des tests, nouvelles tentatives de l'OPFS |
+Faite par l'import lui-même (§ 3), comme un dépôt rapide **sans case cochée**, en gardant la filière SI choisie par
+Sébastien ; `--reimporter annales/index.json` la reproduit à l'identique (vérifié en repartant de `main`) :
 
-## Durée de « Construire et tester » (enregistrement de contenu seul)
+| | Avant (29/11) | Après |
+|---|---|---|
+| Fiche | `annales/index.json` (annale) | `contenus/exercices/reseaux-informatiques-debit-topologies-routage-adressage-ip/contenu.json` (exercice) |
+| Identifiant | `index` | `reseaux-informatiques-debit-topologies-routage-adressage-ip` (59 caractères, coupé entre deux mots) |
+| Fichier | `medias/depots/index.html` | `medias/depots/reseaux-informatiques-debit-topologies-routage-adressage-ip.html` (même contenu, octet pour octet) |
+| Titre | raccourci à 70 caractères | « Réseaux informatiques : débit, topologies, routage, adressage IP et encapsulation » (81 caractères, en entier) |
+| Présentation | coupée au milieu d'une phrase | description complète (le paragraphe d'accueil, 307 caractères) |
+| Thème | mecanique (au hasard) | numerique (déduit : réseau, débit, topologie, routage, IP, encapsulation) |
+| Source | inventée (éditeur `https://sss…`, sujet d'un autre fichier) | industrie.education, œuvre personnelle (Réglages) |
+| Durée | 75 min | 75 min (parties du gabarit) |
+| Statut | relu | **brouillon** : à repasser en « Relu » par Sébastien |
 
-| Mesure | Chaîne (20/20 + construction) | Tests | Total |
-|---|---|---|---|
-| **Avant**, GitHub, exécutions n° 16, 18, 19, 20 (2e tentative), toutes de contenu seul | 10 à 17 s (moyenne 14 s) | 85 à 108 s (moyenne 100 s) | **114 s** en moyenne |
-| **Avant**, ici, mêmes réglages qu'en CI (4 cœurs, 2 processus, `CI` défini) | 20,1 s | 97,0 s (343 tests) | **117,1 s** |
-| **Après**, ici, mêmes réglages, suite « publication » | 19,6 s | 58,2 s (250 tests) | **77,8 s** (**–34 %** ; tests seuls –40 %) |
+Collection `contenus/exercices/collection.json` créée (« Exercices », thème numérique, filière SI). Aucune adresse
+publiée ne change : `/annales/index/` n'a jamais été en ligne.
 
-La chaîne ne change pas : elle contrôle le contenu (20/20 de chaque annale, construction). Sur GitHub, le gain
-attendu est du même ordre (environ 114 s → 75 s) ; il se lira dans le résumé du premier enregistrement après la fusion
-(« Tests (suite « publication ») : N réussis, en N s. »). Les nouvelles étapes coûtent environ 1 s ; l'historique
-complet ajoute quelques secondes à la récupération du dépôt, hors chaîne et tests.
+### 7. Fiche intégrée, projet Claude, documentation
+
+- `production/FICHE-INTEGREE.md` : tout facultatif sauf `format` ; ordre de priorité ; case « Déjà relus » ; titre et
+  présentation sans limite de longueur ; la source, conseillée, est remplie par le projet Claude.
+- `production/PROMPT-ANNALES-EDUSCOL.md`, bloc A : renvoie à `FICHE-INTEGREE.md` (joint au projet) au lieu d'en
+  recopier le format ; bloc D : dépôt en un geste, case « Déjà relus ». `production/LISEZ-MOI.md` : `FICHE-INTEGREE.md`
+  dans la liste des fichiers du projet.
+- `GUIDE-BACK-OFFICE.md` : dépôt en un geste, ordre des valeurs, case « Déjà relus », « À compléter » et « Source à
+  régulariser » (partie 9, deux tableaux), Thèmes (mots-clés), Notions (synonymes), Réglages (valeurs par défaut).
+- TRAME : § 7 (ligne « 1g »), § 9 (rubriques, règles, tableau), § 10 (sources à régulariser), § 11 (dépôt, fiche
+  intégrée, import, source facultative et **règle de licence d'éduscol** : attribution obligatoire) ; DESIGN § 6
+  (textes longs) ; README.
+- Dépôt d'essai figé des tests (`tests/donnees/depot-admin/`) : réglages et catalogue recopiés (mots-clés, synonymes,
+  valeurs par défaut).
+
+## Classement des contrôles (TRAME § 9)
+
+| Cas | Avant (lot 1e) | Lot 1g |
+|---|---|---|
+| Fichier techniquement invalide (ressource extérieure, plus de 5 Mo, structure, lien ou ancre cassés) | retenue | **retenue** |
+| Annale relue sous 20/20 | retenue | **retenue** |
+| Identifiant en double, réservé, différent du nom de la fiche ; fiche illisible (JSON) | retenue | **retenue** (conflit d'adresse, écart n° 1) |
+| Source absente ou incomplète (annale relue) | retenue | publiée sans ligne de crédit, **source à régulariser** |
+| Présentation ou description absente, courte (< 20) ou longue (> 300) | retenue | avertissement ; phrase générée si vide ; description de page raccourcie |
+| Titre absent | retenue | avertissement ; l'identifiant sert de titre |
+| Filière absente | retenue (annale) | avertissement ; publiée hors des pages de filière |
+| Filière, thème ou notion inconnus | retenue | avertissement ; valeur ignorée (thème : thème par défaut) |
+| Thème absent | retenue | avertissement ; classée provisoirement dans le thème par défaut |
+| Type de contenu inconnu ; niveau, durée, date, requêtes invalides ; `afficher_origine` invalide | retenue | avertissement ; valeur ignorée (type : exercice) |
+| Collection : titre, description, thème, filières manquants ou inconnus | collection entière retenue | avertissement ; repli (nom du dossier, description générée, thème par défaut) |
+| Collection : nom réservé ou invalide, `collection.json` illisible | retenue | **retenue** |
+| Brouillon | avertissements | avertissements |
+| Image sans crédit | jamais retenue | jamais retenue (inchangé) |
+
+## Tests
+
+| Fichier | Suite | Ajouté ou adapté |
+|---|---|---|
+| `admin.spec.js` | code | « aucun champ éditorial requis ; des motifs seulement de format, sur des champs facultatifs » ; « Dépôt rapide » (seuls les fichiers requis, champs facultatifs, Réglages, mots-clés, synonymes) ; téléphone : une annale sans source s'enregistre |
+| `import.spec.js` | code | 8 tests : fichiers seuls (fiches complètes, `index.html`, source par défaut, collection créée, fichier invalide) ; doublon suffixé, unicité sur le site, nom générique ; priorités ; thème déduit (réseaux, statique, défaut) et notions ; case « déjà relus » (relu après 20/20, brouillon si échec, exercice hors gabarit, décochée) ; migration de « index » ; nouvelle version ; `--commit` |
+| `construction.spec.js` | code | cas devenus « à compléter » (type, filières et thème inconnus ou absents, description courte ou absente) : fiche publiée ; retrait du site (`--precedent`) sur une erreur qui retient encore |
+| `coherence.spec.js` | code | notion inconnue ignorée ; annale relue sans source : publiée, « source à régulariser », sans ligne de crédit ; `annale.py` : rappel |
+| `debordement.spec.js` (nouveau) | code | site factice extrême (mots de 200 caractères dans chaque champ, titre de 150, présentation de 500) : rien de retenu ; `<title>` et description raccourcis ; 16 types de page sans défilement horizontal à 360 px (vérifié : sans le jeton `--coupure`, 10 pages débordent, jusqu'à 5 019 px) |
+| `bandeau.spec.js` | code | « N sources à régulariser » et « À compléter » dans le bandeau |
+| `annale.spec.js` | publication | description de la page raccourcie à 160 caractères |
+| `tests/outils.js` | — | pages attendues : seulement les contenus publiés, et la collection s'il y en a un |
 
 ## Testé
 
-- `npm test` : **359 tests verts**. Suite « publication » seule (`npx playwright test --project=publication`) :
-  250 verts ; suite « code » : 109.
-- **Tests du back-office répétés 20 fois de suite** (`npx playwright test tests/admin.spec.js tests/bandeau.spec.js
-  --repeat-each=20`, 2 processus, sans nouvelle tentative) : **620 exécutions, toutes vertes** (31 tests : 20 de `admin.spec.js`, 11 de `bandeau.spec.js`, chacun 20 fois),
-  en 4 min 11 s, sans aucune nouvelle tentative (`retries` vaut 0 en local). Avant la correction, la seconde
-  concurrence (retour de Sveltia à la liste) faisait échouer « enregistrement : seul le champ modifié change » à chaque
-  passage sur le dépôt d'essai.
-- Choix de la suite sur l'historique réel : depuis `8e1d037` ou `b37cca0` (enregistrements du 29/11) → suite
-  « publication » ; depuis `2c09a1f` ou `2d3949b` (avant la fusion du lot 1e) → suite complète (`admin/`, `outils/`,
-  `.github/`… modifiés). Un dépôt git d'essai vérifie le cas « exécution annulée » dans `outils-ci.spec.js`.
-- Workflows : **lus en YAML par `outils-ci.spec.js`** (déclencheurs, permissions, ordre des étapes, commande de test
-  selon la suite, garde-fou, chemins identiques à ceux de `outils/suite-tests.js`, aucune étape de publication dans
-  « Vérifier le code »). Ils ne peuvent pas tourner depuis cette session : leur premier passage réel est la recette.
-- Rapport des tests : un échec, un test instable et l'absence de rapport, sur des rapports JSON construits par le test ;
-  le rapport réel de la mesure « avant » (343 tests) donne « Tests (suite complète) : 343 réussis, en 96 s. ».
-- Bandeau : échec sur un test (nom, catégorie, deux actions, deux requêtes sans jeton, une seule fois), échec de
-  construction, test instable compté parmi les autres points, sur des réponses simulées reprises de l'exécution n° 20.
+- `npm test` : **391 tests verts** (257 « publication », 134 « code »), chaîne comprise.
+- Import en un geste sur une copie du dépôt : `index.html`, l'annale du levage (renommée « Annale levage.html ») et le
+  gabarit, case cochée, filière SI au formulaire : trois exercices en ligne, identifiants tirés des titres, thèmes
+  numérique, mécanique et analyse des systèmes (défaut), collection créée, en 18 s (20/20 compris).
+- Migration reproduite par `--reimporter` à partir de `main` : fiche, collection et fichier identiques.
 
 ## Recette à faire par Sébastien
 
-1. Sur la pull request : la coche **« Vérifier le code / Tests complets »** apparaît et passe au vert.
-2. Après la fusion : la première publication (code modifié) lance la **suite complète** ; son résumé le dit
-   (« Tests : suite complète (code et site), code modifié : … »).
-3. Enregistrer une fiche dans `/admin/` : la publication suivante dit « Tests : suite « publication » (site
-   construit), contenu seul… » ; noter la durée de « Construire et tester » (attendu : environ 40 s de moins qu'avant).
-4. Facultatif : déposer un brouillon de contenu sur une branche et ouvrir une pull request : seule « Vérifier le
-   code » tourne (« Publier le site » ne tourne que sur `main`).
+1. **Déposer 3 fichiers** déjà produits, dont un nommé `index.html`, **sans rien remplir d'autre**, case « Déjà relus
+   et testés » **cochée**. Environ 3 minutes plus tard : trois fiches en ligne (bandeau « En ligne depuis… »), avec des
+   identifiants tirés des titres (jamais « index »), le type « exercice » (ou celui de la fiche intégrée), un thème et
+   une description cohérents, sans retouche. Le résumé de la publication dit ce qui a été déduit (« à vérifier »).
+2. **Refaire le dépôt sans cocher la case** : les fiches arrivent **en brouillon**. Un fichier sans fiche intégrée crée
+   une nouvelle fiche suffixée `-2` ; un fichier dont la fiche intégrée donne un `id` déjà publié devient la
+   « nouvelle version à relire » de cette fiche (écart n° 5).
+3. **Sur téléphone**, ouvrir `/credits/` et une fiche d'annale : rien ne déborde, aucun défilement horizontal.
+4. Ouvrir la fiche « Réseaux informatiques » (Contenus → Exercices), la vérifier, la passer en **Relu**.
+5. Dans **Réglages du site → Valeurs par défaut du dépôt rapide**, choisir le thème par défaut qui vous convient, et
+   les filières si la plupart de vos dépôts visent les mêmes.
 
 ## À faire par Sébastien
 
-1. **Recette** ci-dessus.
-2. Le courriel « Only notify for failed workflows » (partie 8 du guide) couvre aussi « Vérifier le code » : rien à
-   régler.
-3. **Trancher** les écarts ci-dessous et ceux des annexes.
+1. **Attention, `annales/test-taille-3mo.json`** : cette fiche d'essai est au statut « relu » sans source. Jusqu'ici
+   retenue, elle **sera publiée** à la fusion (`/annales/test-taille-3mo/`, « source à régulariser ») : si ce n'est
+   qu'un essai, repassez-la en brouillon ou supprimez-la avant de fusionner.
+2. **Recette** ci-dessus.
+3. **Recharger dans le projet Claude** : `FICHE-INTEGREE.md` (connaissances) et le bloc A de
+   `PROMPT-ANNALES-EDUSCOL.md` (instructions).
+4. Compléter les **mots-clés des thèmes** au fil des dépôts mal devinés (rubrique Thèmes).
+5. **Trancher** les écarts ci-dessous et ceux des annexes.
 
 ## Écarts avec TRAME, DESIGN, CLAUDE.md et le prompt
+
+1. **Conflits d'adresse toujours bloquants** : identifiant en double, réservé ou différent du nom de la fiche, et
+   fiche illisible, retiennent encore la fiche (deux pages ne peuvent pas partager une adresse). Le prompt ne nommait
+   que deux cas ; l'import, lui, ne produit jamais ces conflits (identifiants uniques). **À valider.**
+2. **Annale sans source complète : aucune ligne de crédit** (plutôt qu'une ligne partielle) ; TRAME disait la ligne
+   « toujours affichée ». Pour un sujet d'éduscol, c'est une attribution manquante tant que la source n'est pas
+   régularisée (décision du 29/11).
+3. **Thème par défaut des Réglages : « systemes »** (Analyse des systèmes) : le prompt n'en proposait pas. Il sert
+   quand aucun mot-clé n'est reconnu, et de classement provisoire d'une fiche sans thème. **À choisir.**
+4. **Source d'un exercice** : rangée dans le champ caché `source` de la fiche de contenu (un objet), qui contenait
+   jusqu'ici la provenance d'un contenu repris (un texte). Elle n'est pas affichée : les contenus n'ont pas de ligne de
+   crédit. **À valider.**
+5. **Nouvelle version seulement par identifiant explicite** : sans `id` dans la fiche intégrée, un fichier au même titre
+   crée une nouvelle fiche suffixée (`-2`), comme le demande le prompt (« doublon suffixé »). Pour remplacer un fichier
+   en ligne, le projet Claude écrit l'`id` de la fiche.
+6. **« Déjà relus » pour un exercice hors gabarit interactif** : pas de 20/20 possible, il passe en « Relu » sur ses
+   seuls contrôles techniques. Une annale hors gabarit reste en brouillon (elle serait retenue par la chaîne). **À
+   valider.**
+7. **Collection créée par l'import** : thème et filières de son premier exercice ; elle n'a pas de page tant qu'aucun
+   de ses contenus n'est publié (règle nouvelle, valable pour toute collection).
+8. **Titre d'onglet d'un contenu natif** : « titre — collection » est raccourci d'un seul tenant (60 caractères) ; la
+   collection peut donc disparaître de l'onglet d'un titre long.
+9. **Ajouts non demandés** : `--reimporter` (migration reproductible et testée) ; champs Thème et Filières des contenus
+   dans `/admin/` ; adresse du script Umami facultative ; pas de page pour une collection vide.
+10. **Mots-clés de départ** : volontairement sans mots trop génériques (« système », « données », « structure »,
+    « cadre »…), qui faisaient classer un sujet de levage en « Analyse des systèmes ». À enrichir par Sébastien.
+11. **Notions d'un exercice de réseaux** : aucune n'est proposée, car le catalogue ne contient encore que des notions
+    de mécanique.
+
+---
+
+# Annexe A : écarts du lot 1f encore ouverts
+
+Ceux du lot 1f (NOTE de la PR n° 10), tous encore ouverts.
 
 1. **`coherence.spec.js` dans la suite « code »** : absent de la liste « publication » du prompt. Il teste surtout
    des règles de construction sur des dépôts factices ; ses quelques vérifications du site réel (libellés de notions,
@@ -214,16 +272,15 @@ complet ajoute quelques secondes à la récupération du dépôt, hors chaîne e
    tourné ; un échec plus tôt (construction) garde son propre message.
 10. **`retries: 1` aussi pour la suite complète et pour « Vérifier le code »** (`CI` y est défini) : un test instable de
     code ne bloque pas non plus une publication de code ; il est signalé de la même manière.
-11. **Avertissement de l'Action** sur `actions/cache@v4` (Node.js 20) : toujours là (annexe B, n° 13), repris dans
+11. **Avertissement de l'Action** sur `actions/cache@v4` (Node.js 20) : toujours là (annexe C, n° 13), repris dans
     « Vérifier le code ».
 
----
+# Annexe B : écarts du lot 1e encore ouverts
 
-# Annexe A : écarts du lot 1e encore ouverts
-
-Ceux du lot 1e (NOTE de la PR n° 9), tous encore ouverts. Le n° 12 (tests de page bloquants) est atténué : un contenu
-imprévu qui casse une page arrête toujours la publication, mais le résumé et le bandeau le disent désormais (test en
-échec, catégorie code, relancer puis transmettre).
+Ceux du lot 1e (NOTE de la PR n° 9). Le lot 1g en règle deux : le **n° 2** (présentation ou description de 20 à 300
+caractères) n'est plus qu'un avertissement, et le **n° 1** (champ `collection`) a une valeur par défaut (la collection
+des Réglages, créée si besoin). Le **n° 12** est encore atténué : plus aucun texte venu des données ne peut casser une
+page (lot 1g), et un test en échec est expliqué (lot 1f).
 
 1. **Champ `collection` ajouté au bloc de métadonnées** (exercices) : le format 1 ne dit pas où ranger un exercice ;
    sans collection connue, le fichier est refusé et signalé. **À valider.**
@@ -257,9 +314,9 @@ imprévu qui casse une page arrête toujours la publication, mais le résumé et
 13. **Requêtes d'élèves** (`requetes`) : stockées dans les fiches et ajoutées au texte de recherche du catalogue ;
     `pistes_image` est seulement affiché dans /admin/.
 
-# Annexe B : écarts du lot 1d encore ouverts
+# Annexe C : écarts du lot 1d encore ouverts
 
-Ceux du lot 1d (NOTE de la PR n° 6), toujours ouverts. Le n° 15 de l'annexe C (double construction dans l'Action) est résolu par le lot 1e.
+Ceux du lot 1d (NOTE de la PR n° 6), toujours ouverts. Le n° 15 de l'annexe D (double construction dans l'Action) est résolu par le lot 1e.
 
 1. **Titres et planche de l'accueil déplacés de la rubrique « Accueil » vers « Réglages du site »**.
    - Ils sont dans `site.json`, comme les réglages. Avec deux rubriques sur ce même fichier, Sveltia réécrivait, en
@@ -298,7 +355,7 @@ Ceux du lot 1d (NOTE de la PR n° 6), toujours ouverts. Le n° 15 de l'annexe C 
 12. **« À la une »** : reste une liste d'identifiants (l'ordre d'affichage compte), et non une relation.
 13. **Avertissement de l'Action** sur `actions/cache@v4` (Node.js 20, voir le correctif du lot 1c) : inchangé.
 
-# Annexe C : écarts du lot 1c encore ouverts
+# Annexe D : écarts du lot 1c encore ouverts
 
 À trancher : **n° 1** annales sur les pages de filière et de thème ; **n° 2** bandeau des cartes tramé ; **n° 9**
 `catalogue/a-venir.json` en objet `{labo, maquettes}` sans date ; **n° 11** titre « Crédits ».
@@ -328,7 +385,7 @@ Pour information :
 - dans le projet Claude, `id` ou `name` des champs du gabarit et ligne de crédit dans le fichier ;
 - autorisation de la DGESCO (TRAME § 13).
 
-# Annexe D : écarts du lot 1b encore ouverts
+# Annexe E : écarts du lot 1b encore ouverts
 
 - **n° 2 `catalogue/a-la-une.json`** en `{"contenus": […]}` (l'ancien format reste accepté). **À valider.**
 - **n° 3 Bandeau des cartes en 16/9** au lieu de 16/7. **À trancher.**
@@ -348,7 +405,7 @@ Pour information :
 
 Les limites de Pages CMS de l'annexe A du lot 1c sont traitées au point 3 de « Fait » ci-dessus.
 
-# Annexe E : écarts du lot 0 encore ouverts (TRAME § 13)
+# Annexe F : écarts du lot 0 encore ouverts (TRAME § 13)
 
 - **n° 2 Liens d'origine des contenus repris** : `cadre-velo.html` cite `cours-statique-analytique.html`, cassé
   tant que le cours n'est pas repris (exception de `tests/liens-connus.json`). **À trancher pour le lot 1.**

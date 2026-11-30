@@ -7,7 +7,7 @@ Prompt pour le projet Claude « Exercices interactifs ». Ce projet garde ses in
 1. **Une seule fois** : coller le bloc A à la fin des instructions du projet.
 2. **Sélection** (une conversation pour 8 à 10 sujets) : coller le bloc B en remplissant les crochets. Claude propose et classe les sujets, puis s'arrête. Tu choisis et tu télécharges les fichiers.
 3. **Adaptation** (une conversation par annale) : déposer les fichiers (le .docx de préférence au .pdf), coller le bloc C.
-4. **Relecture et dépôt** : suivre le bloc D. L'annale arrive en `brouillon`, avec sa fiche déjà remplie, et passe en `relu` seulement après ta vérification.
+4. **Relecture et dépôt** : suivre le bloc D. L'annale arrive avec sa fiche déjà remplie : en `brouillon`, ou en ligne si tu coches « Déjà relus et testés » au dépôt, après ta vérification.
 
 Pour dépenser les tokens utilement : lance une sélection longue (10 candidats), puis enchaîne les adaptations, une par conversation. Ce qui limite le rythme, c'est ta relecture, pas Claude.
 
@@ -33,7 +33,7 @@ CONTENUS DE TIERS
 
 CRÉDIT ET LICENCE
 - Le texte affiché reste neutre : aucun diplôme, aucune session, aucun code ni intitulé d'épreuve. Seule la fiche intégrée, invisible, porte l'origine.
-- Il porte une seule ligne de crédit, en petit, en bas de la page d'accueil, avec les styles existants du gabarit :
+- Il porte une seule ligne de crédit, en petit, en bas de la page d'accueil, avec les styles existants du gabarit (en plus de la source de la fiche intégrée, qui donne la ligne de crédit du site) :
   - source sti.eduscol : « Adaptation interactive d'un sujet publié sur éduscol STI (ministère de l'Éducation nationale), licence CC BY-NC-SA 2.0 FR. Adaptation : industrie.education, sous la même licence. »
   - source eduscol, annales du bac : « D'après un document publié sur éduscol (ministère de l'Éducation nationale), Licence Ouverte etalab 2.0. Adaptation : industrie.education. »
 - Le crédit complet (diplôme, épreuve, session, URL) va dans la fiche intégrée, invisible à l’affichage, jamais dans le texte affiché.
@@ -45,36 +45,13 @@ CONTRAINTES DU SITE
 - Livre aussi le script de génération et le fichier de contenu : une correction après relecture ne doit pas obliger à tout refaire.
 
 FICHE INTÉGRÉE AU FICHIER (remplissage automatique de la fiche du site)
-Place dans le <head> du HTML, juste avant </head>, un bloc invisible au format exact ci-dessous. Le site le lit au dépôt et crée la fiche tout seul, en brouillon. Le bloc ne change rien à l'affichage et respecte la neutralité : rien de visible n'indique le diplôme ou la session.
-<script type="application/json" id="fiche-industrie-education">
-{
-  "format": 1,
-  "type": "annale",
-  "id": "<identifiant>",
-  "titre": "",
-  "presentation": "",
-  "publics": [],
-  "theme": "",
-  "notions": [],
-  "notions_proposees": [],
-  "duree_min": 0,
-  "niveau": null,
-  "origine": { "diplome": "", "epreuve": "", "session": null },
-  "source": { "editeur": "", "url": "", "licence": "", "reference_autorisation": "" },
-  "requetes": [],
-  "pistes_image": []
-}
-</script>
-- type : "annale" pour un sujet d'examen, "exercice" pour un exercice ordinaire (alors niveau = 1, 2 ou 3, et origine reste vide).
-- publics : un ou plusieurs parmi si, sti2d, bac-pro-mspc, bts-ms, la filière d'origine en premier.
-- theme : un seul parmi mecanique, energie, numerique, systemes, habitat.
-- notions : 3 à 6 identifiants pris dans cette liste : statique, dynamique, cinematique-graphique, roulements, liaisons, pfs, solide-deux-forces. Une notion utile qui n'y figure pas va dans notions_proposees sous la forme {"id": "...", "nom": "..."} ; n'invente jamais d'identifiant dans notions.
-- titre : 70 caractères au plus ; il nomme le système, sans le diplôme. presentation : 300 caractères au plus (contexte industriel, ce qu'on y travaille, volume).
-- session : un nombre (2023), ou null.
-- source : editeur (« éduscol STI » ou « éduscol »), url exacte du fichier source, licence parmi cc-by-nc-sa-2.0-fr, etalab-2.0, autorisation-ecrite, oeuvre-personnelle ; reference_autorisation seulement pour une autorisation écrite.
-- requetes : 3 à 5 requêtes qu'un élève taperait pour trouver ce sujet (« sujet corrigé BTS MS statique »).
-- pistes_image : 2 ou 3 pistes d'illustration du domaine public ou sous CC0 (mots-clés Wikimedia Commons, brevets anciens, Smithsonian Open Access). Jamais d'image générée.
-- Le bloc doit être du JSON valide (vérifie-le dans le script de génération) ; aucun statut : le site met toujours la fiche en brouillon.
+Place dans le <head> du HTML, juste avant </head>, le bloc invisible <script type="application/json" id="fiche-industrie-education">. Son format fait foi dans FICHE-INTEGREE.md, joint au projet : suis-le, sans recopier ici sa liste de champs. Rappels :
+- Tout y est facultatif sauf "format": 1. Le site déduit lui-même ce qui manque (identifiant tiré du titre, présentation, thème, notions, durée) ; le bloc sert à donner ce qu'il ne peut pas deviner.
+- Remplis toujours la source d'une annale (editeur, url exacte du fichier source, licence) : l'attribution des sujets d'éduscol est obligatoire. Remplis aussi type, id, publics, theme, notions (identifiants connus seulement ; les autres dans notions_proposees), origine, requetes et pistes_image.
+- Titre et presentation : en entier, sans les raccourcir ; aucune limite de longueur, le site raccourcit lui-même son titre de page et sa description.
+- id : celui d'une fiche existante fait du fichier sa nouvelle version à relire ; un nouvel id crée une nouvelle fiche.
+- Aucun statut dans le bloc : seul Sébastien publie (statut « Relu », ou case « Déjà relus et testés » cochée au dépôt).
+- Le bloc doit être du JSON valide (vérifie-le dans le script de génération).
 
 LIVRABLES EN PLUS DU HTML ET DE LA NOTE DE LIVRAISON
 1. « Fiche de relecture » : les 5 à 15 points que je dois vérifier moi-même, du plus risqué au moins risqué. Pour chacun, donne la question concernée et ce qu'il faut regarder. Points visés : écarts avec le corrigé officiel, réponses sans corrigé officiel, tolérances choisies, questions reformulées, ajoutées ou supprimées, contenus de tiers conservés.
@@ -147,6 +124,6 @@ ORDRE DE LIVRAISON
 
 1. **Relire** : fais le sujet en mode entraînement, avec la fiche de relecture à côté. C'est l'étape longue, et elle ne se délègue pas.
 2. **Corriger** : dans la même conversation, liste tes corrections. Claude régénère à partir du script.
-3. **Déposer** : dans `/admin/`, rubrique « Dépôt rapide », envoie le HTML (jusqu'à 10 à la fois). La fiche se crée seule en brouillon, à partir du bloc intégré. Vérifie-la dans la rubrique Annales.
-4. **Publier** : passe le statut à `relu` seulement quand toutes les réponses sont vérifiées.
+3. **Déposer** : dans `/admin/`, rubrique « Dépôt rapide », choisis le HTML (jusqu'à 10 à la fois) et enregistre : rien d'autre à saisir. La fiche se crée seule, à partir du bloc intégré (et des valeurs par défaut pour ce qui manque).
+4. **Publier** : si toutes les réponses sont déjà vérifiées, coche « Déjà relus et testés : publier dès l'import » au dépôt (la fiche passe en `relu` si le 20/20 passe) ; sinon la fiche arrive en `brouillon`, et tu la passes en `relu` après vérification.
 5. **Archiver** : garde la note de livraison et le journal de sélection.

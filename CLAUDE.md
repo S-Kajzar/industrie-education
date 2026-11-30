@@ -40,7 +40,8 @@ Ce qui n'est pas décrit n'est pas à faire. Une contradiction entre ces documen
 - **Relecture humaine** : une annale ou un article au statut `brouillon` n'est jamais publié. Les réponses
   attendues d'une annale ne sont jamais publiées sans le statut `relu` posé par Sébastien. Claude ne pose jamais le
   statut `relu`. Seul Sébastien le pose, depuis le back-office. L'import des fichiers déposés (`outils/importer.py`)
-  crée toujours des brouillons et ne pose jamais `relu`.
+  ne pose `relu` que si Sébastien a coché la case « Déjà relus et testés : publier dès l'import » dans le dépôt (et
+  si le fichier passe les contrôles et le 20/20) ; Claude ne la coche jamais. Sinon, l'import crée des brouillons.
 - **Référencement** : aucune page créée seulement pour se classer ; aucune génération d'articles en masse.
 
 ## Langue

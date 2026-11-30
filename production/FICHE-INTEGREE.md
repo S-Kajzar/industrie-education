@@ -1,11 +1,12 @@
 # Fiche intégrée : le bloc de métadonnées d'un fichier HTML
 
-Référence pour le projet Claude « Exercices interactifs » (lot 1e, TRAME § 11). Chaque fichier HTML autonome qu'il
-produit (annale ou exercice) contient un **bloc de métadonnées invisible**. Au dépôt sur le site, ce bloc remplit
-seul la fiche, en brouillon : Sébastien n'a rien à saisir.
+Référence pour le projet Claude « Exercices interactifs » (lots 1e et 1g, TRAME § 11). Chaque fichier HTML autonome
+qu'il produit (annale ou exercice) contient un **bloc de métadonnées invisible**. Au dépôt sur le site, ce bloc
+remplit la fiche : Sébastien n'a rien à saisir.
 
-Le bloc est **facultatif** pour le site : sans lui, la fiche est quand même créée, mais seuls le titre, la
-présentation et la durée sont lus dans le fichier, et tout le reste est à compléter à la main.
+Depuis le lot 1g, **tout est facultatif sauf `format`**, et le bloc lui-même est facultatif : sans lui, le site
+déduit ce qu'il faut du fichier (voir « Ordre de priorité »). Le bloc sert à donner ce que le site ne peut pas deviner :
+la **source** d'une annale, son **origine**, les filières, les notions exactes, les requêtes d'élèves.
 
 ## Où le placer
 
@@ -25,22 +26,22 @@ Dans le `<head>` du fichier, une seule fois, sous cette forme exacte :
 
 | Champ | Obligatoire | Contenu |
 |---|---|---|
-| `format` | oui | `1`. Un autre nombre : le bloc est ignoré, et le fichier est lu comme s'il n'en avait pas. |
-| `type` | oui | `"annale"` ou `"exercice"` |
-| `id` | oui | Identifiant neutre de la page, sans diplôme ni session : minuscules sans accent, chiffres et tirets (`levage-dechargement-sacs-linge`). Il devient l'adresse : `/annales/<id>/`, ou `/<collection>/<id>/` pour un exercice. |
-| `titre` | oui | Titre de la fiche, **70 caractères au plus**, neutre |
-| `presentation` | oui | Deux ou trois phrases, **20 à 300 caractères** : le système étudié, les parties, la durée. Elle sert de description pour les moteurs de recherche et sur la carte. |
-| `publics` | annale | Liste d'identifiants de filières : `si`, `sti2d`, `bac-pro-mspc`, `bts-ms` |
-| `theme` | annale | Un identifiant de thème : `mecanique`, `energie`, `numerique`, `systemes`, `habitat` |
-| `notions` | conseillé | Liste d'identifiants de `catalogue/notions.json` (voir plus bas) |
+| `format` | **oui** | `1`. Un autre nombre : le bloc est ignoré, et le fichier est lu comme s'il n'en avait pas. |
+| `type` | non | `"annale"` ou `"exercice"`. Absent : le type choisi au dépôt, sinon la valeur par défaut des Réglages (exercice). |
+| `id` | non | Identifiant neutre de la page, sans diplôme ni session : minuscules sans accent, chiffres et tirets (`levage-dechargement-sacs-linge`). Il devient l'adresse : `/annales/<id>/`, ou `/<collection>/<id>/`. **Donné, il désigne la fiche** : si elle existe, le fichier devient sa nouvelle version. Absent : tiré du titre. |
+| `titre` | non | Titre de la fiche, en entier, neutre. Absent : le `h1` de l'accueil. Aucune longueur maximale : le site raccourcit lui-même son titre de page. |
+| `presentation` | non | Deux ou trois phrases : le système étudié, les parties, la durée (description pour les moteurs de recherche et sur la carte ; le site la raccourcit à 160 caractères). Absente : le premier paragraphe de l'accueil, ou une phrase générée. |
+| `publics` | non | Liste d'identifiants de filières : `si`, `sti2d`, `bac-pro-mspc`, `bts-ms` |
+| `theme` | non | Un identifiant de thème : `mecanique`, `energie`, `numerique`, `systemes`, `habitat`. Absent : déduit des mots-clés de chaque thème. |
+| `notions` | conseillé | Liste d'identifiants de `catalogue/notions.json` (voir plus bas). Absentes : rapprochées du texte. |
 | `notions_proposees` | non | Notions absentes de la liste : `[{"id": "couple-moteur", "nom": "Couple moteur"}]`. Elles ne sont **jamais créées automatiquement** : Sébastien décide. |
-| `duree_min` | conseillé | Durée conseillée en minutes, nombre entier (`300`) |
-| `niveau` | exercice | `1`, `2` ou `3` |
-| `origine` | annale | `{"diplome": "BTS Maintenance industrielle", "epreuve": "E4", "session": 2013}` : classement interne, jamais affiché tant que Sébastien ne le décide pas |
-| `source` | annale | `{"editeur": "éduscol STI", "url": "https://…", "licence": "cc-by-nc-sa-2.0-fr", "reference_autorisation": ""}` |
+| `duree_min` | non | Durée conseillée en minutes, nombre entier (`300`). Absente : la somme des parties du gabarit. |
+| `niveau` | non | Exercice : `1`, `2` ou `3` |
+| `origine` | non | Annale : `{"diplome": "BTS Maintenance industrielle", "epreuve": "E4", "session": 2013}` : classement interne, jamais affiché tant que Sébastien ne le décide pas |
+| `source` | **conseillé** (annale) | `{"editeur": "éduscol STI", "url": "https://…", "licence": "cc-by-nc-sa-2.0-fr", "reference_autorisation": ""}`. **Le projet Claude la remplit** pour tout sujet adapté d'éduscol : l'attribution y est obligatoire (licence). Absente : la source choisie au dépôt, sinon celle des Réglages ; une annale sans source complète est publiée sans ligne de crédit et listée « source à régulariser ». |
 | `requetes` | conseillé | 3 à 5 recherches qu'un élève taperait pour trouver ce sujet (`"annale corrigée levage bts ms"`) |
 | `pistes_image` | non | 2 ou 3 idées d'illustration, en texte (`"Planche de brevet d'un palan"`) ; jamais d'image générée par IA |
-| `collection` | exercice | Identifiant de la collection du site où ranger l'exercice (`statique`). **Ajout du lot 1e**, voir « Exercices ». |
+| `collection` | non | Exercice : identifiant de la collection du site où le ranger (`statique`). Absente : celle du dépôt, sinon celle des Réglages (`exercices`) ; une collection inconnue est créée. |
 
 Valeurs de `source.licence` (liste fermée) : `cc-by-nc-sa-2.0-fr` (sujets d'éduscol STI), `etalab-2.0` (annales du
 bac sur eduscol.education.gouv.fr), `autorisation-ecrite` (avec `reference_autorisation` : qui, quand, par quel
@@ -50,8 +51,38 @@ bac sur eduscol.education.gouv.fr), `autorisation-ecrite` (avec `reference_autor
 `dynamique`, `cinematique-graphique`, `roulements`, `liaisons`, `pfs`, `solide-deux-forces`. Un identifiant inconnu
 placé dans `notions` n'est pas perdu : l'import le déplace dans `notions_proposees`.
 
-**Jamais dans le bloc** : `statut`. Une fiche importée est **toujours un brouillon** ; seul Sébastien la passe en
-« Relu », depuis le back-office, après relecture. Un `statut` présent est ignoré.
+**Jamais dans le bloc** : `statut`. Un `statut` présent est ignoré. Une fiche importée est un **brouillon**, sauf si
+Sébastien coche, dans le formulaire du dépôt, « Déjà relus et testés : publier dès l'import » (voir plus bas).
+
+## Ordre de priorité (lot 1g)
+
+Pour chaque fichier déposé, chaque valeur de la fiche vient, dans cet ordre :
+
+1. de la **fiche intégrée** (ce bloc) ;
+2. des **champs du formulaire « Dépôt rapide »** (type, filières, thème, collection, source), appliqués à tous les
+   fichiers d'un même dépôt ;
+3. des **valeurs par défaut des Réglages du site** (« Valeurs par défaut du dépôt rapide » : type exercice,
+   collection `exercices`, source industrie.education en œuvre personnelle, un thème par défaut) ;
+4. d'une **déduction** à partir du fichier :
+   - identifiant : tiré du titre, 60 caractères au plus coupés entre deux mots, jamais un nom générique (`index`,
+     `exercice`, `sujet`…), rendu unique sur tout le site (`-2`, `-3`…) ;
+   - titre : le `h1` de l'accueil, complet ; présentation : le premier paragraphe de l'accueil, complet, ou une phrase
+     générée (« Exercice corrigé et interactif : <titre>. 15 questions et 4 tracés, 1 h 15 conseillée. ») ;
+   - thème : celui dont les mots-clés (rubrique Thèmes du back-office) reviennent le plus dans le titre, la
+     présentation et les titres de parties ; sans mot-clé reconnu, le thème par défaut des Réglages. Pour le thème,
+     la déduction passe **avant** la valeur par défaut des Réglages ;
+   - notions : celles dont le libellé ou un synonyme figure dans ce texte ;
+   - durée : la somme des parties du gabarit (`window.__PARTS__`).
+
+Ce qui est déduit est signalé « à vérifier » dans le résumé de l'import ; rien n'empêche la publication.
+
+## Case « Déjà relus et testés : publier dès l'import »
+
+Dans le formulaire « Dépôt rapide », décochée par défaut. **Cochée par Sébastien seul**, pour des fichiers dont il a
+vérifié les réponses : chaque fiche du dépôt passe en « Relu » dès l'import, si son fichier passe les contrôles
+techniques et le **20/20** (une copie entièrement juste obtient 20/20 dans les deux modes, sans erreur JavaScript) ;
+sinon elle reste en brouillon, avec un avertissement. Un exercice qui n'est pas bâti sur le gabarit interactif n'a
+pas de 20/20 : ses contrôles techniques suffisent. Claude ne coche jamais cette case.
 
 ## Exemple complet (annale)
 
@@ -79,13 +110,7 @@ placé dans `notions` n'est pas perdu : l'import le déplace dans `notions_propo
 }</script>
 ```
 
-## Exercices
-
-Un exercice est rangé dans une collection du site (`contenus/<collection>/<id>/`), dont il hérite le thème et les
-filières. Le format 1 tel que décidé n'a pas de champ pour la collection : le champ **`collection`** est ajouté par
-le lot 1e (écart signalé dans `NOTE-DE-LIVRAISON.md`, à valider). Sans collection connue, le fichier n'est pas
-importé et l'import le signale ; Sébastien peut aussi créer la fiche à la main (Contenus → la collection →
-Nouveau). Collections actuelles : `statique` ; les collections `demo-…` sont des démonstrations.
+Un exercice personnel peut se contenter de `{"format": 1, "type": "exercice"}` : tout le reste est déduit.
 
 ## Ce que fait le site au dépôt
 
@@ -94,22 +119,22 @@ Nouveau). Collections actuelles : `statique` ; les collections `demo-…` sont d
 2. À la publication suivante (environ 3 minutes), `outils/importer.py` :
    - contrôle le fichier (`outils/annale.py`) : document HTML complet, 5 Mo au plus, aucune ressource extérieure,
      images intégrées, liens internes limités aux ancres du fichier (`#…`) qui existent ;
-   - lit le bloc ; sans bloc, lit le titre (`h1`), le premier paragraphe de l'accueil (`#home`) et la durée totale
-     des parties (`window.__PARTS__`) ;
-   - crée la fiche en **brouillon** (`annales/<id>.json`, ou `contenus/<collection>/<id>/contenu.json`) et range le
-     fichier dans `medias/depots/<id>.html`, **sans le modifier** ;
-   - fait un seul commit pour tout le dépôt (« Import : 3 fiches créées en brouillon »).
-3. Le contrôle **20/20** (une copie entièrement juste obtient 20/20 dans les deux modes) tourne sur chaque annale ; en
-   brouillon, un échec n'est qu'un avertissement.
-4. Un fichier refusé reste dans `medias/import/` et figure dans « À corriger », avec la raison.
+   - préremplit la fiche selon l'ordre de priorité ci-dessus ;
+   - crée la fiche (`annales/<id>.json`, ou `contenus/<collection>/<id>/contenu.json`) en brouillon, ou en « Relu »
+     si la case « Déjà relus » est cochée et que le 20/20 passe, et range le fichier dans `medias/depots/<id>.html`,
+     **sans le modifier** ;
+   - fait un seul commit pour tout le dépôt (« Import : 3 fiches créées (toutes en ligne) »).
+3. Un fichier refusé (techniquement invalide) reste dans `medias/import/` et figure dans « À corriger », avec la
+   raison. Le reste n'est jamais bloquant : ce qui manque est listé « à compléter » ou « source à régulariser ».
 
-**Nouvelle version.** Un fichier dont l'`id` est déjà celui d'une fiche devient la **nouvelle version à relire** de
-cette fiche (`medias/a-relire/<id>.html`) : la version en ligne reste en ligne. Sébastien télécharge la nouvelle
-version depuis la fiche, la teste, coche « Valider la nouvelle version » et enregistre ; l'import suivant remplace
-l'ancien fichier. Les autres champs du bloc d'une nouvelle version ne modifient pas la fiche existante.
+**Nouvelle version.** Un fichier dont la fiche intégrée donne l'`id` d'une fiche existante devient la **nouvelle
+version à relire** de cette fiche (`medias/a-relire/<id>.html`) : la version en ligne reste en ligne. Sébastien
+télécharge la nouvelle version depuis la fiche, la teste, coche « Valider la nouvelle version » et enregistre ;
+l'import suivant remplace l'ancien fichier. Les autres champs du bloc d'une nouvelle version ne modifient pas la fiche
+existante. Sans `id` dans le bloc, un fichier au même titre crée une nouvelle fiche (identifiant suffixé `-2`).
 
 ## Ce que le bloc ne change pas
 
 - L'intérieur du fichier n'est jamais réécrit par le site.
-- Le statut « Relu », la valeur d'`afficher_origine` et l'image de la carte (avec son crédit) restent des décisions
-  de Sébastien, dans le back-office.
+- La valeur d'`afficher_origine` et l'image de la carte (avec son crédit) restent des décisions de Sébastien, dans le
+  back-office ; le statut « Relu » aussi (dans la fiche, ou par la case « Déjà relus » du dépôt).

@@ -90,30 +90,49 @@ déposés, fichiers du dépôt rapide en attente.
 ## 1. Déposer des fichiers du projet Claude (Dépôt rapide)
 
 Vous avez un ou plusieurs fichiers HTML autonomes livrés par le projet Claude « Exercices interactifs » (un seul
-fichier `.html` chacun, images intégrées, **5 Mo au plus**). Chaque fichier contient un bloc de métadonnées
-invisible (`production/FICHE-INTEGREE.md`) qui remplit sa fiche.
+fichier `.html` chacun, images intégrées, **5 Mo au plus**). **Le dépôt se fait en un geste** :
 
 1. **Dépôt rapide** → **Nouveau**.
-2. **Parcourir** : choisissez de **1 à 10 fichiers** d'un coup. Rien d'autre à saisir.
-3. **Enregistrer**.
+2. **Parcourir** : choisissez de **1 à 10 fichiers** d'un coup.
+3. **Enregistrer**. C'est tout : aucun autre champ n'est obligatoire.
 
-Environ 3 minutes plus tard, chaque fichier a sa fiche, **en brouillon**, dans **Annales** (ou dans **Contenus**,
-dans sa collection, pour un exercice). Le fichier est rangé dans `medias/depots/`, sans être modifié. Le bandeau
-signale ce qui reste à compléter :
+Environ 3 minutes plus tard, chaque fichier a sa fiche, **préremplie** : dans **Contenus** (collection
+`exercices`) pour un exercice, dans **Annales** pour une annale. Le fichier est rangé dans `medias/depots/`, sans
+être modifié. Chaque valeur vient, dans cet ordre :
 
-- fichier **avec bloc** : la fiche est complète ; restent l'image de la carte et votre relecture ;
-- fichier **sans bloc** : le titre, la présentation et la durée sont lus dans le fichier ; filières, thème, notions
-  et source sont **à compléter** ;
+1. de la **fiche intégrée** du fichier (`production/FICHE-INTEGREE.md`), écrite par le projet Claude ;
+2. des **champs facultatifs du formulaire** de dépôt (type, filières, thème, collection, source), appliqués à tous
+   les fichiers de ce dépôt ;
+3. des **valeurs par défaut** de **Réglages du site → Valeurs par défaut du dépôt rapide** (type « exercice »,
+   collection « exercices », source « industrie.education », œuvre personnelle, un thème par défaut) ;
+4. d'une **déduction** : l'identifiant (l'adresse de la page) est tiré du **titre**, jamais du nom du fichier
+   (`index.html` ne donne plus « index ») ; le titre et la présentation sont repris **en entier** ; le thème est
+   **proposé** d'après les mots-clés de chaque thème (rubrique **Thèmes**), les notions d'après leurs libellés et
+   synonymes (rubrique **Notions**) ; la durée est lue dans le fichier. Un identifiant déjà pris reçoit `-2`, `-3`…
+
+**« Déjà relus et testés : publier dès l'import »** : case du formulaire, **décochée** par défaut. Cochez-la seulement
+pour des fichiers dont vous avez déjà vérifié les réponses : chaque fiche passe alors en **Relu** dès l'import, si son
+fichier passe les contrôles et le **20/20** ; sinon elle reste en brouillon, avec un avertissement dans le résumé.
+Décochée, les fiches arrivent **en brouillon**. Claude ne coche jamais cette case.
+
+Le résumé de la publication et le bandeau signalent ce qui reste à vérifier, **sans rien bloquer** :
+
+- **à compléter** : un thème ou des notions proposés automatiquement (« à vérifier »), une fiche sans filière (elle est
+  publiée, mais n'apparaît sur aucune page de filière), une présentation courte… ;
+- **source à régulariser** : une annale publiée sans source complète (éditeur, adresse, licence) n'a pas de ligne de
+  crédit ; complétez **Source et licence du sujet** dès que possible (attribution obligatoire pour un sujet
+  d'éduscol) ;
 - **notions proposées** : une notion absente de la liste n'est jamais créée seule ; si elle convient, ajoutez-la dans
   **Notions**, choisissez-la dans la fiche, puis retirez-la de « Notions proposées » ;
-- fichier **refusé** (ressource extérieure, document incomplet…) : il reste dans **Ressources → Dépôt rapide :
-  fichiers en attente**, avec la raison dans « À corriger ». Faites corriger le fichier dans le projet Claude,
-  supprimez l'ancien, déposez le nouveau. Les autres fichiers du même dépôt sont importés normalement.
+- fichier **refusé** (ressource extérieure, plus de 5 Mo, document incomplet) : il reste dans **Ressources → Dépôt
+  rapide : fichiers en attente**, avec la raison dans « À corriger ». Faites corriger le fichier dans le projet
+  Claude, supprimez l'ancien, déposez le nouveau. Les autres fichiers du même dépôt sont importés normalement.
 
-L'import ne passe **jamais** une fiche en « Relu » : c'est votre décision, et la vôtre seulement.
+Aucun texte, même très long, ne peut plus casser une page : le site raccourcit lui-même le titre de l'onglet, la
+description pour les moteurs de recherche et le texte des cartes ; la fiche garde le texte entier.
 
 **Sans le back-office** : sur GitHub, ouvrez le dossier `medias/import/` → **Add file** → **Upload files** →
-déposez les fichiers → **Commit changes**. L'import est le même.
+déposez les fichiers → **Commit changes**. L'import est le même, avec les valeurs par défaut des Réglages.
 
 ### Tester un brouillon : « Télécharger pour tester »
 
@@ -131,10 +150,12 @@ préférez l'ordinateur pour tester.
 
 ### Compléter et publier
 
-1. Complétez la fiche : **Filières**, **Thème**, **Notions**, **Source et licence du sujet** (obligatoire dès la
-   création : éditeur, adresse `https://` du document d'origine, licence ; pour une autorisation écrite, sa
-   référence), et, si vous le souhaitez, l'**image de la carte** avec son crédit (partie 2).
-2. Quand toutes les réponses sont vérifiées, passez le **Statut** à **Relu** et enregistrez.
+1. Vérifiez la fiche et complétez ce que le bandeau signale : **Filières**, **Thème**, **Notions**, **Source et
+   licence du sujet** (éditeur, adresse `https://` du document d'origine, licence ; pour une autorisation écrite, sa
+   référence), et, si vous le souhaitez, l'**image de la carte** avec son crédit (partie 2). **Aucun champ n'est
+   obligatoire** : un enregistrement n'est jamais refusé pour un champ vide ou un texte trop long.
+2. Quand toutes les réponses sont vérifiées, passez le **Statut** à **Relu** et enregistrez (ou cochez « Déjà relus
+   et testés » au prochain dépôt).
 3. Avant chaque publication, GitHub vérifie que chaque annale donne **20/20 quand toutes les réponses sont justes**,
    en entraînement et en examen. Une annale relue qui échoue est **retenue** (non publiée) et signalée, avec les
    questions en cause ; le reste du site est publié. Pour un brouillon, c'est un simple avertissement.
@@ -144,8 +165,9 @@ dans **Fichier HTML du sujet**. Pour un exercice : **Contenus** → la collectio
 
 ### Remplacer le fichier d'une annale : valider une nouvelle version
 
-1. Déposez la nouvelle version dans **Dépôt rapide**, avec **le même identifiant** (le même `id` dans son bloc, ou
-   le même nom de fichier sans bloc).
+1. Déposez la nouvelle version dans **Dépôt rapide**, avec **le même identifiant dans sa fiche intégrée** (`id`).
+   Sans fiche intégrée, un fichier au même titre crée une **nouvelle fiche** (identifiant suffixé `-2`), pas une
+   nouvelle version : demandez au projet Claude d'écrire l'`id` de la fiche à remplacer.
 2. Elle ne remplace rien tout de suite : la fiche affiche **Nouvelle version à relire** (champ « Tester le
    fichier »), et la version en ligne **reste en ligne**. Le bandeau la compte aussi.
 3. **Télécharger la nouvelle version pour tester**, testez-la.
@@ -222,7 +244,10 @@ Les notions relient les annales aux cours et exercices (« Pour réviser »). Ru
 
 - **ajouter** : **Nouveau**, un identifiant (minuscules sans accent et tirets, ex. `cinematique-graphique`) et son
   libellé avec ses accents (« Cinématique graphique ») ;
-- **renommer** : changez seulement le **libellé** ; l'identifiant d'une notion déjà utilisée ne se change pas.
+- **renommer** : changez seulement le **libellé** ; l'identifiant d'une notion déjà utilisée ne se change pas ;
+- **synonymes** (facultatifs, lot 1g) : d'autres façons de la nommer (« PFS », « principe fondamental ») ; à l'import,
+  une fiche reçoit les notions dont le libellé ou un synonyme figure dans son titre, sa présentation ou ses titres de
+  parties (proposées, à vérifier).
 
 Dans les fiches, les notions se **choisissent dans la liste** : la nouvelle notion y apparaît dès qu'elle est
 enregistrée. Les **notions proposées** par le projet Claude attendent votre décision dans chaque fiche importée.
@@ -237,6 +262,9 @@ enregistrée. Les **notions proposées** par le projet Claude attendent votre d�
   `/maquettes/` et du bloc « Bientôt » de l'accueil.
 - **Thèmes** : nom, nom court, exemples, planche. Un thème sans contenu publié s'affiche « Bientôt » ; il retrouve
   sa page dès qu'un contenu ou une annale de ce thème passe en **Relu**.
+- **Mots-clés des thèmes** (lot 1g) : un mot ou une expression par ligne (réseau, débit, capteur…). À l'import d'un
+  fichier sans thème, le thème dont les mots-clés reviennent le plus dans le titre, la présentation et les titres de
+  parties est proposé. Ajoutez un mot-clé quand un thème est mal deviné.
 
 ---
 
@@ -250,6 +278,10 @@ enregistrée. Les **notions proposées** par le projet Claude attendent votre d�
 - **Titre d'accueil selon le moment** : un retour à la ligne dans le champ est un retour à la ligne à l'écran.
 - **Planche de l'accueil** : voir la partie 3.
 - **Mesure d'audience** : voir la partie 7.
+- **Valeurs par défaut du dépôt rapide** (lot 1g) : type, filières, thème, collection et source appliqués aux fichiers
+  déposés quand ni leur fiche intégrée ni le formulaire du dépôt n'en décident. Proposées : exercice, collection
+  `exercices`, source « industrie.education » en œuvre personnelle ; le thème par défaut sert quand aucun mot-clé n'est
+  reconnu, et de classement provisoire pour une fiche sans thème. Une collection inconnue est créée au dépôt.
 
 ---
 
@@ -300,6 +332,7 @@ interrogations à 60 par heure). Il interroge GitHub sans votre jeton.
 | (état de GitHub indisponible) | GitHub ne répond pas pour le moment ; l'heure affichée reste juste |
 | **N fiches retenues** | Fiches « Relu » non publiées à cause d'une erreur de contenu ; le reste du site est en ligne |
 | **N images à régulariser** | Images publiées sans crédit, case de risque cochée |
+| **N sources à régulariser** | Annales publiées sans source complète, donc sans ligne de crédit (lot 1g) |
 | **N nouvelles versions à relire** | Fichiers déposés pour remplacer une fiche, en attente de validation |
 
 Un clic sur un nombre ouvre la liste **À corriger** : pour chaque point, la fiche, le **nom du champ** à corriger
@@ -309,6 +342,7 @@ dans le back-office et la correction en une phrase ; « ouvrir la fiche » mène
 - les **avertissements des brouillons** (champs à compléter, 20/20 non atteint…) : rien n'est publié, rien n'est
   bloqué ;
 - les **images non publiées** faute de crédit, les **images orphelines** ;
+- les fiches publiées **à compléter** (thème proposé, filière absente, présentation courte… : rien n'est bloqué) ;
 - les **fichiers déposés non importés**, les **notions proposées**, et le reste (« à la une »…), dont les **tests
   instables** : réussis à la seconde tentative, ils n'ont rien bloqué (partie 9).
 
@@ -331,19 +365,31 @@ Code, pas pour vos fiches.
 
 ### Une fiche est retenue
 
-C'est une **erreur de contenu** : la fiche n'est pas publiée (ou elle est retirée si elle était en ligne), et tout le
-reste du site l'est. Ouvrez le bandeau → **À corriger** : corrigez le champ cité, enregistrez ; la fiche revient en
-ligne à la publication suivante.
+Depuis le lot 1g, deux cas seulement retiennent une fiche (elle n'est pas publiée, ou elle est retirée si elle était
+en ligne ; tout le reste du site l'est) : un **fichier techniquement invalide**, et une **annale relue sous 20/20**.
+S'y ajoutent les conflits d'adresse (identifiant en double ou différent du nom de la fiche), car deux pages ne peuvent
+pas partager une adresse. Ouvrez le bandeau → **À corriger** : corrigez ce qui est cité ; la fiche revient en ligne à
+la publication suivante.
 
 | Message | Ce qu'il faut faire |
 |---|---|
-| « champ « source » manquant », « licence de la source non acceptée », « autorisation écrite sans référence » | Remplir **Source et licence du sujet** |
-| « Notion inconnue … » | Ajouter la notion dans **Notions** (le message propose les identifiants proches) |
-| « Champ « presentation » trop court » (ou « description ») | Écrire 20 caractères au moins |
-| « … ligne N : ressource extérieure interdite … », « lien vers une page absente du site », « ancre … sans identifiant » | Le fichier HTML est à corriger dans le projet Claude, puis à déposer comme nouvelle version |
+| « … ligne N : ressource extérieure interdite … », « lien vers une page absente du site », « ancre … sans identifiant », « fichier trop lourd » | Le fichier HTML est à corriger dans le projet Claude, puis à déposer comme nouvelle version |
 | « une copie entièrement juste n'obtient pas 20/20 » | Faire corriger les questions citées dans le projet Claude |
 | « Identifiant en double … », « L'identifiant … doit être le nom de son fichier » | Remettre l'identifiant d'origine, ou créer la fiche sous un autre identifiant |
 | « JSON invalide dans … » | Fiche abîmée par une modification sur GitHub : rétablir la version précédente (« Annuler une modification ») |
+
+### « À compléter » et « Source à régulariser » : rien n'est bloqué
+
+Tout le reste est un **avertissement** : la fiche est publiée, et le bandeau la liste pour que vous la complétiez quand
+vous le voulez.
+
+| Message | Ce qu'il faut faire |
+|---|---|
+| « thème proposé automatiquement … : à vérifier », « Aucun thème … classée provisoirement dans … », « Thème inconnu … » | Choisir le **Thème** dans la fiche |
+| « Aucune filière … », « Filière inconnue ignorée … » | Choisir les **Filières** |
+| « Notion inconnue … ignorée » | Choisir la notion dans la liste, ou l'ajouter dans **Notions** (le message propose les identifiants proches) |
+| « Champ « presentation » court / long / vide » (ou « description ») | Si vous le souhaitez, réécrire la présentation ; le site génère une phrase quand elle est vide et raccourcit la description pour les moteurs de recherche |
+| **Source à régulariser** : « champ « source » manquant », « licence de la source non acceptée », « autorisation écrite sans référence » | Remplir **Source et licence du sujet** : l'annale retrouve sa ligne de crédit et sa place sur la page Crédits |
 
 ### La publication échoue (« Échec : voir le détail »)
 

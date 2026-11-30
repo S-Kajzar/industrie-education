@@ -185,6 +185,7 @@ Chaque lot : une session Claude Code, des tests verts, une pull request, une `NO
 | **1d Back-office sur le site** | Sveltia CMS à l'adresse `/admin/`, à la place de Pages CMS : connexion par jeton, rubriques reprises, notions choisies dans la liste, une rubrique pour toutes les collections, format des données aligné, guide réécrit. Prompt : `prompts/LOT-1D.md` | **livré** (PR n° 6) |
 | **1e Publication fiable et dépôt en un geste** | Une erreur de contenu retient seulement sa fiche ; contrôles dès la saisie ; crédit saisi avec l'image ou case de risque ; brouillons jamais bloquants ; bandeau d'état dans `/admin/` et résumé « À corriger » ; dépôt rapide de 1 à 10 fichiers, import avec le bloc de métadonnées, nouvelle version à valider. Prompt : `prompts/LOT-1E.md` | **livré** (PR n° 9) |
 | **1f Publication à l'abri des tests instables** | Lectures du dépôt local des tests de `/admin/` fiabilisées (nouvelles tentatives, attentes explicites) ; tests de `/admin/` sur un dépôt d'essai figé ; conformité des données réelles sans navigateur, signalée sans bloquer ; deux suites (« publication » à chaque enregistrement de contenu, complète dès que le code change, workflow « Vérifier le code » sur les pull requests) ; une nouvelle tentative en CI, tests instables signalés ; échec d'un test expliqué dans le résumé et le bandeau. Prompt : `prompts/LOT-1F.md` | **livré** (PR n° 10) |
+| **1g Dépôt rapide sans aucune saisie** | Aucun champ éditorial obligatoire dans `/admin/` ; ne retiennent plus une fiche qu'un fichier techniquement invalide et une annale relue sous 20/20 (plus les conflits d'adresse), le reste devient « à compléter » ou « source à régulariser » ; import qui préremplit tout (fiche intégrée, formulaire, Réglages, déduction : identifiant tiré du titre, thème par mots-clés, notions, durée, source par défaut, collection créée) ; case « Déjà relus et testés » ; aucun texte ne casse une page ; migration de la fiche « index ». Prompt : `prompts/LOT-1G.md` | **livré** (PR à venir) |
 | **2 Annales** | Amélioration du gabarit d'exercice (tracés en priorité) **dans le projet Claude**, puis re-dépôt des annales ; côté site : filtres de l'index des annales | plus tard |
 | **3 Qualité + maillage** | Une page par contenu pour les gros dépôts ; notions et blocs de maillage ; mode projection ; Signaler relié à un formulaire ; checklist qualité | à faire |
 | **4 Méthodes** | Gabarits `methodes` / `article` ; publication programmée (`quotidien.yml`) ; `prompts/METHODE.md` ; 4 premiers articles relus (§ 12.4) | à faire |
@@ -237,27 +238,34 @@ uniquement à Sébastien.
 
 | Rubrique | Fichiers | Champs |
 |---|---|---|
-| Dépôt rapide (lot 1e) | `medias/import/` (une entrée par dépôt, supprimée par l'import) | 1 à 10 fichiers HTML, rien d'autre à saisir |
-| Annales | fiches des annales (`annales/<id>.json`) | Titre (70 caractères au plus), présentation (20 à 300), fichier HTML autonome (téléversé), « Tester le fichier » (téléchargement, validation d'une nouvelle version), image de carte avec son crédit, filières, thème, notions (choisies dans la liste), notions proposées, requêtes d'élèves, pistes d'illustration, durée, origine (diplôme, épreuve, session), affichage de l'origine, **source (éditeur, adresse, licence : obligatoires dès la création ; référence d'autorisation)**, statut |
-| Contenus | toutes les collections en arborescence (`contenus/<collection>/<id>/contenu.json`) | Titre, type, niveau, durée, description (20 caractères au moins), mots-clés, requêtes, notions (choisies dans la liste), notions proposées, pistes d'illustration, **image de carte avec son crédit**, fichier HTML autonome (nouveaux contenus), « Tester le fichier », statut |
+| Dépôt rapide (lots 1e, 1g) | `medias/import/` (une entrée par dépôt, supprimée par l'import) | 1 à 10 fichiers HTML (seul champ obligatoire) ; facultatifs, appliqués à tous les fichiers du dépôt : type, filières, thème, collection, source ; case « Déjà relus et testés : publier dès l'import » (décochée) |
+| Annales | fiches des annales (`annales/<id>.json`) | Titre, présentation (sans limite de longueur), fichier HTML autonome (téléversé), « Tester le fichier » (téléchargement, validation d'une nouvelle version), image de carte avec son crédit, filières, thème, notions (choisies dans la liste), notions proposées, requêtes d'élèves, pistes d'illustration, durée, origine (diplôme, épreuve, session), affichage de l'origine, source (éditeur, adresse, licence, référence d'autorisation), statut. **Aucun champ éditorial obligatoire** (lot 1g) |
+| Contenus | toutes les collections en arborescence (`contenus/<collection>/<id>/contenu.json`) | Titre, type, niveau, durée, description, thème et filières (sinon ceux de la collection), mots-clés, requêtes, notions (choisies dans la liste), notions proposées, pistes d'illustration, **image de carte avec son crédit**, fichier HTML autonome (nouveaux contenus), « Tester le fichier », statut. **Aucun champ éditorial obligatoire** (lot 1g) |
 | Accueil | `catalogue/a-la-une.json`, `catalogue/a-venir.json` | Contenus à la une ; Labo et Maquettes : titre, promesse, planche |
-| Notions | `catalogue/notions.json` (une entrée par notion) | Identifiant, libellé affiché |
-| Thèmes | `catalogue/themes.json` | Nom, nom court, exemples, illustration avec son crédit |
-| Réglages du site | `site.json` | Éditeur, contact, identifiant Umami, adresse du script Umami, indexable, titres de l'accueil par moment, planche de l'accueil |
+| Notions | `catalogue/notions.json` (une entrée par notion) | Identifiant, libellé affiché, synonymes (import, lot 1g) |
+| Thèmes | `catalogue/themes.json` | Nom, nom court, exemples, illustration avec son crédit, mots-clés (thème proposé à l'import, lot 1g) |
+| Réglages du site | `site.json` | Éditeur, contact, identifiant Umami, adresse du script Umami, indexable, titres de l'accueil par moment, planche de l'accueil, valeurs par défaut du dépôt rapide (type, filières, thème, collection, source ; lot 1g) |
 | Ressources | `medias/cartes/`, `medias/illustrations/` (images), `medias/depots/` (fichiers HTML), `medias/import/` (dépôt rapide en attente) | Téléversement, 5 Mo au plus par fichier, noms nettoyés ; aucune transformation des images, aucune banque d'images |
 | Articles (lot 4) | `methodes/*.md` | Titre, résumé, date de publication, statut (brouillon, relu), notions, corps |
 
-Règles (lot 1e) : la construction ne publie pas un article, un contenu ou une annale au statut `brouillon`. Une
-**erreur de contenu** (titre ou présentation manquants ou trop courts, filière, thème ou notion inconnus, identifiant
-en double, annale `relu` sans source valide, fichier autonome qui charge une ressource extérieure ou dont un lien
-interne est cassé, annale relue sous 20/20) **retient seulement sa fiche** : elle n'est pas publiée (retirée si elle
-était en ligne), toutes ses erreurs sont listées avec le champ à corriger et la correction ; pour un brouillon, ce ne
-sont que des avertissements ; une fiche illisible est ignorée et signalée. Une image ne retient jamais sa fiche
-(§ 10). Une **erreur de structure ou de code** (gabarit, `site.json`, catalogue, test de page) arrête la publication,
+Règles (lots 1e et 1g) : la construction ne publie pas un article, un contenu ou une annale au statut `brouillon`.
+Depuis le lot 1g, ne **retiennent** plus une fiche (non publiée, retirée si elle était en ligne, erreurs listées avec
+le champ et la correction) que : un **fichier techniquement invalide** (ressource extérieure, plus de 5 Mo, structure,
+lien interne cassé), une **annale relue sous 20/20**, et un **conflit d'adresse** (identifiant en double, réservé, ou
+différent du nom de la fiche ; fiche illisible). **Tout le reste est un avertissement « à compléter »**, sans effet
+sur la publication : titre, présentation ou description absents, courts ou longs (une phrase est générée, la
+description de la page raccourcie), filière absente (publiée hors des pages de filière), thème absent ou inconnu
+(classée provisoirement dans le thème par défaut des Réglages), identifiant de filière, de thème ou de notion inconnu
+(ignoré), durée, date ou niveau invalides (ignorés). Une annale relue sans source complète est publiée sans ligne de
+crédit et listée « **source à régulariser** », comme une image à régulariser. Pour un brouillon, tout n'est
+qu'avertissement. Une image ne retient jamais sa fiche (§ 10). Aucun texte venu des données ne peut casser une page :
+il passe à la ligne partout, le titre de page est raccourci (60 caractères, entre deux mots), la description aussi
+(160 caractères), les cartes tronquent un texte long à l'affichage. Une **erreur de structure ou de code** (gabarit, `site.json`, catalogue, test de page) arrête la publication,
 de même que `indexable: true` tant que le nom de l'éditeur, le directeur de la publication ou le contact sont vides. Le
-statut `relu` est posé par Sébastien seul, depuis le back-office. Chaque publication écrit le résumé de publication
-dans le récapitulatif de l'Action : « À corriger » d'abord, puis les images à régulariser et le tableau de bord
-(comptes seulement). Attention : le dépôt étant public, un fichier au statut `brouillon` est invisible sur le site mais
+statut `relu` est posé par Sébastien seul : dans le back-office, ou en cochant « Déjà relus et testés » dans le dépôt
+rapide (lot 1g). Chaque publication écrit le résumé de publication dans le récapitulatif de l'Action : « À corriger »
+d'abord (dont « À compléter »), puis les images et les sources à régulariser et le tableau de bord (comptes
+seulement). Attention : le dépôt étant public, un fichier au statut `brouillon` est invisible sur le site mais
 lisible sur GitHub.
 
 Tests de la publication (lot 1f) : un enregistrement de contenu seul ne relance que les tests du site construit (suite
@@ -277,6 +285,8 @@ l'échec se répète, transmettre le résumé à une session Claude Code). Les f
 - **Licences acceptées** (liste fermée) : `domaine-public`, `cc0`, `oeuvre-personnelle` (photo ou dessin de
   Sébastien), `autorisation-ecrite` (référence de l'autorisation obligatoire, ex. un constructeur). Les anciennes
   vignettes du site ne sont reprises qu'une fois leur licence vérifiée et déclarée.
+- **Sources d'annales à régulariser** (lot 1g) : sur le modèle des images à régulariser, une annale publiée sans
+  source complète est listée « source à régulariser » (bandeau, résumé) et publiée sans ligne de crédit.
 - **Case de risque** (V1) : « J'accepte le risque : image publiée sans crédit », décochée par défaut, cochée par
   Sébastien seul. Trois cas : crédit complet (licence de la liste, et référence pour une autorisation écrite) →
   image publiée et citée sur `/credits/` ; crédit absent ou incomplet et case cochée → image publiée, absente de
@@ -310,33 +320,47 @@ levage et de déchargement des sacs de linge » (fichier autonome de 1,8 Mo).
 
 1. **Production** : Sébastien dépose le sujet (PDF ou Word) dans le projet Claude, qui livre un fichier HTML
    autonome et une note de livraison. Sébastien le teste.
-2. **Dépôt** (lot 1e) : dans le back-office, rubrique **Dépôt rapide**, 1 à 10 fichiers HTML en un seul
-   enregistrement, sans rien saisir (ou, en repli, sur GitHub, dans `medias/import/`). À la publication suivante,
-   `outils/importer.py` crée une fiche **en brouillon** par fichier, à partir de son bloc de métadonnées. La saisie
-   à la main (« Nouvelle annale », « Nouveau contenu ») reste possible.
+2. **Dépôt** (lots 1e, 1g) : dans le back-office, rubrique **Dépôt rapide**, 1 à 10 fichiers HTML en un seul
+   enregistrement, **sans rien saisir** (ou, en repli, sur GitHub, dans `medias/import/`). À la publication suivante,
+   `outils/importer.py` crée une fiche préremplie par fichier, **en brouillon**, ou en `relu` si Sébastien a coché
+   « Déjà relus et testés » et que le fichier passe les contrôles et le 20/20. La saisie à la main (« Nouvelle
+   annale », « Nouveau contenu ») reste possible.
 3. **Relecture** : Sébastien télécharge le brouillon depuis sa fiche (« Télécharger pour tester »), le teste en local,
-   complète la fiche (image et crédit, notions…) et passe le statut à `relu`.
+   vérifie ce que l'import a déduit (thème, notions…), complète la fiche (image et crédit…) et passe le statut à
+   `relu`.
 4. **Construction** : `outils/annale.py` contrôle le fichier (HTML complet, aucune ressource extérieure, liens et
    ancres, poids) ; la construction l'enveloppe et génère la fiche, l'index des annales, les cartes, le sitemap.
 5. **Publication** : seulement au statut `relu`.
 
-**Bloc de métadonnées** (lot 1e, référence pour le projet Claude : `production/FICHE-INTEGREE.md`). Chaque fichier
-contient, dans son `<head>`, un bloc invisible `<script type="application/json" id="fiche-industrie-education">`,
-format 1 : `format` (1), `type` (`annale` ou `exercice`), `id` (neutre, minuscules sans accents, tirets), `titre` (70
-caractères au plus), `presentation` (300 au plus), `publics`, `theme`, `notions` (identifiants des listes du site),
+**Bloc de métadonnées** (lot 1e, revu au lot 1g ; référence pour le projet Claude : `production/FICHE-INTEGREE.md`).
+Chaque fichier contient, dans son `<head>`, un bloc invisible `<script type="application/json"
+id="fiche-industrie-education">`, format 1, où **tout est facultatif sauf `format`** (1) : `type` (`annale` ou
+`exercice`), `id` (neutre, minuscules sans accents, tirets ; donné, il désigne la fiche), `titre` et `presentation`
+(en entier, sans limite de longueur), `publics`, `theme`, `notions` (identifiants des listes du site),
 `notions_proposees` (`[{id, nom}]`), `duree_min`, `niveau` (exercices, 1 à 3), `origine` (`{diplome, epreuve,
-session}`, annales), `source` (`{editeur, url, licence, reference_autorisation}`), `requetes` (3 à 5 requêtes
-d'élèves), `pistes_image` (2 ou 3 pistes d'illustration). Ajout du lot 1e, à valider : `collection` (exercices).
+session}`, annales), `source` (`{editeur, url, licence, reference_autorisation}` : le projet Claude la remplit pour
+tout sujet adapté), `requetes` (3 à 5 requêtes d'élèves), `pistes_image` (2 ou 3 pistes d'illustration), `collection`
+(exercices ; ajout du lot 1e).
 
 **Import** (`outils/importer.py`, lancé par l'Action avant la construction, dans la même exécution) : contrôles de
-`outils/annale.py` ; lecture du bloc ou, sans bloc, extraction déterministe (titre `h1`, premier paragraphe de
-l'accueil, durée et nombre de parties, de questions et de tracés lus dans la configuration du gabarit ; filières,
-thème, notions et source « à compléter ») ; fiche **toujours au statut `brouillon`** (l'import ne pose jamais `relu`) ;
-fichier rangé dans `medias/depots/<id>.html` sans être modifié ; notions inconnues dans `notions_proposees`, jamais
-créées. Un fichier refusé reste dans `medias/import/` et n'empêche pas les autres. Un seul commit pour tout le dépôt
-(« Import : 3 fiches créées en brouillon »).
+`outils/annale.py` ; puis **préremplissage complet** (lot 1g), chaque valeur venant, dans cet ordre, de la fiche
+intégrée, des champs du formulaire de dépôt, des valeurs par défaut des Réglages (`site.json` → `depot_rapide`), puis
+d'une déduction : identifiant tiré du titre (`h1`), 60 caractères au plus coupés entre deux mots, jamais un nom
+générique (`index`, `exercice`, `sujet`…), unique sur tout le site (`-2`, `-3`…) ; titre et présentation (premier
+paragraphe de l'accueil) complets, ou phrase générée depuis la configuration du gabarit ; type (défaut : exercice) ;
+collection d'un exercice (défaut : `exercices`, créée si besoin) ; thème déduit des mots-clés de
+`catalogue/themes.json` (titre, présentation, titres de parties), sinon le thème par défaut, toujours signalé « à
+vérifier » ; filières (formulaire, puis Réglages ; absentes : publiée sans filière, signalé) ; notions rapprochées des
+libellés et synonymes de `catalogue/notions.json` (identifiants connus seulement, signalées « proposées ») ; durée de
+la configuration du gabarit ; source (formulaire, puis Réglages : industrie.education, œuvre personnelle) ; origine
+vide. Fiche au statut **`brouillon`**, sauf case « Déjà relus et testés » cochée par Sébastien : `relu` si le fichier
+passe les contrôles et le 20/20 (`outils/verifier-annales.js --fichiers`), sinon brouillon avec un avertissement ;
+Claude ne coche jamais cette case. Fichier rangé dans `medias/depots/<id>.html` sans être modifié ; notions inconnues
+dans `notions_proposees`, jamais créées. Un fichier refusé reste dans `medias/import/` et n'empêche pas les autres. Un
+seul commit pour tout le dépôt (« Import : 3 fiches créées (toutes en ligne) »). `--reimporter FICHE` réimporte une
+fiche existante selon ces règles (migration de la fiche « index », lot 1g).
 
-**Nouvelle version** : un fichier dont l'identifiant est celui d'une fiche existante est rangé dans
+**Nouvelle version** : un fichier dont la fiche intégrée donne l'identifiant d'une fiche existante est rangé dans
 `medias/a-relire/<id>.html` et la fiche reçoit `nouvelle_version` (« Nouvelle version à relire ») ; la version en
 ligne reste en ligne, la nouvelle n'est publiée nulle part. Quand Sébastien coche « Valider la nouvelle version » et
 enregistre, l'import suivant remplace l'ancien fichier par le nouveau (même chemin, même adresse), supprime le fichier
@@ -373,12 +397,17 @@ dans tous les cas.
 }
 ```
 
-**Source et licence (lot 1c).** Le champ `source` est obligatoire pour publier (statut `relu`) ; depuis le lot 1e, le
-back-office l'exige dès la création, et la construction le signale en avertissement pour un brouillon importé ; `outils/annale.py` le contrôle aussi (`python3 outils/annale.py annales/<id>.json`). `licence` prend une
-valeur de la liste fermée : `cc-by-nc-sa-2.0-fr` (sujets d'éduscol STI : attribution, usage non commercial, partage
-dans les mêmes conditions), `etalab-2.0` (annales du bac sur eduscol.education.gouv.fr), `autorisation-ecrite`
-(`reference_autorisation` obligatoire), `oeuvre-personnelle`. L'éditeur est obligatoire sauf pour une œuvre
-personnelle ; l'adresse (https) l'est pour les deux licences ouvertes. Une **ligne de crédit est toujours affichée**
+**Source et licence (lots 1c, 1g).** Depuis le lot 1g, le champ `source` est **facultatif**, même au statut `relu`
+(décision du 29/11) : une annale relue sans source complète est publiée sans ligne de crédit et listée « source à
+régulariser » dans le bandeau et le résumé ; `outils/annale.py` le rappelle (`python3 outils/annale.py
+annales/<id>.json`), sans refuser. **Règle de licence d'éduscol** (inchangée) : un sujet d'éduscol STI est sous CC
+BY-NC-SA 2.0 FR et une annale du bac sous Licence Ouverte 2.0 ; les deux imposent l'**attribution** (citer l'éditeur et
+le document d'origine), d'où la source que le projet Claude remplit dans la fiche intégrée, et la régularisation à
+faire au plus vite pour toute annale d'éduscol listée « source à régulariser ». `licence` prend une valeur de la liste
+fermée : `cc-by-nc-sa-2.0-fr` (sujets d'éduscol STI : attribution, usage non commercial, partage dans les mêmes
+conditions), `etalab-2.0` (annales du bac sur eduscol.education.gouv.fr), `autorisation-ecrite`
+(`reference_autorisation` attendue), `oeuvre-personnelle`. Une source est complète avec l'éditeur (sauf œuvre
+personnelle) et, pour les deux licences ouvertes, l'adresse (https). Une source complète donne une **ligne de crédit**
 dans la fiche, **indépendamment de `afficher_origine`**, avec un lien sur le nom de l'éditeur :
 
 - CC BY-NC-SA : « D'après un sujet publié par éduscol STI, licence CC BY-NC-SA 2.0 FR. Adaptation interactive :
