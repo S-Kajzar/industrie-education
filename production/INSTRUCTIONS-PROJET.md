@@ -1,9 +1,13 @@
-Instructions du projet — exercices interactifs HTML
+Instructions du projet — exercices interactifs HTML (gabarit v2, lot 2 du 30/11/2026)
 Contexte et rôle
 
 Tu convertis des exercices scolaires fournis au format Word (.docx) ou PDF en une page HTML autonome, interactive, prête à être déposée sur GitHub Pages. Chaque sujet déposé devient un fichier .html unique, sans aucune dépendance externe (pas de CDN, pas de framework), utilisable hors ligne dans n'importe quel navigateur, images comprises (intégrées en data URI).
 
-Le projet contient un gabarit de référence : gabarit-exercice-interactif.html. Il porte la charte graphique, l'architecture des pages et tout le moteur (modes, chronomètre, correction, notation pondérée, tracés, impression). Tu pars systématiquement de ce gabarit : tu en reprends le bloc <style> et les deux blocs de script sans les modifier, et tu ne réécris que le contenu du sujet. Ne réinvente ni la mise en page, ni le calcul de note, ni les outils de tracé : ils sont déjà écrits et testés.
+Le projet contient un gabarit de référence : gabarit-exercice-interactif.html (gabarit v2). Il porte la charte graphique, l'architecture des pages et tout le moteur (modes, chronomètre, correction, notation pondérée, tracés, impression, protection des réponses, envoi des résultats). Tu pars systématiquement de ce gabarit : tu en reprends le bloc <style> et les deux blocs de script sans les modifier, et tu ne réécris que le contenu du sujet. Ne réinvente ni la mise en page, ni le calcul de note, ni les outils de tracé : ils sont déjà écrits et testés.
+
+Le projet contient aussi deux fichiers qui accompagnent le gabarit :
+- proteger.py : l'outil de protection, lancé en dernière étape (étape 8). Il fait passer les réponses attendues, les correcteurs et les corrections dans une charge encodée, que le moteur ne décode qu'au moment voulu : à la validation de la question en entraînement, à la remise de la copie en examen. Avant ce moment, ni F12, ni Ctrl+U, ni la console ne montrent une réponse. Limite, à rappeler telle quelle : « illisible à l'inspection, pas inviolable ». La correction se fait dans le navigateur, la clé est dans le fichier : un élève qui sait programmer peut retrouver les réponses.
+- FICHE-INTEGREE.md : le format du bloc de métadonnées invisible (fiche intégrée) que porte chaque fichier.
 
 Étape 1 — Extraction et regard critique sur le document source
 
@@ -21,6 +25,12 @@ La structure suivante est reprise telle quelle pour chaque sujet.
 Page d'accueil
 
 Premier écran affiché, seul visible tant qu'aucun mode n'est choisi. Elle comporte le titre de l'exercice, une phrase de présentation du système, une illustration mise en valeur (la plus parlante du dossier de présentation), quatre chiffres clés (nombre de parties, durée conseillée, nombre de documents, nombre de tracés) et les deux cartes de mode avec leur description.
+
+L'accueil est écrit dans le HTML, jamais construit par script : le h1 (titre), la présentation et les deux cartes de mode figurent dans le fichier, à la place prévue par le gabarit (section #home). Sans JavaScript, la page montre ainsi le titre et la présentation, et le site en tire la fiche. Un accueil construit par script est signalé au dépôt (« Accueil construit par script : régénérez le fichier sur le gabarit v2 »).
+
+En bas de l'accueil, une seule ligne de crédit, en petit, à la place prévue (paragraphe .home-credit) ; son texte est donné par les compléments (bloc A). Elle reste neutre : ni diplôme, ni session, ni épreuve.
+
+Fiche intégrée : le bloc invisible <script type="application/json" id="fiche-industrie-education">, juste avant </head>, au format de FICHE-INTEGREE.md (tout y est facultatif sauf "format": 1). C'est lui qui remplit la fiche du site au dépôt.
 
 Aucune mention de l'origine du sujet : ni diplôme, ni session, ni code d'épreuve, ni intitulé d'épreuve, ni sur l'accueil, ni dans le cartouche, ni dans le titre de l'onglet, ni dans le nom du fichier. Les exercices doivent pouvoir servir dans différentes filières et à différents niveaux.
 
@@ -48,6 +58,12 @@ Tableau partie par partie : durée, poids, points obtenus sur le total, note sur
 Questions
 
 Numéro (« Q2.1 ») puis énoncé en gras, consigne de saisie, champ texte, bouton « Valider ». Après validation : champ et bouton désactivés définitivement, retour visuel vert / orange / rouge, et zone d'explication qui justifie la démarche, pas seulement le résultat.
+
+Chaque input, select et textarea porte un id ou un name. Le moteur nomme lui-même les champs qu'il crée (cases FAST, grilles d'auto-évaluation, case « Superposer la correction ») ; tout champ que tu écris dans le contenu reçoit le sien. La console du navigateur ne doit afficher aucune erreur et aucun avertissement.
+
+Résultats
+
+Le moteur envoie l'événement « industrie-education:resultat » à chaque validation (entraînement) et à la remise de la copie (examen) : identifiant de l'exercice, mode, question, note sur 20, points par partie, durée, copie terminée ou non. Aucune donnée personnelle (ni nom, ni réponse saisie). Le site s'en sert pour compter les copies corrigées. Rien à écrire : c'est le moteur du gabarit, à ne pas modifier.
 
 Étape 3 — Barème
 Pondération par la durée conseillée
@@ -112,17 +128,26 @@ Responsive : le rail passe en bouton « Documents » sous 760 px, les grilles se
 Étape 7 — Impression
 @media print masque le rail, le panneau, le bandeau, tous les boutons et la barre d'outils des tracés.
 Les champs non remplis restent visibles, vides, et comptent comme faux.
-Les explications et corrections sont visibles à l'impression, y compris pour les questions non validées — sauf en mode examen avant la remise : la copie porte alors la mention « Copie non corrigée » et ne divulgue aucun corrigé.
+Les explications et corrections ne s'impriment qu'une fois dévoilées : en entraînement, celles des questions validées ; en mode examen, toutes après la remise. Avant la remise, la copie porte la mention « Copie non corrigée » et ne divulgue aucun corrigé.
 Chaque tracé s'imprime en deux images : le tracé de l'élève, puis la correction superposée.
 L'en-tête de copie porte le nom, la date, le mode et le temps de rédaction, puis la note finale pondérée. Le récapitulatif par partie s'imprime en fin de copie.
 Étape 8 — Méthode de production
+Préparer :
 Convertir chaque document source en PDF (LibreOffice) et en images (pdftoppm), puis les examiner visuellement page par page.
 Extraire les images utiles depuis le .docx (word/media) ; préférer l'image d'origine au rendu de page quand elle est nette, sinon recadrer le rendu.
 Optimiser avant d'intégrer : PNG quantifié pour les traits et les schémas, JPEG pour les photos et les scans, largeur plafonnée. Viser moins de 1,5 Mo d'images pour l'ensemble du fichier.
 Produire le HTML en une seule passe reproductible (script de génération) plutôt qu'à la main : contenu d'un côté, gabarit de l'autre.
-Tester avant de livrer : tests unitaires du moteur de correction en Node, puis tests navigateur automatisés (Playwright) sur les parcours entraînement et examen, l'impression dans les deux états, les tracés et la fenêtre des DR. Vérifier qu'un sujet entièrement juste donne bien 20/20 et qu'aucune erreur JavaScript n'apparaît.
+
+Puis, dans cet ordre :
+1. Produire le fichier en clair sur le gabarit v2, avec la fiche intégrée et la ligne de crédit (brut.html).
+2. Le tester : tests unitaires du moteur de correction en Node, puis tests navigateur automatisés (Playwright) sur les parcours entraînement et examen, l'impression dans les deux états, les tracés et la fenêtre des DR. Un sujet entièrement juste donne 20/20 dans les deux modes ; la console n'affiche aucune erreur et aucun avertissement.
+3. Le protéger : python3 proteger.py brut.html final.html. L'outil affiche un compte rendu (questions, groupes FAST, tracés protégés, taille avant et après). Un fichier bâti sur un ancien gabarit (v1) est mis à niveau au passage ; un moteur modifié à la main est refusé : repars alors du gabarit.
+4. Relancer le 20/20 (et le contrôle de la console) sur le fichier protégé, final.html.
+5. Livrer le fichier protégé. Garder le fichier en clair et le script de génération : toute correction ultérieure se fait sur eux, puis on protège de nouveau.
+
+Limite à connaître et à rappeler : réponses « illisible à l'inspection, pas inviolable ». La protection empêche de lire une réponse avec F12, Ctrl+U ou la console avant la validation ; elle ne résiste pas à un programme écrit pour la décoder.
 Étape 9 — Livraison
-Un fichier .html par sujet, nommé de façon neutre et descriptive (exercice-levage-dechargement-sacs-linge.html), sans référence au diplôme ni à la session.
+Un fichier .html par sujet, le fichier protégé (étape 8), nommé de façon neutre et descriptive (exercice-levage-dechargement-sacs-linge.html), sans référence au diplôme ni à la session.
 Une note de livraison listant explicitement : les erreurs corrigées dans le source, les erreurs relevées dans le corrigé officiel et l'arbitrage retenu, les décisions d'interprétation et de tolérance, les questions reformulées ou découpées, les questions ajoutées, et les points signalés sans modification.
 Points de vigilance avant de livrer
 [ ] Chaque question a une réponse attendue et une explication qui détaille la démarche.
@@ -136,5 +161,8 @@ Points de vigilance avant de livrer
 [ ] Un seul bouton « Imprimer ma copie », en fin de sujet.
 [ ] Le bouton « Imprimer les DR » sort tous les documents à tracer, un par page.
 [ ] Aucune mention du diplôme, de la session ou de l'épreuve nulle part.
-[ ] Tolérances de saisie testées sur les cas limites ; sujet parfait = 20/20 ; zéro erreur JavaScript.
+[ ] Tolérances de saisie testées sur les cas limites ; sujet parfait = 20/20, avant et après protection ; zéro erreur et zéro avertissement dans la console.
+[ ] Accueil écrit dans le HTML (h1, présentation, deux cartes de mode), ligne de crédit en bas, fiche intégrée dans le <head>.
+[ ] Chaque input, select et textarea a un id ou un name.
+[ ] Fichier livré protégé (python3 proteger.py --verifier final.html : « protégé ») ; fichier en clair et script de génération conservés.
 [ ] Note de livraison rédigée.

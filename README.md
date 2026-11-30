@@ -22,7 +22,7 @@ code arrête la publication.
 | `prompts/LOT-<n>.md` | Le travail de chaque lot |
 | `NOTE-DE-LIVRAISON.md` | Ce qui a été fait, testé, ce qui reste à faire, les écarts |
 | `GUIDE-BACK-OFFICE.md` | Mode d'emploi du back-office (`/admin/`, Sveltia CMS) : accès, dépôt rapide, annales, images, notions, réglages, « À corriger » |
-| `production/FICHE-INTEGREE.md` | Bloc de métadonnées des fichiers HTML produits par le projet Claude « Exercices interactifs » |
+| `production/LISEZ-MOI.md` | Source unique du projet Claude « Exercices interactifs » : instructions, gabarit v2, `proteger.py`, `FICHE-INTEGREE.md` (bloc de métadonnées), et quoi charger où |
 
 ## Commandes
 
@@ -35,6 +35,7 @@ npm run chaine                      # contrôle 20/20 des annales (outils/verifi
 python3 outils/importer.py          # importe les fichiers HTML de medias/import/ (l'Action le fait, avec --commit)
 python3 outils/importer.py --reimporter annales/<id>.json   # réimporte une fiche selon les règles du dépôt rapide
 python3 outils/annale.py F.html     # contrôle un fichier autonome (ou une fiche d'annale .json) avant dépôt
+python3 production/proteger.py brut.html final.html   # protège les réponses (gabarit v2 ; met à niveau un fichier v1)
 npm run servir                      # http://127.0.0.1:4173/industrie-education/, comme GitHub Pages
 npm test                            # suite complète : chaîne (20/20 + construction), puis tous les tests (sans réseau)
 npm run test:publication            # chaîne, puis la suite « publication » seule (tests du site construit)
@@ -93,7 +94,8 @@ annales/                 une fiche par annale (<id>.json, avec sa source et sa l
                          medias/depots/
 medias/                  cartes/, illustrations/ (originaux des images), depots/ (fichiers HTML), import/ (dépôt
                          rapide, en attente d'import), a-relire/ (nouvelles versions à valider)
-production/              FICHE-INTEGREE.md : bloc de métadonnées des fichiers du projet Claude
+production/              source unique du projet Claude (LISEZ-MOI.md) : instructions, prompt éduscol, gabarit v2,
+                         proteger.py (protection des réponses), FICHE-INTEGREE.md (bloc de métadonnées)
 gabarits/                base, accueil, catalogue, liste, collection, contenu, annales, service (+ textes), admin
 admin/admin.js, admin.css   bandeau d'état de la publication et champ « Tester le fichier » de /admin/
 statique/                publié sous /_/ : commun.css, commun.js, projeter.js, polices/, lib/ (QR code)
@@ -103,13 +105,15 @@ outils/annale.py         contrôle d'un fichier autonome (HTML complet, aucune r
 outils/illustrations.py  variantes WebP des images (cache hors dépôt dans .cache/)
 outils/importer.py       import des fichiers déposés : fiches préremplies (brouillon, ou relu si « Déjà relus »), nouvelles versions (lots 1e, 1g)
 outils/verifier-annales.js, annale-parfaite.js   contrôle 20/20 des annales avant la construction
+outils/charge-annale.js  lecture des corrections d'un fichier v1 ou v2 protégé (contrôle 20/20, lot 2)
 outils/chaine.js         chaîne de publication : contrôle 20/20, puis construction
 outils/format-donnees.js format des JSON écrit par le back-office (alignement des données)
 outils/conformite-admin.js  conformité des données au back-office, signalée dans le résumé (lot 1f)
 outils/suite-tests.js    choix de la suite de tests de la publication : « publication » ou complète (lot 1f)
 outils/rapport-tests.js  rapport des tests : échec expliqué, tests instables signalés (lot 1f)
 tests/                   tests Playwright (npm test) et serveur local ; tests/suites.js : suites « publication »
-                         et « code » ; tests/donnees/depot-admin/ : dépôt d'essai figé des tests de /admin/
+                         et « code » ; tests/donnees/depot-admin/ : dépôt d'essai figé des tests de /admin/ ;
+                         tests/donnees/annale-reference/ : annale de référence, en clair (v1) et protégée (v2)
 .github/workflows/       publier.yml (publication sur GitHub Pages), verifier.yml (« Vérifier le code »)
 ```
 

@@ -3,24 +3,36 @@
 Ce dossier est la **source unique** de ce que le projet Claude « Exercices interactifs » utilise pour produire
 les fichiers HTML autonomes (annales et exercices). Il n'est pas publié sur le site.
 
-| Fichier | Rôle | Où il sert |
-|---|---|---|
-| `INSTRUCTIONS-PROJET.md` | Instructions du projet Claude « Exercices interactifs » (extraction, architecture imposée, notation, tracés, livraison) | Champ « Instructions » du projet Claude |
-| `gabarit-exercice-interactif.html` | Gabarit HTML autonome : modes entraînement et examen, chronomètre, notation pondérée, tracés, impression | Connaissances du projet Claude |
-| `PROMPT-ANNALES-EDUSCOL.md` | Prompt en 4 blocs : compléments permanents (bloc A, qui renvoie à la fiche intégrée), sélection d'un sujet éduscol (B), adaptation (C), relecture et dépôt (D) | Bloc A ajouté aux instructions du projet ; blocs B et C collés dans les conversations |
-| `FICHE-INTEGREE.md` | Format de la fiche intégrée (tout facultatif sauf `format`), ordre de priorité des valeurs au dépôt, case « Déjà relus » (lot 1g) | Connaissances du projet Claude (le bloc A y renvoie) |
+## Fichiers à charger dans le projet Claude (gabarit v2, lot 2)
 
-Versions versées le 28/11/2026, identiques à celles du projet Claude à cette date (confirmé par Sébastien).
+| Fichier | Rôle | Où le mettre |
+|---|---|---|
+| `INSTRUCTIONS-PROJET.md` | Instructions v2 : extraction, architecture imposée (accueil écrit dans le HTML, ligne de crédit, fiche intégrée), notation, tracés, méthode en 5 étapes jusqu'au fichier protégé, livraison | Champ « Instructions » du projet |
+| `PROMPT-ANNALES-EDUSCOL.md`, **bloc A** seulement | Compléments permanents : sources autorisées, contenus de tiers, crédit, contraintes du site, fiche intégrée (renvoie à `FICHE-INTEGREE.md`) | Champ « Instructions », collé à la suite des instructions |
+| `gabarit-exercice-interactif.html` | Gabarit v2 : modes, chronomètre, notation pondérée, tracés, impression, réponses illisibles avant validation, accueil statique, fiche intégrée, envoi des résultats | Connaissances du projet |
+| `proteger.py` | Outil de protection (Python 3, bibliothèque standard) : `python3 proteger.py brut.html final.html` ; met aussi à niveau un fichier v1 | Connaissances du projet |
+| `FICHE-INTEGREE.md` | Format du bloc de métadonnées invisible (tout facultatif sauf `format`), ordre de priorité au dépôt | Connaissances du projet |
+
+Les blocs B, C et D de `PROMPT-ANNALES-EDUSCOL.md` ne se chargent pas : B et C se collent dans les conversations,
+D est pour Sébastien. Ce `LISEZ-MOI.md` ne se charge pas non plus.
+
+## Mettre à jour le projet Claude (après la fusion d'une modification de ce dossier)
+
+1. Champ « Instructions » : remplacer tout le texte par `INSTRUCTIONS-PROJET.md`, puis coller le bloc A à la suite.
+2. Connaissances : remplacer l'ancien gabarit, puis ajouter ou remplacer `proteger.py` et `FICHE-INTEGREE.md`.
+3. Vérifier qu'il ne reste dans les connaissances aucune autre version de ces trois fichiers.
+4. Test : demander un exercice court ; il arrive protégé (compte rendu de `proteger.py`), avec le fichier en clair.
 
 ## Règles
 
-- **On modifie ici, puis on recharge dans le projet Claude.** Toute évolution du gabarit ou des instructions passe
-  par une pull request de ce dépôt (tests à l'appui), jamais directement dans le projet Claude : sinon les deux
-  versions divergent.
-- Après la fusion d'une modification : dans le projet Claude, remplacer le fichier correspondant (connaissances)
-  ou recoller le texte (instructions).
-- Le gabarit évolue au **lot 2** : réponses et corrections illisibles à l'inspection avant validation, `id` des
-  champs, fiche intégrée, envoi des résultats, puis amélioration des tracés.
+- **On modifie ici, puis on recharge dans le projet Claude.** Toute évolution du gabarit, de l'outil ou des
+  instructions passe par une pull request de ce dépôt (tests à l'appui), jamais directement dans le projet Claude :
+  sinon les versions divergent.
+- Le moteur du gabarit (bloc `<style>`, Grading, moteur applicatif) n'est pas modifié dans les fichiers produits :
+  `proteger.py` le reconnaît à son empreinte et refuse un moteur modifié à la main. Après une modification du
+  gabarit dans ce dépôt, les empreintes `MOTEURS` et `STYLES` de `proteger.py` sont mises à jour (un test le vérifie).
+- Protection des réponses : un encodage, pas un chiffrement. Réponses « illisible à l'inspection, pas inviolable ».
 - Le format de la fiche intégrée (`<script type="application/json" id="fiche-industrie-education">`) est décrit
-  par `production/FICHE-INTEGREE.md`, ajouté au lot 1e et revu au lot 1g (tout facultatif sauf `format`).
+  par `FICHE-INTEGREE.md` (lots 1e et 1g ; inchangé au lot 2).
+- Prochaine évolution du gabarit : amélioration des tracés (lot 2b).
 - Ce dossier ne contient aucune donnée d'élève, aucun sujet source (PDF, Word) et aucune clé.

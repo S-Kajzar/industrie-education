@@ -33,7 +33,7 @@ CONTENUS DE TIERS
 
 CRÉDIT ET LICENCE
 - Le texte affiché reste neutre : aucun diplôme, aucune session, aucun code ni intitulé d'épreuve. Seule la fiche intégrée, invisible, porte l'origine.
-- Il porte une seule ligne de crédit, en petit, en bas de la page d'accueil, avec les styles existants du gabarit (en plus de la source de la fiche intégrée, qui donne la ligne de crédit du site) :
+- Il porte une seule ligne de crédit, en petit, en bas de la page d'accueil, à la place prévue par le gabarit v2 (paragraphe .home-credit), en plus de la source de la fiche intégrée, qui donne la ligne de crédit du site :
   - source sti.eduscol : « Adaptation interactive d'un sujet publié sur éduscol STI (ministère de l'Éducation nationale), licence CC BY-NC-SA 2.0 FR. Adaptation : industrie.education, sous la même licence. »
   - source eduscol, annales du bac : « D'après un document publié sur éduscol (ministère de l'Éducation nationale), Licence Ouverte etalab 2.0. Adaptation : industrie.education. »
 - Le crédit complet (diplôme, épreuve, session, URL) va dans la fiche intégrée, invisible à l’affichage, jamais dans le texte affiché.
@@ -42,12 +42,13 @@ CONTRAINTES DU SITE
 - Fichier HTML de 3 Mo au plus, car c'est la limite d'envoi du back-office. S'il dépasse, réduis les images (largeur, quantification) ; ne découpe jamais le sujet.
 - Aucune ressource externe, aucune requête réseau, aucune police web.
 - Nom du fichier : <identifiant>.html, sans préfixe « exercice- ». L'identifiant compte 3 à 6 mots, en minuscules, sans accents, avec des tirets, et décrit le système. Il devient l'adresse /annales/<identifiant>/ et ne changera plus.
-- Livre aussi le script de génération et le fichier de contenu : une correction après relecture ne doit pas obliger à tout refaire.
+- Livre le fichier PROTÉGÉ (python3 proteger.py brut.html final.html, étape 8 des instructions), et aussi le fichier en clair, le script de génération et le fichier de contenu : une correction après relecture ne doit pas obliger à tout refaire. Réponses « illisible à l'inspection, pas inviolable ».
 
 FICHE INTÉGRÉE AU FICHIER (remplissage automatique de la fiche du site)
-Place dans le <head> du HTML, juste avant </head>, le bloc invisible <script type="application/json" id="fiche-industrie-education">. Son format fait foi dans FICHE-INTEGREE.md, joint au projet : suis-le, sans recopier ici sa liste de champs. Rappels :
+Place dans le <head> du HTML, juste avant </head>, le bloc invisible <script type="application/json" id="fiche-industrie-education"> (le gabarit v2 le contient, avec des champs vides à remplir). FICHE-INTEGREE.md, joint au projet, est la référence de ce bloc : suis-le, sans recopier ici sa liste de champs. Rappels :
 - Tout y est facultatif sauf "format": 1. Le site déduit lui-même ce qui manque (identifiant tiré du titre, présentation, thème, notions, durée) ; le bloc sert à donner ce qu'il ne peut pas deviner.
 - Remplis toujours la source d'une annale (editeur, url exacte du fichier source, licence) : l'attribution des sujets d'éduscol est obligatoire. Remplis aussi type, id, publics, theme, notions (identifiants connus seulement ; les autres dans notions_proposees), origine, requetes et pistes_image.
+- Pour un exercice ("type": "exercice") : remplis aussi niveau et collection, l'identifiant de la collection du site où le ranger (par exemple "statique") ; sans collection, le site prend celle du dépôt, sinon celle de ses Réglages.
 - Titre et presentation : en entier, sans les raccourcir ; aucune limite de longueur, le site raccourcit lui-même son titre de page et sa description.
 - id : celui d'une fiche existante fait du fichier sa nouvelle version à relire ; un nouvel id crée une nouvelle fiche.
 - Aucun statut dans le bloc : seul Sébastien publie (statut « Relu », ou case « Déjà relus et testés » cochée au dépôt).
@@ -55,7 +56,7 @@ Place dans le <head> du HTML, juste avant </head>, le bloc invisible <script typ
 
 LIVRABLES EN PLUS DU HTML ET DE LA NOTE DE LIVRAISON
 1. « Fiche de relecture » : les 5 à 15 points que je dois vérifier moi-même, du plus risqué au moins risqué. Pour chacun, donne la question concernée et ce qu'il faut regarder. Points visés : écarts avec le corrigé officiel, réponses sans corrigé officiel, tolérances choisies, questions reformulées, ajoutées ou supprimées, contenus de tiers conservés.
-2. « Tests » : un sujet entièrement juste donne 20/20 (montre la sortie du test), aucune erreur JavaScript, bloc de fiche valide, taille du fichier en Mo.
+2. « Tests » : un sujet entièrement juste donne 20/20 avant et après protection (montre la sortie des tests), aucune erreur ni aucun avertissement dans la console, bloc de fiche valide, compte rendu de proteger.py (fichier protégé, taille en Mo).
 ```
 
 ---

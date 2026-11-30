@@ -8,7 +8,9 @@
 //   - case « Déjà relus et testés » : « relu » si les contrôles et le 20/20 passent, sinon brouillon et avertissement ;
 //     décochée : brouillon ;
 //   - fichier invalide : laissé dans medias/import/, signalé ; notion inconnue : proposée, jamais créée ;
-//   - nouvelle version (identifiant explicite de la fiche intégrée) ; un seul commit pour tout l'import (--commit).
+//   - nouvelle version (identifiant explicite de la fiche intégrée) ; un seul commit pour tout l'import (--commit) ;
+//   - lot 2 : avertissements « réponses lisibles » et « accueil construit par script », jamais bloquants ; un fichier
+//     protégé déposé comme nouvelle version d'une annale publiée (fichiers de tests/donnees/, jamais medias/depots/).
 // Suite « code ».
 'use strict';
 
@@ -18,6 +20,7 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { test, expect } = require('@playwright/test');
 const { DEPOT, depotFactice, construire, lireEssai } = require('./outils');
+const P = require('./protection-outils');
 
 const AUJOURDHUI = '2026-11-28';
 const importer = (racine, ...options) => spawnSync('python3', [path.join(DEPOT, 'outils', 'importer.py'), '--racine', racine,
@@ -323,3 +326,67 @@ test('--commit : un seul commit pour tout l’import, poussé sur main, au messa
     fs.rmSync(dossier, { recursive: true, force: true });
   }
 });
+
+test('lot 2 : « réponses lisibles » et « accueil construit par script » signalés, sans rien retenir', () => {
+  const dossier = fs.mkdtempSync(path.join(os.tmpdir(), 'import-lot2-'));
+  try {
+    // Gabarit v2 protégé, avec une fiche intégrée (identifiant différent de celui du gabarit d'exemple).
+    expect(P.proteger(P.GABARIT, path.join(dossier, 'protege.html'), '--fiche', P.FICHE_REFERENCE).status).toBe(0);
+    avecDepot((ecrire) => {
+      ecrire('medias/import/clair.html', fs.readFileSync(P.GABARIT, 'utf8'));
+      ecrire('medias/import/protege.html', fs.readFileSync(path.join(dossier, 'protege.html'), 'utf8'));
+      ecrire('medias/import/pied-a-coulisse.html', fs.readFileSync(P.EXERCICE_COURS, 'utf8'));
+    }, (racine) => {
+      const r = importer(racine, '--rapport', path.join(racine, 'import.md'));
+      expect(r.status, r.stderr).toBe(0);
+      const rapport = lire(racine, 'import.md');
+      const bloc = (fichier) => rapport.split('\n- ').find((b) => b.includes(fichier)) || '';
+      expect(bloc('titre-de-l-exercice')).toContain('Réponses lisibles à l\'inspection : passez le fichier dans production/proteger.py');
+      expect(bloc('titre-de-l-exercice')).not.toContain('Accueil construit par script');
+      expect(bloc('levage-dechargement-sacs-linge')).not.toMatch(/Réponses lisibles|Accueil construit par script/);
+      expect(bloc('pied-a-coulisse')).toContain('Réponses lisibles à l\'inspection');
+      expect(bloc('pied-a-coulisse')).toContain('Accueil construit par script : régénérez le fichier sur le gabarit v2');
+      // La construction les range dans « À corriger » (avertissements des brouillons), sans rien retenir.
+      const c = construire(racine);
+      expect(c.status, c.stderr).toBe(0);
+      const etat = lireJSON(racine, '_site/admin/etat.json');
+      expect(etat.a_corriger.fiches_retenues).toEqual([]);
+      const messages = (motif) => (etat.a_corriger.brouillons.find((b) => motif.test(b.fiche)) || { erreurs: [] }).erreurs.map((e) => e.message).join('\n');
+      // Gabarit en clair : bloc d'exemple vide, identifiant tiré du titre, exercice (type par défaut).
+      expect(messages(/titre-de-l-exercice/)).toContain('Réponses lisibles à l\'inspection');
+      // Bloc d'exemple vide : la source vient des Réglages, pas des champs vides du bloc.
+      expect(lireJSON(racine, 'contenus/exercices/titre-de-l-exercice/contenu.json').source).toEqual({ editeur: 'industrie.education', licence: 'oeuvre-personnelle' });
+      expect(messages(/levage-dechargement-sacs-linge/)).not.toMatch(/Réponses lisibles|Accueil construit/);
+      const pied = etat.a_corriger.brouillons.find((b) => /pied-a-coulisse/.test(b.fiche));
+      expect(pied.erreurs.map((e) => e.message).join('\n')).toMatch(/Réponses lisibles[\s\S]*Accueil construit par script/);
+    });
+  } finally {
+    fs.rmSync(dossier, { recursive: true, force: true });
+  }
+});
+
+test('lot 2 : un fichier protégé déposé comme nouvelle version d’une annale publiée est rangé à relire ; l’ancienne reste en ligne', () => avecDepot((ecrire) => {
+  const fiche = JSON.parse(fs.readFileSync(P.FICHE_REFERENCE, 'utf8'));
+  ecrire('medias/depots/levage-dechargement-sacs-linge.html', fs.readFileSync(P.REFERENCE_V1, 'utf8'));
+  ecrire('annales/levage-dechargement-sacs-linge.json', { ...fiche, fichier: '/medias/depots/levage-dechargement-sacs-linge.html', statut: 'relu' });
+  ecrire('medias/import/levage-v2.html', fs.readFileSync(P.REFERENCE_V2, 'utf8'));
+}, (racine) => {
+  const r = importer(racine, '--rapport', path.join(racine, 'import.md'));
+  expect(r.status, r.stderr).toBe(0);
+  const donnees = lireJSON(racine, 'annales/levage-dechargement-sacs-linge.json');
+  expect(donnees.nouvelle_version).toEqual({ fichier: '/medias/a-relire/levage-dechargement-sacs-linge.html', deposee_le: AUJOURDHUI });
+  expect(donnees.statut).toBe('relu');
+  expect(fs.readFileSync(path.join(racine, 'medias/a-relire/levage-dechargement-sacs-linge.html'))).toEqual(fs.readFileSync(P.REFERENCE_V2));
+  expect(lire(racine, 'import.md')).not.toContain('Réponses lisibles');
+  const c = construire(racine);
+  expect(c.status, c.stderr).toBe(0);
+  // En ligne : l'ancienne version (en clair, signalée « réponses lisibles ») ; la nouvelle n'est publiée nulle part.
+  const page = lire(racine, '_site/annales/levage-dechargement-sacs-linge/index.html');
+  expect(page).not.toContain('charge-industrie-education');
+  expect(fs.readdirSync(path.join(racine, '_site'), { recursive: true }).join('\n')).not.toMatch(/a-relire/);
+  const etat = lireJSON(racine, '_site/admin/etat.json');
+  expect(etat.nouvelles_versions.map((n) => n.fiche)).toEqual(['annales/levage-dechargement-sacs-linge.json']);
+  expect(etat.nouvelles_versions[0].avertissements.map((a) => a.message).join('\n')).not.toContain('Réponses lisibles');
+  const signal = etat.a_corriger.a_completer.find((s) => s.fiche === 'annales/levage-dechargement-sacs-linge.json');
+  expect(signal.avertissements.map((a) => a.message).join('\n')).toContain('Réponses lisibles à l\'inspection');
+}));
