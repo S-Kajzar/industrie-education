@@ -1,7 +1,7 @@
 # Note de livraison — lot 2 : gabarit v2, réponses illisibles avant validation, fiche intégrée, résultats
 
 Branche `claude/gifted-mccarthy-1rs5w8`, repartie de `main` (`7310250`, après le lot 1g, PR n° 11, et son correctif,
-PR n° 12). Prompt : `prompts/LOT-2.md`. `npm test` (suite complète) : **426 tests, tous verts** (259 « publication »,
+PR n° 12). Pull request du lot : n° 13. Prompt : `prompts/LOT-2.md`. `npm test` (suite complète) : **426 tests, tous verts** (259 « publication »,
 167 « code », 2 min 55 s, sans réseau). **Aucune nouvelle dépendance** : `production/proteger.py` n'utilise que la
 bibliothèque standard de Python, `outils/charge-annale.js` que Node.
 
