@@ -96,7 +96,11 @@ contenus/<collection>/   collection.json, puis un dossier par contenu (contenu.j
 annales/<annale>.json    fiche de l'annale déposée par le back-office : titre, source, origine, statut, image, notions
                          (§ 11) ; le fichier autonome est dans medias/depots/. Variante : annales/<annale>/annale.json
                          + index.html
-production/
+production/              source unique du projet Claude « Exercices interactifs » (§ 11 ; LISEZ-MOI.md : quoi charger où)
+  INSTRUCTIONS-PROJET.md instructions du projet (v2, lot 2)
+  PROMPT-ANNALES-EDUSCOL.md  prompt des annales éduscol (bloc A : compléments permanents)
+  gabarit-exercice-interactif.html  gabarit v2 (lot 2)
+  proteger.py            protection des réponses, dernière étape de la production (lot 2)
   FICHE-INTEGREE.md      bloc de métadonnées des fichiers HTML du projet Claude « Exercices interactifs » (§ 11)
 methodes/<article>.md    articles Méthodes (front matter + Markdown, § 12)
 medias/
@@ -114,6 +118,7 @@ outils/
   annale.py              contrôle d'une annale ou d'un contenu autonome (§ 11)
   importer.py            import des fichiers déposés : fiches en brouillon, nouvelles versions (§ 11, lot 1e)
   verifier-annales.js    contrôle 20/20 des annales avant la construction (code commun : annale-parfaite.js)
+  charge-annale.js       lecture des corrections d'un fichier v1 ou v2 protégé, pour le contrôle 20/20 (lot 2)
   chaine.js              chaîne de publication : contrôle 20/20, puis construction
   format-donnees.js      format des données écrit par le back-office ; aligne les fichiers du dépôt (§ 9)
 prompts/                 un prompt par lot, plus ANNALE.md et METHODE.md
@@ -186,8 +191,9 @@ Chaque lot : une session Claude Code, des tests verts, une pull request, une `NO
 | **1e Publication fiable et dépôt en un geste** | Une erreur de contenu retient seulement sa fiche ; contrôles dès la saisie ; crédit saisi avec l'image ou case de risque ; brouillons jamais bloquants ; bandeau d'état dans `/admin/` et résumé « À corriger » ; dépôt rapide de 1 à 10 fichiers, import avec le bloc de métadonnées, nouvelle version à valider. Prompt : `prompts/LOT-1E.md` | **livré** (PR n° 9) |
 | **1f Publication à l'abri des tests instables** | Lectures du dépôt local des tests de `/admin/` fiabilisées (nouvelles tentatives, attentes explicites) ; tests de `/admin/` sur un dépôt d'essai figé ; conformité des données réelles sans navigateur, signalée sans bloquer ; deux suites (« publication » à chaque enregistrement de contenu, complète dès que le code change, workflow « Vérifier le code » sur les pull requests) ; une nouvelle tentative en CI, tests instables signalés ; échec d'un test expliqué dans le résumé et le bandeau. Prompt : `prompts/LOT-1F.md` | **livré** (PR n° 10) |
 | **1g Dépôt rapide sans aucune saisie** | Aucun champ éditorial obligatoire dans `/admin/` ; ne retiennent plus une fiche qu'un fichier techniquement invalide et une annale relue sous 20/20 (plus les conflits d'adresse), le reste devient « à compléter » ou « source à régulariser » ; import qui préremplit tout (fiche intégrée, formulaire, Réglages, déduction : identifiant tiré du titre, thème par mots-clés, notions, durée, source par défaut, collection créée) ; case « Déjà relus et testés » ; aucun texte ne casse une page ; migration de la fiche « index ». Prompt : `prompts/LOT-1G.md` | **livré** (PR n° 11) |
-| **2 Annales** | Amélioration du gabarit d'exercice (tracés en priorité) **dans le projet Claude**, puis re-dépôt des annales ; côté site : filtres de l'index des annales | plus tard |
-| **3 Qualité + maillage** | Une page par contenu pour les gros dépôts ; notions et blocs de maillage ; mode projection ; Signaler relié à un formulaire ; checklist qualité | à faire |
+| **2 Gabarit v2** | Gabarit v2 dans `production/` (source unique du projet Claude) : réponses et corrections illisibles à l'inspection avant validation (entraînement) ou remise (examen), accueil écrit dans le HTML, fiche intégrée et ligne de crédit, `id` ou `name` sur chaque champ, console sans erreur ni avertissement, événement de résultats ; `production/proteger.py` (protection, mise à niveau d'un fichier v1) ; contrôle 20/20 des fichiers v1 et v2 ; avertissements « réponses lisibles » et « accueil construit par script » ; instructions du projet v2. Prompt : `prompts/LOT-2.md` | **livré** (PR n° XX) |
+| **2b Tracés** | Amélioration des tracés du gabarit (dans `production/`, puis rechargé dans le projet Claude), puis re-dépôt des fichiers concernés | plus tard |
+| **3 Qualité + maillage** | Une page par contenu pour les gros dépôts ; notions et blocs de maillage ; mode projection ; Signaler relié à un formulaire ; checklist qualité ; filtres de l'index des annales | à faire |
 | **4 Méthodes** | Gabarits `methodes` / `article` ; publication programmée (`quotidien.yml`) ; `prompts/METHODE.md` ; 4 premiers articles relus (§ 12.4) | à faire |
 | **5 Automatisation** (optionnel) | Production d'une annale lancée depuis GitHub via l'Action Claude Code (clé d'API payante), avec les instructions du projet Claude | plus tard |
 | **6 Labo et Maquettes** | Gabarits `labo` et `maquette` (visionneuse 3D auto-hébergée) ; premiers TP et maquettes | plus tard |
@@ -314,8 +320,9 @@ l'échec se répète, transmettre le résumé à une session Claude Code). Les f
 
 Les annales et les nouveaux exercices sont produits **hors du dépôt**, dans le projet Claude « Exercices
 interactifs ». Ses instructions et son gabarit `gabarit-exercice-interactif.html` (charte, modes entraînement et
-examen, chronomètre, notation pondérée, tracés, impression) font foi pour l'intérieur de ces fichiers. Le site ne
-les modifie jamais : il les range, les enveloppe et les référence. Exemple de référence : l'étude « Système de
+examen, chronomètre, notation pondérée, tracés, impression, protection des réponses) font foi pour l'intérieur de ces
+fichiers ; leur source unique est le dossier `production/` de ce dépôt (lot 2 ; `production/LISEZ-MOI.md` dit quoi
+charger où). Le site ne les modifie jamais : il les range, les enveloppe et les référence. Exemple de référence : l'étude « Système de
 levage et de déchargement des sacs de linge » (fichier autonome de 1,8 Mo).
 
 1. **Production** : Sébastien dépose le sujet (PDF ou Word) dans le projet Claude, qui livre un fichier HTML
@@ -422,8 +429,36 @@ les deux modes, sans erreur JavaScript (`outils/verifier-annales.js`). Une annal
 un brouillon ou une nouvelle version, c'est un avertissement. Le test « annale parfaite » vérifie ensuite les annales
 publiées, sur leur page enveloppée.
 
-Améliorations du gabarit d'exercice (tracés en premier) : dans le projet Claude, puis re-dépôt des fichiers
-concernés. Plus tard (lot 5), la production pourra être lancée depuis GitHub par l'Action Claude Code.
+**Protection des réponses (lot 2).** Le gabarit v2 garde les correcteurs et les corrections (réponse attendue,
+démarche, grille et dessin de correction des tracés) dans une charge encodée (`<script type="application/json"
+id="charge-industrie-education">`), que le moteur ne décode qu'au moment voulu : la question validée en entraînement,
+toute la copie à la remise en examen. Avant, ni F12, ni Ctrl+U, ni la console ne montrent une réponse ; l'impression
+avant la remise n'en montre aucune. C'est un encodage, pas un chiffrement : réponses « illisible à l'inspection, pas
+inviolable ». La protection se fait **à la production**, en dernière étape, par `production/proteger.py` (bibliothèque
+standard de Python) : le site ne protège ni ne modifie jamais un fichier déposé. Le moteur v2 lit aussi un fichier en
+clair (travail, tests). Le contrôle 20/20 (`outils/charge-annale.js`) lit les fichiers v1 et v2.
+
+**Mise à niveau** d'une annale publiée sur le gabarit v1 : `python3 production/proteger.py ancien.html nouveau.html
+--fiche annales/<id>.json` remplace le moteur v1 par celui du gabarit v2 (contenu du sujet gardé), protège les
+réponses et écrit la fiche intégrée à partir de la fiche du site ; déposé par « Dépôt rapide », le fichier arrive en
+**nouvelle version à relire** (même identifiant), l'ancienne reste en ligne jusqu'à sa validation. Un moteur modifié à
+la main est refusé.
+
+**Avertissements (lot 2), jamais bloquants** : pour un fichier HTML déposé (annale ou exercice), `outils/annale.py`,
+l'import et la construction signalent « Réponses lisibles à l'inspection : passez le fichier dans
+production/proteger.py » (fichier bâti sur le gabarit sans charge encodée) et « Accueil construit par script :
+régénérez le fichier sur le gabarit v2 » (aucun `h1` écrit dans l'accueil du fichier). Ils figurent dans le résumé de
+l'import et dans « À corriger » (brouillons, fiches « à compléter », nouvelles versions), sans retenir la fiche.
+L'avertissement « réponses lisibles » pourra devenir bloquant pour une annale relue, une fois les annales publiées
+mises à niveau : décision de Sébastien.
+
+**Résultats** : le gabarit v2 envoie l'événement `industrie-education:resultat` (`{ id, mode, question, note_sur_20,
+parties: [{num, points, obtenus}], duree_s, termine }`, aucune donnée personnelle) sur `window` à chaque validation et
+à la remise, et au parent par `postMessage` s'il est dans un cadre. `commun.js` s'en sert pour compter la copie
+corrigée (mesure d'audience, mêmes noms d'événements) ; pour un fichier v1, il garde la détection par libellé.
+
+Amélioration des tracés du gabarit : lot 2b, dans `production/`, puis rechargée dans le projet Claude et re-dépôt des
+fichiers concernés. Plus tard (lot 5), la production pourra être lancée depuis GitHub par l'Action Claude Code.
 
 ## 12. Référencement (moteurs de recherche et moteurs d'IA)
 

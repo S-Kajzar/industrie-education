@@ -21,6 +21,9 @@ Dans le `<head>` du fichier, une seule fois, sous cette forme exacte :
 - Le contenu est un objet JSON valide, en UTF-8 : guillemets droits `"`, aucune virgule finale, aucun commentaire.
 - Le bloc ne charge rien et ne contient aucune adresse vers une ressource : la source citée dans `source.url` est une
   simple valeur texte.
+- Le gabarit v2 (lot 2) le contient, juste avant `</head>`, avec des champs vides à remplir : un champ laissé vide
+  (`""`, `[]`, `null`, ou un objet aux champs vides comme `source`) compte comme absent. `proteger.py` le garde tel quel ;
+  avec `--fiche fiche.json`, il l'écrit à partir d'une fiche du site (mise à niveau d'un fichier déjà publié).
 
 ## Champs, format 1
 
@@ -119,6 +122,9 @@ Un exercice personnel peut se contenter de `{"format": 1, "type": "exercice"}` :
 2. À la publication suivante (environ 3 minutes), `outils/importer.py` :
    - contrôle le fichier (`outils/annale.py`) : document HTML complet, 5 Mo au plus, aucune ressource extérieure,
      images intégrées, liens internes limités aux ancres du fichier (`#…`) qui existent ;
+   - signale, sans rien bloquer (lot 2), un fichier dont les réponses sont lisibles à l'inspection (« passez le
+     fichier dans production/proteger.py ») et un accueil construit par script (« régénérez le fichier sur le
+     gabarit v2 ») : le site ne protège ni ne corrige jamais un fichier déposé ;
    - préremplit la fiche selon l'ordre de priorité ci-dessus ;
    - crée la fiche (`annales/<id>.json`, ou `contenus/<collection>/<id>/contenu.json`) en brouillon, ou en « Relu »
      si la case « Déjà relus » est cochée et que le 20/20 passe, et range le fichier dans `medias/depots/<id>.html`,

@@ -126,7 +126,11 @@ Le résumé de la publication et le bandeau signalent ce qui reste à vérifier,
   **Notions**, choisissez-la dans la fiche, puis retirez-la de « Notions proposées » ;
 - fichier **refusé** (ressource extérieure, plus de 5 Mo, document incomplet) : il reste dans **Ressources → Dépôt
   rapide : fichiers en attente**, avec la raison dans « À corriger ». Faites corriger le fichier dans le projet
-  Claude, supprimez l'ancien, déposez le nouveau. Les autres fichiers du même dépôt sont importés normalement.
+  Claude, supprimez l'ancien, déposez le nouveau. Les autres fichiers du même dépôt sont importés normalement ;
+- **réponses lisibles** et **accueil construit par script** (lot 2) : le fichier n'a pas été protégé, ou il n'est
+  pas bâti sur le gabarit v2. Il est importé et publié normalement (rien n'est bloqué), mais un élève peut lire les
+  réponses avec F12 : faites-le protéger ou régénérer dans le projet Claude, puis redéposez-le (il arrive en nouvelle
+  version à relire).
 
 Aucun texte, même très long, ne peut plus casser une page : le site raccourcit lui-même le titre de l'onglet, la
 description pour les moteurs de recherche et le texte des cartes ; la fiche garde le texte entier.
@@ -390,6 +394,8 @@ vous le voulez.
 | « Notion inconnue … ignorée » | Choisir la notion dans la liste, ou l'ajouter dans **Notions** (le message propose les identifiants proches) |
 | « Champ « presentation » court / long / vide » (ou « description ») | Si vous le souhaitez, réécrire la présentation ; le site génère une phrase quand elle est vide et raccourcit la description pour les moteurs de recherche |
 | **Source à régulariser** : « champ « source » manquant », « licence de la source non acceptée », « autorisation écrite sans référence » | Remplir **Source et licence du sujet** : l'annale retrouve sa ligne de crédit et sa place sur la page Crédits |
+| « Réponses lisibles à l'inspection : passez le fichier dans production/proteger.py » (lot 2) | Dans le projet Claude, lancer `python3 proteger.py brut.html final.html` (une ancienne annale : `python3 proteger.py ancien.html nouveau.html --fiche fiche.json`, avec la fiche téléchargée depuis GitHub ; si l'outil refuse un « moteur non reconnu », faire régénérer le fichier sur le gabarit v2), puis déposer le fichier protégé par **Dépôt rapide** : il arrive en nouvelle version à relire, l'ancienne reste en ligne. Protection : « illisible à l'inspection, pas inviolable » |
+| « Accueil construit par script : régénérez le fichier sur le gabarit v2 » (lot 2) | Faire régénérer le fichier sur le gabarit v2 dans le projet Claude (accueil écrit dans le HTML : sans JavaScript, la page montre au moins le titre et la présentation), puis le déposer |
 
 ### La publication échoue (« Échec : voir le détail »)
 
