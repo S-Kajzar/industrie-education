@@ -1,0 +1,13 @@
+{
+  "id": "ajustements",
+  "titre": "Ajustements",
+  "type": "exercice",
+  "description": "Exercice corrigé et interactif : Ajustements.",
+  "theme": "systemes",
+  "fichier": "/medias/depots/ajustements.html",
+  "statut": "brouillon",
+  "source": {
+    "editeur": "industrie.education",
+    "licence": "oeuvre-personnelle"
+  }
+}
