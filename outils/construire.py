@@ -209,16 +209,34 @@ CHAMPS_CONTENU = {
 
 
 class Controle:
-    """Erreurs de contenu d'une fiche (lot 1e), toutes notées au lieu de s'arrêter à la première : champ de /admin/,
-    message, correction en une phrase."""
+    """Signalements d'une fiche, tous notés au lieu de s'arrêter au premier : champ de /admin/, message, correction en
+    une phrase.
+
+    Lot 1g : deux sortes. Une ERREUR retient la fiche (fichier techniquement invalide, annale relue sous 20/20,
+    identifiant invalide ou déjà pris, fiche illisible) ; un AVERTISSEMENT (« à compléter ») ne change rien à la
+    publication : titre, présentation, filières, thème, notions, source, durée… manquants ou inconnus."""
 
     def __init__(self, champs):
         self.champs = champs
         self.erreurs = []
+        self.avertissements = []
 
     def noter(self, cle, message, correction=None):
         libelle, par_defaut = self.champs.get(cle, (cle, ""))
         self.erreurs.append({"champ": libelle, "message": str(message).strip(), "correction": correction or par_defaut})
+
+    def avertir(self, cle, message, correction=None):
+        libelle, par_defaut = self.champs.get(cle, (cle, ""))
+        self.avertissements.append({"champ": libelle, "message": str(message).strip(),
+                                    "correction": correction or par_defaut})
+
+    def doux(self, cle, fonction, *arguments, sinon=None, **options):
+        """Comme __call__, mais une ErreurConstruction devient un avertissement : la valeur est ignorée (sinon)."""
+        try:
+            return fonction(*arguments, **options)
+        except ErreurConstruction as erreur:
+            self.avertir(cle, f"{erreur} Valeur ignorée.", erreur.correction)
+            return sinon
 
     def __call__(self, cle, fonction, *arguments, sinon=None, **options):
         """Appelle fonction ; une ErreurConstruction devient une erreur notée, et sinon est renvoyé."""
@@ -389,6 +407,21 @@ def texte_mesure(donnees, champ, ou, minimum, maximum=None):
     return texte
 
 
+def texte_a_completer(donnees, champ, ou, c, minimum, maximum=None):
+    """Présentation ou description (lot 1g) : jamais bloquante. Absente, trop courte ou trop longue : avertissement ;
+    la page raccourcit elle-même sa description (couper) et en génère une quand le champ est vide."""
+    texte = c.doux(champ, texte_facultatif, donnees, champ, ou, sinon="")
+    texte = " ".join(texte.split())
+    if not texte:
+        c.avertir(champ, f"Champ « {champ} » vide dans {ou} : une phrase est générée à partir du titre.")
+    elif len(texte) < minimum:
+        c.avertir(champ, f"Champ « {champ} » court dans {ou} : {len(texte)} caractères ({minimum} au moins conseillés).")
+    elif maximum and len(texte) > maximum:
+        c.avertir(champ, f"Champ « {champ} » long dans {ou} : {len(texte)} caractères ({maximum} au plus conseillés) ; "
+                         "les moteurs de recherche n'en lisent que le début.")
+    return texte
+
+
 def date_facultative(donnees, champ, ou):
     valeur = texte_facultatif(donnees, champ, ou)
     if valeur and not re.match(r"^\d{4}-\d{2}-\d{2}$", valeur):
@@ -513,6 +546,10 @@ def charger_site(lecteur):
     site["titres_accueil"] = {m: titres[m].replace("\r\n", "\n") for m in MOMENTS}
     site["illustration_accueil"] = image_declaree(site.get("illustration_accueil"), ou, "Planche de l’accueil",
                                                   "Réglages du site → Planche de l'accueil")
+    # Valeurs par défaut du dépôt rapide (lot 1g), lues par outils/importer.py ; la construction n'en garde que le
+    # thème de repli d'une fiche sans thème. Une valeur d'une autre forme est ignorée, jamais bloquante.
+    defauts = site.get("depot_rapide")
+    site["depot_rapide"] = defauts if isinstance(defauts, dict) else {}
     return site
 
 
@@ -622,6 +659,75 @@ def publics_connus(valeurs, publics_par_id, ou):
     return resultat
 
 
+def lire_publics(valeurs, publics_par_id, ou, c, cle="publics"):
+    """Filières d'une fiche (lot 1g) : les identifiants inconnus sont ignorés et signalés ; aucune filière n'est pas
+    une erreur (la fiche est publiée, hors des pages de filière)."""
+    if vide(valeurs):
+        return []
+    if not isinstance(valeurs, list):
+        valeurs = [valeurs]
+    resultat, inconnus = [], []
+    for valeur in valeurs:
+        if valeur in publics_par_id:
+            if publics_par_id[valeur] not in resultat:
+                resultat.append(publics_par_id[valeur])
+        else:
+            inconnus.append(str(valeur))
+    if inconnus:
+        c.avertir(cle, f"Filière inconnue ignorée dans {ou} : {', '.join(f'« {i} »' for i in inconnus)}. Filières "
+                       f"possibles : {', '.join(publics_par_id)}.")
+    return resultat
+
+
+def lire_theme(valeur, themes_par_id, ou, c, defaut, cle="theme"):
+    """Thème d'une fiche (lot 1g) : absent ou inconnu, la fiche est classée dans le thème par défaut (Réglages du
+    site → Valeurs par défaut du dépôt rapide) et signalée."""
+    if not vide(valeur) and valeur in themes_par_id:
+        return themes_par_id[valeur]
+    if vide(valeur):
+        c.avertir(cle, f"Aucun thème dans {ou} : la fiche est classée provisoirement dans « {defaut['nom']} ».")
+    else:
+        c.avertir(cle, f"Thème inconnu « {valeur} » dans {ou}, ignoré : la fiche est classée provisoirement dans "
+                       f"« {defaut['nom']} ». Thèmes possibles : {', '.join(themes_par_id)}.")
+    return defaut
+
+
+def lire_notions(donnees, ou, notions_connues, c):
+    """Notions d'une fiche (lot 1g) : un identifiant inconnu est ignoré et signalé, avec les identifiants proches."""
+    notions = c.doux("notions", liste_textes, donnees, "notions", ou, sinon=[])
+    connues = [n for n in notions if n in notions_connues]
+    for notion in notions:
+        if notion in notions_connues:
+            continue
+        # D'abord les identifiants qui contiennent la saisie (ou y sont contenus), sinon les plus ressemblants.
+        proches = [n for n in notions_connues if notion in n or n in notion][:3]
+        proches = proches or difflib.get_close_matches(notion, list(notions_connues), n=3, cutoff=0.75)
+        c.avertir("notions", f"Notion inconnue « {notion} » dans {ou}, ignorée."
+                             + (f" Identifiants proches : {', '.join(proches)}." if proches else ""),
+                  "Choisissez la notion dans la liste, ou ajoutez-la d'abord dans la rubrique « Notions ».")
+    return list(dict.fromkeys(connues))
+
+
+def couper(texte, maximum, fin="…"):
+    """Texte raccourci à « maximum » caractères au plus (lot 1g) : en fin de phrase si une phrase complète tient dans
+    les deux tiers de la place, sinon entre deux mots, suivi de « … ». Jamais au milieu d'un mot."""
+    texte = " ".join(str(texte).split())
+    if len(texte) <= maximum:
+        return texte
+    limite = texte[:maximum - len(fin) + 1]
+    phrases = [m.end() for m in re.finditer(r"[.!?](?=\s)", limite)]
+    if phrases and phrases[-1] >= maximum * 2 // 3:
+        return limite[:phrases[-1]]
+    coupe = limite.rfind(" ")
+    if coupe < maximum // 3:
+        coupe = maximum - len(fin)
+    return limite[:coupe].rstrip(" ,;:–—-") + fin
+
+
+TITRE_PAGE_MAX = 60
+DESCRIPTION_PAGE_MAX = 160
+
+
 def fichier_depose(lecteur, donnees, ou, obligatoire):
     """Champ « fichier » : chemin d'un fichier HTML autonome déposé dans medias/depots/."""
     valeur = donnees.get("fichier")
@@ -639,17 +745,19 @@ def fichier_depose(lecteur, donnees, ou, obligatoire):
     return chemin
 
 
-def charger_contenus(lecteur, themes, publics, reserves, notions, verifications=None):
-    """Collections et contenus (TRAME § 5). Une erreur de contenu retient la fiche (ou toute la collection si
-    collection.json est invalide) ; le reste se construit. Renvoie les collections publiées, les contenus publiés par
-    identifiant, les fiches retenues, les brouillons (avec leurs avertissements) et les alertes."""
+def charger_contenus(lecteur, themes, publics, reserves, notions, verifications=None, theme_defaut=None):
+    """Collections et contenus (TRAME § 5). Une erreur retient la fiche (ou toute la collection si son nom ou
+    collection.json sont inutilisables) ; un avertissement (lot 1g) ne change rien à la publication. Renvoie les
+    collections publiées, les contenus publiés par identifiant, les fiches retenues, les brouillons et les fiches
+    publiées « à compléter » (avec leurs avertissements), et les alertes."""
+    theme_defaut = theme_defaut or themes[0]
     themes_par_id = {t["id"]: t for t in themes}
     publics_par_id = {p["id"]: p for p in publics}
     dossier_contenus = lecteur.racine / "contenus"
     if not dossier_contenus.is_dir():
         raise ErreurConstruction("Dossier manquant : contenus/.")
     resultat = {"collections": [], "publies": {}, "retenues": [], "brouillons": [], "alertes": [],
-                "images_citees": set(), "notions_proposees": [], "nouvelles_versions": []}
+                "images_citees": set(), "notions_proposees": [], "nouvelles_versions": [], "a_completer": []}
     vus = {}
 
     for dossier in sorted(d for d in dossier_contenus.iterdir() if d.is_dir() and not d.name.startswith(".")):
@@ -674,14 +782,22 @@ def charger_contenus(lecteur, themes, publics, reserves, notions, verifications=
             c.noter("collection", f"Nom de collection invalide : « {nom} » (contenus/{nom}/) : minuscules sans accent, "
                                   "chiffres et tirets.", "Renommez le dossier de la collection sur GitHub.")
         donnees = c("collection", lecteur.json, dossier / "collection.json", dict) or {}
+        # Lot 1g : titre, description, thème et filières d'une collection manquants ou inconnus sont des avertissements.
+        titre_collection = c.doux("collection", texte_requis, donnees, "titre", ou, sinon="") or nom.replace("-", " ").capitalize()
+        description_collection = c.doux("collection", texte_requis, donnees, "description", ou, sinon="")
+        if not description_collection:
+            description_collection = f"{titre_collection} : contenus corrigés et interactifs de sciences industrielles."
         collection = {
             "id": nom,
-            "titre": c("collection", texte_requis, donnees, "titre", ou, sinon=nom),
-            "description": c("collection", texte_requis, donnees, "description", ou, sinon=""),
-            "theme": c("collection", theme_connu, donnees.get("theme"), themes_par_id, ou),
-            "publics": c("collection", publics_connus, donnees.get("publics"), publics_par_id, ou, sinon=[]),
+            "titre": titre_collection,
+            "description": description_collection,
+            "theme": lire_theme(donnees.get("theme"), themes_par_id, ou, c, theme_defaut, cle="collection"),
+            "publics": lire_publics(donnees.get("publics"), publics_par_id, ou, c, cle="collection"),
             "contenus": [],
         }
+        if c.avertissements:
+            resultat["a_completer"].append({"fiche": ou, "id": nom, "titre": titre_collection, "rubrique": "Contenus",
+                                            "statut": "relu", "avertissements": c.avertissements})
         if c.erreurs:
             c.noter("collection", f"Les {pluriel(len(fiches), 'contenu')} de la collection ne sont pas publiés tant "
                                   "qu’elle est invalide.")
@@ -699,6 +815,7 @@ def charger_contenus(lecteur, themes, publics, reserves, notions, verifications=
         for organisation, chemin in fiches:
             lu = charger_contenu(lecteur, organisation, chemin, collection, themes_par_id, publics_par_id, notions,
                                  verifications)
+            resultat["a_completer"] += lu["a_completer"]
             resultat["images_citees"] |= lu["images_citees"]
             signal = lu["signalement"]
             resultat["notions_proposees"] += signal.get("notions_proposees", [])
@@ -791,7 +908,7 @@ def charger_contenu(lecteur, organisation, chemin, collection, themes_par_id, pu
     signal = {"fiche": ou, "id": ident_attendu, "titre": ident_attendu, "rubrique": "Contenus",
               "chemin": f"{collection['id']}/{ident_attendu}/", "type": None, "statut": "relu", "erreurs": c.erreurs,
               "fichier": None, "nouvelle_version": None, "image": None}
-    resultat = {"contenu": None, "signalement": signal, "images_citees": set()}
+    resultat = {"contenu": None, "signalement": signal, "images_citees": set(), "a_completer": []}
     if organisation == "dossier" and not fiche.is_file():
         signal["statut"] = "illisible"
         c.noter("fiche", f"Fichier manquant : {ou} (chaque dossier d’une collection est un contenu).",
@@ -812,9 +929,11 @@ def charger_contenu(lecteur, organisation, chemin, collection, themes_par_id, pu
     elif not IDENTIFIANT.match(ident):
         c.noter("id", f"Identifiant invalide « {ident} » ({ou}) : minuscules sans accent, chiffres et tirets.")
     ident = ident_attendu
-    titre = c("titre", texte_requis, donnees, "titre", ou, sinon="")
+    titre = c.doux("titre", texte_requis, donnees, "titre", ou, sinon="")
     signal["titre"] = titre or ident
-    type_ = c("type", type_valide, donnees, ou)
+    if not titre:
+        titre = ident.replace("-", " ").capitalize()
+    type_ = c.doux("type", type_valide, donnees, ou, sinon="exercice")
     signal["type"] = type_
     depose = c("fichier", fichier_depose, lecteur, donnees, ou, organisation == "plat")
     if organisation == "plat" or not vide(donnees.get("fichier")):
@@ -822,7 +941,8 @@ def charger_contenu(lecteur, organisation, chemin, collection, themes_par_id, pu
     else:
         mode = donnees.get("mode") or "repris"
         if mode not in MODES:
-            c.noter("mode", f"Mode inconnu « {mode} » dans {ou}. Modes possibles : {', '.join(MODES)}.")
+            c.avertir("mode", f"Mode inconnu « {mode} » dans {ou}, « repris » appliqué. Modes possibles : "
+                              f"{', '.join(MODES)}.")
             mode = "repris"
     source_html = dossier_ressources = None
     if depose:
@@ -834,16 +954,18 @@ def charger_contenu(lecteur, organisation, chemin, collection, themes_par_id, pu
             source_html = None
     signal["fichier"] = lecteur.rel(source_html) if source_html else None
 
-    theme = (c("theme", theme_connu, donnees["theme"], themes_par_id, ou) if not vide(donnees.get("theme"))
+    # Thème et filières : ceux du contenu, sinon ceux de sa collection (un identifiant inconnu est ignoré).
+    theme = (lire_theme(donnees["theme"], themes_par_id, ou, c, collection["theme"]) if not vide(donnees.get("theme"))
              else collection["theme"])
-    publics = (c("publics", publics_connus, donnees["publics"], publics_par_id, ou, sinon=[])
-               if not vide(donnees.get("publics")) else collection["publics"])
-    mots_cles = c("mots_cles", liste_textes, donnees, "mots_cles", ou, sinon=[])
-    requetes = c("requetes", liste_textes, donnees, "requetes", ou, sinon=[])
-    description = c("description", texte_mesure, donnees, "description", ou, TEXTE_MIN, sinon="")
-    niveau = c("niveau", niveau_valide, donnees, ou)
-    duree_min = c("duree_min", entier_positif, donnees, "duree_min", ou)
-    notions_contenu = c("notions", notions_valides, donnees, ou, notions, sinon=[])
+    publics = lire_publics(donnees.get("publics"), publics_par_id, ou, c) or collection["publics"]
+    mots_cles = c.doux("mots_cles", liste_textes, donnees, "mots_cles", ou, sinon=[])
+    requetes = c.doux("requetes", liste_textes, donnees, "requetes", ou, sinon=[])
+    description = texte_a_completer(donnees, "description", ou, c, TEXTE_MIN)
+    if not description:
+        description = f"{titre} : {TYPES[type_].lower()} corrigé et interactif de sciences industrielles."
+    niveau = c.doux("niveau", niveau_valide, donnees, ou)
+    duree_min = c.doux("duree_min", entier_positif, donnees, "duree_min", ou)
+    notions_contenu = lire_notions(donnees, ou, notions, c)
     if source_html and mode == "natif":
         if re.search(r"<\s*(html|head|body)[\s>]", source_html.read_text(encoding="utf-8"), re.IGNORECASE):
             c.noter("fichier", f"{lecteur.rel(source_html)} : un contenu natif est un fragment, sans <html>, <head> ni "
@@ -853,8 +975,14 @@ def charger_contenu(lecteur, organisation, chemin, collection, themes_par_id, pu
     signal["nouvelle_version"] = lire_nouvelle_version(lecteur, donnees, ou, verifications, CHAMPS_CONTENU)
     signal["image"] = image_declaree(donnees.get("image"), ou, f"Carte du contenu « {titre or ident} »",
                                      "Image de la carte")
-    if c.erreurs or signal["statut"] != "relu" or theme is None:
+    if signal["statut"] != "relu":
+        c.erreurs.extend(c.avertissements)  # brouillon : tout n'est qu'avertissement
         return resultat
+    if c.erreurs:
+        return resultat
+    if c.avertissements:
+        resultat["a_completer"].append({"fiche": ou, "id": ident, "titre": titre, "rubrique": "Contenus",
+                                        "statut": "relu", "avertissements": c.avertissements})
 
     contenu = {
         "id": ident,
@@ -932,13 +1060,14 @@ def credit_annale(source):
     }
 
 
-def charger_annales(lecteur, themes, publics, reserves_annales, notions, verifications=None):
+def charger_annales(lecteur, themes, publics, reserves_annales, notions, verifications=None, theme_defaut=None):
     """annales/<id>.json (back-office) ou annales/<id>/annale.json : fiches des annales (TRAME § 11), contrôlées en
     entier. Renvoie les annales publiées, les fiches retenues et les brouillons (avec leurs avertissements)."""
     themes_par_id = {t["id"]: t for t in themes}
     publics_par_id = {p["id"]: p for p in publics}
+    theme_defaut = theme_defaut or themes[0]
     resultat = {"publiees": [], "retenues": [], "brouillons": [], "images_citees": set(), "notions_proposees": [],
-                "nouvelles_versions": []}
+                "nouvelles_versions": [], "a_completer": [], "sources_a_regulariser": []}
     dossier = lecteur.racine / "annales"
     if not dossier.is_dir():
         return resultat
@@ -994,24 +1123,31 @@ def charger_annales(lecteur, themes, publics, reserves_annales, notions, verific
                 source_html = None
         signal["fichier"] = lecteur.rel(source_html) if source_html else None
 
-        titre = c("titre", texte_requis, donnees, "titre", ou, sinon="")
+        titre = c.doux("titre", texte_requis, donnees, "titre", ou, sinon="")
         signal["titre"] = titre or ident
-        presentation = c("presentation", texte_mesure, donnees, "presentation", ou, TEXTE_MIN, PRESENTATION_MAX,
-                         sinon="")
-        publics_annale = c("publics", publics_connus, donnees.get("publics"), publics_par_id, ou, sinon=[])
-        theme = c("theme", theme_connu, donnees.get("theme"), themes_par_id, ou)
+        if not titre:
+            titre = ident.replace("-", " ").capitalize()
+        presentation = texte_a_completer(donnees, "presentation", ou, c, TEXTE_MIN, PRESENTATION_MAX)
+        if not presentation:
+            presentation = f"{titre} : annale corrigée et interactive de sciences industrielles."
+        publics_annale = lire_publics(donnees.get("publics"), publics_par_id, ou, c)
+        if not publics_annale:
+            c.avertir("publics", f"Aucune filière dans {ou} : l’annale est publiée, mais n’apparaît sur aucune page de "
+                                 "filière.")
+        theme = lire_theme(donnees.get("theme"), themes_par_id, ou, c, theme_defaut)
         origine = donnees.get("origine") if isinstance(donnees.get("origine"), dict) else {}
         afficher = donnees.get("afficher_origine")
         if not vide(afficher) and not isinstance(afficher, bool):
-            c.noter("afficher_origine", f"Champ « afficher_origine » invalide dans {ou} : true ou false attendu.")
+            c.avertir("afficher_origine", f"Champ « afficher_origine » invalide dans {ou} : true ou false attendu ; "
+                                          "l’origine n’est pas affichée.")
         afficher = afficher is True
-        mis_a_jour = c("mis_a_jour", date_facultative, donnees, "mis_a_jour", ou, sinon="")
-        notions_annale = c("notions", notions_valides, donnees, ou, notions, sinon=[])
-        duree_min = c("duree_min", entier_positif, donnees, "duree_min", ou)
-        requetes = c("requetes", liste_textes, donnees, "requetes", ou, sinon=[])
+        mis_a_jour = c.doux("mis_a_jour", date_facultative, donnees, "mis_a_jour", ou, sinon="")
+        notions_annale = lire_notions(donnees, ou, notions, c)
+        duree_min = c.doux("duree_min", entier_positif, donnees, "duree_min", ou)
+        requetes = c.doux("requetes", liste_textes, donnees, "requetes", ou, sinon=[])
+        # Lot 1g : la source n'est plus obligatoire, même au statut « relu ». Sans source complète, l'annale est
+        # publiée sans ligne de crédit et listée « source à régulariser » (comme une image à régulariser).
         problemes_source = controle_autonome.controler_source(donnees.get("source"), ou)
-        for probleme in problemes_source:
-            c.noter("source", probleme)
         signal["sans_source"] = bool(problemes_source)
         if source_html:
             controler_fichier(lecteur, c, source_html, dossier_ressources, verifications)
@@ -1022,11 +1158,23 @@ def charger_annales(lecteur, themes, publics, reserves_annales, notions, verific
         signal["image"] = image_declaree(donnees.get("image"), ou, f"Carte de l’annale « {titre or ident} »",
                                          "Image de la carte")
         if signal["statut"] != "relu":
+            for probleme in problemes_source:
+                c.avertir("source", probleme)
+            c.erreurs.extend(c.avertissements)  # brouillon : tout n'est qu'avertissement
             resultat["brouillons"].append(signal)
             continue
-        if c.erreurs or theme is None:
+        if c.erreurs:
             resultat["retenues"].append(signal)
             continue
+        if c.avertissements:
+            resultat["a_completer"].append({"fiche": ou, "id": ident, "titre": titre, "rubrique": "Annales",
+                                            "statut": "relu", "avertissements": c.avertissements})
+        if problemes_source:
+            resultat["sources_a_regulariser"].append({
+                "fiche": ou, "titre": titre, "chemin": f"annales/{ident}/",
+                "message": " ".join(problemes_source),
+                "correction": "Remplissez « Source et licence du sujet » dans la fiche : éditeur, adresse du document "
+                              "d’origine et licence (attribution obligatoire pour un sujet d’éduscol)."})
 
         session = origine.get("session")
         origine_texte = " ".join(
@@ -1044,7 +1192,7 @@ def charger_annales(lecteur, themes, publics, reserves_annales, notions, verific
             "duree_min": duree_min,
             "notions": notions_annale,
             "image": signal["image"],
-            "credit": credit_annale(donnees["source"]),
+            "credit": None if problemes_source else credit_annale(donnees["source"]),
             "theme": theme,
             "publics": publics_annale,
             "filieres": filieres,
@@ -1055,13 +1203,14 @@ def charger_annales(lecteur, themes, publics, reserves_annales, notions, verific
             "dossier_ressources": dossier_ressources,
             "source": ou,
             "bandeau": "Annales",
-            "sous_titre": filieres + (f" · {origine_texte}" if montrer else ""),
+            "sous_titre": " · ".join(x for x in (filieres, origine_texte if montrer else "") if x),
             "precedent": None,
             "suivant": None,
             "retour": {"sens": "Toutes les annales", "libelle": "Annales", "chemin": "annales/"},
             "fil": [
                 {"libelle": "Annales", "chemin": "annales/"},
-                {"libelle": publics_annale[0]["nom"], "chemin": f"annales/{publics_annale[0]['id']}/"},
+                *([{"libelle": publics_annale[0]["nom"], "chemin": f"annales/{publics_annale[0]['id']}/"}]
+                  if publics_annale else []),
                 {"libelle": titre, "chemin": None},
             ],
         }
@@ -1335,16 +1484,21 @@ class Constructeur:
         self.notions = charger_notions(self.lecteur)
         self.a_venir = charger_a_venir(self.lecteur)
         reserves = set(NOMS_RESERVES) | {t["id"] for t in self.themes} | {p["id"] for p in self.publics}
+        # Thème de repli d'une fiche sans thème (lot 1g) : celui des valeurs par défaut du dépôt rapide.
+        par_id = {t["id"]: t for t in self.themes}
+        self.theme_defaut = par_id.get(self.site["depot_rapide"].get("theme")) or self.themes[0]
         contenus = charger_contenus(self.lecteur, self.themes, self.publics, reserves, self.notions,
-                                    self.verifications)
+                                    self.verifications, self.theme_defaut)
         annales = charger_annales(self.lecteur, self.themes, self.publics, {p["id"] for p in self.publics},
-                                  self.notions, self.verifications)
+                                  self.notions, self.verifications, self.theme_defaut)
         self.collections, self.contenus_par_id = contenus["collections"], contenus["publies"]
         self.annales = annales["publiees"]
         self.retenues = [*contenus["retenues"], *annales["retenues"]]
         self.brouillons = [*contenus["brouillons"], *annales["brouillons"]]
         self.nouvelles_versions = [*contenus["nouvelles_versions"], *annales["nouvelles_versions"]]
         self.notions_proposees = [*contenus["notions_proposees"], *annales["notions_proposees"]]
+        self.a_completer = [*contenus["a_completer"], *annales["a_completer"]]
+        self.sources_a_regulariser = annales["sources_a_regulariser"]
         self.alertes = contenus["alertes"]
         self.a_la_une = choisir_a_la_une(ids_une, self.contenus_par_id, self.alertes)
         self.verifier_back_office()
@@ -1539,8 +1693,10 @@ class Constructeur:
             chemin=chemin,
             url_absolue=self.url_absolue(chemin),
             umami_script=self.site["umami_script"],
-            titre_document=titre if chemin == "" else f"{titre} — {self.site['nom']}",
-            description=description,
+            # Lot 1g : titre raccourci entre deux mots (60 caractères au plus) avant le suffixe du site ;
+            # description de 160 caractères au plus, coupée en fin de phrase ou entre deux mots.
+            titre_document=titre if chemin == "" else f"{couper(titre, TITRE_PAGE_MAX)} — {self.site['nom']}",
+            description=couper(description, DESCRIPTION_PAGE_MAX),
             registre=registre,
             avec_bande=contexte.pop("avec_bande", registre == "atelier"),
             rubrique=contexte.pop("rubrique", ""),
@@ -1568,7 +1724,10 @@ class Constructeur:
             for public in self.publics:
                 self.page_public(public)
             for collection in self.collections:
-                self.page_collection(collection)
+                # Lot 1g : une collection sans contenu publié (ses contenus sont en brouillon, ou elle vient d'être
+                # créée par l'import) n'a pas de page, comme un thème sans contenu.
+                if collection["contenus"]:
+                    self.page_collection(collection)
                 for contenu in collection["contenus"]:
                     self.page_contenu(contenu)
             self.pages_annales()
@@ -1703,8 +1862,11 @@ class Constructeur:
                 shutil.copy2(element, cible / element.name)
 
     def titre_annale(self, annale):
-        """Modèle de TRAME § 12.1 ; l'origine n'y figure que si elle est affichée."""
-        titre = f"{annale['titre']} : sujet corrigé interactif ({annale['filieres']})"
+        """Modèle de TRAME § 12.1 ; l'origine n'y figure que si elle est affichée. Lot 1g : le titre de la fiche est
+        raccourci entre deux mots (60 caractères au plus), suivi du suffixe du site."""
+        titre = f"{couper(annale['titre'], TITRE_PAGE_MAX)} : sujet corrigé interactif"
+        if annale["filieres"]:
+            titre += f" ({annale['filieres']})"
         if annale["origine_texte"]:
             titre += f" — {annale['origine_texte']}"
         return f"{titre} — {self.site['nom']}"
@@ -1720,7 +1882,8 @@ class Constructeur:
             str(module.tete(racine, self.site, self.site["umami_script"])),
             str(module.haut(annale, racine, self.site, avec_fiche=True)),
             str(module.bas(annale, racine, self.site, self.url_absolue(chemin))),
-            debut_tete=str(module.debut_tete(self.titre_annale(annale), annale["presentation"])),
+            debut_tete=str(module.debut_tete(self.titre_annale(annale), couper(annale["presentation"],
+                                                                                 DESCRIPTION_PAGE_MAX))),
         )
         self.ecrire(chemin, page)
         self.pages.append(chemin)
@@ -1826,6 +1989,8 @@ class Constructeur:
             "notions_proposees": [{
                 **n, "correction": "Si elle convient, ajoutez-la dans la rubrique « Notions », puis choisissez-la "
                                    "dans la fiche."} for n in self.notions_proposees],
+            # Lot 1g : fiches publiées avec des champs à compléter (rien n'est bloqué).
+            "a_completer": self.a_completer,
             "autres": self.alertes,
         }
         publiees = sorted([*(c["chemin"] for c in self.contenus), *(a["chemin"] for a in self.annales)])
@@ -1838,11 +2003,13 @@ class Constructeur:
                 "fiches_retenues": len(a_corriger["fiches_retenues"]),
                 "a_corriger": sum(len(v) for v in a_corriger.values()),
                 "images_a_regulariser": sum(1 for i in evaluees if i["etat"] == "a-regulariser"),
+                "sources_a_regulariser": len(self.sources_a_regulariser),
                 "brouillons": len(self.brouillons),
                 "nouvelles_versions": len(self.nouvelles_versions),
             },
             "a_corriger": a_corriger,
             "images_a_regulariser": [image(i) for i in evaluees if i["etat"] == "a-regulariser"],
+            "sources_a_regulariser": self.sources_a_regulariser,
             "nouvelles_versions": self.nouvelles_versions,
         }
         return self._etat
@@ -1893,6 +2060,11 @@ class Constructeur:
             lignes += [f"- « {n['nom']} » (`{n['id']}`), proposée par `{n['fiche']}` → {n['correction']}"
                        for n in a["notions_proposees"]]
             lignes.append("")
+        if a["a_completer"]:
+            lignes += ["### À compléter (fiches publiées, rien n’est bloqué)", ""]
+            for f in a["a_completer"]:
+                lignes += [f"- **{f['rubrique']} : « {f['titre']} »** (`{f['fiche']}`)", *erreurs(f["avertissements"])]
+            lignes.append("")
         if a["autres"]:
             lignes += ["### Autres", ""]
             lignes += [f"- *{x['objet']}* : {x['message']} → {x['correction']}" for x in a["autres"]]
@@ -1902,6 +2074,10 @@ class Constructeur:
         lignes += ["## Images à régulariser", ""]
         lignes += ([f"- `{i['fichier']}` ({i['usage']}, `{i['fiche']}`) : {i['message']} → {i['correction']}"
                     for i in etat["images_a_regulariser"]] or ["Aucune."])
+        lignes.append("")
+        lignes += ["## Sources à régulariser", ""]
+        lignes += ([f"- « {s['titre']} » (`{s['fiche']}`), publiée sans ligne de crédit : {s['message']} → {s['correction']}"
+                    for s in etat["sources_a_regulariser"]] or ["Aucune."])
         lignes.append("")
         if etat["nouvelles_versions"]:
             lignes += ["## Nouvelles versions à relire", ""]
@@ -1943,7 +2119,8 @@ class Constructeur:
             "",
             f"- Fiches retenues : **{comptes['fiches_retenues']}** (voir « À corriger »)",
             f"- Images à régulariser : **{comptes['images_a_regulariser']}**",
-            f"- Annales sans source : **{sans_source}** (en brouillon ; une annale publiée a toujours sa source)",
+            f"- Annales sans source : **{sans_source}** en brouillon, **{comptes['sources_a_regulariser']}** publiées "
+            "(sources à régulariser)",
             f"- Cartes sans image : **{sans_image}** sur {len(cartes)} (bandeau typographique à la place)",
             "- Planche de l’accueil : " + ("**présente**" if self.site.get("planche_accueil") else "**absente**"),
             f"- Poids de l’accueil : **{poids / 1000:.0f} ko** au premier affichage (estimation : page, styles, "

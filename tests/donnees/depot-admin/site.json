@@ -15,5 +15,14 @@
     "soir": "Ce soir,\non s’entraîne.",
     "nuit": "Encore debout ?\nUn dernier pour la route.",
     "week-end": "Le week-end aussi,\nça tourne."
+  },
+  "depot_rapide": {
+    "type": "exercice",
+    "theme": "systemes",
+    "collection": "exercices",
+    "source": {
+      "editeur": "industrie.education",
+      "licence": "oeuvre-personnelle"
+    }
   }
 }

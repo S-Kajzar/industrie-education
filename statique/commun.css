@@ -25,6 +25,8 @@
   --f-texte:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --trait-fort:2px; --rail-carte:8px; --rail-titre:10px;
   --marge:40px; --gouttiere:20px; --largeur:1360px;
+  /* Textes venus des données (lot 1g) : coupure d'un mot trop long pour sa ligne ; nombre de lignes d'une carte. */
+  --coupure:anywhere; --lignes-carte-titre:4; --lignes-carte-texte:2;
 }
 
 /* ---------- base ---------- */
@@ -33,6 +35,11 @@
 html{scroll-padding-top:16px}
 body:where(.vitrine,.atelier){margin:0; background:var(--papier); color:var(--encre); font:16px/1.55 var(--f-texte); font-variant-numeric:tabular-nums}
 body.atelier{background:var(--beton)}
+/* Lot 1g : aucun texte venu des données (titre, présentation, crédit, source, adresse, nom de fichier, notion,
+   mentions légales…) ne fait déborder une page. La coupure est héritée par tout le site et par les pièces de
+   l'enveloppe, jamais par le corps d'un fichier autonome ; les éléments de grille et de flex peuvent rétrécir. */
+body:where(.vitrine,.atelier),.enveloppe-tete,.enveloppe-pied,.enveloppe-fiche,.projeter{overflow-wrap:var(--coupure)}
+:where(.vitrine,.atelier,.enveloppe-tete,.enveloppe-pied,.enveloppe-fiche,.projeter) :where(.grille,.cartes,.fiche,.bientot,.publics,.index-themes,.enveloppe-fiche-infos,.groupe-tete,.page-titre,.catalogue-barre,.site-pied .conteneur,.contenu-suite)>*{min-width:0}
 :where(.vitrine,.atelier) img{max-width:100%; height:auto}
 :where(.vitrine,.atelier,.enveloppe-tete,.enveloppe-pied,.enveloppe-fiche,.projeter) a{color:inherit}
 :where(.vitrine,.atelier) p a,:where(.vitrine,.atelier) li a{color:var(--bleu)}
@@ -113,6 +120,10 @@ body.atelier{background:var(--beton)}
 :where(.vitrine,.atelier) .carte-badges{display:flex; gap:6px; flex-wrap:wrap}
 :where(.vitrine,.atelier) .carte-titre{font:700 1.5rem/1.05 var(--f-titre)}
 :where(.vitrine,.atelier) .carte-collection{margin-top:auto; font-size:.8125rem; color:var(--encre-2)}
+/* Lot 1g : un titre ou un nom de collection long est tronqué à l'affichage (la page garde le texte entier). */
+:where(.vitrine,.atelier) .carte-titre,:where(.vitrine,.atelier) .carte-bandeau .collection,:where(.vitrine,.atelier) .carte-collection{display:-webkit-box; -webkit-box-orient:vertical; overflow:hidden}
+:where(.vitrine,.atelier) .carte-titre{-webkit-line-clamp:var(--lignes-carte-titre); line-clamp:var(--lignes-carte-titre)}
+:where(.vitrine,.atelier) .carte-bandeau .collection,:where(.vitrine,.atelier) .carte-collection{-webkit-line-clamp:var(--lignes-carte-texte); line-clamp:var(--lignes-carte-texte)}
 
 /* ---------- retours juste / faux (complète la charte) ---------- */
 :where(.vitrine,.atelier) .retour-juste{color:var(--vert); font-weight:600}

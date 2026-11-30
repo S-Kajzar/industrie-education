@@ -14,10 +14,13 @@
 # Rubriques, par fréquence d'usage : Dépôt rapide, Annales, Contenus, Accueil, Notions, Thèmes, Réglages du site.
 #
 # Lot 1e : le crédit d'une image se saisit avec l'image, dans la fiche qui l'utilise (plus de rubrique « Images et
-# crédits ») ; la source d'une annale est obligatoire dès la création ; le bandeau d'état de la publication et le
-# champ « Tester le fichier » (widget telecharger) sont fournis par admin/admin.js, chargé par la page /admin/.
-# Ce que Sveltia ne sait pas exiger (référence d'une autorisation écrite, notion inconnue…) est contrôlé par la
-# construction, qui retient alors la fiche et le signale (NOTE-DE-LIVRAISON.md, lot 1e).
+# crédits ») ; le bandeau d'état de la publication et le champ « Tester le fichier » (widget telecharger) sont fournis
+# par admin/admin.js, chargé par la page /admin/.
+# Lot 1g : aucun champ éditorial n'est obligatoire (titre, présentation ou description, filières, thème, notions,
+# source, origine, image) et aucune longueur ne bloque un enregistrement. Seuls restent des motifs de FORMAT, et
+# Sveltia ne les contrôle que sur un champ rempli (un champ facultatif vide est accepté). La construction signale ce
+# qui manque (« à compléter », « source à régulariser ») sans retenir la fiche. Le dépôt rapide n'exige que les
+# fichiers ; ses autres champs, et les valeurs par défaut des Réglages, préremplissent les fiches importées.
 
 backend:
   name: github
@@ -96,7 +99,7 @@ collections:
   - name: depot-rapide
     label: Dépôt rapide
     label_singular: Dépôt
-    description: "Déposer d'un coup 1 à 10 fichiers HTML livrés par le projet Claude, sans rien saisir : Nouveau, choisir les fichiers, Enregistrer. Environ 3 minutes plus tard, chaque fichier a sa fiche, en brouillon (rubrique Annales, ou Contenus pour un exercice) ; le bandeau en haut de page signale ce qui reste à compléter. Un identifiant déjà pris : le fichier devient la « nouvelle version à relire » de cette fiche."
+    description: "Déposer d'un coup 1 à 10 fichiers HTML livrés par le projet Claude : Nouveau, choisir les fichiers, Enregistrer. Rien d'autre à saisir. Environ 3 minutes plus tard, chaque fichier a sa fiche, préremplie (rubrique Annales, ou Contenus pour un exercice) : en brouillon, ou en ligne si vous cochez « Déjà relus et testés ». Le bandeau en haut de page signale ce qui reste à compléter."
     icon: upload_file
     folder: medias/import
     extension: json
@@ -115,11 +118,93 @@ collections:
         multiple: true
         min: 1
         max: 10
-        hint: "Les fichiers autonomes livrés par le projet Claude « Exercices interactifs » (5 Mo au plus chacun). Rien d'autre à saisir : le bloc de métadonnées de chaque fichier remplit sa fiche ; sans bloc, le titre, la présentation et la durée sont lus dans le fichier et le reste est marqué « à compléter »."
+        hint: "Les fichiers autonomes livrés par le projet Claude « Exercices interactifs » (5 Mo au plus chacun). Seul champ obligatoire. La fiche intégrée de chaque fichier remplit sa fiche ; sans elle, le titre, la présentation, la durée, le thème et les notions sont tirés du fichier, et le reste vient des champs ci-dessous ou des valeurs par défaut des Réglages."
         accept: ".html,text/html"
         choose_url: false
         media_folder: /medias/import
         public_folder: /medias/import
+      # Champs facultatifs (lot 1g), appliqués à tous les fichiers de ce dépôt sauf si leur fiche intégrée en décide
+      # autrement ; vides, les valeurs par défaut des Réglages du site s'appliquent. Repris par Annales, Contenus et
+      # Réglages du site (ancres YAML).
+      - &type-depot
+        name: type
+        label: Type (facultatif)
+        widget: select
+        required: false
+        hint: "Vide : la valeur par défaut des Réglages (exercice)."
+        options:
+          - { value: exercice, label: Exercice (rangé dans une collection) }
+          - { value: annale, label: Annale (sujet d'examen) }
+      - &publics
+        name: publics
+        label: Filières (facultatif)
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - { value: si, label: SI }
+          - { value: sti2d, label: STI2D }
+          - { value: bac-pro-mspc, label: Bac Pro MSPC }
+          - { value: bts-ms, label: BTS MS }
+      - &theme
+        name: theme
+        label: Thème (facultatif)
+        widget: select
+        required: false
+        # Cinq thèmes et « (Aucun) » : des boutons radio, comme avant le lot 1g, plutôt qu'une liste déroulante.
+        dropdown_threshold: 6
+        hint: "Vide : le thème est déduit des mots-clés du titre et de la présentation (rubrique Thèmes), sinon la valeur par défaut des Réglages."
+        options:
+          - { value: mecanique, label: Mécanique et conception }
+          - { value: energie, label: Énergie }
+          - { value: numerique, label: Information et numérique }
+          - { value: systemes, label: Analyse des systèmes }
+          - { value: habitat, label: Habitat et construction }
+      - &collection-depot
+        name: collection
+        label: Collection des exercices (facultatif)
+        widget: string
+        required: false
+        hint: "Identifiant de la collection où ranger les exercices (ex. : exercices). Elle est créée si elle n'existe pas."
+        pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', "Minuscules sans accent, chiffres et tirets seulement (ex. : exercices)."]
+      - &source-depot
+        name: source
+        label: Source des annales (facultatif)
+        widget: object
+        required: false
+        collapsed: auto
+        hint: "Vide : la source par défaut des Réglages (industrie.education, œuvre personnelle)."
+        fields:
+          - &source-editeur
+            name: editeur
+            label: Éditeur
+            widget: string
+            required: false
+            hint: "Ex. : éduscol STI (sujets d'examen sur sti.eduscol.education.fr), éduscol (annales du bac sur eduscol.education.gouv.fr). Il devient le lien de la ligne de crédit."
+          - &source-url
+            name: url
+            label: Adresse du document d'origine
+            widget: string
+            required: false
+            hint: "Adresse complète en https://, celle du fichier téléchargé (sujet ou dossier questionnaire)."
+            pattern: ['^https://[^\s/]+\.[^\s/]+(/\S*)?$', "Collez l'adresse complète du document d'origine, qui commence par https://."]
+          - &source-licence
+            name: licence
+            label: Licence
+            widget: select
+            required: false
+            hint: "CC BY-NC-SA 2.0 FR : sujets d'éduscol STI. Licence Ouverte 2.0 : annales du bac sur eduscol.education.gouv.fr. Autorisation écrite : à référencer. Œuvre personnelle : sujet ou exercice écrit par vous."
+            options:
+              - { value: cc-by-nc-sa-2.0-fr, label: CC BY-NC-SA 2.0 FR (éduscol STI) }
+              - { value: etalab-2.0, label: "Licence Ouverte 2.0 (éduscol, annales du bac)" }
+              - { value: autorisation-ecrite, label: Autorisation écrite }
+              - { value: oeuvre-personnelle, label: Œuvre personnelle }
+      - name: deja_relus
+        label: "Déjà relus et testés : publier dès l'import"
+        widget: boolean
+        required: false
+        default: false
+        hint: "Décochée (par défaut) : les fiches arrivent en brouillon. Cochée : chaque fiche passe en « Relu » dès l'import, si son fichier passe les contrôles et le 20/20 ; sinon elle reste en brouillon, avec un avertissement. À ne cocher que pour des fichiers dont vous avez vérifié les réponses."
 
   # --------------------------------------------------------------------------------------------------------------
   - name: annales
@@ -144,15 +229,17 @@ collections:
         widget: string
         hint: "Devient l'adresse de la page : /annales/ suivi de l'identifiant. Nom neutre, sans diplôme ni session. Ne plus le changer une fois publié."
         pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', "Minuscules sans accent, chiffres et tirets seulement (ex. : levage-dechargement-sacs-linge)."]
-      - name: titre
+      - &titre
+        name: titre
         label: Titre
         widget: string
-        pattern: ['^.{1,70}$', "70 caractères au plus : un titre court et neutre, sans diplôme ni session."]
+        required: false
+        hint: "Repris du fichier à l'import, en entier. Le site le raccourcit lui-même là où il le faut (titre de l'onglet, cartes)."
       - name: presentation
         label: Présentation
         widget: text
-        hint: "Deux ou trois phrases (20 à 300 caractères) : le système étudié, les parties, la durée. Elles servent de description pour les moteurs de recherche et sur la carte ; la page montre celles du fichier, juste sous la fiche."
-        pattern: ['^[\s\S]{20,300}$', "Écrivez de 20 à 300 caractères : deux ou trois phrases sur le système étudié, les parties, la durée."]
+        required: false
+        hint: "Deux ou trois phrases : le système étudié, les parties, la durée. Reprise du fichier à l'import. Elle sert de description pour les moteurs de recherche (raccourcie à 160 caractères) et sur la carte."
       - name: fichier
         label: Fichier HTML du sujet
         widget: file
@@ -230,27 +317,12 @@ collections:
             widget: boolean
             required: false
             hint: "À régulariser dès que possible ; la case ne couvre que l'absence de crédit."
-      - &publics
-        name: publics
+      - <<: *publics
         label: Filières
-        widget: select
-        multiple: true
-        min: 1
-        options:
-          - { value: si, label: SI }
-          - { value: sti2d, label: STI2D }
-          - { value: bac-pro-mspc, label: Bac Pro MSPC }
-          - { value: bts-ms, label: BTS MS }
-      - &theme
-        name: theme
+        hint: "Vide : publiée quand même, mais sur aucune page de filière (signalé « à compléter »)."
+      - <<: *theme
         label: Thème
-        widget: select
-        options:
-          - { value: mecanique, label: Mécanique et conception }
-          - { value: energie, label: Énergie }
-          - { value: numerique, label: Information et numérique }
-          - { value: systemes, label: Analyse des systèmes }
-          - { value: habitat, label: Habitat et construction }
+        hint: "Vide : classée provisoirement dans le thème par défaut des Réglages (signalé « à compléter »)."
       - &notions
         name: notions
         label: Notions
@@ -308,33 +380,19 @@ collections:
         required: false
         hint: "Décoché (par défaut) : le diplôme, l'épreuve et la session n'apparaissent nulle part sur le site. Coché : ils apparaissent dans la fiche, le titre de la page et l'index des annales. Le fichier HTML reste neutre dans les deux cas. La ligne de crédit (source) est affichée dans les deux cas."
       - name: source
-        label: Source et licence du sujet (obligatoire)
+        label: Source et licence du sujet
         widget: object
-        hint: "Obligatoire dès la création, même en brouillon. Affichée dans la fiche de l'annale par une ligne de crédit, quel que soit « Afficher l'origine », et sur la page Crédits."
+        required: false
+        hint: "Affichée dans la fiche de l'annale par une ligne de crédit, quel que soit « Afficher l'origine », et sur la page Crédits. Sans source complète, l'annale est publiée sans ligne de crédit et listée « source à régulariser ». Un sujet d'éduscol doit citer sa source (attribution obligatoire)."
         fields:
-          - name: editeur
-            label: Éditeur
-            widget: string
-            hint: "Ex. : éduscol STI (sujets d'examen sur sti.eduscol.education.fr), éduscol (annales du bac sur eduscol.education.gouv.fr). Il devient le lien de la ligne de crédit."
-          - name: url
-            label: Adresse du document d'origine
-            widget: string
-            hint: "Adresse complète en https://, celle du fichier téléchargé (sujet ou dossier questionnaire)."
-            pattern: ['^https://[^\s/]+\.[^\s/]+(/\S*)?$', "Collez l'adresse complète du document d'origine, qui commence par https://."]
-          - name: licence
-            label: Licence
-            widget: select
-            hint: "CC BY-NC-SA 2.0 FR : sujets d'éduscol STI. Licence Ouverte 2.0 : annales du bac sur eduscol.education.gouv.fr. Autorisation écrite : à référencer ci-dessous. Œuvre personnelle : sujet écrit par vous."
-            options:
-              - { value: cc-by-nc-sa-2.0-fr, label: CC BY-NC-SA 2.0 FR (éduscol STI) }
-              - { value: etalab-2.0, label: "Licence Ouverte 2.0 (éduscol, annales du bac)" }
-              - { value: autorisation-ecrite, label: Autorisation écrite }
-              - { value: oeuvre-personnelle, label: Œuvre personnelle }
+          - *source-editeur
+          - *source-url
+          - *source-licence
           - name: reference_autorisation
             label: Référence de l'autorisation
             widget: string
             required: false
-            hint: "Obligatoire pour une autorisation écrite : qui, quand, par quel écrit (ex. : courriel de la société X du 12/03/2027). Sans elle, la construction retient l'annale publiée."
+            hint: "Pour une autorisation écrite : qui, quand, par quel écrit (ex. : courriel de la société X du 12/03/2027). Sans elle, la source est « à régulariser »."
       - &statut
         name: statut
         label: Statut
@@ -383,9 +441,7 @@ collections:
     fields:
       - <<: *identifiant
         hint: "Devient l'adresse de la page : la collection, puis l'identifiant. Ne plus le changer une fois publié."
-      - name: titre
-        label: Titre
-        widget: string
+      - *titre
       - name: type
         label: Type
         widget: select
@@ -410,8 +466,14 @@ collections:
       - name: description
         label: Description
         widget: text
-        hint: "Une ou deux phrases (20 caractères au moins) : ce que l'élève fait, sur quel système. Elle s'affiche sur la carte et sert de description pour les moteurs de recherche."
-        pattern: ['^[\s\S]{20,}$', "Écrivez au moins 20 caractères : ce que l'élève fait, sur quel système."]
+        required: false
+        hint: "Une ou deux phrases : ce que l'élève fait, sur quel système. Reprise du fichier à l'import. Elle s'affiche sur la carte et sert de description pour les moteurs de recherche (raccourcie à 160 caractères)."
+      - <<: *theme
+        label: Thème (facultatif)
+        hint: "Vide : celui de la collection."
+      - <<: *publics
+        label: Filières (facultatif)
+        hint: "Vide : celles de la collection."
       - name: mots_cles
         label: Mots-clés (recherche du catalogue)
         widget: list
@@ -440,7 +502,8 @@ collections:
         options:
           - { value: brouillon, label: Brouillon (non publié) }
           - { value: relu, label: Relu (publié) }
-      # Champs techniques des contenus repris, conservés tels quels.
+      # Champs techniques, conservés tels quels : mode et provenance d'un contenu repris (texte), ou source d'un
+      # exercice importé (objet, lot 1g).
       - { name: mode, widget: hidden }
       - { name: source, widget: hidden }
 
@@ -524,6 +587,11 @@ collections:
         label: Libellé affiché
         widget: string
         hint: "Avec ses accents (ex. : Cinématique graphique)."
+      - name: synonymes
+        label: Synonymes (import)
+        widget: list
+        required: false
+        hint: "Autres façons de la nommer (ex. : PFS, principe fondamental de la statique). À l'import, une fiche reçoit les notions dont le libellé ou un synonyme figure dans son titre, sa présentation ou ses titres de parties (proposées, à vérifier)."
 
   # --------------------------------------------------------------------------------------------------------------
   - name: themes
@@ -543,6 +611,11 @@ collections:
       - { name: nom, label: Nom, widget: string }
       - { name: court, label: Nom court (bandeau des cartes), widget: string }
       - { name: exemples, label: Exemples (index de l'accueil), widget: list, required: false }
+      - name: mots_cles
+        label: Mots-clés (thème proposé à l'import)
+        widget: list
+        required: false
+        hint: "Un mot ou une expression par ligne (ex. : réseau, débit, capteur). À l'import d'un fichier sans thème, le thème dont les mots-clés reviennent le plus dans le titre, la présentation et les titres de parties est proposé (à vérifier)."
       - <<: *planche
         name: illustration
         label: Planche d'illustration
@@ -587,7 +660,8 @@ collections:
           - name: umami_script
             label: Adresse du script Umami
             widget: string
-            hint: "Celle du code de suivi donné par Umami (attribut src), elle dépend de la région choisie à la création du compte. Par défaut : https://cloud.umami.is/script.js."
+            required: false
+            hint: "Celle du code de suivi donné par Umami (attribut src), elle dépend de la région choisie à la création du compte. Vide : https://cloud.umami.is/script.js."
             pattern: ['^https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(:[0-9]+)?/\S*$', "Une adresse complète qui commence par https:// (ex. : https://cloud.umami.is/script.js)."]
           - name: indexable
             label: Ouvert aux moteurs de recherche
@@ -609,3 +683,24 @@ collections:
           - <<: *planche
             name: illustration_accueil
             label: Planche de l'accueil, derrière le titre
+          - name: depot_rapide
+            label: Valeurs par défaut du dépôt rapide
+            widget: object
+            required: false
+            collapsed: auto
+            hint: "Appliquées aux fichiers déposés quand ni leur fiche intégrée ni le formulaire du dépôt n'en décident."
+            fields:
+              - <<: *type-depot
+                label: Type
+                hint: "Proposé : exercice."
+              - <<: *publics
+                label: Filières
+              - <<: *theme
+                label: Thème
+                hint: "Thème d'un fichier dont aucun mot-clé n'a été reconnu, et thème de repli d'une fiche sans thème."
+              - <<: *collection-depot
+                label: Collection des exercices
+                hint: "Proposée : exercices. Créée si elle n'existe pas."
+              - <<: *source-depot
+                label: Source
+                hint: "Proposée : industrie.education, œuvre personnelle."

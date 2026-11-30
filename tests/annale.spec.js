@@ -126,7 +126,11 @@ test('fiche compacte au-dessus du sujet : informations, « Pour réviser », cr�
   const { erreurs } = await ouvrir(page, baseURL);
   // Titre et description du site inchangés (premiers <title> et meta description du document).
   expect(await page.title()).toBe(`${ANNALE.titre} : sujet corrigé interactif (BTS MS) — industrie.education`);
-  expect(await page.locator('meta[name="description"]').first().getAttribute('content')).toBe(ANNALE.presentation);
+  // Lot 1g : description de la page raccourcie à 160 caractères, coupée entre deux mots ou en fin de phrase.
+  const description = await page.locator('meta[name="description"]').first().getAttribute('content');
+  expect(description.length).toBeLessThanOrEqual(160);
+  expect(ANNALE.presentation.startsWith(description.replace(/…$/, ''))).toBe(true);
+  expect(description).toMatch(/[.…]$/);
   const fiche = page.locator('.enveloppe-fiche');
   await expect(fiche).not.toContainText(ANNALE.titre);
   await expect(fiche).not.toContainText(ANNALE.presentation);

@@ -8,6 +8,38 @@
       "RDM",
       "cinématique",
       "frottement"
+    ],
+    "mots_cles": [
+      "statique",
+      "dynamique",
+      "cinématique",
+      "mécanisme",
+      "mécanique",
+      "effort",
+      "force",
+      "moment",
+      "couple",
+      "torseur",
+      "PFS",
+      "liaison",
+      "solide",
+      "frottement",
+      "résistance des matériaux",
+      "RDM",
+      "contrainte",
+      "poutre",
+      "flexion",
+      "engrenage",
+      "réducteur",
+      "roulement",
+      "guidage",
+      "came",
+      "bielle",
+      "vérin",
+      "levage",
+      "palan",
+      "treuil",
+      "usinage"
     ]
   },
   {
@@ -18,6 +50,33 @@
       "Énergétique",
       "chaîne d’énergie",
       "solaire"
+    ],
+    "mots_cles": [
+      "énergie",
+      "énergétique",
+      "puissance",
+      "rendement",
+      "électrique",
+      "tension",
+      "courant",
+      "batterie",
+      "accumulateur",
+      "photovoltaïque",
+      "solaire",
+      "éolienne",
+      "thermique",
+      "chaleur",
+      "moteur électrique",
+      "alimentation",
+      "convertisseur",
+      "onduleur",
+      "hacheur",
+      "consommation",
+      "kWh",
+      "hydraulique",
+      "pneumatique",
+      "compresseur",
+      "pompe"
     ]
   },
   {
@@ -29,6 +88,34 @@
       "binaire",
       "logique",
       "capteurs"
+    ],
+    "mots_cles": [
+      "réseau",
+      "IP",
+      "adresse IP",
+      "débit",
+      "binaire",
+      "octet",
+      "bit",
+      "capteur",
+      "microcontrôleur",
+      "programmation",
+      "algorithme",
+      "Python",
+      "Arduino",
+      "protocole",
+      "TCP",
+      "Ethernet",
+      "routeur",
+      "routage",
+      "paquet",
+      "encapsulation",
+      "topologie",
+      "Wi-Fi",
+      "numérique",
+      "informatique",
+      "logique",
+      "codage"
     ]
   },
   {
@@ -37,6 +124,25 @@
     "court": "Systèmes",
     "exemples": [
       "Chaîne fonctionnelle",
+      "ACV"
+    ],
+    "mots_cles": [
+      "analyse fonctionnelle",
+      "cahier des charges",
+      "SysML",
+      "diagramme",
+      "exigence",
+      "cas d'utilisation",
+      "chaîne fonctionnelle",
+      "chaîne d'énergie",
+      "chaîne d'information",
+      "FAST",
+      "grafcet",
+      "automatisme",
+      "asservissement",
+      "régulation",
+      "maintenance",
+      "cycle de vie",
       "ACV"
     ]
   },
@@ -47,6 +153,25 @@
     "exemples": [
       "Isolation",
       "descente de charges"
+    ],
+    "mots_cles": [
+      "bâtiment",
+      "habitat",
+      "construction",
+      "maison",
+      "logement",
+      "isolation",
+      "isolant",
+      "paroi",
+      "béton",
+      "charpente",
+      "toiture",
+      "fondation",
+      "descente de charges",
+      "ventilation",
+      "RE2020",
+      "ouvrage",
+      "pont"
     ]
   }
 ]

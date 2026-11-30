@@ -1,7 +1,10 @@
 [
   {
     "id": "statique",
-    "nom": "Statique"
+    "nom": "Statique",
+    "synonymes": [
+      "équilibre"
+    ]
   },
   {
     "id": "dynamique",
@@ -9,22 +12,42 @@
   },
   {
     "id": "cinematique-graphique",
-    "nom": "Cinématique graphique"
+    "nom": "Cinématique graphique",
+    "synonymes": [
+      "cinématique",
+      "épure",
+      "équiprojectivité"
+    ]
   },
   {
     "id": "roulements",
-    "nom": "Roulements"
+    "nom": "Roulements",
+    "synonymes": [
+      "roulement"
+    ]
   },
   {
     "id": "liaisons",
-    "nom": "Liaisons mécaniques"
+    "nom": "Liaisons mécaniques",
+    "synonymes": [
+      "liaison",
+      "liaisons"
+    ]
   },
   {
     "id": "pfs",
-    "nom": "Principe fondamental de la statique"
+    "nom": "Principe fondamental de la statique",
+    "synonymes": [
+      "PFS",
+      "principe fondamental"
+    ]
   },
   {
     "id": "solide-deux-forces",
-    "nom": "Solide soumis à deux forces"
+    "nom": "Solide soumis à deux forces",
+    "synonymes": [
+      "solide soumis à 2 forces",
+      "deux forces"
+    ]
   }
 ]

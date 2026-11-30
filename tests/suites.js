@@ -35,6 +35,7 @@ const SUITES = {
     'coherence', // règles de construction (filières, notions, thèmes, mentions, sources) et leur rendu
     'conformite', // conformité des données au back-office, sans navigateur (outils/conformite-admin.js)
     'construction', // erreurs de contenu et de code de outils/construire.py, dépôts factices
+    'debordement', // aucun texte venu des données ne casse une page (site factice extrême, 360 px)
     'images-annales', // images, crédits, annales et dépôts sur un site factice illustré
     'import', // outils/importer.py sur des dépôts factices
     'outils-ci', // classement des tests, choix de la suite, rapport des tests, workflows

@@ -7,7 +7,7 @@
 // retenue, sans bloquer le reste du site ; pour un brouillon ou une nouvelle version, c'est un avertissement. Ce
 // contrôle ne fait donc jamais échouer la publication par lui-même ; seule une panne du navigateur l'arrête.
 //
-// Usage : node outils/verifier-annales.js [--racine DÉPÔT] [--sortie .cache/verifications.json]
+// Usage : node outils/verifier-annales.js [--racine DÉPÔT] [--sortie .cache/verifications.json] [--fichiers F…]
 'use strict';
 
 const fs = require('node:fs');
@@ -24,7 +24,11 @@ function option(nom, defaut) {
 async function principal() {
   const racine = path.resolve(option('--racine', path.join(__dirname, '..')));
   const sortie = path.resolve(option('--sortie', path.join(racine, '.cache', 'verifications.json')));
-  const fichiers = fichiersAnnales(racine);
+  // --fichiers a.html b.html : seulement ces fichiers (import d'un dépôt « déjà relus », lot 1g), chemins relatifs.
+  const i = process.argv.indexOf('--fichiers');
+  const fichiers = i > 0
+    ? process.argv.slice(i + 1).filter((f) => !f.startsWith('--')).map((f) => ({ fichier: f, fiche: '', statut: 'import' }))
+    : fichiersAnnales(racine);
   const resultats = {};
   const navigateur = await chromium.launch();
   try {

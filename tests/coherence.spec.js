@@ -15,7 +15,7 @@ const path = require('node:path');
 const { test, expect } = require('@playwright/test');
 const {
   DEPOT, SITE, site, themes, annales, themeActif, pagesConstruites, fichierDePage,
-  depotFactice, construire, lireJSON, lireEssai,
+  depotFactice, construire, lireJSON, lireEssai, etat,
 } = require('./outils');
 
 const NOTIONS = lireJSON('catalogue/notions.json');
@@ -36,6 +36,12 @@ function erreursDe(racine, fiche) {
   const a = lireEtat(racine).a_corriger;
   const signal = [...a.fiches_retenues, ...a.brouillons].find((s) => s.fiche === fiche);
   return signal ? signal.erreurs.map((e) => `${e.champ} : ${e.message} → ${e.correction}`).join('\n') : null;
+}
+
+// Avertissements « à compléter » d'une fiche publiée (lot 1g) : un seul texte.
+function avertissementsDe(racine, fiche) {
+  const signal = lireEtat(racine).a_corriger.a_completer.find((s) => s.fiche === fiche);
+  return signal ? signal.avertissements.map((e) => `${e.champ} : ${e.message} → ${e.correction}`).join('\n') : null;
 }
 
 // Annale factice minimale : fichier autonome déposé et fiche à plat.
@@ -72,23 +78,24 @@ test.describe('notions', () => {
     const nom = Object.fromEntries(NOTIONS.map((n) => [n.id, n.nom]));
     for (const a of annales()) {
       const page = lire(a.chemin);
-      for (const n of a.notions) expect(page, `${a.chemin} : ${n}`).toContain(nom[n]);
+      for (const n of a.notions || []) expect(page, `${a.chemin} : ${n}`).toContain(nom[n]);
       expect(page).not.toContain('cinematique graphique');
     }
   });
 
-  test('un identifiant inconnu retient la fiche (avec les identifiants proches) ; le reste se construit', () => avecDepot((ecrire) => {
+  test('un identifiant inconnu est ignoré et signalé (avec les identifiants proches) ; la fiche est publiée (lot 1g)', () => avecDepot((ecrire) => {
     ecrire('contenus/essai/un/contenu.json', {
       id: 'un', titre: 'Contenu un', type: 'cours', niveau: 1, description: 'Contenu factice pour les tests.', mode: 'natif',
       notions: ['cinematique', 'pfs-inconnu'],
     });
   }, (resultat, racine) => {
     expect(resultat.status, resultat.stderr).toBe(0);
-    const erreurs = erreursDe(racine, 'contenus/essai/un/contenu.json');
-    expect(erreurs).toMatch(/Notion inconnue « cinematique » dans contenus\/essai\/un\/contenu\.json\. Identifiants proches : cinematique-graphique\./);
+    const erreurs = avertissementsDe(racine, 'contenus/essai/un/contenu.json');
+    expect(erreurs).toMatch(/Notion inconnue « cinematique » dans contenus\/essai\/un\/contenu\.json, ignorée\. Identifiants proches : cinematique-graphique\./);
     expect(erreurs).toMatch(/Notion inconnue « pfs-inconnu »/);
     expect(erreurs).toContain('rubrique « Notions »');
-    expect(fs.existsSync(path.join(racine, '_site', 'essai', 'un'))).toBe(false);
+    expect(lireEtat(racine).a_corriger.fiches_retenues).toEqual([]);
+    expect(fs.existsSync(path.join(racine, '_site', 'essai', 'un', 'index.html'))).toBe(true);
     expect(fs.existsSync(path.join(racine, '_site', 'essai', 'deux', 'index.html'))).toBe(true);
   }));
 
@@ -199,7 +206,7 @@ test.describe('mentions légales', () => {
 
 // --------------------------------------------------------------------------------------------------------------
 test.describe('source et licence des annales', () => {
-  test('source obligatoire au statut « relu » (sinon fiche retenue), avertissement en brouillon', () => {
+  test('source absente ou incomplète : annale relue publiée sans ligne de crédit, « source à régulariser » (lot 1g)', () => {
     const CAS = [
       ['sans-source', undefined, 'annales/sans-source.json : champ « source » manquant'],
       ['licence-inconnue', { editeur: 'X', url: 'https://exemple.test/a', licence: 'cc-by-sa', reference_autorisation: '' },
@@ -214,12 +221,20 @@ test.describe('source et licence des annales', () => {
       }, (resultat, racine) => {
         expect(resultat.status, resultat.stderr).toBe(0);
         const etat = lireEtat(racine);
-        expect(etat.a_corriger.fiches_retenues.map((r) => r.fiche)).toEqual([`annales/${id}.json`]);
-        expect(erreursDe(racine, `annales/${id}.json`)).toContain(message);
-        expect(erreursDe(racine, `annales/${id}.json`)).toContain('Source et licence du sujet');
-        // La fiche retenue n'a pas de page ; la voisine est publiée.
-        expect(fs.existsSync(path.join(racine, '_site', 'annales', id))).toBe(false);
-        expect(fs.existsSync(path.join(racine, '_site', 'annales', 'voisine', 'index.html'))).toBe(true);
+        expect(etat.a_corriger.fiches_retenues).toEqual([]);
+        // Listée « source à régulariser », comme une image à régulariser : dans l'état, le bandeau et le résumé.
+        expect(etat.comptes.sources_a_regulariser).toBe(1);
+        const [aRegulariser] = etat.sources_a_regulariser;
+        expect(aRegulariser.fiche).toBe(`annales/${id}.json`);
+        expect(aRegulariser.message).toContain(message);
+        expect(aRegulariser.correction).toContain('Source et licence du sujet');
+        // Publiée sans ligne de crédit, absente de la section « Annales » des crédits ; la voisine garde la sienne.
+        const page = fs.readFileSync(path.join(racine, '_site', 'annales', id, 'index.html'), 'utf8');
+        expect(page).not.toContain('enveloppe-fiche-credit');
+        expect(fs.readFileSync(path.join(racine, '_site', 'annales', 'voisine', 'index.html'), 'utf8')).toContain('enveloppe-fiche-credit');
+        const credits = fs.readFileSync(path.join(racine, '_site', 'credits', 'index.html'), 'utf8');
+        expect(credits).toContain('Annale voisine');
+        expect(credits).not.toContain(`Annale ${id}<`);
       });
     }
     avecDepot((ecrire) => deposerAnnale(ecrire, 'brouillon-sans-source', { source: undefined, statut: 'brouillon' }), (resultat, racine) => {
@@ -252,8 +267,14 @@ test.describe('source et licence des annales', () => {
     }
   });
 
-  test('chaque annale publiée porte sa ligne de crédit et figure dans la section « Annales » des crédits', async ({ page }) => {
-    const publiees = annales();
+  test('chaque annale publiée avec sa source porte sa ligne de crédit et figure dans la section « Annales » des crédits', async ({ page }) => {
+    // Lot 1g : une annale sans source complète est publiée sans ligne de crédit (« source à régulariser »).
+    const aRegulariser = new Set(etat().sources_a_regulariser.map((s) => s.fiche));
+    for (const a of annales().filter((x) => aRegulariser.has(`annales/${x.id}.json`))) {
+      await page.goto(a.chemin);
+      await expect(page.locator('.enveloppe-fiche-credit')).toHaveCount(0);
+    }
+    const publiees = annales().filter((x) => !aRegulariser.has(`annales/${x.id}.json`));
     expect(publiees.length).toBeGreaterThan(0);
     for (const a of publiees) {
       await page.goto(a.chemin);
@@ -273,7 +294,7 @@ test.describe('source et licence des annales', () => {
     }
   });
 
-  test('outils/annale.py contrôle aussi la source d’une fiche : exigée au statut « relu », rappel en brouillon', () => {
+  test('outils/annale.py contrôle aussi la source d’une fiche : un rappel, jamais un refus (lot 1g)', () => {
     const { spawnSync } = require('node:child_process');
     const annalePy = (fichiers) => spawnSync('python3', [path.join(DEPOT, 'outils', 'annale.py'), ...fichiers], { encoding: 'utf8' });
     // Fiches d'essai (jamais les fiches réelles : leur contenu ne doit pas pouvoir faire échouer un test) : complète,
@@ -287,13 +308,13 @@ test.describe('source et licence des annales', () => {
       const complete = annalePy([path.join(racine, 'annales', 'essai-complete.json')]);
       expect(complete.status, complete.stdout).toBe(0);
       expect(complete.stdout).toContain('prêt à publier');
-      const brouillon = annalePy([path.join(racine, 'annales', 'essai-brouillon.json')]);
-      expect(brouillon.status, brouillon.stdout).toBe(0);
-      expect(brouillon.stdout).toContain('brouillon : à régler avant de passer en « relu »');
-      expect(brouillon.stdout).toContain('la fiche reste un brouillon');
-      const relu = annalePy([path.join(racine, 'annales', 'essai-relu.json')]);
-      expect(relu.status).toBe(1);
-      expect(relu.stdout).toContain('champ « source » manquant');
+      for (const fiche of ['essai-brouillon', 'essai-relu']) {
+        const r = annalePy([path.join(racine, 'annales', `${fiche}.json`)]);
+        expect(r.status, r.stdout).toBe(0);
+        expect(r.stdout).toContain('champ « source » manquant');
+        expect(r.stdout).toContain('source à régulariser');
+        expect(r.stdout).toContain('points à régulariser (non bloquants)');
+      }
     } finally {
       fs.rmSync(racine, { recursive: true, force: true });
     }

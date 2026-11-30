@@ -75,8 +75,10 @@ function pagesAttendues() {
   for (const p of publics) pages.push([`${p.id}/`, 'liste']);
   for (const t of themesActifs()) pages.push([`${t.id}/`, 'liste']);
   for (const c of collections()) {
-    pages.push([`${c.id}/`, 'collection']);
-    for (const x of c.contenus) pages.push([x.chemin, x.mode === 'repris' ? 'contenu repris' : 'contenu']);
+    // Seulement les contenus publiés (un brouillon n'a pas de page), et la collection s'il y en a au moins un.
+    const publies = c.contenus.filter((y) => y.statut !== 'brouillon' && publiee(y.chemin));
+    if (publies.length) pages.push([`${c.id}/`, 'collection']);
+    for (const x of publies) pages.push([x.chemin, x.mode === 'repris' ? 'contenu repris' : 'contenu']);
   }
   pages.push(['annales/', 'annales']);
   for (const p of publics) pages.push([`annales/${p.id}/`, 'annales']);
