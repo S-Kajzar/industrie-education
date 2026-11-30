@@ -4,10 +4,11 @@
 //     est retenue (non publiée), un brouillon ou une nouvelle version reçoit un avertissement ;
 //   - tests/annale-parfaite.spec.js, qui contrôle ensuite les annales publiées, sur leur page enveloppée.
 //
-// Le contrôle ne modifie pas le fichier : il lit la configuration des questions que le gabarit du projet Claude
-// « Exercices interactifs » embarque (window.__QCFG__ : questions et correcteurs ; window.__SKCFG__ : tracés et
-// grilles), en déduit la réponse attendue de chaque question, la saisit comme un élève, coche tous les critères de la
-// grille de chaque tracé, puis lit la note globale.
+// Le contrôle ne modifie pas le fichier : il lit, dans le TEXTE du fichier, la configuration des questions que le
+// gabarit du projet Claude « Exercices interactifs » embarque (outils/charge-annale.js : window.__QCFG__ d'un fichier
+// en clair, gabarit v1 ou v2 ; charge encodée d'un fichier v2 protégé, décodée dans Node, sans aucune globale de la
+// page), en déduit la réponse attendue de chaque question, la saisit comme un élève, coche tous les critères de la
+// grille de chaque tracé (révélée par le moteur), puis lit la note globale.
 //
 // Réponse attendue, par type de correcteur :
 //   num      valeur et unité (« 831,888 N ») ;          kw       premier motif de mots-clés (« capteur poids ») ;
@@ -19,6 +20,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { lireConfiguration } = require('./charge-annale');
 
 const MODES = { training: 'entraînement', exam: 'examen' };
 
@@ -44,11 +46,17 @@ function candidats(g) {
 }
 
 // Remplit une copie entièrement juste dans la page déjà ouverte (un mode) ; renvoie la liste des problèmes, vide si
-// la note est 20,0/20. Les erreurs JavaScript sont relevées par l'appelant (événements pageerror et console).
-async function verifierCopie(page, mode) {
+// la note est 20,0/20. « source » : texte du fichier (ou de la page publiée qui l'enveloppe) ; à défaut, le HTML de la
+// page au moment de l'appel, avant tout clic. Les erreurs JavaScript sont relevées par l'appelant (événements pageerror
+// et console).
+async function verifierCopie(page, mode, source) {
   const problemes = [];
-  const config = await page.evaluate(() => ({ questions: window.__QCFG__, traces: window.__SKCFG__ || {} }));
-  if (!config.questions) return ['configuration des questions (window.__QCFG__) introuvable : gabarit non reconnu'];
+  let config;
+  try {
+    config = lireConfiguration(source === undefined ? await page.content() : source);
+  } catch (erreur) {
+    return [erreur.message];
+  }
 
   // Réponse attendue de chaque question, vérifiée auprès du correcteur du fichier quand il est exposé.
   const reponses = {};
@@ -99,11 +107,13 @@ async function verifierCopie(page, mode) {
       await trace.locator('.btn-self').click();
     }
 
-    const fausses = await page.evaluate((ids) => ids.filter((id) => {
+    const fausses = await page.evaluate((ids) => ids.map((id) => {
       const statut = document.querySelector(`.q[data-q="${id}"] .q-status`);
-      return statut && !/^\W*Juste/.test(statut.textContent.trim());
-    }).map((id) => `${window.__QCFG__[id].label} : ${document.querySelector(`.q[data-q="${id}"] .q-status`).textContent.trim()}`), simples);
-    problemes.push(...fausses.map((f) => `question non comptée juste, ${f}`));
+      return statut && !/^\W*Juste/.test(statut.textContent.trim()) ? { id, statut: statut.textContent.trim() } : null;
+    }).filter(Boolean), simples);
+    for (const { id, statut } of fausses) {
+      problemes.push(`question non comptée juste, ${(config.questions[id] || {}).label || id} : ${statut}`);
+    }
     const note = (await page.locator('#recap .final-note').textContent({ timeout: 5000 }).catch(() => null) || '').trim();
     if (note !== '20,0/20') problemes.push(`note obtenue : ${note || 'aucune'} (20,0/20 attendu)`);
   } catch (erreur) {
@@ -136,4 +146,4 @@ function fichiersAnnales(racine) {
   return [...fichiers.values()].filter((f) => fs.existsSync(path.join(racine, f.fichier)));
 }
 
-module.exports = { MODES, candidats, verifierCopie, fichiersAnnales };
+module.exports = { MODES, candidats, verifierCopie, fichiersAnnales, lireConfiguration };

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Contrôle 20/20 des annales AVANT la construction (lot 1e) : pour chaque fichier d'annale du dépôt (relue,
 // brouillon, nouvelle version en attente), une copie entièrement juste doit obtenir 20/20 dans les deux modes, sans
-// erreur JavaScript (outils/annale-parfaite.js). Le fichier source est ouvert tel quel, dans Chromium (Playwright).
+// erreur JavaScript (outils/annale-parfaite.js). Le fichier source est ouvert tel quel, dans Chromium (Playwright) ;
+// gabarit v1 ou v2, en clair ou protégé (lot 2) : la configuration est lue dans le texte du fichier.
 //
 // Le résultat est écrit en JSON ; outils/construire.py le lit (--verifications) : une annale relue qui échoue est
 // retenue, sans bloquer le reste du site ; pour un brouillon ou une nouvelle version, c'est un avertissement. Ce
@@ -47,7 +48,7 @@ async function principal() {
         let problemes;
         try {
           await page.goto(pathToFileURL(path.join(racine, fichier)).href);
-          problemes = await verifierCopie(page, mode);
+          problemes = await verifierCopie(page, mode, fs.readFileSync(path.join(racine, fichier), 'utf8'));
         } catch (erreur) {
           problemes = [`fichier impossible à ouvrir : ${String(erreur.message || erreur).split('\n')[0]}`];
         }

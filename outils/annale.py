@@ -15,6 +15,13 @@ ancien dépôt) est publié tel quel, seulement enveloppé. Avant cela, on véri
 
 Chaque problème est signalé avec le fichier et la ligne.
 
+Avertissements (lot 2), jamais des refus : la construction et l'import les rangent dans « À corriger » sans retenir la
+fiche (cette règle pourra devenir bloquante, TRAME § 11) :
+  - « Réponses lisibles à l'inspection » : fichier du gabarit interactif qui n'est pas protégé par
+    production/proteger.py (correcteurs en clair, corrections écrites dans la page) ;
+  - « Accueil construit par script » : l'accueil du fichier (#home) ne contient aucun h1 dans le HTML, il n'apparaît
+    donc qu'avec JavaScript.
+
 Pour une fiche d'annale (annales/<id>.json), on contrôle aussi le champ « source » (éditeur, adresse, licence de la
 liste fermée, référence d'une autorisation écrite), puis le fichier HTML qu'elle cite. Depuis le lot 1g, une source
 absente ou incomplète n'est qu'un rappel, même au statut « relu » : l'annale est publiée sans ligne de crédit et
@@ -56,6 +63,13 @@ LICENCES_ANNALE = {
 # Licences ouvertes : l'attribution demande l'éditeur et l'adresse du document d'origine.
 LICENCES_AVEC_ADRESSE = ("cc-by-nc-sa-2.0-fr", "etalab-2.0")
 URL_SOURCE = re.compile(r"^https://[^\s/]+\.[^\s/]+(/\S*)?$")
+
+# Gabarit interactif v2 (lot 2) : charge encodée d'un fichier protégé par production/proteger.py.
+ID_CHARGE = "charge-industrie-education"
+MESSAGE_REPONSES_LISIBLES = "Réponses lisibles à l'inspection : passez le fichier dans production/proteger.py"
+MESSAGE_ACCUEIL_SCRIPT = "Accueil construit par script : régénérez le fichier sur le gabarit v2"
+SCRIPTS = re.compile(r"<script(\s[^>]*)?>(.*?)</script>", re.S | re.I)
+EXPL_EN_CLAIR = re.compile(r'<div class="q-expl"([^>]*)>(.*?)</div>', re.S)
 
 
 def controler_source(source, ou):
@@ -263,6 +277,94 @@ def controler(chemin, nom=None, dossier_ressources=None, taille_max=TAILLE_MAX):
     return problemes
 
 
+def reponses_lisibles(texte):
+    """Vrai pour un fichier du gabarit interactif (configuration window.__QCFG__ et window.__PARTS__) qui n'est pas
+    protégé : pas de charge encodée, correcteurs encore dans la configuration, ou correction écrite dans la page.
+    Même règle que « python3 production/proteger.py --verifier »."""
+    scripts = [(m.group(1) or "", m.group(2)) for m in SCRIPTS.finditer(texte)]
+    config = next((c for _, c in scripts if "window.__QCFG__" in c and "window.__PARTS__" in c), None)
+    if config is None:
+        return False
+    charge = any(re.search(r"""\bid\s*=\s*["']""" + ID_CHARGE + r"""["']""", a) for a, _ in scripts)
+    if not charge or re.search(r'"grader"\s*:', config):
+        return True
+    return any(m.group(2).strip() for m in EXPL_EN_CLAIR.finditer(texte) if "data-chiffre" not in m.group(1))
+
+
+VIDES = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+
+class AnalyseAccueil(HTMLParser):
+    """Titres h1 écrits dans le HTML (hors scripts, gabarits <template> et <noscript>) : dans l'accueil (#home) et
+    ailleurs."""
+
+    IGNORES = {"script", "style", "template", "noscript"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.pile = []  # (balise, dans_accueil)
+        self.accueil = False
+        self.h1_accueil, self.h1_ailleurs = [], []
+        self._h1 = None
+        self.ignore = 0
+
+    def handle_starttag(self, balise, attributs):
+        if balise in VIDES:
+            return
+        attributs = dict(attributs)
+        dans_accueil = (self.pile[-1][1] if self.pile else False) or attributs.get("id") == "home"
+        self.accueil = self.accueil or attributs.get("id") == "home"
+        self.pile.append((balise, dans_accueil))
+        if balise in self.IGNORES:
+            self.ignore += 1
+        elif balise == "h1" and not self.ignore:
+            self._h1 = ([], dans_accueil)
+
+    def handle_endtag(self, balise):
+        if balise in VIDES:
+            return
+        while self.pile:
+            ouverte, _ = self.pile.pop()
+            if ouverte in self.IGNORES:
+                self.ignore -= 1
+            if ouverte == "h1" and self._h1 is not None:
+                texte, dans_accueil = self._h1
+                (self.h1_accueil if dans_accueil else self.h1_ailleurs).append(" ".join("".join(texte).split()))
+                self._h1 = None
+            if ouverte == balise:
+                break
+
+    def handle_data(self, donnees):
+        if self._h1 is not None and not self.ignore:
+            self._h1[0].append(donnees)
+
+
+def accueil_construit_par_script(texte):
+    """Vrai si l'accueil ne montre aucun h1 sans JavaScript : l'élément #home existe mais ne contient aucun h1 écrit
+    dans le HTML ; sans #home, aucun h1 dans tout le corps."""
+    analyse = AnalyseAccueil()
+    analyse.feed(texte)
+    analyse.close()
+    if analyse.accueil:
+        return not any(analyse.h1_accueil)
+    return not any(analyse.h1_ailleurs)
+
+
+def avertissements(chemin, nom=None):
+    """Avertissements d'un fichier déposé (jamais bloquants) : réponses lisibles, accueil construit par script."""
+    try:
+        texte = Path(chemin).read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return []
+    nom = nom or str(chemin)
+    liste = []
+    if reponses_lisibles(texte):
+        liste.append(f"{nom} : {MESSAGE_REPONSES_LISIBLES}.")
+    if accueil_construit_par_script(texte):
+        liste.append(f"{nom} : {MESSAGE_ACCUEIL_SCRIPT}.")
+    return liste
+
+
 def controler_fiche(chemin, rappels=None):
     """Fiche d'annale (JSON) : source, puis le fichier HTML cité par « fichier ».
 
@@ -283,6 +385,8 @@ def controler_fiche(chemin, rappels=None):
     if fichier:
         racine = next((p for p in chemin.resolve().parents if (p / "medias").is_dir()), chemin.resolve().parent)
         problemes += controler(racine / fichier, fichier)
+        if rappels is not None:
+            rappels += avertissements(racine / fichier, fichier)
     return problemes
 
 
@@ -294,6 +398,8 @@ def main(arguments):
     for fichier in arguments:
         rappels = []
         problemes = controler_fiche(fichier, rappels) if fichier.endswith(".json") else controler(fichier)
+        if not fichier.endswith(".json"):
+            rappels += avertissements(fichier)
         if problemes:
             code = 1
             print("\n".join(problemes))

@@ -867,6 +867,20 @@ def controler_fichier(lecteur, controle, chemin, dossier_ressources, verificatio
         controle.noter(cle, probleme, CORRECTION_FICHIER)
     if not problemes:
         controle(cle, essayer_enveloppe, chemin, ou)
+        # Lot 2 : fichier déposé (medias/depots/, medias/a-relire/) aux réponses lisibles à l'inspection ou à l'accueil
+        # construit par script. Avertissements « à compléter », jamais une retenue (TRAME § 11 : la première règle
+        # pourra devenir bloquante). Les contenus repris dans leur dossier ne sont pas concernés.
+        if dossier_ressources is None:
+            texte = chemin.read_text(encoding="utf-8")
+            if controle_autonome.reponses_lisibles(texte):
+                controle.avertir(cle, f"{ou} : {controle_autonome.MESSAGE_REPONSES_LISIBLES}.",
+                                 "Dans le projet Claude, lancez « python3 proteger.py brut.html final.html » (s'il "
+                                 "refuse un moteur non reconnu, faites régénérer le fichier sur le gabarit v2), puis "
+                                 "déposez le fichier protégé (Dépôt rapide) : il arrive en nouvelle version à relire.")
+            if controle_autonome.accueil_construit_par_script(texte):
+                controle.avertir(cle, f"{ou} : {controle_autonome.MESSAGE_ACCUEIL_SCRIPT}.",
+                                 "Faites régénérer le fichier sur le gabarit v2 dans le projet Claude (accueil écrit dans "
+                                 "le HTML), puis déposez-le (Dépôt rapide).")
     verification = (verifications or {}).get(ou)
     if verification and not verification.get("ok", True):
         controle.noter(cle, f"{ou} : une copie entièrement juste n’obtient pas 20/20 : "
@@ -892,7 +906,8 @@ def lire_nouvelle_version(lecteur, donnees, ou, verifications, champs):
     else:
         controler_fichier(lecteur, c, lecteur.racine / fichier, None, verifications, cle="nouvelle_version")
     deposee = valeur.get("deposee_le") if isinstance(valeur, dict) else ""
-    return {"fichier": fichier, "deposee_le": deposee if isinstance(deposee, str) else "", "avertissements": c.erreurs}
+    return {"fichier": fichier, "deposee_le": deposee if isinstance(deposee, str) else "",
+            "avertissements": [*c.erreurs, *c.avertissements]}
 
 
 def charger_contenu(lecteur, organisation, chemin, collection, themes_par_id, publics_par_id, notions, verifications):

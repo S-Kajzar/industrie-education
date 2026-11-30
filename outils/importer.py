@@ -6,7 +6,8 @@ Lancé par l'Action « Publier le site », dans la même exécution, avant la co
 medias/import/ :
   1. contrôles de outils/annale.py (document complet, 5 Mo au plus, aucune ressource extérieure, liens…) ; un fichier
      refusé reste dans medias/import/ et la construction le signale (« À corriger »), sans empêcher l'import des
-     autres ; un fichier du gabarit interactif aux réponses lisibles est importé avec un avertissement (lot 2) ;
+     autres ; un fichier aux réponses lisibles à l'inspection (gabarit non protégé) ou à l'accueil construit par
+     script est importé avec un avertissement (lot 2) ;
   2. PRÉREMPLISSAGE COMPLET (lot 1g) : chaque valeur vient, dans cet ordre, de la fiche intégrée du fichier
      (<script type="application/json" id="fiche-industrie-education">, production/FICHE-INTEGREE.md), des champs du
      formulaire « Dépôt rapide » (medias/import/depot-….json), des valeurs par défaut des Réglages du site
@@ -281,11 +282,25 @@ class Catalogue:
         return [n for n, termes in self.termes_notions.items() if compter(texte, termes)]
 
 
+def vide(valeur):
+    """Valeur absente : None, texte blanc, liste vide, ou objet dont toutes les valeurs sont vides (bloc d'exemple du
+    gabarit v2 laissé tel quel : « source » aux champs vides)."""
+    if valeur is None:
+        return True
+    if isinstance(valeur, str):
+        return not valeur.strip()
+    if isinstance(valeur, list):
+        return not valeur
+    if isinstance(valeur, dict):
+        return all(vide(v) for v in valeur.values())
+    return False
+
+
 def valeur_depot(cle, *sources):
     """Première valeur non vide parmi les sources (fiche intégrée, formulaire, Réglages), et son origine."""
     for nom, source in sources:
         valeur = source.get(cle) if isinstance(source, dict) else None
-        if valeur not in (None, "", [], {}):
+        if not vide(valeur):
             return valeur, nom
     return None, None
 
@@ -414,9 +429,12 @@ class Importeur:
         lecture.feed(texte)
         lecture.close()
         notes, a_completer, bloc = [], [], None
-        # Gabarit interactif non protégé (lot 2) : avertissement, l'import a lieu quand même.
-        if hasattr(controle_autonome, "reponses_lisibles") and controle_autonome.reponses_lisibles(texte):
+        # Lot 2 : réponses lisibles à l'inspection (gabarit non protégé), accueil construit par script. Ce sont des
+        # avertissements : l'import a lieu quand même.
+        if controle_autonome.reponses_lisibles(texte):
             notes.append(f"**Attention** : {controle_autonome.MESSAGE_REPONSES_LISIBLES}")
+        if controle_autonome.accueil_construit_par_script(texte):
+            notes.append(f"**Attention** : {controle_autonome.MESSAGE_ACCUEIL_SCRIPT}")
         if lecture.bloc is not None:
             try:
                 bloc = json.loads(lecture.bloc)

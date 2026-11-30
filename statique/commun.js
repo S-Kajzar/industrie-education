@@ -286,6 +286,9 @@
 
   // Boutons des annales, reconnus à leur libellé, fixé par le gabarit du projet Claude « Exercices interactifs » :
   // rien n'est ajouté dans le fichier autonome, les clics sont écoutés depuis l'enveloppe (délégation).
+  // Gabarit v2 (lot 2, <html data-gabarit="2">) : la copie corrigée est comptée sur l'événement
+  // « industrie-education:resultat » envoyé à la remise de la copie (mode examen, question nulle), et non plus sur le
+  // clic, qui peut n'ouvrir qu'un avertissement. Les autres actions n'ont pas d'événement : leur libellé reste lu.
   var ACTIONS_ANNALE = {
     'commencer l\'entrainement': 'annale-entrainement',
     'composer en mode examen': 'annale-examen',
@@ -314,8 +317,18 @@
       }
       var bouton = annale ? cible.closest('button') : null;
       var nom = bouton ? ACTIONS_ANNALE[normaliser(bouton.textContent)] : null;
+      if (nom === 'annale-copie-corrigee' && gabaritV2()) return;
       if (nom) envoyerEvenement(nom);
     }, true);
+    if (!annale) return;
+    window.addEventListener('industrie-education:resultat', function (evenement) {
+      var r = evenement.detail || {};
+      if (r.mode === 'exam' && r.question === null) envoyerEvenement('annale-copie-corrigee');
+    });
+  }
+
+  function gabaritV2() {
+    return document.documentElement.getAttribute('data-gabarit') === '2';
   }
 
   function demarrer() {
