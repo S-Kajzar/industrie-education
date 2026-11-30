@@ -156,6 +156,28 @@ test.describe('bandeau d’état de la publication', () => {
     await contexte.close();
   });
 
+  test('sources à régulariser et fiches « à compléter » : comptées, listées avec la correction (lot 1g)', async ({ browser, baseURL }) => {
+    const etat = structuredClone(ETAT);
+    etat.sources_a_regulariser = [{ fiche: 'annales/sans-source.json', titre: 'Sans source', chemin: 'annales/sans-source/',
+      message: 'annales/sans-source.json : champ « source » manquant.', correction: 'Remplissez « Source et licence du sujet ».' }];
+    etat.comptes.sources_a_regulariser = 1;
+    etat.a_corriger.a_completer = [{ fiche: 'annales/sans-filiere.json', titre: 'Sans filière', rubrique: 'Annales', statut: 'relu',
+      avertissements: [{ champ: 'Filières', message: 'Aucune filière dans annales/sans-filiere.json.', correction: 'Choisissez au moins une filière.' }] }];
+    etat.comptes.a_corriger += 1;
+    const { contexte, page } = await ouvrir(browser, baseURL, { runs: RUNS['en ligne'], etat });
+    const bandeau = page.locator('#etat-publication');
+    await expect(bandeau.locator('[data-compte="sources-a-regulariser"]')).toHaveText('1 source à régulariser');
+    await expect(bandeau.locator('[data-compte="autres"]')).toHaveText('3 autres points à corriger');
+    await bandeau.locator('[data-compte="sources-a-regulariser"]').click();
+    await expect(bandeau.locator('#etat-sources')).toHaveAttribute('open', '');
+    await expect(bandeau.locator('#etat-sources')).toContainText('« Sans source » (annales/sans-source.json), publiée sans ligne de crédit');
+    await expect(bandeau.locator('#etat-sources').getByRole('link', { name: 'ouvrir la fiche' })).toHaveAttribute('href', '#/collections/annales/entries/sans-source');
+    await bandeau.locator('[data-compte="autres"]').click();
+    await expect(bandeau.locator('#etat-a-corriger')).toContainText('À compléter : fiches publiées, rien n’est bloqué (1)');
+    await expect(bandeau.locator('#etat-a-corriger')).toContainText('Aucune filière dans annales/sans-filiere.json.');
+    await contexte.close();
+  });
+
   test('API indisponible : « En ligne depuis » d’après le fichier d’état, avec une note', async ({ browser, baseURL }) => {
     const contexte = await browser.newContext({ locale: 'fr-FR' });
     await contexte.route('**/admin/etat.json', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(ETAT) }));

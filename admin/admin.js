@@ -8,6 +8,8 @@
  *        60 requêtes par heure et par adresse IP. Le bandeau interroge au chargement, au retour sur l'onglet, environ
  *        20 secondes après un enregistrement et sur le bouton « Actualiser », jamais en continu, et au plus une fois
  *        toutes les 20 secondes.
+ *    Lot 1g : « N sources à régulariser » (annales publiées sans source complète, donc sans ligne de crédit) et la
+ *    liste « À compléter » des fiches publiées avec des champs manquants (rien n'est bloqué).
  *    Lot 1f : publication en échec, l'étape en cause et, pour un test, son nom (annotations de l'exécution, API
  *    publique, deux requêtes au plus par exécution en échec) ; le bandeau explique alors la catégorie (code, et non
  *    contenu) et quoi faire : relancer l'exécution (« Re-run failed jobs »), puis, si l'échec se répète, transmettre le
@@ -205,6 +207,10 @@
         return el('li', {}, ['« ' + n.nom + ' » (' + n.id + '), proposée par ' + n.fiche + ' ',
           el('span', { class: 'correction', texte: '→ ' + n.correction })]);
       }),
+      section('À compléter : fiches publiées, rien n’est bloqué', a.a_completer, function (f) {
+        return el('li', {}, [el('strong', { texte: f.rubrique + ' : « ' + f.titre + ' »' }), ' (' + f.fiche + ') ',
+          lienFiche(f.fiche), erreursListe(f.avertissements)]);
+      }),
       section('Autres', a.autres, function (x) {
         return el('li', {}, [el('strong', { texte: x.objet }), ' : ' + x.message + ' ', el('span', { class: 'correction', texte: '→ ' + x.correction })]);
       }),
@@ -217,6 +223,7 @@
     var comptes = (etat && etat.comptes) || {};
     var aCorriger = comptes.a_corriger || 0;
     var regulariser = (etat && etat.images_a_regulariser) || [];
+    var sources = (etat && etat.sources_a_regulariser) || [];
     var autres = aCorriger - (comptes.fiches_retenues || 0);
     var ligne = el('p', { class: 'etat-ligne' }, [
       el('span', { class: 'etat-statut etat-' + s.classe, texte: s.texte }),
@@ -226,6 +233,8 @@
         texte: pluriel(comptes.fiches_retenues || 0, 'fiche retenue', 'fiches retenues'), onclick: ouvrir('etat-a-corriger') }) : null,
       etat ? el('a', { href: '#etat-a-regulariser', class: 'etat-compte', 'data-compte': 'images-a-regulariser',
         texte: pluriel(regulariser.length, 'image à régulariser', 'images à régulariser'), onclick: ouvrir('etat-a-regulariser') }) : null,
+      sources.length ? el('a', { href: '#etat-sources', class: 'etat-compte', 'data-compte': 'sources-a-regulariser',
+        texte: pluriel(sources.length, 'source à régulariser', 'sources à régulariser'), onclick: ouvrir('etat-sources') }) : null,
       etat && (etat.nouvelles_versions || []).length ? el('a', { href: '#etat-nouvelles-versions', class: 'etat-compte',
         'data-compte': 'nouvelles-versions', onclick: ouvrir('etat-nouvelles-versions'),
         texte: pluriel(etat.nouvelles_versions.length, 'nouvelle version à relire', 'nouvelles versions à relire') }) : null,
@@ -242,6 +251,13 @@
       details.push(el('details', { id: 'etat-a-regulariser' }, [el('summary', { texte: 'Images à régulariser (' + regulariser.length + ')' }),
         el('ul', {}, regulariser.map(function (i) {
           return el('li', {}, [el('strong', { texte: i.usage }), ' (' + i.fiche + ') : ' + i.message + ' ', el('span', { class: 'correction', texte: '→ ' + i.correction })]);
+        }))]));
+    }
+    if (sources.length) {
+      details.push(el('details', { id: 'etat-sources' }, [el('summary', { texte: 'Sources à régulariser (' + sources.length + ')' }),
+        el('ul', {}, sources.map(function (s) {
+          return el('li', {}, [el('strong', { texte: '« ' + s.titre + ' »' }), ' (' + s.fiche + '), publiée sans ligne de crédit : ' + s.message + ' ',
+            el('span', { class: 'correction', texte: '→ ' + s.correction }), ' ', lienFiche(s.fiche)]);
         }))]));
     }
     if ((etat && etat.nouvelles_versions || []).length) {

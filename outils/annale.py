@@ -16,8 +16,9 @@ ancien dépôt) est publié tel quel, seulement enveloppé. Avant cela, on véri
 Chaque problème est signalé avec le fichier et la ligne.
 
 Pour une fiche d'annale (annales/<id>.json), on contrôle aussi le champ « source » (éditeur, adresse, licence de la
-liste fermée, référence d'une autorisation écrite), puis le fichier HTML qu'elle cite. Comme pour la construction, la
-source est obligatoire au statut « relu » (publication) ; en brouillon, son absence n'est qu'un rappel.
+liste fermée, référence d'une autorisation écrite), puis le fichier HTML qu'elle cite. Depuis le lot 1g, une source
+absente ou incomplète n'est qu'un rappel, même au statut « relu » : l'annale est publiée sans ligne de crédit et
+listée « source à régulariser ».
 
 Usage : python3 outils/annale.py FICHIER.html|FICHE.json [… autres fichiers]
 """
@@ -61,7 +62,7 @@ def controler_source(source, ou):
     """Champ « source » d'une fiche d'annale : liste des problèmes, vide si la source permet de publier."""
     if not isinstance(source, dict) or not any(str(v or "").strip() for v in source.values()):
         return [f"{ou} : champ « source » manquant : renseignez l'éditeur, l'adresse et la licence du sujet "
-                "(rubrique Annales du back-office), obligatoires pour publier."]
+                "(rubrique Annales du back-office)."]
     problemes = []
     licence = source.get("licence")
     editeur = str(source.get("editeur") or "").strip()
@@ -263,9 +264,9 @@ def controler(chemin, nom=None, dossier_ressources=None, taille_max=TAILLE_MAX):
 
 
 def controler_fiche(chemin, rappels=None):
-    """Fiche d'annale (JSON) : source (obligatoire au statut « relu »), puis le fichier HTML cité par « fichier ».
+    """Fiche d'annale (JSON) : source, puis le fichier HTML cité par « fichier ».
 
-    rappels : liste où ajouter ce qui manque à un brouillon pour être publié, sans que ce soit une erreur."""
+    rappels : liste où ajouter ce qui reste à compléter (source à régulariser…), sans que ce soit une erreur."""
     chemin = Path(chemin)
     try:
         fiche = json.loads(chemin.read_text(encoding="utf-8"))
@@ -273,12 +274,11 @@ def controler_fiche(chemin, rappels=None):
         return [f"{chemin} : fiche illisible ({erreur})."]
     if not isinstance(fiche, dict):
         return [f"{chemin} : un objet JSON est attendu."]
-    problemes = controler_source(fiche.get("source"), str(chemin))
-    if problemes and fiche.get("statut") != "relu":
-        # Brouillon (statut absent ou « brouillon ») : la source n'est exigée qu'à la publication.
-        if rappels is not None:
-            rappels += [f"{p} (brouillon : à régler avant de passer en « relu »)" for p in problemes]
-        problemes = []
+    problemes = []
+    # Lot 1g : une source absente ou incomplète ne bloque jamais (« source à régulariser »).
+    if rappels is not None:
+        rappels += [f"{p} (source à régulariser : l’annale est publiée sans ligne de crédit)"
+                    for p in controler_source(fiche.get("source"), str(chemin))]
     fichier = str(fiche.get("fichier") or "").strip().lstrip("/")
     if fichier:
         racine = next((p for p in chemin.resolve().parents if (p / "medias").is_dir()), chemin.resolve().parent)
@@ -299,7 +299,7 @@ def main(arguments):
             print("\n".join(problemes))
         elif rappels:
             print("\n".join(rappels))
-            print(f"{fichier} : fichier prêt ; la fiche reste un brouillon.")
+            print(f"{fichier} : prêt à publier, avec des points à régulariser (non bloquants).")
         else:
             print(f"{fichier} : prêt à publier.")
     return code

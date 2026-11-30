@@ -105,6 +105,12 @@ Règles :
 - **Mode projection** (`html[data-mode="projection"]`, interrupteur dans l'en-tête des contenus et touche P) :
   fond blanc, texte de base 20 px, traits de 3 px, navigation masquée. Pour la lisibilité à 3 m.
 - **Impression** : A4, marges 12 mm, fond blanc, navigation masquée (règles de la charte).
+- **Textes longs** (lot 1g) : tout texte venu des données (titres, présentations, crédits, sources, adresses, noms
+  de fichiers, notions, mentions légales) passe à la ligne, même un mot de 200 caractères (jeton `--coupure`, hérité
+  par tout le site et par les pièces de l'enveloppe, jamais par le corps d'un fichier autonome) ; aucune page ne
+  défile horizontalement à 360 px. Sur une carte, le titre est tronqué à 4 lignes et le nom de collection à 2
+  (jetons `--lignes-carte-titre`, `--lignes-carte-texte`) ; la page garde le texte entier. Le titre d'onglet est
+  raccourci à 60 caractères entre deux mots, la description pour les moteurs à 160.
 
 ## 7. Titre d'accueil évolutif
 

@@ -24,10 +24,11 @@ Ouverte, ou avec l’autorisation écrite de leur éditeur.</p>
 <p class="etat-vide">Aucune image n’est encore publiée : les cartes affichent un bandeau typographique.</p>
 {%- endif %}
 
-{% if annales -%}
+{% set annales_creditees = annales|selectattr('credit')|list -%}
+{% if annales_creditees -%}
 <h2 id="annales">Annales</h2>
 <ul class="credits">
-{% for a in annales -%}
+{% for a in annales_creditees -%}
 <li class="credit">
 <p class="credit-titre"><a href="{{ racine }}{{ a.chemin }}">{{ a.titre }}</a></p>
 <dl class="fiche">

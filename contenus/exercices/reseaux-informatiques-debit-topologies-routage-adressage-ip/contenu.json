@@ -1,0 +1,17 @@
+{
+  "id": "reseaux-informatiques-debit-topologies-routage-adressage-ip",
+  "titre": "Réseaux informatiques : débit, topologies, routage, adressage IP et encapsulation",
+  "type": "exercice",
+  "duree_min": 75,
+  "description": "Comment une image, une page web ou un message voyagent-ils d'un ordinateur à l'autre ? Cinq applications pour calculer un débit, reconnaître les topologies d'un réseau, suivre des paquets à travers un Internet, exploiter des adresses IP et décrire l'encapsulation TCP/IP/Ethernet : 15 questions et 4 tracés.",
+  "theme": "numerique",
+  "publics": [
+    "si"
+  ],
+  "fichier": "/medias/depots/reseaux-informatiques-debit-topologies-routage-adressage-ip.html",
+  "statut": "brouillon",
+  "source": {
+    "editeur": "industrie.education",
+    "licence": "oeuvre-personnelle"
+  }
+}

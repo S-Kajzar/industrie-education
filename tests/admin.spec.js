@@ -146,20 +146,42 @@ test.describe('admin/config.yml', () => {
     expect(champ(a, 'statut').default).toBe('brouillon');
   });
 
-  test('source d’une annale : éditeur, adresse et licence obligatoires dès la création (lot 1e)', () => {
-    const source = champ(collection('annales').fields, 'source');
-    expect(source.required).toBeUndefined();
-    for (const nom of ['editeur', 'url', 'licence']) expect(champ(source.fields, nom).required, nom).toBeUndefined();
-    expect(champ(source.fields, 'reference_autorisation').required).toBe(false);
-    const [motif, message] = champ(source.fields, 'url').pattern;
-    expect(new RegExp(motif).test('https://sti.eduscol.education.fr/sujet.docx')).toBe(true);
-    expect(new RegExp(motif).test('')).toBe(false);
-    expect(message).toMatch(/https:\/\//);
-    // Motifs avec un message en français qui dit quoi faire.
-    for (const [champs, nom] of [[collection('annales').fields, 'titre'], [collection('annales').fields, 'presentation'],
-      [collection('contenus').fields, 'description']]) {
-      expect(champ(champs, nom).pattern[1], nom).toMatch(/^(Écrivez|70 caractères)/);
+  test('aucun champ éditorial requis ; des motifs seulement de format, sur des champs facultatifs (lot 1g)', () => {
+    // Sveltia rend un champ obligatoire tant que « required: false » n'est pas écrit.
+    const EDITORIAUX = {
+      annales: ['titre', 'presentation', 'image', 'publics', 'theme', 'notions', 'notions_proposees', 'requetes',
+        'pistes_image', 'duree_min', 'origine', 'afficher_origine', 'source', 'mis_a_jour'],
+      contenus: ['titre', 'niveau', 'duree_min', 'description', 'theme', 'publics', 'mots_cles', 'requetes', 'notions',
+        'notions_proposees', 'pistes_image', 'image', 'fichier', 'statut'],
+    };
+    for (const [nom, champs] of Object.entries(EDITORIAUX)) {
+      for (const c of champs) expect(champ(collection(nom).fields, c).required, `${nom} › ${c}`).toBe(false);
     }
+    for (const sous of champ(collection('annales').fields, 'source').fields) expect(sous.required, `source › ${sous.name}`).toBe(false);
+    for (const sous of champ(collection('annales').fields, 'origine').fields) expect(sous.required, `origine › ${sous.name}`).toBe(false);
+    // Plus aucune longueur imposée.
+    for (const [nom, c] of [['annales', 'titre'], ['annales', 'presentation'], ['contenus', 'titre'], ['contenus', 'description']]) {
+      expect(champ(collection(nom).fields, c).pattern, `${nom} › ${c}`).toBeUndefined();
+    }
+    // Les motifs qui restent : le format d'un identifiant, d'une adresse, d'un courriel. Hors identifiants (adresse de
+    // la page), ils portent tous sur des champs facultatifs : Sveltia ne les contrôle que sur un champ rempli.
+    const motifs = [];
+    (function parcourir(champs, ou) {
+      for (const c of champs || []) {
+        if (c.pattern) motifs.push({ ou: `${ou}${c.name}`, requis: c.required !== false, motif: c.pattern[0] });
+        parcourir(c.fields, `${ou}${c.name} › `);
+        if (c.field) parcourir([c.field], `${ou}${c.name} › `);
+      }
+    }(CONFIG.collections.flatMap((c) => [...(c.fields || []), ...(c.files || []).flatMap((f) => f.fields)]), ''));
+    expect(motifs.length).toBeGreaterThan(5);
+    for (const m of motifs) {
+      expect(m.motif, m.ou).toMatch(/\[a-z0-9\]|https|@|0-9a-fA-F/);
+      // Exceptions : l'identifiant (adresse de la page) et un élément de liste, qui n'existe que s'il est rempli.
+      if (!['id', 'contenus › contenu'].includes(m.ou)) expect(m.requis, `${m.ou} : un motif sur un champ facultatif`).toBe(false);
+    }
+    const [motifUrl] = champ(champ(collection('annales').fields, 'source').fields, 'url').pattern;
+    expect(new RegExp(motifUrl).test('https://sti.eduscol.education.fr/sujet.docx')).toBe(true);
+    expect(new RegExp(motifUrl).test('https://sssssssssssssssssssssssssssssssssss')).toBe(false);
   });
 
   test('images : texte alternatif et crédit facultatifs, case de risque décochée par défaut (lot 1e)', () => {
@@ -177,12 +199,28 @@ test.describe('admin/config.yml', () => {
     }
   });
 
-  test('« Dépôt rapide » : 1 à 10 fichiers HTML en un enregistrement, dans medias/import/ (lot 1e)', () => {
+  test('« Dépôt rapide » : seuls les fichiers sont requis ; type, filières, thème, collection, source et « déjà relus » facultatifs (lots 1e, 1g)', () => {
     const depot = collection('depot-rapide');
     expect(depot).toMatchObject({ label: 'Dépôt rapide', folder: 'medias/import', create: true });
-    expect(depot.fields.map((f) => f.name)).toEqual(['fichiers']);
+    expect(depot.fields.map((f) => f.name)).toEqual(['fichiers', 'type', 'publics', 'theme', 'collection', 'source', 'deja_relus']);
     expect(depot.fields[0]).toMatchObject({ widget: 'file', multiple: true, min: 1, max: 10, choose_url: false,
       media_folder: '/medias/import' });
+    expect(depot.fields[0].required).toBeUndefined();
+    for (const f of depot.fields.slice(1)) expect(f.required, f.name).toBe(false);
+    expect(options(champ(depot.fields, 'type'))).toEqual(['exercice', 'annale']);
+    expect(options(champ(depot.fields, 'publics'))).toEqual(publics.map((p) => p.id));
+    expect(options(champ(depot.fields, 'theme'))).toEqual(themes.map((x) => x.id));
+    expect(champ(depot.fields, 'source').fields.map((f) => f.name)).toEqual(['editeur', 'url', 'licence']);
+    expect(champ(depot.fields, 'deja_relus')).toMatchObject({ widget: 'boolean', default: false,
+      label: 'Déjà relus et testés : publier dès l\'import' });
+    // Valeurs par défaut des Réglages du site : mêmes champs, même listes.
+    const defauts = champ(collection('reglages').files[0].fields, 'depot_rapide');
+    expect(defauts).toMatchObject({ widget: 'object', required: false, label: 'Valeurs par défaut du dépôt rapide' });
+    expect(defauts.fields.map((f) => f.name)).toEqual(['type', 'publics', 'theme', 'collection', 'source']);
+    for (const f of defauts.fields) expect(f.required, f.name).toBe(false);
+    // Mots-clés des thèmes (thème proposé à l'import) et synonymes des notions : facultatifs.
+    expect(champ(collection('themes').fields, 'mots_cles')).toMatchObject({ widget: 'list', required: false });
+    expect(champ(collection('notions').fields, 'synonymes')).toMatchObject({ widget: 'list', required: false });
     expect(depot.fields[0].accept.split(',')).toContain('.html');
     // Nouvelle version d'une fiche : champ caché, lien de téléchargement, case de validation.
     for (const nom of ['annales', 'contenus']) {
@@ -413,13 +451,8 @@ test.describe('/admin/ dans le navigateur', () => {
       await fichier.locator('input[type=file]').first().setInputFiles(sujet);
       await (await reveler(page, page.getByText('BTS MS', { exact: true }).first())).click();
       await (await reveler(page, page.getByText('Mécanique et conception', { exact: true }).first())).click();
-      // Source obligatoire dès la création (lot 1e) : sans elle, l'enregistrement est refusé.
-      await page.getByRole('button', { name: 'Enregistrer', exact: true }).click();
-      await expect(page.getByText('Entrée enregistrée.')).toHaveCount(0);
-      await (await reveler(page, page.getByRole('textbox', { name: 'Éditeur', exact: true }))).fill('éduscol STI');
-      await page.getByRole('textbox', { name: 'Adresse du document d’origine', exact: true }).or(page.getByRole('textbox', { name: 'Adresse du document d\'origine', exact: true })).first()
-        .fill('https://sti.eduscol.education.fr/sujet.docx');
-      await (await reveler(page, page.getByText('CC BY-NC-SA 2.0 FR (éduscol STI)', { exact: true }).first())).click();
+      // Lot 1g : rien d'autre à remplir. La source est facultative, et le motif de son adresse ne bloque pas un champ
+      // laissé vide : l'enregistrement passe.
       await enregistrerFiche(page);
       // Écriture de Sveltia peut-être en cours : on attend le fichier et la fiche complète.
       await expect.poll(() => listerDepotLocal(page, 'medias/depots')).toContain('sujet-pont-roulant.html');
@@ -428,7 +461,6 @@ test.describe('/admin/ dans le navigateur', () => {
         id: 'pont-roulant-essai', titre: 'Pont roulant d’essai', presentation: 'Sujet factice déposé depuis un téléphone.',
         fichier: '/medias/depots/sujet-pont-roulant.html', publics: ['bts-ms'], theme: 'mecanique',
         afficher_origine: false,
-        source: { editeur: 'éduscol STI', url: 'https://sti.eduscol.education.fr/sujet.docx', licence: 'cc-by-nc-sa-2.0-fr' },
         statut: 'brouillon',
       });
       // Noms de fichiers nettoyés (translittération servie par le site) : aucun autre hôte que les polices.

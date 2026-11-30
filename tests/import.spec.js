@@ -1,10 +1,15 @@
-// Lot 1e : import des fichiers déposés (outils/importer.py), sur des dépôts factices.
-//   - fichier avec bloc de métadonnées : fiche complète en brouillon, champs identiques au bloc ;
-//   - fichier sans bloc : titre, présentation et durée extraits, le reste « à compléter » ;
-//   - fichier invalide : ignoré, laissé dans medias/import/, signalé ; les autres sont importés ;
-//   - notion inconnue : proposée, jamais créée ; l'import ne pose jamais « relu » ;
-//   - nouvelle version : l'ancienne reste publiée jusqu'à la validation, puis elle est remplacée ;
-//   - un seul commit pour tout l'import (--commit), poussé sur main.
+// Import des fichiers déposés (outils/importer.py), sur des dépôts factices (lot 1e, revu au lot 1g : dépôt rapide sans
+// aucune saisie). Réglages et catalogue du dépôt d'essai figé (tests/donnees/depot-admin/), jamais le contenu réel.
+//   - avec les fichiers seuls : fiches complètes (identifiant tiré du titre, y compris pour index.html ; titre et
+//     présentation complets ; thème déduit ; durée ; source par défaut ; collection créée) ;
+//   - doublon suffixé, nom générique jamais utilisé, identifiant unique sur tout le site ;
+//   - priorités : fiche intégrée > formulaire du dépôt > Réglages > déduction ;
+//   - thème déduit des mots-clés : réseaux → numerique, statique → mecanique, aucun mot-clé → valeur par défaut ;
+//   - case « Déjà relus et testés » : « relu » si les contrôles et le 20/20 passent, sinon brouillon et avertissement ;
+//     décochée : brouillon ;
+//   - fichier invalide : laissé dans medias/import/, signalé ; notion inconnue : proposée, jamais créée ;
+//   - nouvelle version (identifiant explicite de la fiche intégrée) ; un seul commit pour tout l'import (--commit).
+// Suite « code ».
 'use strict';
 
 const fs = require('node:fs');
@@ -12,7 +17,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { test, expect } = require('@playwright/test');
-const { DEPOT, depotFactice, construire } = require('./outils');
+const { DEPOT, depotFactice, construire, lireEssai } = require('./outils');
 
 const AUJOURDHUI = '2026-11-28';
 const importer = (racine, ...options) => spawnSync('python3', [path.join(DEPOT, 'outils', 'importer.py'), '--racine', racine,
@@ -21,6 +26,23 @@ const lire = (racine, fichier) => fs.readFileSync(path.join(racine, fichier), 'u
 const lireJSON = (racine, fichier) => JSON.parse(lire(racine, fichier));
 const existe = (racine, fichier) => fs.existsSync(path.join(racine, fichier));
 
+// Fichier autonome d'essai : titre (h1 de l'accueil), premier paragraphe de l'accueil, parties du gabarit, fiche intégrée.
+function fichier({ titre, accueil, parties, bloc }) {
+  return `<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<title>${titre || 'Sans titre'}</title>\n`
+    + (bloc ? `<script type="application/json" id="fiche-industrie-education">${JSON.stringify(bloc)}</script>\n` : '')
+    + '</head>\n<body>\n<section id="home">\n'
+    + (titre ? `<h1 id="home-title">${titre}</h1>\n` : '')
+    + (accueil ? `<p class="home-sub">${accueil}</p>\n` : '')
+    + '</section>\n'
+    + (parties ? `<script>window.__PARTS__ = ${JSON.stringify(parties)};</script>\n` : '')
+    + '</body>\n</html>\n';
+}
+const RESEAUX = {
+  titre: 'Réseaux informatiques : débit, topologies, routage, adressage IP et encapsulation',
+  accueil: 'Comment une image voyage-t-elle d’un ordinateur à l’autre ? Cinq applications pour calculer un débit, reconnaître les '
+    + 'topologies d’un réseau, suivre des paquets, exploiter des adresses IP et décrire l’encapsulation : 15 questions et 4 tracés.',
+  parties: [{ num: '1', title: 'Calcul de débit', minutes: 10 }, { num: '2', title: 'Routage dans un Internet', minutes: 65 }],
+};
 const BLOC = {
   format: 1, type: 'annale', id: 'bras-robot-palettiseur', titre: 'Bras de robot palettiseur',
   presentation: 'Étude d’un robot qui empile des cartons sur une palette : cinématique, efforts, choix du moteur.',
@@ -32,12 +54,10 @@ const BLOC = {
   pistes_image: ['Planche de brevet d’un bras articulé', 'Gravure d’une grue ancienne'],
   statut: 'relu',
 };
-const autonome = (titre, bloc) => `<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<title>${titre}</title>\n`
-  + (bloc ? `<script type="application/json" id="fiche-industrie-education">${JSON.stringify(bloc)}</script>\n` : '')
-  + `</head>\n<body>\n<h1>${titre}</h1>\n<p>Énoncé.</p>\n</body>\n</html>\n`;
 const INVALIDE = '<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<title>X</title>\n'
   + '<script src="https://cdn.exemple.com/outil.js"></script>\n</head>\n<body>\n<h1>X</h1>\n</body>\n</html>\n';
-const ANNALE_LEVAGE = path.join(DEPOT, 'medias', 'depots', 'levage-dechargement-sacs-linge.html');
+const SOURCE_DEFAUT = { editeur: 'industrie.education', licence: 'oeuvre-personnelle' };
+const ID_RESEAUX = 'reseaux-informatiques-debit-topologies-routage-adressage-ip';
 
 function avecDepot(modifier, verifier) {
   const racine = depotFactice(modifier);
@@ -48,19 +68,29 @@ function avecDepot(modifier, verifier) {
   }
 }
 
-test('dépôt de 3 fichiers : avec bloc, sans bloc, invalide ; un fichier en échec n’empêche pas les autres', () => avecDepot((ecrire) => {
-  ecrire('medias/import/bras-robot.html', autonome('Bras de robot palettiseur', BLOC));
-  ecrire('medias/import/Copie Levage 2013.html', fs.readFileSync(ANNALE_LEVAGE, 'utf8'));
+test('avec les fichiers seuls : fiches complètes, identifiant tiré du titre (index.html), source par défaut, collection créée', () => avecDepot((ecrire) => {
+  ecrire('medias/import/index.html', fichier(RESEAUX));
+  ecrire('medias/import/bras-robot.html', fichier({ titre: 'Bras de robot palettiseur', bloc: BLOC }));
   ecrire('medias/import/invalide.html', INVALIDE);
-  ecrire('medias/import/depot-20261128-101500.json', { fichiers: ['/medias/import/bras-robot.html', '/medias/import/invalide.html'] });
+  ecrire('medias/import/depot-20261128-101500.json', { fichiers: ['/medias/import/index.html', '/medias/import/bras-robot.html', '/medias/import/invalide.html'] });
 }, (racine) => {
   const notionsAvant = lire(racine, 'catalogue/notions.json');
   const r = importer(racine, '--rapport', path.join(racine, 'import.md'));
   expect(r.status, r.stderr).toBe(0);
 
-  // Avec bloc : fiche complète en brouillon, champs identiques au bloc ; fichier rangé sans être modifié.
-  const fiche = lireJSON(racine, 'annales/bras-robot-palettiseur.json');
-  expect(fiche).toEqual({
+  // Sans fiche intégrée : tout est déduit ou prérempli ; titre et description complets, jamais tronqués.
+  const chemin = `contenus/exercices/${ID_RESEAUX}/contenu.json`;
+  expect(ID_RESEAUX.length).toBeLessThanOrEqual(60);
+  expect(lireJSON(racine, chemin)).toEqual({
+    id: ID_RESEAUX, titre: RESEAUX.titre, type: 'exercice', duree_min: 75, description: RESEAUX.accueil, theme: 'numerique',
+    fichier: `/medias/depots/${ID_RESEAUX}.html`, statut: 'brouillon', source: SOURCE_DEFAUT,
+  });
+  expect(lire(racine, `medias/depots/${ID_RESEAUX}.html`)).toBe(fichier(RESEAUX));
+  // Collection par défaut des Réglages (« exercices »), créée avec un collection.json minimal mais complet.
+  expect(lireJSON(racine, 'contenus/exercices/collection.json')).toMatchObject({ titre: 'Exercices', theme: 'numerique' });
+
+  // Avec fiche intégrée : champs identiques à la fiche intégrée ; « relu » ignoré (case « déjà relus » décochée).
+  expect(lireJSON(racine, 'annales/bras-robot-palettiseur.json')).toEqual({
     id: BLOC.id, titre: BLOC.titre, presentation: BLOC.presentation, fichier: '/medias/depots/bras-robot-palettiseur.html',
     publics: BLOC.publics, theme: BLOC.theme, notions: ['statique'],
     notions_proposees: [{ id: 'couple-moteur', nom: 'Couple moteur' }, { id: 'robotique-inconnue', nom: 'robotique-inconnue' }],
@@ -68,71 +98,166 @@ test('dépôt de 3 fichiers : avec bloc, sans bloc, invalide ; un fichier en éc
     source: { editeur: 'éduscol STI', url: 'https://sti.eduscol.education.fr/sujet.docx', licence: 'cc-by-nc-sa-2.0-fr' },
     statut: 'brouillon', mis_a_jour: AUJOURDHUI,
   });
-  expect(lire(racine, 'medias/depots/bras-robot-palettiseur.html')).toBe(autonome('Bras de robot palettiseur', BLOC));
   // Notion inconnue : proposée, jamais créée.
   expect(lire(racine, 'catalogue/notions.json')).toBe(notionsAvant);
-
-  // Sans bloc : titre, présentation et durée lus dans le fichier ; le reste à compléter.
-  const extraite = lireJSON(racine, 'annales/copie-levage-2013.json');
-  expect(extraite).toEqual({
-    id: 'copie-levage-2013', titre: 'Système de levage et de déchargement des sacs de linge',
-    presentation: expect.stringMatching(/^Étude d'un système industriel de manutention, dans une blanchisserie\. Sujet complet : 5 parties/),
-    fichier: '/medias/depots/copie-levage-2013.html', duree_min: 300, afficher_origine: false, statut: 'brouillon', mis_a_jour: AUJOURDHUI,
-  });
-  expect(fs.readFileSync(path.join(racine, 'medias/depots/copie-levage-2013.html'))).toEqual(fs.readFileSync(ANNALE_LEVAGE));
 
   // Invalide : laissé dans medias/import/, signalé ; l'entrée de dépôt rapide est supprimée.
   expect(fs.readdirSync(path.join(racine, 'medias', 'import')).sort()).toEqual(['invalide.html']);
   const rapport = lire(racine, 'import.md');
-  expect(rapport).toMatch(/^## Import de cette publication/);
-  expect(rapport).toContain('Fiche créée en brouillon : `annales/bras-robot-palettiseur.json`');
-  expect(rapport).toContain('À compléter dans /admin/ : filières, thème, notions, source');
-  expect(rapport).toContain('5 parties, 39 questions, 4 tracés');
+  expect(rapport).toContain(`Fiche créée en brouillon : \`${chemin}\` (« ${RESEAUX.titre} »)`);
+  expect(rapport).toContain('thème proposé automatiquement « numerique » : à vérifier');
+  expect(rapport).toContain('filières (publiée sans filière)');
+  expect(rapport).toContain('source : Réglages (industrie.education, oeuvre-personnelle)');
+  expect(rapport).toContain('collection « exercices » créée');
   expect(rapport).toContain('Fichier refusé, laissé dans `medias/import/` : `medias/import/invalide.html`');
-  expect(rapport).toContain('ressource extérieure interdite');
   expect(rapport).toContain('notions proposées (non créées) : Couple moteur, robotique-inconnue');
 
-  // Les fiches créées sont au format du back-office ; la construction signale le reste, sans rien bloquer.
+  // La construction accepte tout, sans rien retenir.
   const c = construire(racine);
   expect(c.status, c.stderr).toBe(0);
   const etat = lireJSON(racine, '_site/admin/etat.json');
   expect(etat.a_corriger.fiches_retenues).toEqual([]);
   expect(etat.a_corriger.fichiers_non_importes.map((n) => n.fichier)).toEqual(['medias/import/invalide.html']);
-  expect(etat.a_corriger.notions_proposees.map((n) => n.id)).toEqual(['couple-moteur', 'robotique-inconnue']);
-  const brouillon = etat.a_corriger.brouillons.find((b) => b.fiche === 'annales/copie-levage-2013.json');
-  expect(brouillon.erreurs.map((e) => e.champ)).toEqual(expect.arrayContaining(['Filières', 'Thème', 'Source et licence du sujet']));
-  expect(existe(racine, '_site/annales/bras-robot-palettiseur')).toBe(false);
+  // Collection sans contenu publié (son seul exercice est en brouillon) : pas de page.
+  expect(existe(racine, '_site/exercices')).toBe(false);
 }));
 
-test('l’import ne pose jamais « relu » et ne crée aucune notion ; un exercice va dans sa collection', () => avecDepot((ecrire) => {
-  ecrire('medias/import/exercice.html', autonome('Levier', {
-    format: 1, type: 'exercice', id: 'levier-essai', titre: 'Levier d’essai', presentation: 'Calculer l’effort sur un levier.',
-    collection: 'essai', niveau: 2, duree_min: 20, notions: ['statique'], statut: 'relu',
-  }));
-  ecrire('medias/import/sans-collection.html', autonome('Sans collection', {
-    format: 1, type: 'exercice', id: 'sans-collection', titre: 'Sans collection', presentation: 'Exercice sans collection.',
-  }));
+test('identifiant : doublon suffixé, unique sur tout le site, jamais un nom de fichier générique', () => avecDepot((ecrire) => {
+  // « deux » est déjà un contenu du dépôt factice.
+  ecrire('medias/import/exercice.html', fichier({ titre: 'Deux', accueil: 'Premier exercice déposé sous le titre Deux.' }));
+  ecrire('medias/import/sujet.html', fichier({ titre: 'Deux', accueil: 'Second exercice déposé sous le même titre.' }));
+  ecrire('medias/import/annale.html', fichier({ accueil: 'Un fichier sans titre, au nom générique.' }));
+  ecrire('medias/import/Pont roulant v2.html', fichier({ accueil: 'Un fichier sans titre, au nom parlant.' }));
 }, (racine) => {
   const r = importer(racine, '--rapport', path.join(racine, 'import.md'));
   expect(r.status, r.stderr).toBe(0);
-  expect(lireJSON(racine, 'contenus/essai/levier-essai/contenu.json')).toEqual({
-    id: 'levier-essai', titre: 'Levier d’essai', type: 'exercice', niveau: 2, duree_min: 20,
-    description: 'Calculer l’effort sur un levier.', notions: ['statique'], fichier: '/medias/depots/levier-essai.html', statut: 'brouillon',
+  const ids = fs.readdirSync(path.join(racine, 'contenus', 'exercices')).filter((f) => f !== 'collection.json').sort();
+  expect(ids).toEqual(['deux-2', 'deux-3', `depot-${AUJOURDHUI}`, 'pont-roulant-v2'].sort());
+  expect(lireJSON(racine, 'contenus/essai/deux/contenu.json').titre).toBe('Contenu deux');
+  expect(lire(racine, 'import.md')).toContain('identifiant « deux » déjà pris : « deux-2 »');
+  // Sans titre, la description est générée : « Exercice corrigé et interactif : … ».
+  expect(lireJSON(racine, 'contenus/exercices/pont-roulant-v2/contenu.json').description).toBe('Un fichier sans titre, au nom parlant.');
+  const c = construire(racine);
+  expect(c.status, c.stderr).toBe(0);
+}));
+
+test('priorités : fiche intégrée, puis formulaire du dépôt, puis Réglages, puis déduction', () => avecDepot((ecrire) => {
+  ecrire('site.json', { ...lireEssai('site.json'), depot_rapide: {
+    type: 'annale', publics: ['bts-ms'], theme: 'energie', collection: 'col-reglages',
+    source: { editeur: 'Réglages', licence: 'oeuvre-personnelle' },
+  } });
+  // a : fiche intégrée (filières), formulaire (type, filières, collection, source), thème déduit du titre.
+  ecrire('medias/import/a.html', fichier({ titre: 'Calcul de débit sur un réseau', accueil: 'Mesurer et calculer un débit binaire.',
+    bloc: { format: 1, publics: ['sti2d'] } }));
+  ecrire('medias/import/depot-1.json', { fichiers: ['/medias/import/a.html'], type: 'exercice', publics: ['si'],
+    collection: 'col-formulaire', source: { editeur: 'Formulaire', url: 'https://exemple.test/f', licence: 'oeuvre-personnelle' } });
+  // b : ni fiche intégrée ni formulaire : Réglages (type, filières, source, thème faute de mot-clé).
+  ecrire('medias/import/b.html', fichier({ titre: 'Étude de cas', accueil: 'Une étude de cas sans aucun mot-clé reconnu ici.' }));
+  // c : le thème de la fiche intégrée l'emporte sur la déduction.
+  ecrire('medias/import/c.html', fichier({ titre: 'Statique du cadre', accueil: 'Isoler le cadre et appliquer le PFS.',
+    bloc: { format: 1, type: 'annale', theme: 'habitat' } }));
+}, (racine) => {
+  const r = importer(racine);
+  expect(r.status, r.stderr).toBe(0);
+  expect(lireJSON(racine, 'contenus/col-formulaire/calcul-de-debit-sur-un-reseau/contenu.json')).toMatchObject({
+    type: 'exercice', publics: ['sti2d'], theme: 'numerique',
+    source: { editeur: 'Formulaire', url: 'https://exemple.test/f', licence: 'oeuvre-personnelle' },
   });
-  expect(lire(racine, 'import.md')).toContain('exercice sans collection connue');
-  expect(existe(racine, 'medias/import/sans-collection.html')).toBe(true);
-  expect(existe(racine, 'annales')).toBe(false);
+  expect(existe(racine, 'contenus/col-reglages')).toBe(false);
+  expect(lireJSON(racine, 'annales/etude-de-cas.json')).toMatchObject({
+    publics: ['bts-ms'], theme: 'energie', source: { editeur: 'Réglages', licence: 'oeuvre-personnelle' }, statut: 'brouillon',
+  });
+  expect(lireJSON(racine, 'annales/statique-du-cadre.json')).toMatchObject({ theme: 'habitat', publics: ['bts-ms'] });
+}));
+
+test('thème déduit des mots-clés : réseaux → numerique, statique → mecanique, aucun mot-clé → valeur par défaut ; notions rapprochées', () => avecDepot((ecrire) => {
+  ecrire('medias/import/reseaux.html', fichier(RESEAUX));
+  ecrire('medias/import/levier.html', fichier({ titre: 'Équilibre statique d’un levier', accueil: 'Calculer les moments et appliquer le PFS au levier.',
+    parties: [{ num: '1', title: 'Isolement du levier', minutes: 20 }] }));
+  ecrire('medias/import/vide.html', fichier({ titre: 'Exercice du lundi', accueil: 'Un exercice dont le titre ne dit rien du sujet.' }));
+}, (racine) => {
+  const defaut = lireEssai('site.json').depot_rapide.theme;
+  expect(importer(racine).status).toBe(0);
+  const fiche = (id) => lireJSON(racine, `contenus/exercices/${id}/contenu.json`);
+  expect(fiche(ID_RESEAUX).theme).toBe('numerique');
+  expect(fiche('equilibre-statique-d-un-levier').theme).toBe('mecanique');
+  expect(fiche('equilibre-statique-d-un-levier').notions).toEqual(expect.arrayContaining(['statique', 'pfs']));
+  expect(fiche('exercice-du-lundi').theme).toBe(defaut);
+}));
+
+test('case « Déjà relus et testés » : « relu » si les contrôles et le 20/20 passent, sinon brouillon ; décochée : brouillon', () => {
+  test.setTimeout(180_000);
+  const gabarit = fs.readFileSync(path.join(DEPOT, 'production', 'gabarit-exercice-interactif.html'), 'utf8');
+  avecDepot((ecrire) => {
+    // Dépôt coché, annales : le gabarit obtient 20/20 ; un fichier hors gabarit ne peut pas l'obtenir.
+    ecrire('medias/import/gabarit-essai.html', gabarit);
+    ecrire('medias/import/plat.html', fichier({ titre: 'Annale sans gabarit', accueil: 'Fichier sans configuration du gabarit.' }));
+    ecrire('medias/import/depot-1.json', { fichiers: ['/medias/import/gabarit-essai.html', '/medias/import/plat.html'], type: 'annale', deja_relus: true });
+    // Dépôt coché, exercice hors gabarit : pas de 20/20, les contrôles techniques suffisent.
+    ecrire('medias/import/exercice-plat.html', fichier({ titre: 'Exercice sans gabarit', accueil: 'Exercice sans configuration du gabarit.' }));
+    ecrire('medias/import/depot-2.json', { fichiers: ['/medias/import/exercice-plat.html'], type: 'exercice', deja_relus: true });
+    // Dépôt décoché : brouillon.
+    ecrire('medias/import/autre.html', fichier({ titre: 'Autre exercice', accueil: 'Déposé sans cocher la case.' }));
+    ecrire('medias/import/depot-3.json', { fichiers: ['/medias/import/autre.html'], deja_relus: false });
+  }, (racine) => {
+    const r = importer(racine, '--rapport', path.join(racine, 'import.md'));
+    expect(r.status, r.stderr).toBe(0);
+    expect(lireJSON(racine, 'annales/titre-de-l-exercice.json').statut).toBe('relu');
+    expect(lireJSON(racine, 'annales/annale-sans-gabarit.json').statut).toBe('brouillon');
+    expect(lireJSON(racine, 'contenus/exercices/exercice-sans-gabarit/contenu.json').statut).toBe('relu');
+    expect(lireJSON(racine, 'contenus/exercices/autre-exercice/contenu.json').statut).toBe('brouillon');
+    const rapport = lire(racine, 'import.md');
+    expect(rapport).toContain('Fiche créée en ligne (« Relu ») : `annales/titre-de-l-exercice.json`');
+    expect(rapport).toMatch(/« déjà relus » coché, mais une copie entièrement juste n’obtient pas 20\/20 .*: la fiche reste en brouillon/);
+    expect(rapport).toContain('contrôle 20/20 sans objet (fichier hors du gabarit interactif)');
+    // Construction : l'annale relue est publiée (son 20/20 refait par la chaîne ne la retiendrait pas).
+    const c = construire(racine);
+    expect(c.status, c.stderr).toBe(0);
+    expect(existe(racine, '_site/annales/titre-de-l-exercice/index.html')).toBe(true);
+    expect(existe(racine, '_site/annales/annale-sans-gabarit')).toBe(false);
+    // L'exercice relu est publié dans la collection créée, qui a alors sa page.
+    expect(existe(racine, '_site/exercices/exercice-sans-gabarit/index.html')).toBe(true);
+    expect(existe(racine, '_site/exercices/index.html')).toBe(true);
+  });
+});
+
+test('migration de la fiche « index » (29/11) : réimportée selon les règles du lot 1g, en brouillon', () => avecDepot((ecrire) => {
+  // Fiche telle qu'elle était le 29/11 (figée ici) : identifiant « index », annale, titre et présentation raccourcis à la
+  // main, thème au hasard, source inventée, « relu ».
+  ecrire('medias/depots/index.html', fichier(RESEAUX));
+  ecrire('annales/index.json', {
+    id: 'index', titre: 'Réseaux informatiques : débit, topologies, routage, adressage IP',
+    presentation: 'Comment une image voyage-t-elle d’un ordinateur à l’autre ? Cinq applications pour calculer un débit, reconnaître les topologies d’un réseau, suivre des paquets à travers',
+    fichier: '/medias/depots/index.html', publics: ['si'], theme: 'mecanique', duree_min: 75, afficher_origine: false,
+    source: { editeur: 'https://sssssssssssssssssssssssssssssssssss', url: 'https://sti.eduscol.education.fr/autre-sujet.docx', licence: 'cc-by-nc-sa-2.0-fr' },
+    statut: 'relu', mis_a_jour: '2026-11-29',
+  });
+}, (racine) => {
+  const r = importer(racine, '--reimporter', 'annales/index.json', '--rapport', path.join(racine, 'import.md'));
+  expect(r.status, r.stderr).toBe(0);
+  expect(existe(racine, 'annales/index.json')).toBe(false);
+  expect(existe(racine, 'medias/depots/index.html')).toBe(false);
+  expect(lireJSON(racine, `contenus/exercices/${ID_RESEAUX}/contenu.json`)).toEqual({
+    id: ID_RESEAUX, titre: RESEAUX.titre, type: 'exercice', duree_min: 75, description: RESEAUX.accueil, theme: 'numerique',
+    publics: ['si'], fichier: `/medias/depots/${ID_RESEAUX}.html`, statut: 'brouillon', source: SOURCE_DEFAUT,
+  });
+  expect(lire(racine, `medias/depots/${ID_RESEAUX}.html`)).toBe(fichier(RESEAUX));
+  expect(lire(racine, 'import.md')).toContain('Fiche réimportée selon les règles du dépôt rapide : `annales/index.json` supprimée');
+  const c = construire(racine);
+  expect(c.status, c.stderr).toBe(0);
+  expect(existe(racine, '_site/annales/index')).toBe(false);
 }));
 
 test('nouvelle version : l’ancienne reste publiée jusqu’à la validation, puis elle est remplacée', () => avecDepot((ecrire) => {
-  ecrire('medias/depots/en-ligne.html', autonome('Version en ligne'));
+  ecrire('medias/depots/en-ligne.html', fichier({ titre: 'Version en ligne' }));
   ecrire('annales/en-ligne.json', {
     id: 'en-ligne', titre: 'Annale en ligne', presentation: 'Sujet factice déjà publié sur le site.', fichier: '/medias/depots/en-ligne.html',
     publics: ['si'], theme: 'mecanique', notions: ['statique'], duree_min: 60, afficher_origine: false,
     source: { editeur: 'éduscol STI', url: 'https://sti.eduscol.education.fr/sujet.docx', licence: 'cc-by-nc-sa-2.0-fr' },
     statut: 'relu', mis_a_jour: '2026-11-20',
   });
-  ecrire('medias/import/en-ligne-v2.html', autonome('Version corrigée', { format: 1, type: 'annale', id: 'en-ligne', titre: 'Annale en ligne' }));
+  // Identifiant explicite de la fiche intégrée : c'est une nouvelle version, pas une nouvelle fiche.
+  ecrire('medias/import/en-ligne-v2.html', fichier({ titre: 'Version corrigée', bloc: { format: 1, type: 'annale', id: 'en-ligne', titre: 'Annale en ligne' } }));
 }, (racine) => {
   const page = () => lire(racine, '_site/annales/en-ligne/index.html');
   let r = importer(racine);
@@ -140,10 +265,10 @@ test('nouvelle version : l’ancienne reste publiée jusqu’à la validation, p
   let fiche = lireJSON(racine, 'annales/en-ligne.json');
   expect(fiche.nouvelle_version).toEqual({ fichier: '/medias/a-relire/en-ligne.html', deposee_le: AUJOURDHUI });
   expect(fiche.statut).toBe('relu');
-  expect(lire(racine, 'medias/depots/en-ligne.html')).toBe(autonome('Version en ligne'));
+  expect(lire(racine, 'medias/depots/en-ligne.html')).toBe(fichier({ titre: 'Version en ligne' }));
   // Avant validation : la version en ligne reste en ligne, la nouvelle n'est publiée nulle part.
   expect(construire(racine).status).toBe(0);
-  expect(page()).toContain('<h1>Version en ligne</h1>');
+  expect(page()).toContain('<h1 id="home-title">Version en ligne</h1>');
   expect(fs.readdirSync(path.join(racine, '_site'), { recursive: true }).join('\n')).not.toMatch(/a-relire/);
   expect(lireJSON(racine, '_site/admin/etat.json').nouvelles_versions.map((n) => n.fiche)).toEqual(['annales/en-ligne.json']);
   // Validation (case cochée dans /admin/) : l'import suivant remplace l'ancien fichier, même chemin.
@@ -155,9 +280,9 @@ test('nouvelle version : l’ancienne reste publiée jusqu’à la validation, p
   expect(fiche).not.toHaveProperty('valider_nouvelle_version');
   expect(fiche.mis_a_jour).toBe(AUJOURDHUI);
   expect(existe(racine, 'medias/a-relire/en-ligne.html')).toBe(false);
-  expect(lire(racine, 'medias/depots/en-ligne.html')).toContain('<h1>Version corrigée</h1>');
+  expect(lire(racine, 'medias/depots/en-ligne.html')).toContain('<h1 id="home-title">Version corrigée</h1>');
   expect(construire(racine).status).toBe(0);
-  expect(page()).toContain('<h1>Version corrigée</h1>');
+  expect(page()).toContain('<h1 id="home-title">Version corrigée</h1>');
 }));
 
 test('--commit : un seul commit pour tout l’import, poussé sur main, au message en français', () => {
@@ -167,9 +292,9 @@ test('--commit : un seul commit pour tout l’import, poussé sur main, au messa
     const distant = path.join(dossier, 'distant.git');
     expect(git(dossier, 'init', '-q', '--bare', distant).status).toBe(0);
     const racine = depotFactice((ecrire) => {
-      ecrire('medias/import/un.html', autonome('Un', { format: 1, type: 'annale', id: 'un-essai', titre: 'Un' }));
-      // Sans bloc : identifiant tiré du nom du fichier (« deux » est déjà un contenu : ce serait une nouvelle version).
-      ecrire('medias/import/Deux Essai.html', autonome('Deux'));
+      ecrire('medias/import/un.html', fichier({ titre: 'Un', bloc: { format: 1, type: 'annale', id: 'un-essai', titre: 'Un' } }));
+      // Sans fiche intégrée : identifiant tiré du titre « Deux », déjà pris par un contenu : « deux-2 ».
+      ecrire('medias/import/Deux Essai.html', fichier({ titre: 'Deux', accueil: 'Exercice d’essai pour le commit unique.' }));
       ecrire('medias/import/depot-1.json', { fichiers: ['/medias/import/un.html'] });
     });
     try {
@@ -183,7 +308,8 @@ test('--commit : un seul commit pour tout l’import, poussé sur main, au messa
       expect(git(distant, 'log', '--format=%s', 'main').stdout.trim().split('\n'))
         .toEqual(['Import : 2 fiches créées en brouillon', 'Départ']);
       const fichiers = git(distant, 'show', '--no-renames', '--name-status', '--format=', 'main').stdout;
-      for (const f of ['A\tannales/un-essai.json', 'A\tannales/deux-essai.json', 'A\tmedias/depots/un-essai.html', 'D\tmedias/import/depot-1.json']) {
+      for (const f of ['A\tannales/un-essai.json', 'A\tcontenus/exercices/deux-2/contenu.json', 'A\tcontenus/exercices/collection.json',
+        'A\tmedias/depots/un-essai.html', 'D\tmedias/import/depot-1.json']) {
         expect(fichiers).toContain(f);
       }
       expect(git(distant, 'log', '-1', '--format=%an', 'main').stdout.trim()).toBe('github-actions[bot]');

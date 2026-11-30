@@ -33,6 +33,7 @@ npx playwright install chromium     # navigateur des tests, une seule fois
 python3 outils/construire.py        # écrit _site/ (sans le contrôle 20/20)
 npm run chaine                      # contrôle 20/20 des annales (outils/verifier-annales.js), puis construction
 python3 outils/importer.py          # importe les fichiers HTML de medias/import/ (l'Action le fait, avec --commit)
+python3 outils/importer.py --reimporter annales/<id>.json   # réimporte une fiche selon les règles du dépôt rapide
 python3 outils/annale.py F.html     # contrôle un fichier autonome (ou une fiche d'annale .json) avant dépôt
 npm run servir                      # http://127.0.0.1:4173/industrie-education/, comme GitHub Pages
 npm test                            # suite complète : chaîne (20/20 + construction), puis tous les tests (sans réseau)
@@ -100,7 +101,7 @@ outils/construire.py     génération du site dans _site/
 outils/annale.py         contrôle d'un fichier autonome (HTML complet, aucune ressource extérieure, 5 Mo) et de la
                          source d'une annale
 outils/illustrations.py  variantes WebP des images (cache hors dépôt dans .cache/)
-outils/importer.py       import des fichiers déposés : fiches en brouillon, nouvelles versions (lot 1e)
+outils/importer.py       import des fichiers déposés : fiches préremplies (brouillon, ou relu si « Déjà relus »), nouvelles versions (lots 1e, 1g)
 outils/verifier-annales.js, annale-parfaite.js   contrôle 20/20 des annales avant la construction
 outils/chaine.js         chaîne de publication : contrôle 20/20, puis construction
 outils/format-donnees.js format des JSON écrit par le back-office (alignement des données)

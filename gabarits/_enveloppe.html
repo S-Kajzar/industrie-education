@@ -41,8 +41,9 @@
 {%- endif %}
 {%- endmacro %}
 
-{#- Ligne de crédit d'une annale (champ « source », TRAME § 11) : toujours affichée, quel que soit
-    afficher_origine ; le nom de l'éditeur est un lien vers le document d'origine. -#}
+{#- Ligne de crédit d'une annale (champ « source », TRAME § 11) : affichée dès que la source est complète, quel que
+    soit afficher_origine ; le nom de l'éditeur est un lien vers le document d'origine. Lot 1g : une annale sans source
+    complète est publiée sans cette ligne, et listée « source à régulariser ». -#}
 {% macro credit(c) -%}
 {% set s = c.credit -%}
 {{ s.avant }}{% if s.avec_editeur %}{% if s.url %}<a href="{{ s.url }}">{{ s.editeur }}</a>{% else %}{{ s.editeur }}{% endif %}{% endif %}{{ s.apres }}
@@ -53,16 +54,18 @@
 {% macro fiche(c, racine) -%}
 <section class="enveloppe-fiche" aria-label="Fiche de l’annale">
 <div class="enveloppe-fiche-interieur">
-<p class="enveloppe-fiche-surtitre">Annale corrigée et interactive · {{ c.filieres }}{% if c.origine_texte %} · {{ c.origine_texte }}{% endif %}</p>
+<p class="enveloppe-fiche-surtitre">Annale corrigée et interactive{% if c.filieres %} · {{ c.filieres }}{% endif %}{% if c.origine_texte %} · {{ c.origine_texte }}{% endif %}</p>
 <dl class="enveloppe-fiche-infos">
 {% if c.duree_min %}<div><dt>Durée</dt><dd>{{ c.duree_min|duree }}</dd></div>
-{% endif %}<div><dt>{{ 'Filières' if c.publics|length > 1 else 'Filière' }}</dt><dd>{% for p in c.publics %}<a href="{{ racine }}annales/{{ p.id }}/">{{ p.nom }}</a>{{ ', ' if not loop.last }}{% endfor %}</dd></div>
+{% endif %}{% if c.publics %}<div><dt>{{ 'Filières' if c.publics|length > 1 else 'Filière' }}</dt><dd>{% for p in c.publics %}<a href="{{ racine }}annales/{{ p.id }}/">{{ p.nom }}</a>{{ ', ' if not loop.last }}{% endfor %}</dd></div>
+{% endif %}
 <div><dt>Thème</dt><dd>{% if c.theme.actif %}<a href="{{ racine }}{{ c.theme.id }}/">{{ c.theme.nom }}</a>{% else %}{{ c.theme.nom }}{% endif %}</dd></div>
 {% if c.notions %}<div><dt>Notions</dt><dd>{{ c.notions|map('notion')|join(', ') }}</dd></div>
 {% endif %}{% if c.origine_texte %}<div><dt>Origine</dt><dd>{{ c.origine_texte }}</dd></div>
 {% endif %}</dl>
 {% if c.contenus_lies %}<p class="enveloppe-fiche-liens">Pour réviser : {% for l in c.contenus_lies %}<a href="{{ racine }}{{ l.chemin }}">{{ l.titre }}</a> ({{ l.type_nom|lower }}){{ ', ' if not loop.last }}{% endfor %}.</p>
-{% endif %}<p class="enveloppe-fiche-credit">{{ credit(c) }}</p>
+{% endif %}{% if c.credit %}<p class="enveloppe-fiche-credit">{{ credit(c) }}</p>
+{% endif %}
 </div>
 </section>
 {%- endmacro %}

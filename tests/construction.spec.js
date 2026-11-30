@@ -46,18 +46,6 @@ const RETENUES = [
   ['nom de collection réservé (dossier technique « _ »)', (ecrire) => {
     ecrire('contenus/_/collection.json', collection('Technique'));
   }, 'contenus/_/collection.json', /Nom de collection réservé : « _ »/, null],
-  ['type inconnu', (ecrire) => {
-    ecrire('contenus/essai/un/contenu.json', contenu('un', { type: 'tp' }));
-  }, 'contenus/essai/un/contenu.json', /Type inconnu « tp » dans contenus\/essai\/un\/contenu\.json/, 'essai/un/'],
-  ['public inconnu (collection)', (ecrire) => {
-    ecrire('contenus/essai/collection.json', { ...collection('Essai'), publics: ['si', 'seconde'] });
-  }, 'contenus/essai/collection.json', /Public inconnu « seconde » dans contenus\/essai\/collection\.json/, 'essai/'],
-  ['public inconnu (contenu)', (ecrire) => {
-    ecrire('contenus/essai/deux/contenu.json', contenu('deux', { publics: ['cap'] }));
-  }, 'contenus/essai/deux/contenu.json', /Public inconnu « cap » dans contenus\/essai\/deux\/contenu\.json/, 'essai/deux/'],
-  ['thème inconnu', (ecrire) => {
-    ecrire('contenus/essai/collection.json', { ...collection('Essai'), theme: 'chimie' });
-  }, 'contenus/essai/collection.json', /Thème inconnu « chimie »/, 'essai/un/'],
   ['identifiant en double', (ecrire) => {
     ecrire('contenus/autre/collection.json', collection('Autre'));
     ecrire('contenus/autre/un/contenu.json', contenu('un'));
@@ -70,9 +58,6 @@ const RETENUES = [
     ecrire('contenus/essai/trois/contenu.json', contenu('trois', { mode: 'repris' }));
     ecrire('contenus/essai/trois/index.html', '<!DOCTYPE html>\n<title>Sans corps</title>\n<p>Texte.</p>\n');
   }, 'contenus/essai/trois/contenu.json', /contenus\/essai\/trois\/index\.html : document incomplet : une seule balise <body> attendue/, 'essai/trois/'],
-  ['description trop courte', (ecrire) => {
-    ecrire('contenus/essai/deux/contenu.json', contenu('deux', { description: 'Trop court.' }));
-  }, 'contenus/essai/deux/contenu.json', /Champ « description » trop court dans contenus\/essai\/deux\/contenu\.json : 11 caractères, 20 au moins/, 'essai/deux/'],
   ['fiche illisible (JSON invalide)', (ecrire) => {
     ecrire('contenus/essai/deux/contenu.json', '{ "id": "deux", ');
   }, 'contenus/essai/deux/contenu.json', /JSON invalide dans contenus\/essai\/deux\/contenu\.json, ligne 1/, 'essai/deux/'],
@@ -102,6 +87,47 @@ for (const [nom, modifier, fiche, message, absente] of RETENUES) {
           expect(fs.readFileSync(page, 'utf8'), page).not.toMatch(new RegExp(`href="(?:\\.\\./|\\./)*${absente}"`));
         }
       }
+    });
+  });
+}
+
+// Lot 1g : ces cas ne retiennent plus la fiche. Elle est publiée, et listée « à compléter » avec le champ et la correction.
+// [nom, modification, fiche signalée, message attendu, page publiée]
+const A_COMPLETER = [
+  ['type inconnu', (ecrire) => {
+    ecrire('contenus/essai/un/contenu.json', contenu('un', { type: 'tp' }));
+  }, 'contenus/essai/un/contenu.json', /Type inconnu « tp » dans contenus\/essai\/un\/contenu\.json\. .*Valeur ignorée\./, 'essai/un/'],
+  ['filière inconnue (collection)', (ecrire) => {
+    ecrire('contenus/essai/collection.json', { ...collection('Essai'), publics: ['si', 'seconde'] });
+  }, 'contenus/essai/collection.json', /Filière inconnue ignorée dans contenus\/essai\/collection\.json : « seconde »/, 'essai/'],
+  ['filière inconnue (contenu)', (ecrire) => {
+    ecrire('contenus/essai/deux/contenu.json', contenu('deux', { publics: ['cap'] }));
+  }, 'contenus/essai/deux/contenu.json', /Filière inconnue ignorée dans contenus\/essai\/deux\/contenu\.json : « cap »/, 'essai/deux/'],
+  ['thème inconnu (collection)', (ecrire) => {
+    ecrire('contenus/essai/collection.json', { ...collection('Essai'), theme: 'chimie' });
+  }, 'contenus/essai/collection.json', /Thème inconnu « chimie » dans contenus\/essai\/collection\.json, ignoré : la fiche est classée provisoirement dans/, 'essai/un/'],
+  ['thème absent (collection)', (ecrire) => {
+    ecrire('contenus/essai/collection.json', { ...collection('Essai'), theme: undefined });
+  }, 'contenus/essai/collection.json', /Aucun thème dans contenus\/essai\/collection\.json/, 'essai/un/'],
+  ['description trop courte', (ecrire) => {
+    ecrire('contenus/essai/deux/contenu.json', contenu('deux', { description: 'Trop court.' }));
+  }, 'contenus/essai/deux/contenu.json', /Champ « description » court dans contenus\/essai\/deux\/contenu\.json : 11 caractères/, 'essai/deux/'],
+  ['description absente', (ecrire) => {
+    ecrire('contenus/essai/deux/contenu.json', contenu('deux', { description: undefined }));
+  }, 'contenus/essai/deux/contenu.json', /Champ « description » vide/, 'essai/deux/'],
+];
+
+for (const [nom, modifier, fiche, message, publiee] of A_COMPLETER) {
+  test(`à compléter, fiche publiée quand même : ${nom}`, () => {
+    avecDepot(modifier, (resultat, racine) => {
+      expect(resultat.status, resultat.stdout + resultat.stderr).toBe(0);
+      const etat = lireEtat(racine);
+      expect(etat.a_corriger.fiches_retenues).toEqual([]);
+      const signal = etat.a_corriger.a_completer.find((r) => r.fiche === fiche);
+      expect(signal, JSON.stringify(etat.a_corriger.a_completer)).toBeTruthy();
+      expect(signal.avertissements.map((e) => e.message).join('\n')).toMatch(message);
+      for (const e of signal.avertissements) expect(e.correction.trim(), 'correction en une phrase').not.toBe('');
+      expect(fs.existsSync(path.join(racine, '_site', publiee, 'index.html')), publiee).toBe(true);
     });
   });
 }
@@ -200,7 +226,8 @@ test('umami_script : adresse https complète exigée ; l’adresse donnée rempl
 
 test('fiche en ligne devenue invalide (--precedent) : retirée du site et signalée comme telle', () => {
   avecDepot((ecrire) => {
-    ecrire('contenus/essai/deux/contenu.json', contenu('deux', { notions: ['notion-inconnue'] }));
+    // Identifiant différent du dossier : erreur qui retient toujours la fiche (deux pages ne partagent pas une adresse).
+    ecrire('contenus/essai/deux/contenu.json', contenu('deux', { id: 'deux-bis' }));
     ecrire('etat-en-ligne.json', { format: 1, publiees: ['essai/deux/', 'essai/un/'] });
   }, (resultat, racine) => {
     const { spawnSync } = require('node:child_process');
