@@ -3,6 +3,10 @@
   "titre": "Pied à coulisse et micromètre",
   "type": "exercice",
   "description": "Exercice corrigé et interactif : Pied à coulisse et micromètre.",
+  "image": {
+    "fichier": "calculatrice-scientifique-sur-le-papier-de-cahier-18826194.webp",
+    "risque_accepte": false
+  },
   "fichier": "/medias/depots/pied-a-coulisse-et-micrometre.html",
   "statut": "relu",
   "source": {
