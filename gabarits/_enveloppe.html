@@ -95,13 +95,16 @@
 {% endif %}{{ fin() }}
 {%- endmacro %}
 
-{#- data-page : identifiant de la page, seule propriété des événements de mesure d'audience (commun.js). -#}
+{#- data-page : identifiant de la page, seule propriété des événements de mesure d'audience (commun.js).
+    Avis « sans JavaScript » (correctif du lot 1g) : un fichier autonome peut ne rien afficher sans JavaScript (accueil
+    construit par script) ; son corps n'est pas modifié, l'enveloppe le dit. -#}
 {% macro haut(c, racine, site, avec_fiche=false) -%}
 {{ debut() }}
 <header class="enveloppe-tete" data-page="{{ c.id }}"{% if c.type == 'annale' %} data-annale{% endif %}><div class="enveloppe-tete-interieur">
 <a class="logo" href="{{ racine }}">{{ site.nom }}</a>
 {{ fil_ariane(c, racine) }}
 {{ outils(racine) }}
+<noscript><p class="enveloppe-sans-js">Cette ressource est interactive : activez JavaScript dans le navigateur pour l’afficher.</p></noscript>
 </div></header>
 {% if avec_fiche %}{{ fiche(c, racine) }}
 {% endif %}{{ fin() }}

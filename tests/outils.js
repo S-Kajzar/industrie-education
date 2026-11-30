@@ -8,6 +8,9 @@ const { spawn, spawnSync } = require('node:child_process');
 
 const DEPOT = path.resolve(__dirname, '..');
 const SITE = path.join(DEPOT, '_site');
+// Annale de référence (TRAME § 11), copie figée pour les tests : ils ne lisent jamais le fichier publié de medias/depots/,
+// que le back-office peut supprimer ou remplacer (correctif du lot 1g : une suppression d'annale bloquait la publication).
+const ANNALE_REFERENCE = path.join(__dirname, 'donnees', 'annale-reference', 'levage-dechargement-sacs-linge.html');
 
 const lireJSON = (fichier) => JSON.parse(fs.readFileSync(path.join(DEPOT, fichier), 'utf8'));
 const site = lireJSON('site.json');
@@ -181,7 +184,7 @@ function construire(racine, env = {}) {
 }
 
 module.exports = {
-  DEPOT, SITE, site, themes, publics, collections, contenus, annales, etat, cartesCatalogue, themeActif, themesActifs, pagesAttendues,
+  DEPOT, SITE, ANNALE_REFERENCE, site, themes, publics, collections, contenus, annales, etat, cartesCatalogue, themeActif, themesActifs, pagesAttendues,
   pagesConstruites, fichierDePage, estRepris, estAutonome, depotFactice, construire, servirSite, stylesDuCorps, lireJSON,
   DONNEES_ESSAI, lireEssai,
 };

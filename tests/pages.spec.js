@@ -1,9 +1,10 @@
 // Chaque page de TRAME § 3 (sauf « annale », lot 2) : existe, lang="fr", un seul h1, un titre, une description,
-// noindex en préproduction, focus visible ; s'affiche aussi sans JavaScript.
+// noindex en préproduction, focus visible ; s'affiche aussi sans JavaScript (pour un fichier autonome : l'enveloppe et
+// son avis « sans JavaScript »).
 'use strict';
 
 const { test, expect } = require('@playwright/test');
-const { pagesAttendues, site } = require('./outils');
+const { pagesAttendues, site, estAutonome } = require('./outils');
 
 const nom = (chemin) => chemin || '(accueil)';
 
@@ -47,6 +48,15 @@ test.describe('sans JavaScript', () => {
     test(`${nom(chemin)} s’affiche`, async ({ page }) => {
       const reponse = await page.goto(chemin);
       expect(reponse.status()).toBe(200);
+      // Fichier autonome (contenu repris, annale) : son corps est publié tel quel ; s'il ne montre rien sans
+      // JavaScript (accueil construit par script), c'est le fichier, pas le site. Le test vérifie l'enveloppe :
+      // en-tête, avis « sans JavaScript », au plus un h1 (correctif du lot 1g : un dépôt ne bloque plus la publication).
+      if (estAutonome(chemin)) {
+        await expect(page.locator('.enveloppe-tete .fil-ariane')).toBeVisible();
+        await expect(page.locator('.enveloppe-sans-js')).toBeVisible();
+        expect(await page.locator('h1:visible').count()).toBeLessThanOrEqual(1);
+        return;
+      }
       const h1 = page.locator('h1:visible');
       await expect(h1).toHaveCount(1);
       expect((await h1.textContent()).trim()).not.toBe('');

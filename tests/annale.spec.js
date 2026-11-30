@@ -1,6 +1,8 @@
 // Annale de référence (TRAME § 11) : « Système de levage et de déchargement des sacs de linge », fichier autonome
-// de S-Kajzar/etude-systeme-dechargement-et-levage-de-linge, publié tel quel et enveloppé. On vérifie que le fichier
-// publié est l'original plus les seuls ajouts de l'enveloppe, qu'aucun de ses styles n'est modifié, et qu'il
+// de S-Kajzar/etude-systeme-dechargement-et-levage-de-linge, enveloppé sur un site d'essai. Le fichier est une copie
+// figée (tests/donnees/annale-reference/) : supprimer l'annale du site, depuis le back-office, ne touche pas ces
+// tests. On vérifie que le fichier publié est l'original plus les seuls ajouts de l'enveloppe, qu'aucun de ses styles
+// n'est modifié, et qu'il
 // fonctionne enveloppé : modes entraînement et examen, documents, tracés, impression, fenêtre « Imprimer les DR »,
 // sans erreur JavaScript ni requête vers un autre site. La fiche du site, au-dessus du fichier, est un bandeau
 // compact (lot 1c). Le 20/20 de chaque annale est vérifié par tests/annale-parfaite.spec.js.
@@ -14,7 +16,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { test: base, expect } = require('@playwright/test');
-const { DEPOT, depotFactice, construire, servirSite, stylesDuCorps } = require('./outils');
+const { ANNALE_REFERENCE, depotFactice, construire, servirSite, stylesDuCorps } = require('./outils');
 
 const ANNALE = {
   id: 'levage-dechargement-sacs-linge',
@@ -41,7 +43,7 @@ const NOTIONS = [
   { id: 'liaisons', nom: 'Liaisons mécaniques' },
 ];
 const CHEMIN = `annales/${ANNALE.id}/`;
-const ORIGINAL = path.join(DEPOT, ANNALE.fichier);
+const ORIGINAL = ANNALE_REFERENCE; // copie figée (tests/donnees/annale-reference/)
 const ENVELOPPE = /<!-- début de l’enveloppe industrie\.education -->[\s\S]*?<!-- fin de l’enveloppe industrie\.education -->/g;
 
 // Site d'essai, construit et servi une fois par processus de test.

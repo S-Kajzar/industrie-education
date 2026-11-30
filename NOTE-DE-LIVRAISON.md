@@ -1,3 +1,60 @@
+# Note de livraison — correctif du lot 1g : une suppression ou un dépôt ne bloque plus la publication
+
+Branche `correctif-publication-sans-contenu`, repartie de `main` (`67366ef`, après la PR n° 11 et les dépôts du 30/11).
+Correctif hors lot, demandé par Sébastien le 30/11 : deux publications de contenu arrêtées par des tests (exécutions
+n° 27 et n° 30 de « Publier le site »). `npm test` (suite complète) : **392 tests, tous verts** (3 min 25 s, sans
+réseau). **Aucune nouvelle dépendance.**
+
+## Point de départ
+
+- **Suppression des annales** (`7bdb4bf`, plus aucune annale) : les trois tests de `tests/mesure.spec.js` prenaient la
+  première annale publiée du contenu réel (`annales()[0]`) ; sans annale, `TypeError` et publication arrêtée. Le site
+  en ligne gardait donc l'annale supprimée.
+- **Exercice « Pied à coulisse et micromètre »** (`7e576aa`, statut `relu`) : `tests/pages.spec.js` exigeait un `h1`
+  visible sans JavaScript. Ce fichier (comme `ajustements.html`, encore en brouillon) construit son accueil par
+  script : sans JavaScript, son corps n'affiche rien. Son corps n'est pas modifiable (fichier autonome).
+- **Même défaut ailleurs** : `tests/coherence.spec.js` exigeait au moins une annale publiée ; `tests/annale.spec.js`
+  lisait le fichier publié `medias/depots/levage-dechargement-sacs-linge.html`, devenu orphelin, que le back-office peut
+  supprimer.
+
+## Fait
+
+1. **Annale de référence figée pour les tests** : copie dans `tests/donnees/annale-reference/` ; `tests/annale.spec.js`
+   la lit (constante `ANNALE_REFERENCE` de `tests/outils.js`), plus jamais `medias/depots/`.
+2. **`tests/mesure.spec.js` sur un site d'essai** (même méthode que `tests/annale.spec.js`) : l'annale de référence et
+   un exercice factice ; recherche « cadre » au lieu de « statique » et « brouette » (contenus de démonstration).
+3. **Sans JavaScript, un fichier autonome est jugé sur l'enveloppe** (`tests/pages.spec.js`) : en-tête et fil
+   d'Ariane visibles, avis « sans JavaScript » visible, au plus un `h1`. Les autres pages gardent la règle entière.
+4. **Avis « sans JavaScript »** dans l'en-tête de l'enveloppe (`gabarits/_enveloppe.html`, `<noscript>`), style
+   `.enveloppe-sans-js` dans `statique/commun.css` (jetons seulement), ligne ajoutée au tableau de `DESIGN.md`.
+5. **`tests/coherence.spec.js`** : « aucune annale publiée » est un état normal ; la ligne de crédit reste vérifiée sur
+   les annales d'essai.
+
+## Testé
+
+- `npm test` : 392 tests verts, avec le contenu actuel (aucune annale, l'exercice « Pied à coulisse » publié).
+- Fichiers déposés ouverts tels quels (sans enveloppe) : aucune requête vers un autre hôte ; `ajustements.html` et
+  `pied-a-coulisse-et-micrometre.html` sans `h1` visible sans JavaScript (accueil construit par script), les trois
+  autres avec. Page de l'exercice sans JavaScript à 360 px : en-tête, avis, aucun défilement horizontal.
+
+## À faire par Sébastien
+
+- Fusionner la pull request : « Publier le site » repart ; l'annale supprimée disparaît, l'exercice paraît.
+- Facultatif : supprimer les fichiers orphelins `medias/depots/levage-dechargement-sacs-linge.html` (1,9 Mo) et
+  `medias/depots/test-taille-3mo.html` (2,9 Mo). Les tests ne les lisent plus.
+
+## Écarts
+
+1. **CLAUDE.md, « Les pages s'affichent sans JavaScript »** : pour un fichier autonome, seule l'enveloppe est garantie
+   (avis « sans JavaScript »). Le gabarit des exercices avec cours construit l'accueil par script : à corriger côté
+   production (gabarit v2, lot 2) avec un accueil statique.
+2. **Tests encore liés au contenu réel** dans la suite « publication » : `contenu.spec.js` (collections
+   `demo-leviers`, `demo-binaire`), `repris.spec.js`, `projeter.spec.js`, `requetes.spec.js` et `mobile.spec.js`
+   (`statique/cadre-velo`). Supprimer ces contenus de démonstration depuis le back-office bloquerait la publication.
+   À traiter dans un lot dédié, avec la règle « la suite publication passe sur un dépôt sans contenu ».
+
+---
+
 # Note de livraison — lot 1g : dépôt rapide sans aucune saisie
 
 Branche `claude/gifted-mccarthy-1rs5w8`, repartie de `main` (`4893862`, après le lot 1f, PR n° 10, et les dépôts du
