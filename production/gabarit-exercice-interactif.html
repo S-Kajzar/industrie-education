@@ -433,18 +433,21 @@ body:not(.mode-training) .only-training,body:not(.mode-exam) .only-exam{display:
 
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
-<!-- FICHE INTÉGRÉE : invisible, lue par le site au dépôt (format : production/FICHE-INTEGREE.md). -->
+<!-- FICHE INTÉGRÉE : invisible, lue par le site au dépôt (format : production/FICHE-INTEGREE.md). À remplir :
+     type ("annale" ou "exercice"), id (3 à 6 mots, minuscules sans accents, tirets ; celui d'une fiche existante en
+     fait une nouvelle version), titre et presentation en entier, filières, thème, notions, source d'une annale…
+     Un champ laissé vide est déduit par le site (identifiant tiré du titre, titre du h1, etc.). -->
 <script type="application/json" id="fiche-industrie-education">{
   "format": 1,
-  "type": "annale",
-  "id": "identifiant-du-sujet",
-  "titre": "[Titre de l'exercice]",
-  "presentation": "[Deux ou trois phrases : le système étudié, les parties, la durée.]",
+  "type": "",
+  "id": "",
+  "titre": "",
+  "presentation": "",
   "publics": [],
   "theme": "",
   "notions": [],
   "notions_proposees": [],
-  "duree_min": 60,
+  "duree_min": null,
   "origine": {"diplome": "", "epreuve": "", "session": null},
   "source": {"editeur": "", "url": "", "licence": "", "reference_autorisation": ""},
   "requetes": [],
