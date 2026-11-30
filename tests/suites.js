@@ -39,6 +39,8 @@ const SUITES = {
     'images-annales', // images, crédits, annales et dépôts sur un site factice illustré
     'import', // outils/importer.py sur des dépôts factices
     'outils-ci', // classement des tests, choix de la suite, rapport des tests, workflows
+    'protection', // gabarit v2 : réponses illisibles à l'inspection, équivalence v1/v2, 20/20, console, accueil, résultats
+    'proteger', // production/proteger.py : mise à niveau v1, refus, idempotence, --fiche, --verifier
     'umami', // mesure d'audience configurée, site factice
   ],
 };
