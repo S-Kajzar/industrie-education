@@ -1,7 +1,7 @@
 # Note de livraison — lot 1h : image au dépôt rapide, images bien rangées, publication indépendante du contenu
 
 Branche `claude/gifted-mccarthy-1rs5w8`, repartie de `main` (`0e3f070`, après le lot 2, PR n° 13, et les dépôts du
-30/11). Pull request du lot : n° XX. Prompt : `prompts/LOT-1H.md` (§ 3, licences Pexels et Unsplash : présent dans le
+30/11). Pull request du lot : n° 14. Prompt : `prompts/LOT-1H.md` (§ 3, licences Pexels et Unsplash : présent dans le
 prompt, donc confirmé par Sébastien). `npm test` (suite complète) : **462 tests, tous verts** (229 « publication »,
 233 « code », 3 min 50 s, sans réseau). Critère d'acceptation (`npm run test:critere`) : **suite « publication » verte
 sur les trois dépôts factices**. **Aucune nouvelle dépendance.**
