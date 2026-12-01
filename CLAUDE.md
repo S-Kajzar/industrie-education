@@ -32,11 +32,13 @@ Ce qui n'est pas décrit n'est pas à faire. Une contradiction entre ces documen
 - Le dossier `_site/` est généré : ne jamais le modifier à la main ni le versionner.
 - Pas de nouvelle dépendance sans la justifier dans la note de livraison.
 - **Images** (lot 1e) : chaque image porte son crédit dans la fiche qui l'utilise, sous la liste fermée de
-  licences : domaine public, CC0, œuvre personnelle de Sébastien, ou autorisation écrite (avec sa référence). À
+  licences : domaine public, CC0, œuvre personnelle de Sébastien, autorisation écrite (avec sa référence), ou, depuis
+  le lot 1h, licence Pexels ou Unsplash (avec l'adresse de la page de la photo sur pexels.com ou unsplash.com). À
   défaut, Sébastien peut cocher la case « J'accepte le risque : image publiée sans crédit » : l'image est publiée et
-  listée « à régulariser ». La case ne couvre que l'absence de crédit : jamais d'image générée par IA, ni de banque
-  d'images, ni de copie Gallica. Claude n'ajoute aucune image lui-même et ne coche jamais cette case. Une image ne
-  retient jamais sa fiche : sans crédit ni case cochée, elle n'est pas publiée (bandeau typographique).
+  listée « à régulariser ». La case ne couvre que l'absence de crédit : jamais d'image générée par IA, ni d'autre
+  banque d'images que Pexels et Unsplash (Freepik, Adobe Stock, Shutterstock, Pixabay…), ni de copie Gallica. Claude
+  n'ajoute aucune image lui-même et ne coche jamais cette case. Une image ne retient jamais sa fiche : sans crédit ni
+  case cochée, elle n'est pas publiée (bandeau typographique).
 - **Relecture humaine** : une annale ou un article au statut `brouillon` n'est jamais publié. Les réponses
   attendues d'une annale ne sont jamais publiées sans le statut `relu` posé par Sébastien. Claude ne pose jamais le
   statut `relu`. Seul Sébastien le pose, depuis le back-office. L'import des fichiers déposés (`outils/importer.py`)

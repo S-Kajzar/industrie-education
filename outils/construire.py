@@ -49,6 +49,7 @@ import datetime
 import difflib
 import json
 import os
+import posixpath
 import re
 import shutil
 import sys
@@ -109,7 +110,24 @@ LICENCES = {
     "cc0": "CC0 (dédiée au domaine public)",
     "oeuvre-personnelle": "Œuvre personnelle",
     "autorisation-ecrite": "Autorisation écrite",
+    "pexels": "Licence Pexels",
+    "unsplash": "Licence Unsplash",
 }
+# Lot 1h : deux banques d'images acceptées, sous leur propre licence (usage commercial et modification permis, sans
+# attribution obligatoire ; le site crédite quand même). Leur crédit n'est complet qu'avec l'adresse de la page de la
+# photo, sur l'hôte de la banque (sous-domaines compris). Toute autre banque reste interdite.
+BANQUES_IMAGES = {"pexels": ("Pexels", "pexels.com"), "unsplash": ("Unsplash", "unsplash.com")}
+
+
+def adresse_de_banque(adresse, licence):
+    """Vrai si « adresse » est une page de la banque de la licence (https ou http, hôte pexels.com ou
+    *.pexels.com, etc.)."""
+    nom_hote = BANQUES_IMAGES[licence][1]
+    m = re.match(r"^https?://([^/\s?#:]+)(?::\d+)?(?:[/?#]\S*)?$", adresse or "", re.IGNORECASE)
+    if not m:
+        return False
+    hote = m.group(1).lower().rstrip(".")
+    return hote == nom_hote or hote.endswith("." + nom_hote)
 # Mentions légales exigées avant l'ouverture aux moteurs (indexable: true) : champ de site.json, libellé du
 # back-office (rubrique « Réglages du site »).
 MENTIONS_OBLIGATOIRES = (
@@ -441,12 +459,39 @@ def statut_valide(donnees, ou, defaut):
 CHAMPS_CREDIT = ("licence", "source", "auteur", "reference_autorisation")
 
 
-def image_declaree(valeur, ou, usage, champ):
+def chemin_image(texte, dossier=None):
+    """Chemin, depuis la racine du dépôt, de l'image citée par un champ « fichier » ; None si la valeur n'est pas
+    une image acceptée.
+
+    Une image de medias/cartes/ ou medias/illustrations/ (avec ou sans « / » initial) ; ou, lot 1h, une image rangée
+    dans le DOSSIER DE SA FICHE (dossier : chemin de ce dossier depuis la racine) : nom seul ou chemin relatif à ce
+    dossier, comme Sveltia l'écrivait pour une fiche de la rubrique Contenus (« calculatrice-….webp »), ou chemin
+    complet à l'intérieur de ce dossier. JPEG, PNG ou WebP, jamais hors du dossier de la fiche."""
+    if not isinstance(texte, str) or not texte.strip():
+        return None
+    brut = texte.strip()
+    chemin = brut.lstrip("/")
+    if CHEMIN_IMAGE.match(chemin):
+        return chemin
+    if dossier is None or not chemin.lower().endswith(EXTENSIONS_IMAGES):
+        return None
+    dossier = dossier.strip("/")
+    if brut.startswith("/"):
+        candidat = posixpath.normpath(chemin)
+    else:
+        candidat = posixpath.normpath(posixpath.join(dossier, chemin))
+    if dossier and candidat.startswith(dossier + "/") and ".." not in candidat.split("/"):
+        return candidat
+    return None
+
+
+def image_declaree(valeur, ou, usage, champ, dossier=None):
     """Objet image d'une fiche (lot 1e) : fichier, alt, crédit (licence, source, auteur, reference_autorisation) et
     case risque_accepte. None quand aucune image n'est choisie.
 
     Une image ne retient jamais sa fiche : une valeur invalide est notée dans « probleme », et l'image n'est pas
-    publiée (classe Images). usage : ce que l'image illustre (page Crédits) ; champ : où la corriger dans /admin/."""
+    publiée (classe Images). usage : ce que l'image illustre (page Crédits) ; champ : où la corriger dans /admin/ ;
+    dossier : dossier de la fiche, où une image peut aussi être rangée (lot 1h, chemin_image)."""
     if vide(valeur) or (isinstance(valeur, dict) and vide(valeur.get("fichier"))):
         return None
     image = {"fichier": "", "alt": "", **{c: "" for c in CHAMPS_CREDIT}, "risque_accepte": False, "cite_par": ou,
@@ -455,28 +500,32 @@ def image_declaree(valeur, ou, usage, champ):
         image["fichier"] = str(valeur)[:80]
         image["probleme"] = "valeur invalide : un objet {fichier, alt, licence…} est attendu"
         return image
-    image["fichier"] = valeur["fichier"].strip().lstrip("/")
     for cle in ("alt", *CHAMPS_CREDIT):
         texte = valeur.get(cle)
         image[cle] = texte.strip() if isinstance(texte, str) else ""
     image["risque_accepte"] = valeur.get("risque_accepte") is True
-    if not CHEMIN_IMAGE.match(image["fichier"]):
-        image["probleme"] = "fichier refusé : une image JPEG, PNG ou WebP de medias/cartes/ ou medias/illustrations/ est attendue"
+    chemin = chemin_image(valeur["fichier"], dossier)
+    image["fichier"] = chemin or valeur["fichier"].strip().lstrip("/")
+    if not chemin:
+        image["probleme"] = ("fichier refusé : une image JPEG, PNG ou WebP de medias/cartes/, de medias/illustrations/ "
+                             "ou du dossier de la fiche est attendue")
     return image
 
 
-def chemins_images(valeur):
-    """Chemins d'images cités par une valeur JSON quelconque (fiche, thème, réglages) : images orphelines."""
+def chemins_images(valeur, dossier=None):
+    """Chemins d'images cités par une valeur JSON quelconque (fiche, thème, réglages) : images orphelines. dossier :
+    dossier de la fiche, pour une image qui y est rangée (lot 1h)."""
     if isinstance(valeur, dict):
         trouves = set()
         for cle, sous_valeur in valeur.items():
-            if cle == "fichier" and isinstance(sous_valeur, str) and CHEMIN_IMAGE.match(sous_valeur.strip().lstrip("/")):
-                trouves.add(sous_valeur.strip().lstrip("/"))
+            chemin = chemin_image(sous_valeur, dossier) if cle == "fichier" else None
+            if chemin:
+                trouves.add(chemin)
             else:
-                trouves |= chemins_images(sous_valeur)
+                trouves |= chemins_images(sous_valeur, dossier)
         return trouves
     if isinstance(valeur, list):
-        return set().union(*map(chemins_images, valeur)) if valeur else set()
+        return set().union(*(chemins_images(v, dossier) for v in valeur)) if valeur else set()
     return set()
 
 
@@ -806,7 +855,8 @@ def charger_contenus(lecteur, themes, publics, reserves, notions, verifications=
             for organisation, chemin in fiches:
                 fiche = chemin / "contenu.json" if organisation == "dossier" else chemin
                 try:
-                    resultat["images_citees"] |= chemins_images(json.loads(fiche.read_text(encoding="utf-8")))
+                    resultat["images_citees"] |= chemins_images(json.loads(fiche.read_text(encoding="utf-8")),
+                                                                lecteur.rel(fiche.parent))
                 except (OSError, ValueError):
                     pass
             continue
@@ -933,7 +983,7 @@ def charger_contenu(lecteur, organisation, chemin, collection, themes_par_id, pu
     if donnees is None:
         signal["statut"] = "illisible"
         return resultat
-    resultat["images_citees"] = chemins_images(donnees)
+    resultat["images_citees"] = chemins_images(donnees, lecteur.rel(fiche.parent))
     signal["notions_proposees"] = notions_proposees(donnees, ou)
     signal["statut"] = c("statut", statut_valide, donnees, ou, "relu", sinon="brouillon")
 
@@ -989,7 +1039,7 @@ def charger_contenu(lecteur, organisation, chemin, collection, themes_par_id, pu
         controler_fichier(lecteur, c, source_html, dossier_ressources, verifications)
     signal["nouvelle_version"] = lire_nouvelle_version(lecteur, donnees, ou, verifications, CHAMPS_CONTENU)
     signal["image"] = image_declaree(donnees.get("image"), ou, f"Carte du contenu « {titre or ident} »",
-                                     "Image de la carte")
+                                     "Image de la carte", lecteur.rel(fiche.parent))
     if signal["statut"] != "relu":
         c.erreurs.extend(c.avertissements)  # brouillon : tout n'est qu'avertissement
         return resultat
@@ -1107,7 +1157,7 @@ def charger_annales(lecteur, themes, publics, reserves_annales, notions, verific
             signal["statut"] = "illisible"
             resultat["retenues"].append(signal)
             continue
-        resultat["images_citees"] |= chemins_images(donnees)
+        resultat["images_citees"] |= chemins_images(donnees, lecteur.rel(fiche.parent))
         resultat["notions_proposees"] += notions_proposees(donnees, ou)
         # Sans statut, une annale reste un brouillon : la publication demande « relu » (TRAME § 11).
         signal["statut"] = c("statut", statut_valide, donnees, ou, "brouillon", sinon="brouillon")
@@ -1171,7 +1221,7 @@ def charger_annales(lecteur, themes, publics, reserves_annales, notions, verific
             resultat["nouvelles_versions"].append({**signal["nouvelle_version"], "fiche": ou,
                                                    "titre": titre or ident, "rubrique": "Annales"})
         signal["image"] = image_declaree(donnees.get("image"), ou, f"Carte de l’annale « {titre or ident} »",
-                                         "Image de la carte")
+                                         "Image de la carte", lecteur.rel(fiche.parent))
         if signal["statut"] != "relu":
             for probleme in problemes_source:
                 c.avertir("source", probleme)
@@ -1402,20 +1452,31 @@ class Images:
         licence = image["licence"]
         if licence and licence not in LICENCES:
             return ("non-publiee", f"Licence non acceptée « {licence} » pour {fichier}.",
-                    "Choisissez une licence de la liste (domaine public, CC0, œuvre personnelle, autorisation écrite) "
-                    "ou retirez l'image : la case de risque ne couvre pas une licence refusée.")
-        manque = ("licence" if not licence else "référence de l’autorisation écrite"
-                  if licence == "autorisation-ecrite" and not image["reference_autorisation"] else "")
+                    "Choisissez une licence de la liste (domaine public, CC0, œuvre personnelle, autorisation écrite, "
+                    "licence Pexels ou Unsplash) ou retirez l'image : la case de risque ne couvre pas une licence "
+                    "refusée.")
+        if not licence:
+            manque = "licence manquante"
+        elif licence == "autorisation-ecrite" and not image["reference_autorisation"]:
+            manque = "référence de l’autorisation écrite manquante"
+        elif licence in BANQUES_IMAGES and not adresse_de_banque(image["source"], licence):
+            nom, hote = BANQUES_IMAGES[licence]
+            manque = (f"adresse de la page de la photo sur {nom} manquante" if not image["source"] else
+                      f"adresse de la page de la photo hors de {hote} : « {image['source']} »")
+        else:
+            manque = ""
         if not manque:
             return ("publiee", "", "")
+        banque = (f" Pour une photo {BANQUES_IMAGES[licence][0]} : collez dans « Source de l'image » l'adresse de sa "
+                  f"page sur {BANQUES_IMAGES[licence][1]}." if licence in BANQUES_IMAGES else "")
         if image["risque_accepte"]:
-            return ("a-regulariser", f"Image {fichier} publiée sans crédit complet ({manque} manquante), case "
+            return ("a-regulariser", f"Image {fichier} publiée sans crédit complet ({manque}), case "
                                      "« J’accepte le risque » cochée.",
                     "Complétez le crédit dès que possible (licence, auteur, adresse de la source), puis décochez la "
-                    "case.")
-        return ("non-publiee", f"Image {fichier} sans crédit complet ({manque} manquante) : non publiée, le bandeau "
+                    "case." + banque)
+        return ("non-publiee", f"Image {fichier} sans crédit complet ({manque}) : non publiée, le bandeau "
                                "typographique la remplace.",
-                "Cochez la case « J’accepte le risque : image publiée sans crédit » ou complétez le crédit.")
+                "Cochez la case « J’accepte le risque : image publiée sans crédit » ou complétez le crédit." + banque)
 
     def evaluer(self, image):
         """Image d'une page publiée : son état décide de sa publication et des signalements."""
@@ -1440,6 +1501,10 @@ class Images:
                 image["correction"] = "Téléversez une autre version de l'image (JPEG, PNG ou WebP lisible)."
                 return None
             dossier = Path(image["fichier"]).parent.as_posix()
+            if not dossier.startswith("medias/"):
+                # Image rangée dans le dossier de sa fiche (lot 1h) : publiée sous /medias/fiches/, hors des adresses
+                # des pages (« medias » est un nom réservé).
+                dossier = f"medias/fiches/{dossier}"
             sorties = []
             for v in variantes:
                 cible = self.sortie / dossier / v["nom"]
@@ -1460,6 +1525,7 @@ class Images:
             entree = par_fichier.setdefault(image["fichier"], {
                 "fichier": image["fichier"], "auteur": image["auteur"], "source": image["source"],
                 "licence": image["licence"], "licence_nom": LICENCES[image["licence"]],
+                "banque": BANQUES_IMAGES.get(image["licence"], ("", ""))[0],
                 "reference_autorisation": image["reference_autorisation"], "usages": [],
             })
             if image["usage"] not in entree["usages"]:
@@ -1576,6 +1642,7 @@ class Constructeur:
             if (self.racine / dossier).is_dir():
                 self.orphelines += [f"{dossier}/{f.name}" for f in sorted((self.racine / dossier).iterdir())
                                     if f.suffix.lower() in EXTENSIONS_IMAGES and f"{dossier}/{f.name}" not in citees]
+        self.orphelines += self.images_de_fiches_orphelines(citees)
         self.non_importes = []
         if (self.racine / DOSSIER_IMPORT).is_dir():
             for fichier in sorted((self.racine / DOSSIER_IMPORT).iterdir()):
@@ -1585,6 +1652,26 @@ class Constructeur:
                 problemes = (controle_autonome.controler(fichier, ou) if fichier.suffix.lower() in (".html", ".htm")
                              else [f"{ou} : seuls les fichiers HTML se déposent ici."])
                 self.non_importes.append({"fichier": ou, "problemes": problemes})
+
+    def images_de_fiches_orphelines(self, citees):
+        """Lot 1h : images rangées dans le dossier d'une fiche (contenus/, annales/), comme Sveltia les enregistrait
+        pour la rubrique Contenus, que ni la fiche ni une page du même dossier (contenu natif ou repris, qui peut
+        afficher ses propres images) ne citent plus."""
+        orphelines = []
+        for racine in ("contenus", "annales"):
+            if not (self.racine / racine).is_dir():
+                continue
+            for image in sorted((self.racine / racine).rglob("*")):
+                if not image.is_file() or image.suffix.lower() not in EXTENSIONS_IMAGES:
+                    continue
+                chemin = self.lecteur.rel(image)
+                if chemin in citees:
+                    continue
+                pages = [f for f in image.parent.iterdir() if f.suffix.lower() in (".html", ".htm", ".md", ".css")]
+                if any(image.name in f.read_text(encoding="utf-8", errors="replace") for f in pages):
+                    continue
+                orphelines.append(chemin)
+        return orphelines
 
     def verifier_back_office(self):
         """Le back-office /admin/ demande le paquet npm @sveltia/cms et admin/config.yml."""
@@ -1993,8 +2080,10 @@ class Constructeur:
             "images_non_publiees": [image(i) for i in evaluees if i["etat"] == "non-publiee"],
             "images_orphelines": [{
                 "fichier": f, "message": f"{f} : téléversée mais citée par aucune fiche.",
-                "correction": "Supprimez-la (Ressources → Images de cartes ou Planches), ou choisissez-la dans une "
-                              "fiche."} for f in self.orphelines],
+                "correction": ("Supprimez-la (Ressources → Images de cartes ou Planches), ou choisissez-la dans une "
+                               "fiche." if f.startswith("medias/") else
+                               "Image rangée dans le dossier d'une fiche : supprimez-la sur GitHub, ou choisissez-la de "
+                               "nouveau dans la fiche (elle arrivera dans medias/cartes/).")} for f in self.orphelines],
             "fichiers_non_importes": [{
                 "fichier": n["fichier"], "problemes": n["problemes"],
                 "message": (f"{n['fichier']} : refusé à l’import." if n["problemes"] else

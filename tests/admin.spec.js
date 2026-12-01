@@ -11,6 +11,8 @@
 //     (expect.poll) ;
 //   - lot 1e : rubrique « Dépôt rapide », source obligatoire, crédit et case de risque avec chaque image, rubrique
 //     « Crédits » retirée ; bandeau d'état et champ « Tester le fichier » : tests/bandeau.spec.js.
+//   - lot 1h : une image choisie dans une fiche (Contenus, Annales, planche d'un thème) est rangée dans medias/, jamais à
+//     côté de la fiche ; dépôt rapide en liste de ressources (fichier HTML, image et crédit).
 // Un vrai enregistrement sur GitHub (API GraphQL) n'est pas joignable depuis les tests : recette de Sébastien.
 // Suite « code » (tests/suites.js) : rien ici ne dépend du contenu réel du dépôt.
 'use strict';
@@ -465,6 +467,73 @@ test.describe('/admin/ dans le navigateur', () => {
       });
       // Noms de fichiers nettoyés (translittération servie par le site) : aucun autre hôte que les polices.
       expect([...exterieures].filter((h) => h !== 'cdn.jsdelivr.net')).toEqual([]);
+      expect(erreurs).toEqual([]);
+    } finally {
+      await contexte.close();
+      fs.rmSync(dossier, { recursive: true, force: true });
+    }
+  });
+
+  // Lot 1h : une image choisie dans une fiche de la rubrique Contenus était enregistrée À CÔTÉ de la fiche
+  // (contenus/<collection>/<id>/), la fiche ne gardant que le nom du fichier. Cause : pour une collection à « path »
+  // (« {{slug}}/contenu »), Sveltia range par défaut les médias dans le dossier de chaque fiche, et il ignore le
+  // dossier d'un champ quand c'est le dossier global (medias/cartes). Correctif : media_folder sur la collection.
+  test('image choisie dans une fiche (Contenus, Annales, planche d’un thème) : rangée dans medias/, chemin complet dans la fiche', async ({ browser, baseURL }) => {
+    const dossier = fs.mkdtempSync(path.join(os.tmpdir(), 'image-admin-'));
+    const photo = path.join(dossier, 'Calculatrice scientifique 18826194.png');
+    // PNG de 1 × 1 pixel.
+    fs.writeFileSync(photo, Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==', 'base64'));
+    const { contexte, page, erreurs, adresse } = await ouvrirAdmin(browser, baseURL, { locale: 'fr-FR' });
+    try {
+      await entrerEnLocal(page);
+      const CAS = [
+        ['contenus/entries/essai/exercice-essai/contenu', 'image', 'contenus/essai/exercice-essai/contenu.json', (d) => d.image.fichier, 'medias/cartes'],
+        ['annales/entries/annale-essai', 'image', 'annales/annale-essai.json', (d) => d.image.fichier, 'medias/cartes'],
+        ['themes/entries/0', 'illustration', 'catalogue/themes.json', (d) => d[0].illustration.fichier, 'medias/illustrations'],
+      ];
+      for (const [fiche, cle, fichier, lire, rangement] of CAS) {
+        await page.goto(`${adresse}#/collections/${fiche}`);
+        await expect(page.getByRole('button', { name: 'Enregistrer', exact: true }), fiche).toBeVisible();
+        const objet = await reveler(page, page.locator(`section[data-key-path="${cle}"]`));
+        await objet.scrollIntoViewIfNeeded();
+        // Objet facultatif vide : la case « Ajouter … » fait apparaître ses champs (rendus après coup : on réessaie).
+        const champFichier = page.locator(`section[data-key-path="${cle}.fichier"]`);
+        const ajouter = objet.getByRole('checkbox', { name: /^Ajouter/ }).first();
+        // Objet ajouté mais replié (collapsed: auto) : le bouton « expand_more » (aria-expanded) le déplie.
+        const deplier = objet.locator('button', { hasText: 'expand_more' }).first();
+        await expect(ajouter).toBeVisible();
+        if ((await ajouter.getAttribute('aria-checked')) !== 'true') await ajouter.click();
+        await expect(ajouter).toHaveAttribute('aria-checked', 'true');
+        await expect(deplier).toBeVisible();
+        if ((await deplier.getAttribute('aria-expanded')) === 'false') await deplier.click();
+        // Sveltia ne rend les champs d'un long formulaire qu'au fil du défilement.
+        await expect(async () => {
+          await reveler(page, champFichier);
+          await expect(champFichier).toBeVisible({ timeout: 1000 });
+        }, fiche).toPass({ timeout: 15_000 });
+        await champFichier.locator('input[type=file]').first().setInputFiles(photo);
+        await enregistrerFiche(page);
+        await expect.poll(() => listerDepotLocal(page, rangement), fiche).toContain('calculatrice-scientifique-18826194.png');
+        await expect.poll(async () => lire(await lireJSONDepotLocal(page, fichier) || {}) || null, fiche)
+          .toBe(`/${rangement}/calculatrice-scientifique-18826194.png`);
+      }
+      // Rien à côté de la fiche de contenu.
+      expect(await listerDepotLocal(page, 'contenus/essai/exercice-essai')).toEqual(['contenu.json', 'index.html']);
+      // Le fichier HTML d'un contenu reste rangé dans medias/depots/ (dossier propre au champ).
+      const html = path.join(dossier, 'Exercice Essai.html');
+      fs.writeFileSync(html, '<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<title>Essai</title>\n</head>\n<body>\n<h1>Essai</h1>\n</body>\n</html>\n');
+      await page.goto(`${adresse}#/collections/contenus/entries/essai/exercice-essai/contenu`);
+      await expect(page.getByRole('button', { name: 'Enregistrer', exact: true })).toBeVisible();
+      const champHtml = page.locator('section[data-key-path="fichier"]');
+      await expect(async () => {
+        await reveler(page, champHtml);
+        await expect(champHtml).toBeVisible({ timeout: 1000 });
+      }).toPass({ timeout: 15_000 });
+      await champHtml.locator('input[type=file]').first().setInputFiles(html);
+      await enregistrerFiche(page);
+      await expect.poll(() => listerDepotLocal(page, 'medias/depots')).toContain('exercice-essai.html');
+      await expect.poll(async () => (await lireJSONDepotLocal(page, 'contenus/essai/exercice-essai/contenu.json') || {}).fichier)
+        .toBe('/medias/depots/exercice-essai.html');
       expect(erreurs).toEqual([]);
     } finally {
       await contexte.close();

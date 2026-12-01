@@ -52,7 +52,9 @@ media_libraries:
     config:
       max_file_size: 5242880
       slugify_filename: true
-  # Banques d'images (Pexels, Pixabay, Unsplash…) : interdites par CLAUDE.md, désactivées.
+  # Recherche intégrée dans les banques d'images : désactivée (elle ajouterait des hôtes au back-office ; lot ultérieur).
+  # Lot 1h : une photo de Pexels ou d'Unsplash se téléverse comme une autre image, avec sa licence et l'adresse de sa
+  # page ; toute autre banque (Freepik, Adobe Stock, Shutterstock, Pixabay…) reste interdite (CLAUDE.md).
   stock_assets: false
 # Les dossiers de médias, visibles dans la vue « Ressources ». « Dépôt rapide » montre les fichiers déposés pas encore
 # importés (un fichier refusé y reste jusqu'à ce qu'on le supprime).
@@ -288,23 +290,27 @@ collections:
             label: Licence de l'image
             widget: select
             required: false
-            hint: "Domaine public : œuvre ancienne libre de droits (Encyclopédie, brevets américains anciens…). CC0 : dédiée au domaine public par son auteur (musées en accès ouvert). Œuvre personnelle : votre photo ou dessin. Autorisation écrite : accord écrit du propriétaire, à référencer ci-dessous. Jamais d'image générée par IA, ni de banque d'images."
+            hint: "Domaine public : œuvre ancienne libre de droits (Encyclopédie, brevets américains anciens…). CC0 : dédiée au domaine public par son auteur (musées en accès ouvert). Œuvre personnelle : votre photo ou dessin. Autorisation écrite : accord écrit du propriétaire, à référencer ci-dessous. Licence Pexels ou Unsplash : collez l'adresse de la page de la photo dans « Source » ; ni personne reconnaissable, ni marque ou logo visible. Jamais d'image générée par IA, ni d'autre banque d'images (Freepik, Adobe Stock, Shutterstock, Pixabay…)."
             options:
               - { value: domaine-public, label: Domaine public }
               - { value: cc0, label: CC0 }
               - { value: oeuvre-personnelle, label: Œuvre personnelle }
               - { value: autorisation-ecrite, label: Autorisation écrite }
+              - { value: pexels, label: Licence Pexels }
+              - { value: unsplash, label: Licence Unsplash }
           - &credit-source
             name: source
             label: Source de l'image (adresse de la page d'origine)
             widget: string
             required: false
+            hint: "Obligatoire pour une photo Pexels ou Unsplash : l'adresse de sa page sur pexels.com ou unsplash.com."
             pattern: ['^$|^https?://\S+$', "Une adresse complète qui commence par https://, ou rien."]
           - &credit-auteur
             name: auteur
             label: Auteur de l'image
             widget: string
             required: false
+            hint: "Recommandé, surtout pour une photo Pexels ou Unsplash (nom du photographe, cité sur la page Crédits)."
           - &credit-reference
             name: reference_autorisation
             label: Référence de l'autorisation
@@ -423,6 +429,11 @@ collections:
     extension: json
     format: json
     path: "{{slug}}/contenu"
+    # Lot 1h : sans ces deux lignes, Sveltia range les images À CÔTÉ de chaque fiche (une collection à « path » a par
+    # défaut un dossier de médias relatif à la fiche, et le dossier du champ « image », identique au dossier global,
+    # est ignoré). La fiche ne gardait que le nom du fichier (30/11). Le champ « fichier » garde /medias/depots.
+    media_folder: /medias/cartes
+    public_folder: /medias/cartes
     nested:
       depth: 3
       subfolders: true

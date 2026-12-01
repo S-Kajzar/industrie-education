@@ -289,12 +289,20 @@ l'échec se répète, transmettre le résumé à une session Claude Code). Les f
   référence d'autorisation, et la case `risque_accepte`. Plus de registre `medias/CREDITS.json` : la page `/credits/`
   et le résumé de publication sont produits à partir des fiches.
 - **Licences acceptées** (liste fermée) : `domaine-public`, `cc0`, `oeuvre-personnelle` (photo ou dessin de
-  Sébastien), `autorisation-ecrite` (référence de l'autorisation obligatoire, ex. un constructeur). Les anciennes
-  vignettes du site ne sont reprises qu'une fois leur licence vérifiée et déclarée.
+  Sébastien), `autorisation-ecrite` (référence de l'autorisation obligatoire, ex. un constructeur), et, depuis le
+  lot 1h (décision du 30/11), `pexels` (« Licence Pexels ») et `unsplash` (« Licence Unsplash ») : usage commercial et
+  modification permis, sans attribution obligatoire ; le site crédite quand même. Pour ces deux licences, le crédit
+  n'est complet qu'avec l'**adresse de la page de la photo** (champ « source »), sur `pexels.com` ou `unsplash.com`
+  (sous-domaines compris) ; l'auteur est recommandé. Sans adresse valable, le crédit est incomplet et la case de
+  risque s'applique. Ligne de `/credits/` : « Photo : <auteur>, Pexels (licence Pexels) », avec un lien vers la page
+  de la photo. Ni personne reconnaissable, ni marque ou logo visible. Toute autre banque d'images reste interdite
+  (Freepik, Adobe Stock, Shutterstock, Pixabay…). Les anciennes vignettes du site ne sont reprises qu'une fois leur
+  licence vérifiée et déclarée.
 - **Sources d'annales à régulariser** (lot 1g) : sur le modèle des images à régulariser, une annale publiée sans
   source complète est listée « source à régulariser » (bandeau, résumé) et publiée sans ligne de crédit.
 - **Case de risque** (V1) : « J'accepte le risque : image publiée sans crédit », décochée par défaut, cochée par
-  Sébastien seul. Trois cas : crédit complet (licence de la liste, et référence pour une autorisation écrite) →
+  Sébastien seul. Trois cas : crédit complet (licence de la liste, référence pour une autorisation écrite, adresse de
+  la photo pour Pexels et Unsplash) →
   image publiée et citée sur `/credits/` ; crédit absent ou incomplet et case cochée → image publiée, absente de
   `/credits/`, listée « Images à régulariser » ; ni l'un ni l'autre → image non publiée (bandeau typographique à la
   place), signalée « À corriger ». La case ne couvre que l'absence de crédit : une licence hors liste n'est jamais
@@ -303,8 +311,8 @@ l'échec se répète, transmettre le résumé à une session Claude Code). Les f
 - **Sources des planches** : œuvres du domaine public (planches de l'Encyclopédie de Diderot et d'Alembert via
   Wikimedia Commons, dessins de brevets américains sans mention de droit d'auteur, gravures techniques anciennes)
   et fichiers sous CC0 (Smithsonian Open Access, autres musées en accès ouvert). **Interdits** : images générées par
-  IA, banques d'images à licence propriétaire, copies Gallica (réutilisation commerciale payante, incompatible avec
-  une monétisation future).
+  IA, banques d'images à licence propriétaire (sauf Pexels et Unsplash pour les images de cartes, voir plus haut),
+  copies Gallica (réutilisation commerciale payante, incompatible avec une monétisation future).
 - **Traitement** (`outils/illustrations.py`, à partir de l'original de `medias/illustrations/`) : niveaux de gris,
   contraste renforcé, fond rendu blanc pur, recadrage, export WebP en plusieurs largeurs (`srcset`). Budgets : 150 Ko
   pour l'illustration d'accueil en grand écran, 60 Ko pour une illustration de thème, 40 Ko pour une image de carte
