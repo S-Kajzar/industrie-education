@@ -14,15 +14,22 @@ test.describe('pages de TRAME § 3', () => {
       page.on('dialog', (d) => d.accept());
       const reponse = await page.goto(chemin);
       expect(reponse.status()).toBe(200);
-      await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
-      expect((await page.title()).trim()).not.toBe('');
-      const description = await page.locator('meta[name="description"]').first().getAttribute('content');
-      expect((description || '').trim().length).toBeGreaterThan(20);
-
-      // Un seul h1 affiché. Un contenu repris garde son propre second h1, masqué tant qu'aucun mode n'est choisi.
-      const h1Affiches = await page.locator('h1').evaluateAll((hs) => hs.filter((h) => h.getClientRects().length).length);
-      expect(h1Affiches).toBe(1);
-      if (!['contenu repris', 'annale'].includes(gabarit)) await expect(page.locator('h1')).toHaveCount(1);
+      // Lot 1h : d'un fichier autonome (contenu repris, exercice ou annale déposés), seule l'enveloppe est vérifiée ;
+      // sa langue, ses titres h1 et, hors annale, son titre et sa description sont ceux du fichier, publié tel quel.
+      const autonome = estAutonome(chemin);
+      if (!autonome || gabarit === 'annale') {
+        // L'enveloppe d'une annale place en tête le titre et la description du site.
+        expect((await page.title()).trim()).not.toBe('');
+        const description = await page.locator('meta[name="description"]').first().getAttribute('content');
+        expect((description || '').trim().length).toBeGreaterThan(20);
+      }
+      if (!autonome) {
+        await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+        // Un seul h1, affiché.
+        const h1Affiches = await page.locator('h1').evaluateAll((hs) => hs.filter((h) => h.getClientRects().length).length);
+        expect(h1Affiches).toBe(1);
+        await expect(page.locator('h1')).toHaveCount(1);
+      }
 
       if (!site.indexable) {
         await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);

@@ -6,7 +6,11 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawn, spawnSync } = require('node:child_process');
 
-const DEPOT = path.resolve(__dirname, '..');
+// CODE : ce dépôt (outils, gabarits, tests). DEPOT : le dépôt dont la suite « publication » vérifie le site construit,
+// ce dépôt par défaut ; lot 1h : DEPOT_PUBLICATION désigne un autre dépôt (dépôts factices du critère d'acceptation,
+// outils/critere-publication.js), dont le site construit est servi par le serveur de test (playwright.config.js).
+const CODE = path.resolve(__dirname, '..');
+const DEPOT = process.env.DEPOT_PUBLICATION ? path.resolve(process.env.DEPOT_PUBLICATION) : CODE;
 const SITE = path.join(DEPOT, '_site');
 // Annale de référence (TRAME § 11), copie figée pour les tests : ils ne lisent jamais le fichier publié de medias/depots/,
 // que le back-office peut supprimer ou remplacer (correctif du lot 1g : une suppression d'annale bloquait la publication).
@@ -26,6 +30,8 @@ function sousDossiers(dossier) {
 
 // Collections et contenus tels que décrits dans contenus/ (sources, pas le site construit).
 function collections() {
+  // Lot 1h : un dépôt sans aucun contenu (critère d'acceptation) n'a pas de dossier contenus/.
+  if (!fs.existsSync(path.join(DEPOT, 'contenus'))) return [];
   return sousDossiers(path.join(DEPOT, 'contenus')).map((id) => {
     const collection = lireJSON(`contenus/${id}/collection.json`);
     return {
@@ -179,12 +185,12 @@ async function stylesDuCorps(browser, adresse, apres) {
 const lireEssai = (fichier) => JSON.parse(fs.readFileSync(path.join(DONNEES_ESSAI, fichier), 'utf8'));
 
 function construire(racine, env = {}) {
-  return spawnSync('python3', [path.join(DEPOT, 'outils', 'construire.py'), '--racine', racine,
+  return spawnSync('python3', [path.join(CODE, 'outils', 'construire.py'), '--racine', racine,
     '--sortie', path.join(racine, '_site')], { encoding: 'utf8', env: { ...process.env, ...env } });
 }
 
 module.exports = {
-  DEPOT, SITE, ANNALE_REFERENCE, site, themes, publics, collections, contenus, annales, etat, cartesCatalogue, themeActif, themesActifs, pagesAttendues,
+  CODE, DEPOT, SITE, ANNALE_REFERENCE, site, themes, publics, collections, contenus, annales, etat, cartesCatalogue, themeActif, themesActifs, pagesAttendues,
   pagesConstruites, fichierDePage, estRepris, estAutonome, depotFactice, construire, servirSite, stylesDuCorps, lireJSON,
   DONNEES_ESSAI, lireEssai,
 };

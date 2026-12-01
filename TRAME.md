@@ -191,6 +191,7 @@ Chaque lot : une session Claude Code, des tests verts, une pull request, une `NO
 | **1e Publication fiable et dépôt en un geste** | Une erreur de contenu retient seulement sa fiche ; contrôles dès la saisie ; crédit saisi avec l'image ou case de risque ; brouillons jamais bloquants ; bandeau d'état dans `/admin/` et résumé « À corriger » ; dépôt rapide de 1 à 10 fichiers, import avec le bloc de métadonnées, nouvelle version à valider. Prompt : `prompts/LOT-1E.md` | **livré** (PR n° 9) |
 | **1f Publication à l'abri des tests instables** | Lectures du dépôt local des tests de `/admin/` fiabilisées (nouvelles tentatives, attentes explicites) ; tests de `/admin/` sur un dépôt d'essai figé ; conformité des données réelles sans navigateur, signalée sans bloquer ; deux suites (« publication » à chaque enregistrement de contenu, complète dès que le code change, workflow « Vérifier le code » sur les pull requests) ; une nouvelle tentative en CI, tests instables signalés ; échec d'un test expliqué dans le résumé et le bandeau. Prompt : `prompts/LOT-1F.md` | **livré** (PR n° 10) |
 | **1g Dépôt rapide sans aucune saisie** | Aucun champ éditorial obligatoire dans `/admin/` ; ne retiennent plus une fiche qu'un fichier techniquement invalide et une annale relue sous 20/20 (plus les conflits d'adresse), le reste devient « à compléter » ou « source à régulariser » ; import qui préremplit tout (fiche intégrée, formulaire, Réglages, déduction : identifiant tiré du titre, thème par mots-clés, notions, durée, source par défaut, collection créée) ; case « Déjà relus et testés » ; aucun texte ne casse une page ; migration de la fiche « index ». Prompt : `prompts/LOT-1G.md` | **livré** (PR n° 11) |
+| **1h Image au dépôt, images rangées, publication indépendante du contenu** | Image de la carte (et son crédit) déposée avec chaque fichier du dépôt rapide, rangée dans `medias/cartes/<id>.<ext>` ; images de la rubrique Contenus rangées dans `medias/cartes/` (cause établie, correctif de configuration), et image restée dans le dossier de sa fiche acceptée par la construction ; licences Pexels et Unsplash (avec l'adresse de la photo) ; dépôt en double sans fiche créée, titre déjà utilisé signalé ; suite « publication » indépendante du contenu (sites d'essai, contrôle des fichiers déposés dans la chaîne, critère d'acceptation sur trois dépôts factices). Prompt : `prompts/LOT-1H.md` | **livré** (PR n° 14) |
 | **2 Gabarit v2** | Gabarit v2 dans `production/` (source unique du projet Claude) : réponses et corrections illisibles à l'inspection avant validation (entraînement) ou remise (examen), accueil écrit dans le HTML, fiche intégrée et ligne de crédit, `id` ou `name` sur chaque champ, console sans erreur ni avertissement, événement de résultats ; `production/proteger.py` (protection, mise à niveau d'un fichier v1) ; contrôle 20/20 des fichiers v1 et v2 ; avertissements « réponses lisibles » et « accueil construit par script » ; instructions du projet v2. Prompt : `prompts/LOT-2.md` | **livré** (PR n° 13) |
 | **2b Tracés** | Amélioration des tracés du gabarit (dans `production/`, puis rechargé dans le projet Claude), puis re-dépôt des fichiers concernés | plus tard |
 | **3 Qualité + maillage** | Une page par contenu pour les gros dépôts ; notions et blocs de maillage ; mode projection ; Signaler relié à un formulaire ; checklist qualité ; filtres de l'index des annales | à faire |
@@ -208,6 +209,13 @@ Chaque lot : une session Claude Code, des tests verts, une pull request, une `NO
 - Utilisable à 360 px de large, sur tablette, et au vidéoprojecteur.
 - Les pages s'affichent sans JavaScript.
 - Chaque page publiée a un titre et une description uniques (test automatique, § 12.1).
+- **La suite « publication » passe sur un dépôt sans contenu** (lot 1h) : elle ne garde que des règles valables pour
+  n'importe quel contenu (liens internes, requêtes vers un autre hôte, `noindex`, poids, un seul `h1`, 360 px, sans
+  JavaScript, pour les pages construites par le site ; d'un fichier autonome, seulement l'enveloppe). Les tests de
+  comportement qui supposent un contenu précis passent sur des sites d'essai figés (suite « code »). Critère
+  d'acceptation, dans « Vérifier le code » (`npm run test:critere`) : la suite passe sur trois dépôts factices, sans
+  aucun contenu, avec un fichier qui appelle un autre hôte (fiche retenue), avec un fichier qui déborde à 360 px (fiche
+  signalée).
 
 ## 9. Back-office (Sveltia CMS, à l'adresse /admin/)
 
@@ -234,17 +242,24 @@ uniquement à Sébastien.
   (`outils/format-donnees.js`, vérifié par les tests) ; les fiches créées par l'import aussi.
 - **Bandeau d'état** (lot 1e, `admin/admin.js`) : en haut de `/admin/`, « Publication en cours », « En ligne depuis
   hh:mm » ou « Échec : voir le détail », avec le nombre de fiches retenues et d'images à régulariser, chacun relié à
-  sa liste et aux corrections. Sources : `admin/etat.json`, écrit par la construction, et l'API publique de GitHub,
+  sa liste et aux corrections ; lot 1h : « Dernier import », ce que l'import de cette publication a fait des images
+  déposées (publiée, « à régulariser » ou non publiée, avec la raison), des fichiers déjà déposés et des titres déjà
+  utilisés. Sources : `admin/etat.json`, écrit par la construction, et l'API publique de GitHub,
   sans jeton (au chargement, au retour sur l'onglet, après un enregistrement ; jamais en continu).
 - **Tester le fichier** (lot 1e) : depuis une fiche, « Télécharger pour tester » enregistre le fichier HTML sur
   l'ordinateur (jamais ouvert dans `/admin/`) ; une nouvelle version à relire a son propre lien et la case
   « Valider la nouvelle version ».
+- **Images rangées dans `medias/`** (lot 1h) : la rubrique Contenus déclare `media_folder: /medias/cartes`. Sans cela,
+  Sveltia rangeait l'image d'une fiche de contenu À CÔTÉ de la fiche (une collection à `path` a par défaut un dossier
+  de médias relatif à la fiche, et il ignore le dossier d'un champ identique au dossier global). La construction
+  accepte aussi une image restée dans le dossier de sa fiche (nom seul ou chemin relatif), traitée comme une image de
+  carte ; une image de ce dossier que plus rien ne cite est signalée orpheline.
 
 `admin/config.yml` déclare, dans l'ordre d'usage, chaque rubrique avec sa ligne d'aide en français :
 
 | Rubrique | Fichiers | Champs |
 |---|---|---|
-| Dépôt rapide (lots 1e, 1g) | `medias/import/` (une entrée par dépôt, supprimée par l'import) | 1 à 10 fichiers HTML (seul champ obligatoire) ; facultatifs, appliqués à tous les fichiers du dépôt : type, filières, thème, collection, source ; case « Déjà relus et testés : publier dès l'import » (décochée) |
+| Dépôt rapide (lots 1e, 1g, 1h) | `medias/import/` (une entrée par dépôt, supprimée par l'import) | Liste « ressources » de 1 à 10 éléments : fichier HTML (seul champ obligatoire), et, au choix, l'image de sa carte (JPEG, PNG ou WebP) avec son crédit (texte alternatif, licence, source, auteur, référence d'autorisation, case de risque) ; résumé de chaque élément : nom du fichier, « + image » ; facultatifs, appliqués à tous les fichiers du dépôt : type, filières, thème, collection, source ; case « Déjà relus et testés : publier dès l'import » (décochée) |
 | Annales | fiches des annales (`annales/<id>.json`) | Titre, présentation (sans limite de longueur), fichier HTML autonome (téléversé), « Tester le fichier » (téléchargement, validation d'une nouvelle version), image de carte avec son crédit, filières, thème, notions (choisies dans la liste), notions proposées, requêtes d'élèves, pistes d'illustration, durée, origine (diplôme, épreuve, session), affichage de l'origine, source (éditeur, adresse, licence, référence d'autorisation), statut. **Aucun champ éditorial obligatoire** (lot 1g) |
 | Contenus | toutes les collections en arborescence (`contenus/<collection>/<id>/contenu.json`) | Titre, type, niveau, durée, description, thème et filières (sinon ceux de la collection), mots-clés, requêtes, notions (choisies dans la liste), notions proposées, pistes d'illustration, **image de carte avec son crédit**, fichier HTML autonome (nouveaux contenus), « Tester le fichier », statut. **Aucun champ éditorial obligatoire** (lot 1g) |
 | Accueil | `catalogue/a-la-une.json`, `catalogue/a-venir.json` | Contenus à la une ; Labo et Maquettes : titre, promesse, planche |
@@ -289,12 +304,20 @@ l'échec se répète, transmettre le résumé à une session Claude Code). Les f
   référence d'autorisation, et la case `risque_accepte`. Plus de registre `medias/CREDITS.json` : la page `/credits/`
   et le résumé de publication sont produits à partir des fiches.
 - **Licences acceptées** (liste fermée) : `domaine-public`, `cc0`, `oeuvre-personnelle` (photo ou dessin de
-  Sébastien), `autorisation-ecrite` (référence de l'autorisation obligatoire, ex. un constructeur). Les anciennes
-  vignettes du site ne sont reprises qu'une fois leur licence vérifiée et déclarée.
+  Sébastien), `autorisation-ecrite` (référence de l'autorisation obligatoire, ex. un constructeur), et, depuis le
+  lot 1h (décision du 30/11), `pexels` (« Licence Pexels ») et `unsplash` (« Licence Unsplash ») : usage commercial et
+  modification permis, sans attribution obligatoire ; le site crédite quand même. Pour ces deux licences, le crédit
+  n'est complet qu'avec l'**adresse de la page de la photo** (champ « source »), sur `pexels.com` ou `unsplash.com`
+  (sous-domaines compris) ; l'auteur est recommandé. Sans adresse valable, le crédit est incomplet et la case de
+  risque s'applique. Ligne de `/credits/` : « Photo : <auteur>, Pexels (licence Pexels) », avec un lien vers la page
+  de la photo. Ni personne reconnaissable, ni marque ou logo visible. Toute autre banque d'images reste interdite
+  (Freepik, Adobe Stock, Shutterstock, Pixabay…). Les anciennes vignettes du site ne sont reprises qu'une fois leur
+  licence vérifiée et déclarée.
 - **Sources d'annales à régulariser** (lot 1g) : sur le modèle des images à régulariser, une annale publiée sans
   source complète est listée « source à régulariser » (bandeau, résumé) et publiée sans ligne de crédit.
 - **Case de risque** (V1) : « J'accepte le risque : image publiée sans crédit », décochée par défaut, cochée par
-  Sébastien seul. Trois cas : crédit complet (licence de la liste, et référence pour une autorisation écrite) →
+  Sébastien seul. Trois cas : crédit complet (licence de la liste, référence pour une autorisation écrite, adresse de
+  la photo pour Pexels et Unsplash) →
   image publiée et citée sur `/credits/` ; crédit absent ou incomplet et case cochée → image publiée, absente de
   `/credits/`, listée « Images à régulariser » ; ni l'un ni l'autre → image non publiée (bandeau typographique à la
   place), signalée « À corriger ». La case ne couvre que l'absence de crédit : une licence hors liste n'est jamais
@@ -303,8 +326,8 @@ l'échec se répète, transmettre le résumé à une session Claude Code). Les f
 - **Sources des planches** : œuvres du domaine public (planches de l'Encyclopédie de Diderot et d'Alembert via
   Wikimedia Commons, dessins de brevets américains sans mention de droit d'auteur, gravures techniques anciennes)
   et fichiers sous CC0 (Smithsonian Open Access, autres musées en accès ouvert). **Interdits** : images générées par
-  IA, banques d'images à licence propriétaire, copies Gallica (réutilisation commerciale payante, incompatible avec
-  une monétisation future).
+  IA, banques d'images à licence propriétaire (sauf Pexels et Unsplash pour les images de cartes, voir plus haut),
+  copies Gallica (réutilisation commerciale payante, incompatible avec une monétisation future).
 - **Traitement** (`outils/illustrations.py`, à partir de l'original de `medias/illustrations/`) : niveaux de gris,
   contraste renforcé, fond rendu blanc pur, recadrage, export WebP en plusieurs largeurs (`srcset`). Budgets : 150 Ko
   pour l'illustration d'accueil en grand écran, 60 Ko pour une illustration de thème, 40 Ko pour une image de carte
@@ -327,11 +350,11 @@ levage et de déchargement des sacs de linge » (fichier autonome de 1,8 Mo).
 
 1. **Production** : Sébastien dépose le sujet (PDF ou Word) dans le projet Claude, qui livre un fichier HTML
    autonome et une note de livraison. Sébastien le teste.
-2. **Dépôt** (lots 1e, 1g) : dans le back-office, rubrique **Dépôt rapide**, 1 à 10 fichiers HTML en un seul
-   enregistrement, **sans rien saisir** (ou, en repli, sur GitHub, dans `medias/import/`). À la publication suivante,
-   `outils/importer.py` crée une fiche préremplie par fichier, **en brouillon**, ou en `relu` si Sébastien a coché
-   « Déjà relus et testés » et que le fichier passe les contrôles et le 20/20. La saisie à la main (« Nouvelle
-   annale », « Nouveau contenu ») reste possible.
+2. **Dépôt** (lots 1e, 1g, 1h) : dans le back-office, rubrique **Dépôt rapide**, 1 à 10 fichiers HTML en un seul
+   enregistrement, **sans rien saisir** (ou, en repli, sur GitHub, dans `medias/import/`), chacun avec, au choix,
+   l'image de sa carte et son crédit. À la publication suivante, `outils/importer.py` crée une fiche préremplie par
+   fichier, **en brouillon**, ou en `relu` si Sébastien a coché « Déjà relus et testés » et que le fichier passe les
+   contrôles et le 20/20. La saisie à la main (« Nouvelle annale », « Nouveau contenu ») reste possible.
 3. **Relecture** : Sébastien télécharge le brouillon depuis sa fiche (« Télécharger pour tester »), le teste en local,
    vérifie ce que l'import a déduit (thème, notions…), complète la fiche (image et crédit…) et passe le statut à
    `relu`.
@@ -366,6 +389,28 @@ Claude ne coche jamais cette case. Fichier rangé dans `medias/depots/<id>.html`
 dans `notions_proposees`, jamais créées. Un fichier refusé reste dans `medias/import/` et n'empêche pas les autres. Un
 seul commit pour tout le dépôt (« Import : 3 fiches créées (toutes en ligne) »). `--reimporter FICHE` réimporte une
 fiche existante selon ces règles (migration de la fiche « index », lot 1g).
+
+**Image au dépôt** (lot 1h) : l'image déposée avec un fichier est rangée dans `medias/cartes/<id>.<ext>` (suffixe si
+le nom est pris : les noms des banques d'images sont longs et sans intérêt) ; la fiche reçoit l'objet `image` avec le
+crédit **tel que saisi** et `risque_accepte` tel que coché (l'import n'ajoute rien, ne coche rien). Le résumé de
+l'import et le bandeau disent ce qui arrivera à l'image, avec les règles de la construction : publiée, « à
+régulariser » ou non publiée, avec la raison. Une nouvelle version déposée avec une image remplace celle de la fiche
+(l'ancienne devient orpheline). L'ancien format d'une entrée (`fichiers`) est encore lu.
+
+**Dépôt en double** (lot 1h) : un fichier identique, octet pour octet, au fichier d'une fiche (`medias/depots/`) ou à
+une nouvelle version en attente (`medias/a-relire/`) ne crée aucune fiche ; il est retiré de `medias/import/`
+(« Fichier déjà déposé : <titre> (<fiche>) : rien de créé ») et l'image déposée avec lui est posée sur la fiche
+existante. Un fichier sans identifiant explicite dont le titre est celui d'une fiche existante crée toujours une fiche
+`-2`, signalée « Titre déjà utilisé par <fiche> : supprimez la fiche en trop, ou déposez le fichier comme nouvelle
+version (fiche intégrée avec le même identifiant) ». Un fichier identique que plus aucune fiche ne cite (fiche
+supprimée) est réimporté normalement.
+
+**Contrôle des fichiers déposés** (lot 1h, chaîne, `outils/controler-fichiers.js`) : avant la construction, le fichier
+brut de chaque contenu repris, exercice ou annale est ouvert dans Chromium, à 360 px, sans réseau. Une requête vers un
+autre hôte (même lancée par un script) **retient** la fiche (« Requête vers <hôte> : fichier non publié, public
+mineur ») ; un débordement horizontal la signale « à compléter », sans effet sur la publication. Un défaut d'un
+fichier déposé ne fait ainsi échouer aucun test : la suite « publication » ne vérifie, d'un fichier autonome, que
+l'enveloppe (§ 8).
 
 **Nouvelle version** : un fichier dont la fiche intégrée donne l'identifiant d'une fiche existante est rangé dans
 `medias/a-relire/<id>.html` et la fiche reçoit `nouvelle_version` (« Nouvelle version à relire ») ; la version en

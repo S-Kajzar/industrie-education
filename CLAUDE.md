@@ -32,11 +32,13 @@ Ce qui n'est pas décrit n'est pas à faire. Une contradiction entre ces documen
 - Le dossier `_site/` est généré : ne jamais le modifier à la main ni le versionner.
 - Pas de nouvelle dépendance sans la justifier dans la note de livraison.
 - **Images** (lot 1e) : chaque image porte son crédit dans la fiche qui l'utilise, sous la liste fermée de
-  licences : domaine public, CC0, œuvre personnelle de Sébastien, ou autorisation écrite (avec sa référence). À
+  licences : domaine public, CC0, œuvre personnelle de Sébastien, autorisation écrite (avec sa référence), ou, depuis
+  le lot 1h, licence Pexels ou Unsplash (avec l'adresse de la page de la photo sur pexels.com ou unsplash.com). À
   défaut, Sébastien peut cocher la case « J'accepte le risque : image publiée sans crédit » : l'image est publiée et
-  listée « à régulariser ». La case ne couvre que l'absence de crédit : jamais d'image générée par IA, ni de banque
-  d'images, ni de copie Gallica. Claude n'ajoute aucune image lui-même et ne coche jamais cette case. Une image ne
-  retient jamais sa fiche : sans crédit ni case cochée, elle n'est pas publiée (bandeau typographique).
+  listée « à régulariser ». La case ne couvre que l'absence de crédit : jamais d'image générée par IA, ni d'autre
+  banque d'images que Pexels et Unsplash (Freepik, Adobe Stock, Shutterstock, Pixabay…), ni de copie Gallica. Claude
+  n'ajoute aucune image lui-même et ne coche jamais cette case. Une image ne retient jamais sa fiche : sans crédit ni
+  case cochée, elle n'est pas publiée (bandeau typographique).
 - **Relecture humaine** : une annale ou un article au statut `brouillon` n'est jamais publié. Les réponses
   attendues d'une annale ne sont jamais publiées sans le statut `relu` posé par Sébastien. Claude ne pose jamais le
   statut `relu`. Seul Sébastien le pose, depuis le back-office. L'import des fichiers déposés (`outils/importer.py`)
@@ -61,16 +63,22 @@ python3 -m http.server -d _site 8000
 npm test                            # suite complète : chaîne (20/20 + construction), puis tous les tests
 npm run test:publication            # chaîne, puis la suite « publication » seule (site construit)
 npx playwright test --project=code  # suite « code » seule (après une chaîne ou une construction)
+npm run test:critere                # suite « publication » sur trois dépôts factices (sans contenu, hôte tiers, débordement)
 ```
 
-Deux suites de tests (lot 1f, `tests/suites.js`) : « publication » vérifie le site construit avec le contenu réel ;
-« code » vérifie le code sur des données d'essai (`/admin/`, bandeau, import, construction, outils de l'intégration
-continue). « Publier le site » lance la suite « publication » pour un commit de contenu seul, la suite complète dès
+Deux suites de tests (lot 1f, `tests/suites.js`) : « publication » vérifie le site construit avec le contenu réel,
+seulement par des règles valables pour n'importe quel contenu (lot 1h : liens, requêtes, `noindex`, poids, `h1`,
+360 px, sans JavaScript ; d'un fichier autonome, seulement l'enveloppe) ; « code » vérifie le code sur des données
+d'essai (`/admin/`, bandeau, import, construction, outils de l'intégration continue, et les tests de comportement sur
+les sites d'essai : `tests/site-demo.js`, annale de référence). La chaîne contrôle chaque fichier déposé
+(`outils/controler-fichiers.js`) : un appel à un autre hôte retient la fiche, un débordement à 360 px la signale. « Publier le site » lance la suite « publication » pour un commit de contenu seul, la suite complète dès
 que le code change ; « Vérifier le code » lance la suite complète sur chaque pull request et chaque poussée de code.
 
 ## Checklist avant de livrer
 
 - [ ] Tests verts (`npm test`), y compris : aucun lien cassé, aucune requête tierce, poids de l'accueil.
+- [ ] La suite publication passe sur un dépôt sans contenu (`npm run test:critere`, lot 1h) : aucun test de la suite
+      « publication » ne suppose un contenu précis ; un test de comportement passe sur un site d'essai.
 - [ ] Chaque nouveau fichier de tests est classé « publication » ou « code » dans `tests/suites.js` (lot 1f) ; les tests
       de `/admin/` travaillent sur le dépôt d'essai figé `tests/donnees/depot-admin/`, jamais sur le contenu réel.
 - [ ] Aucun test ne dépend d'un choix éditorial modifiable dans `/admin/` (lot 1e) : une erreur de contenu retient sa

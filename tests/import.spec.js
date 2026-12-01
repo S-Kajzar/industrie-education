@@ -11,6 +11,9 @@
 //   - nouvelle version (identifiant explicite de la fiche intégrée) ; un seul commit pour tout l'import (--commit) ;
 //   - lot 2 : avertissements « réponses lisibles » et « accueil construit par script », jamais bloquants ; un fichier
 //     protégé déposé comme nouvelle version d'une annale publiée (fichiers de tests/donnees/, jamais medias/depots/).
+//   - lot 1h : image de la carte déposée avec son fichier (liste « ressources » ; ancien format « fichiers » encore lu),
+//     rangée dans medias/cartes/<id>.<ext>, crédit tel que saisi ; nouvelle version avec image ; fichier déjà déposé
+//     (rien de créé, image posée sur la fiche existante) ; titre déjà utilisé (fiche suffixée, signalée).
 // Suite « code ».
 'use strict';
 
@@ -390,3 +393,183 @@ test('lot 2 : un fichier protégé déposé comme nouvelle version d’une annal
   const signal = etat.a_corriger.a_completer.find((s) => s.fiche === 'annales/levage-dechargement-sacs-linge.json');
   expect(signal.avertissements.map((a) => a.message).join('\n')).toContain('Réponses lisibles à l\'inspection');
 }));
+
+// --------------------------------------------------------------------------------------------------------------
+// Lot 1h : image au dépôt rapide, dépôt en double.
+// Image d'essai de 640 × 400 px, dessinée par Pillow (jamais une image réelle).
+function imageEssai(chemin) {
+  fs.mkdirSync(path.dirname(chemin), { recursive: true });
+  const r = spawnSync('python3', ['-c', 'import sys\nfrom PIL import Image, ImageDraw\nim = Image.new("RGB", (640, 400), (40, 90, 160))\n'
+    + 'ImageDraw.Draw(im).ellipse((200, 80, 440, 320), fill=(242, 183, 5))\nim.save(sys.argv[1])', chemin], { encoding: 'utf8' });
+  if (r.status !== 0) throw new Error(r.stderr);
+}
+const lignesImport = (racine) => lireJSON(racine, 'import.json').lignes.map((l) => l.message).join('\n');
+const EXERCICE_IMAGE = { titre: 'Pied à coulisse et micromètre', accueil: 'Lire une mesure au pied à coulisse et au micromètre : six exercices corrigés.' };
+
+test('lot 1h : fichier et image avec crédit complet ; image renommée <id>.<ext> dans medias/cartes/, crédit tel que saisi, publiée et créditée', () => avecDepot((ecrire, racine) => {
+  ecrire('medias/import/pied.html', fichier(EXERCICE_IMAGE));
+  imageEssai(path.join(racine, 'medias', 'import', 'calculatrice-scientifique-sur-le-papier-de-cahier-18826194.png'));
+  // Nom déjà pris dans medias/cartes/ : suffixe.
+  imageEssai(path.join(racine, 'medias', 'cartes', 'pied-a-coulisse-et-micrometre.png'));
+  ecrire('medias/import/depot-20261201-090000.json', {
+    ressources: [{ fichier: '/medias/import/pied.html', image: '/medias/import/calculatrice-scientifique-sur-le-papier-de-cahier-18826194.png',
+      alt: 'Calculatrice sur un cahier', licence: 'oeuvre-personnelle', source: 'https://exemple.test/photo', auteur: 'Sébastien',
+      risque_accepte: false }],
+    deja_relus: true,
+  });
+}, (racine) => {
+  const r = importer(racine, '--rapport', path.join(racine, 'import.md'));
+  expect(r.status, r.stderr).toBe(0);
+  const fiche = lireJSON(racine, 'contenus/exercices/pied-a-coulisse-et-micrometre/contenu.json');
+  expect(fiche.image).toEqual({ fichier: '/medias/cartes/pied-a-coulisse-et-micrometre-2.png', alt: 'Calculatrice sur un cahier',
+    licence: 'oeuvre-personnelle', source: 'https://exemple.test/photo', auteur: 'Sébastien', risque_accepte: false });
+  expect(fiche.statut).toBe('relu');
+  expect(existe(racine, 'medias/cartes/pied-a-coulisse-et-micrometre-2.png')).toBe(true);
+  expect(fs.readdirSync(path.join(racine, 'medias', 'import')).filter((f) => !f.startsWith('.'))).toEqual([]);
+  expect(lire(racine, 'import.md')).toContain('Image `medias/cartes/pied-a-coulisse-et-micrometre-2.png` posée sur la fiche : crédit complet, publiée avec la fiche');
+  expect(lignesImport(racine)).toContain('crédit complet, publiée avec la fiche');
+  // Construction : image sur la carte, citée sur /credits/ ; le message de l'import arrive dans le bandeau.
+  const c = construire(racine);
+  expect(c.status, c.stderr).toBe(0);
+  const etat = lireJSON(racine, '_site/admin/etat.json');
+  expect(etat.a_corriger.images_non_publiees).toEqual([]);
+  expect(lire(racine, '_site/credits/index.html')).toContain('Carte du contenu « Pied à coulisse et micromètre »');
+  expect(lire(racine, '_site/exercices/index.html')).toContain('medias/cartes/pied-a-coulisse-et-micrometre-2-480.webp');
+  const c2 = spawnSync('python3', [path.join(DEPOT, 'outils', 'construire.py'), '--racine', racine, '--sortie', path.join(racine, '_site'),
+    '--import', path.join(racine, 'import.md')], { encoding: 'utf8' });
+  expect(c2.status, c2.stderr).toBe(0);
+  expect(lireJSON(racine, '_site/admin/etat.json').dernier_import.map((l) => l.message).join('\n')).toContain('crédit complet, publiée avec la fiche');
+}));
+
+for (const [cas, coche, attendu] of [['case cochée', true, /publiée avec la fiche, mais « à régulariser »/], ['sans case', false, /posée sur la fiche mais non publiée : .*licence manquante/]]) {
+  test(`lot 1h : image sans crédit, ${cas} : risque_accepte ${coche} ; ${coche ? 'publiée, à régulariser' : 'non publiée, fiche publiable'}`, () => avecDepot((ecrire, racine) => {
+    ecrire('medias/import/pied.html', fichier(EXERCICE_IMAGE));
+    imageEssai(path.join(racine, 'medias', 'import', 'photo.jpg'));
+    ecrire('medias/import/depot-20261201-090000.json', {
+      ressources: [{ fichier: '/medias/import/pied.html', image: '/medias/import/photo.jpg', risque_accepte: coche }], deja_relus: true,
+    });
+  }, (racine) => {
+    const r = importer(racine, '--rapport', path.join(racine, 'import.md'));
+    expect(r.status, r.stderr).toBe(0);
+    const fiche = lireJSON(racine, 'contenus/exercices/pied-a-coulisse-et-micrometre/contenu.json');
+    expect(fiche.image).toEqual({ fichier: '/medias/cartes/pied-a-coulisse-et-micrometre.jpg', risque_accepte: coche });
+    expect(lire(racine, 'import.md')).toMatch(attendu);
+    expect(lignesImport(racine)).toMatch(attendu);
+    const c = construire(racine);
+    expect(c.status, c.stderr).toBe(0);
+    const etat = lireJSON(racine, '_site/admin/etat.json');
+    // La fiche est publiée dans les deux cas : une image ne retient jamais sa fiche.
+    expect(etat.publiees).toContain('exercices/pied-a-coulisse-et-micrometre/');
+    const carte = lire(racine, '_site/exercices/index.html');
+    if (coche) {
+      expect(carte).toContain('medias/cartes/pied-a-coulisse-et-micrometre-480.webp');
+      expect(etat.images_a_regulariser.map((i) => i.fichier)).toEqual(['medias/cartes/pied-a-coulisse-et-micrometre.jpg']);
+    } else {
+      expect(carte).not.toContain('pied-a-coulisse-et-micrometre-480.webp');
+      expect(etat.a_corriger.images_non_publiees.map((i) => i.fichier)).toEqual(['medias/cartes/pied-a-coulisse-et-micrometre.jpg']);
+    }
+  }));
+}
+
+test('lot 1h : ancien format « fichiers » encore lu, à côté du nouveau ; image déposée seule refusée, laissée en attente', () => avecDepot((ecrire, racine) => {
+  ecrire('medias/import/ancien.html', fichier({ titre: 'Ancien format', accueil: 'Déposé avant le lot 1h, avec le champ fichiers.' }));
+  ecrire('medias/import/nouveau.html', fichier({ titre: 'Nouveau format', accueil: 'Déposé avec la liste des ressources.' }));
+  imageEssai(path.join(racine, 'medias', 'import', 'seule.png'));
+  ecrire('medias/import/depot-20261130-100000.json', { fichiers: ['/medias/import/ancien.html'], type: 'annale' });
+  ecrire('medias/import/depot-20261201-100000.json', { ressources: [{ fichier: '/medias/import/nouveau.html', risque_accepte: false }] });
+}, (racine) => {
+  const r = importer(racine, '--rapport', path.join(racine, 'import.md'));
+  expect(r.status, r.stderr).toBe(0);
+  expect(existe(racine, 'annales/ancien-format.json')).toBe(true);
+  expect(existe(racine, 'contenus/exercices/nouveau-format/contenu.json')).toBe(true);
+  expect(lireJSON(racine, 'contenus/exercices/nouveau-format/contenu.json').image).toBeUndefined();
+  expect(lire(racine, 'import.md')).toContain('Fichier refusé, laissé dans `medias/import/` : `medias/import/seule.png`');
+  expect(existe(racine, 'medias/import/seule.png')).toBe(true);
+  const c = construire(racine);
+  expect(c.status, c.stderr).toBe(0);
+  const [attente] = lireJSON(racine, '_site/admin/etat.json').a_corriger.fichiers_non_importes;
+  expect(attente.problemes.join('\n')).toContain('image en attente ; elle s\'importe avec son fichier HTML');
+}));
+
+test('lot 1h : nouvelle version avec image : l’image remplace celle de la fiche, l’ancienne est signalée orpheline', () => avecDepot((ecrire, racine) => {
+  imageEssai(path.join(racine, 'medias', 'cartes', 'ancienne.png'));
+  ecrire('medias/depots/bras-robot-palettiseur.html', fichier({ titre: 'Bras de robot palettiseur', accueil: 'Version en ligne.' }));
+  ecrire('annales/bras-robot-palettiseur.json', {
+    id: 'bras-robot-palettiseur', titre: 'Bras de robot palettiseur', presentation: 'Étude d’un robot palettiseur, version en ligne.',
+    fichier: '/medias/depots/bras-robot-palettiseur.html', publics: ['si'], theme: 'mecanique', statut: 'relu',
+    image: { fichier: '/medias/cartes/ancienne.png', licence: 'oeuvre-personnelle', risque_accepte: false },
+    source: BLOC.source,
+  });
+  ecrire('medias/import/v2.html', fichier({ titre: 'Bras de robot palettiseur', accueil: 'Nouvelle version.', bloc: { format: 1, id: 'bras-robot-palettiseur' } }));
+  imageEssai(path.join(racine, 'medias', 'import', 'nouvelle-photo.webp'));
+  ecrire('medias/import/depot-20261201-110000.json', {
+    ressources: [{ fichier: '/medias/import/v2.html', image: '/medias/import/nouvelle-photo.webp', licence: 'pexels',
+      source: 'https://www.pexels.com/photo/1/', auteur: 'Ana Photo', risque_accepte: false }],
+  });
+}, (racine) => {
+  const r = importer(racine, '--rapport', path.join(racine, 'import.md'));
+  expect(r.status, r.stderr).toBe(0);
+  const fiche = lireJSON(racine, 'annales/bras-robot-palettiseur.json');
+  expect(fiche.nouvelle_version.fichier).toBe('/medias/a-relire/bras-robot-palettiseur.html');
+  expect(fiche.image).toEqual({ fichier: '/medias/cartes/bras-robot-palettiseur.webp', licence: 'pexels',
+    source: 'https://www.pexels.com/photo/1/', auteur: 'Ana Photo', risque_accepte: false });
+  expect(lire(racine, 'import.md')).toContain('Image `medias/cartes/bras-robot-palettiseur.webp` posée sur la fiche : crédit complet');
+  const c = construire(racine);
+  expect(c.status, c.stderr).toBe(0);
+  expect(lireJSON(racine, '_site/admin/etat.json').a_corriger.images_orphelines.map((i) => i.fichier)).toEqual(['medias/cartes/ancienne.png']);
+}));
+
+test('lot 1h : fichier identique déjà déposé : rien de créé, retiré de medias/import/, image posée sur la fiche existante', () => avecDepot((ecrire, racine) => {
+  const page = fichier({ titre: 'Ajustements', accueil: 'Exercice sur les ajustements, déjà en ligne.' });
+  ecrire('medias/depots/ajustements.html', page);
+  ecrire('contenus/exercices/collection.json', { titre: 'Exercices', theme: 'mecanique', publics: ['si'], description: 'Exercices déposés.' });
+  ecrire('contenus/exercices/ajustements/contenu.json', { id: 'ajustements', titre: 'Ajustements', type: 'exercice',
+    description: 'Exercice sur les ajustements, déjà en ligne.', fichier: '/medias/depots/ajustements.html', statut: 'relu' });
+  // Nouvelle version en attente d'une autre fiche : un fichier identique à elle n'est pas importé non plus.
+  ecrire('medias/a-relire/cotation.html', fichier({ titre: 'Cotation', accueil: 'Nouvelle version en attente.' }));
+  ecrire('contenus/exercices/cotation/contenu.json', { id: 'cotation', titre: 'Cotation', type: 'exercice',
+    description: 'Exercice de cotation fonctionnelle.', statut: 'relu', mode: 'natif',
+    nouvelle_version: { fichier: '/medias/a-relire/cotation.html', deposee_le: '2026-11-29' } });
+  ecrire('contenus/exercices/cotation/index.html', '<p>Cotation.</p>\n');
+  ecrire('medias/import/exercice-ajustements-1.html', page);
+  ecrire('medias/import/cotation-bis.html', fichier({ titre: 'Cotation', accueil: 'Nouvelle version en attente.' }));
+  imageEssai(path.join(racine, 'medias', 'import', 'calculatrice.png'));
+  ecrire('medias/import/depot-20261130-185503.json', {
+    ressources: [
+      { fichier: '/medias/import/exercice-ajustements-1.html', image: '/medias/import/calculatrice.png', risque_accepte: true },
+      { fichier: '/medias/import/cotation-bis.html', risque_accepte: false },
+    ],
+  });
+}, (racine) => {
+  const avant = fs.readdirSync(path.join(racine, 'contenus', 'exercices')).sort();
+  const r = importer(racine, '--rapport', path.join(racine, 'import.md'));
+  expect(r.status, r.stderr).toBe(0);
+  expect(fs.readdirSync(path.join(racine, 'contenus', 'exercices')).sort()).toEqual(avant);
+  expect(fs.readdirSync(path.join(racine, 'medias', 'import')).filter((f) => !f.startsWith('.'))).toEqual([]);
+  const rapport = lire(racine, 'import.md');
+  expect(rapport).toContain('Fichier déjà déposé : Ajustements (contenus/exercices/ajustements/contenu.json) : rien de créé');
+  expect(rapport).toContain('Fichier déjà déposé : Cotation (contenus/exercices/cotation/contenu.json) : rien de créé');
+  expect(lignesImport(racine)).toContain('Fichier déjà déposé : Ajustements (contenus/exercices/ajustements/contenu.json) : rien de créé');
+  const fiche = lireJSON(racine, 'contenus/exercices/ajustements/contenu.json');
+  expect(fiche.image).toEqual({ fichier: '/medias/cartes/ajustements.png', risque_accepte: true });
+  expect(fiche.fichier).toBe('/medias/depots/ajustements.html');
+  expect(lireJSON(racine, 'contenus/exercices/cotation/contenu.json').image).toBeUndefined();
+}));
+
+test('lot 1h : titre déjà utilisé : fiche suffixée (-2), signalée dans le résumé et le bandeau', () => avecDepot((ecrire) => {
+  ecrire('medias/depots/ajustements.html', fichier({ titre: 'Ajustements', accueil: 'Version déjà en ligne.' }));
+  ecrire('contenus/exercices/collection.json', { titre: 'Exercices', theme: 'mecanique', publics: ['si'], description: 'Exercices déposés.' });
+  ecrire('contenus/exercices/ajustements/contenu.json', { id: 'ajustements', titre: 'Ajustements', type: 'exercice',
+    description: 'Version déjà en ligne.', fichier: '/medias/depots/ajustements.html', statut: 'relu' });
+  // Fichier différent (un mot change), même titre, sans fiche intégrée.
+  ecrire('medias/import/ajustements-corrige.html', fichier({ titre: 'Ajustements', accueil: 'Version corrigée, redéposée.' }));
+}, (racine) => {
+  const r = importer(racine, '--rapport', path.join(racine, 'import.md'));
+  expect(r.status, r.stderr).toBe(0);
+  expect(lireJSON(racine, 'contenus/exercices/ajustements-2/contenu.json').statut).toBe('brouillon');
+  const message = 'Titre déjà utilisé par contenus/exercices/ajustements/contenu.json : supprimez la fiche en trop, ou déposez '
+    + 'le fichier comme nouvelle version (fiche intégrée avec le même identifiant)';
+  expect(lire(racine, 'import.md')).toContain(message);
+  expect(lignesImport(racine)).toContain(message);
+}));
+

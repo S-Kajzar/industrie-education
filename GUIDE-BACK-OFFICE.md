@@ -93,8 +93,18 @@ Vous avez un ou plusieurs fichiers HTML autonomes livrés par le projet Claude �
 fichier `.html` chacun, images intégrées, **5 Mo au plus**). **Le dépôt se fait en un geste** :
 
 1. **Dépôt rapide** → **Nouveau**.
-2. **Parcourir** : choisissez de **1 à 10 fichiers** d'un coup.
-3. **Enregistrer**. C'est tout : aucun autre champ n'est obligatoire.
+2. **Ajouter fichier**, puis **Parcourir** : choisissez le fichier HTML. Recommencez pour chaque fichier (de **1 à
+   10** par dépôt).
+3. **Facultatif, pour chaque fichier** : **Image de la carte** (JPEG, PNG ou WebP) et son crédit, exactement comme
+   dans une fiche (texte alternatif, licence, source, auteur, référence d'autorisation, case de risque ; voir la
+   partie 2). Le résumé de chaque élément affiche le nom du fichier, suivi de « + image » s'il en a une.
+4. **Enregistrer**. C'est tout : aucun autre champ n'est obligatoire.
+
+L'image est rangée dans `medias/cartes/` sous le nom de la fiche (`pied-a-coulisse-et-micrometre.jpg`, par exemple),
+et posée sur la fiche avec le crédit tel que vous l'avez saisi. Le résumé de la publication et le bandeau
+(**Dernier import**) disent ce qu'il advient de l'image : **publiée** (crédit complet), **à régulariser** (case de
+risque cochée) ou **non publiée**, avec la raison. Sans crédit ni case cochée, elle n'est pas publiée, mais la fiche
+l'est quand même.
 
 Environ 3 minutes plus tard, chaque fichier a sa fiche, **préremplie** : dans **Contenus** (collection
 `exercices`) pour un exercice, dans **Annales** pour une annale. Le fichier est rangé dans `medias/depots/`, sans
@@ -137,6 +147,16 @@ description pour les moteurs de recherche et le texte des cartes ; la fiche gard
 
 **Sans le back-office** : sur GitHub, ouvrez le dossier `medias/import/` → **Add file** → **Upload files** →
 déposez les fichiers → **Commit changes**. L'import est le même, avec les valeurs par défaut des Réglages.
+
+### Dépôt en double
+
+Vous ne voyez pas encore la fiche en ligne (la publication prend environ 3 minutes) ? **Ne redéposez pas le
+fichier**. Si vous le faites quand même, rien n'est créé : un fichier **identique** à celui d'une fiche (ou à une
+nouvelle version en attente) est retiré du dépôt rapide, avec le message « **Fichier déjà déposé** : <titre>
+(<fiche>) : rien de créé » ; l'image déposée avec lui est posée sur la fiche existante. Un fichier **différent** qui
+porte le **même titre** qu'une fiche, sans fiche intégrée, crée une seconde fiche (`…-2`), signalée « **Titre déjà
+utilisé** par <fiche> » : supprimez la fiche en trop (fiche → menu → Supprimer), ou faites déposer le fichier comme
+nouvelle version (fiche intégrée avec le même identifiant).
 
 ### Tester un brouillon : « Télécharger pour tester »
 
@@ -182,9 +202,11 @@ dans **Fichier HTML du sujet**. Pour un exercice : **Contenus** → la collectio
 
 ## 2. Ta première image en 5 minutes
 
-Images acceptées : **domaine public**, **CC0**, **œuvre personnelle** (vos photos et dessins) ou **autorisation
-écrite** du propriétaire. **Jamais d'image générée par IA**, ni d'image de banque d'images, ni de copie Gallica. Le
-back-office ne propose d'ailleurs aucune banque d'images.
+Images acceptées : **domaine public**, **CC0**, **œuvre personnelle** (vos photos et dessins), **autorisation
+écrite** du propriétaire, ou, depuis le lot 1h, une photo de **Pexels** ou d'**Unsplash** sous leur licence. **Jamais
+d'image générée par IA**, ni d'image d'une autre banque d'images (Freepik, Adobe Stock, Shutterstock, Pixabay…), ni
+de copie Gallica. Le back-office ne cherche pas lui-même dans les banques d'images : téléchargez la photo, puis
+téléversez-la.
 
 **Minute 1 — trouver.** Sur <https://commons.wikimedia.org>, cherchez par exemple « Encyclopédie Diderot planche
 forge », « patent drawing gear » ou le nom d'une machine (les « pistes d'illustration » de la fiche donnent des
@@ -197,6 +219,8 @@ idées). Autres sources sûres : les dessins de brevets américains anciens et <
 | *CC0*, *Creative Commons Zero* | CC0 |
 | Votre propre photo ou dessin | Œuvre personnelle |
 | Accord écrit du propriétaire (constructeur…) | Autorisation écrite, avec sa référence |
+| Photo de pexels.com | Licence Pexels, avec l'adresse de la page de la photo (obligatoire) et l'auteur |
+| Photo de unsplash.com | Licence Unsplash, avec l'adresse de la page de la photo (obligatoire) et l'auteur |
 | *CC BY*, *CC BY-SA*, « tous droits réservés », rien d'indiqué | **Refusée** : cherchez une autre image |
 
 **Minute 2 — télécharger.** Une taille moyenne (1 200 à 2 000 px de large), en JPEG ou PNG. Notez l'adresse de la
@@ -209,6 +233,13 @@ image posée à côté de son titre.
 
 **Minute 4 — créditer, au même endroit.** **Licence de l'image**, **Source** (adresse de la page d'origine),
 **Auteur**, et pour une autorisation écrite sa **Référence**. **Enregistrer**.
+
+**Pexels et Unsplash.** Leur licence permet l'usage sur le site sans citer l'auteur ; le site le cite quand même :
+« Photo : <auteur>, Pexels (licence Pexels) », sur la page Crédits, avec un lien vers la page de la photo. Collez
+donc dans **Source** l'adresse de la **page de la photo** (`https://www.pexels.com/photo/…` ou
+`https://unsplash.com/photos/…`) : sans elle, ou avec une adresse d'un autre site, le crédit est incomplet (la case
+de risque s'applique). Choisissez une photo **sans personne reconnaissable**, **sans marque ni logo visible**, et
+jamais une image générée par IA.
 
 **Minute 5 — vérifier.** Le bandeau passe à « En ligne depuis… » (environ 3 minutes) ; la carte affiche l'image,
 recadrée au format 16/9 et allégée, et la page **Crédits** la cite.
@@ -225,6 +256,10 @@ la publication de sa fiche.
 L'image d'origine reste dans le dépôt telle quelle : les versions allégées sont fabriquées à la publication. Pour
 revenir au bandeau, retirez l'image de la fiche. Une image téléversée que plus aucune fiche ne cite est signalée
 « image orpheline » : supprimez-la dans **Ressources**, ou réutilisez-la.
+
+Avant le lot 1h, une image choisie dans une fiche de la rubrique **Contenus** était enregistrée à côté de la fiche
+(par exemple `contenus/exercices/ajustements/calculatrice-….webp`). Elle est désormais rangée dans `medias/cartes/`,
+et une image restée à côté de sa fiche est reconnue : il ne lui manque que son crédit ou la case de risque.
 
 ---
 
@@ -379,6 +414,7 @@ la publication suivante.
 |---|---|
 | « … ligne N : ressource extérieure interdite … », « lien vers une page absente du site », « ancre … sans identifiant », « fichier trop lourd » | Le fichier HTML est à corriger dans le projet Claude, puis à déposer comme nouvelle version |
 | « une copie entièrement juste n'obtient pas 20/20 » | Faire corriger les questions citées dans le projet Claude |
+| « Requête vers <hôte> : fichier non publié, public mineur » (lot 1h) | Le fichier appelle un autre site (script, police, image, mesure d'audience), interdit sur un site pour mineurs : le faire corriger dans le projet Claude, puis le déposer comme nouvelle version |
 | « Identifiant en double … », « L'identifiant … doit être le nom de son fichier » | Remettre l'identifiant d'origine, ou créer la fiche sous un autre identifiant |
 | « JSON invalide dans … » | Fiche abîmée par une modification sur GitHub : rétablir la version précédente (« Annuler une modification ») |
 
@@ -395,6 +431,7 @@ vous le voulez.
 | « Champ « presentation » court / long / vide » (ou « description ») | Si vous le souhaitez, réécrire la présentation ; le site génère une phrase quand elle est vide et raccourcit la description pour les moteurs de recherche |
 | **Source à régulariser** : « champ « source » manquant », « licence de la source non acceptée », « autorisation écrite sans référence » | Remplir **Source et licence du sujet** : l'annale retrouve sa ligne de crédit et sa place sur la page Crédits |
 | « Réponses lisibles à l'inspection : passez le fichier dans production/proteger.py » (lot 2) | Dans le projet Claude, lancer `python3 proteger.py brut.html final.html` (une ancienne annale : `python3 proteger.py ancien.html nouveau.html --fiche fiche.json`, avec la fiche téléchargée depuis GitHub ; si l'outil refuse un « moteur non reconnu », faire régénérer le fichier sur le gabarit v2), puis déposer le fichier protégé par **Dépôt rapide** : il arrive en nouvelle version à relire, l'ancienne reste en ligne. Protection : « illisible à l'inspection, pas inviolable » |
+| « … la page déborde de N px à 360 px de large (téléphone) » (lot 1h) | La page du fichier défile de côté sur téléphone : faire corriger la mise en page dans le projet Claude (largeurs fixes, tableaux ou images trop larges), puis déposer la nouvelle version |
 | « Accueil construit par script : régénérez le fichier sur le gabarit v2 » (lot 2) | Faire régénérer le fichier sur le gabarit v2 dans le projet Claude (accueil écrit dans le HTML : sans JavaScript, la page montre au moins le titre et la présentation), puis le déposer |
 
 ### La publication échoue (« Échec : voir le détail »)

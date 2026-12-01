@@ -172,7 +172,11 @@ test.describe('workflows', () => {
     const texte = JSON.stringify(w);
     expect(texte).not.toMatch(/deploy-pages|upload-pages-artifact|pages: write|git push|--commit/);
     expect(job[0].steps.some((s) => s.run === 'npm test')).toBe(true);
+    // Lot 1h : critère d'acceptation de la suite « publication », après la suite complète.
+    const noms = job[0].steps.map((s) => s.run);
+    expect(noms.indexOf('npm run test:critere')).toBeGreaterThan(noms.indexOf('npm test'));
     const paquet = JSON.parse(fs.readFileSync(path.join(DEPOT, 'package.json'), 'utf8'));
+    expect(paquet.scripts['test:critere']).toBe('node outils/critere-publication.js');
     expect(paquet.scripts.test).toBe('node outils/chaine.js && playwright test');
     expect(paquet.scripts['test:publication']).toBe('node outils/chaine.js && playwright test --project=publication');
   });

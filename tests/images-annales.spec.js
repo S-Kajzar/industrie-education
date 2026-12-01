@@ -183,6 +183,140 @@ test.describe('images : crédit complet, case de risque, ni l’un ni l’autre'
   }));
 });
 
+// Lot 1h : licences Pexels et Unsplash. Crédit complet seulement avec l'adresse de la page de la photo sur l'hôte de la
+// banque (sous-domaines compris) ; ligne « Photo : <auteur>, Pexels (licence Pexels) » sur la page Crédits.
+test.describe('licences Pexels et Unsplash (lot 1h)', () => {
+  const carte = (site) => fs.readFileSync(path.join(site, 'catalogue', 'index.html'), 'utf8')
+    .match(/<a class="carte[^"]*" href="\.\.\/essai\/un\/"[\s\S]*?<\/a>/)[0];
+  const credits = (site) => fs.readFileSync(path.join(site, 'credits', 'index.html'), 'utf8');
+  const COMPLETS = [
+    ['pexels', 'https://www.pexels.com/photo/calculatrice-18826194/', 'Pexels'],
+    ['pexels', 'https://pexels.com/photo/18826194/', 'Pexels'],
+    ['unsplash', 'https://unsplash.com/photos/abc123', 'Unsplash'],
+  ];
+  for (const [licence, source, banque] of COMPLETS) {
+    test(`${licence}, adresse ${new URL(source).host} : crédit complet, publiée, ligne « Photo : …, ${banque} (licence ${banque}) »`, () => avecConstruction((ecrire) => {
+      ecrire('contenus/essai/un/contenu.json', contenuUn(image('medias/cartes/photo.jpg', 'Calculatrice', { licence, source, auteur: 'Ana Photo' })));
+    }, (resultat, site) => {
+      expect(resultat.status, resultat.stderr).toBe(0);
+      expect(carte(site)).toMatch(/<img src="\.\.\/medias\/cartes\/photo-480\.webp"/);
+      const page = credits(site);
+      expect(page).toContain(`<p class="credit-ligne">Photo : Ana Photo, <a href="${source}">${banque}</a> (licence ${banque})</p>`);
+      expect(page).toContain(`<dd>Licence ${banque}</dd>`);
+      expect(lireEtat(site).a_corriger.images_non_publiees).toEqual([]);
+    }));
+  }
+
+  test('sans auteur : « Photo : Pexels (licence Pexels) »', () => avecConstruction((ecrire) => {
+    ecrire('contenus/essai/un/contenu.json', contenuUn(image('medias/cartes/photo.jpg', 'Calculatrice',
+      { licence: 'pexels', source: 'https://www.pexels.com/photo/1/', auteur: '' })));
+  }, (resultat, site) => {
+    expect(resultat.status, resultat.stderr).toBe(0);
+    expect(credits(site)).toContain('<p class="credit-ligne">Photo : <a href="https://www.pexels.com/photo/1/">Pexels</a> (licence Pexels)</p>');
+  }));
+
+  const INCOMPLETS = [
+    ['sans adresse', { licence: 'pexels', source: '' }, /adresse de la page de la photo sur Pexels manquante/],
+    ['hôte étranger', { licence: 'pexels', source: 'https://www.freepik.com/photo/1' }, /hors de pexels\.com : « https:\/\/www\.freepik\.com\/photo\/1 »/],
+    ['hôte qui imite', { licence: 'unsplash', source: 'https://unsplash.com.exemple.test/photos/1' }, /hors de unsplash\.com/],
+    ['nom qui contient', { licence: 'unsplash', source: 'https://notunsplash.com/photos/1' }, /hors de unsplash\.com/],
+    ['adresse d’une autre banque pour Unsplash', { licence: 'unsplash', source: 'https://www.pexels.com/photo/1/' }, /hors de unsplash\.com/],
+  ];
+  for (const [cas, credit, message] of INCOMPLETS) {
+    test(`crédit incomplet (${cas}) : non publiée ; case cochée : « à régulariser »`, () => {
+      avecConstruction((ecrire) => {
+        ecrire('contenus/essai/un/contenu.json', contenuUn(image('medias/cartes/photo.jpg', 'Calculatrice', { auteur: 'Ana Photo', ...credit })));
+      }, (resultat, site) => {
+        expect(resultat.status, resultat.stderr).toBe(0);
+        expect(carte(site)).toContain('carte-bandeau');
+        expect(credits(site)).not.toContain('Ana Photo');
+        const [signal] = lireEtat(site).a_corriger.images_non_publiees;
+        expect(signal.message).toMatch(message);
+        expect(signal.correction).toContain('collez dans « Source de l\'image » l\'adresse de sa page');
+      });
+      avecConstruction((ecrire) => {
+        ecrire('contenus/essai/un/contenu.json', contenuUn(image('medias/cartes/photo.jpg', 'Calculatrice', { ...credit, risque_accepte: true })));
+      }, (resultat, site) => {
+        expect(resultat.status, resultat.stderr).toBe(0);
+        expect(carte(site)).toMatch(/<img src="\.\.\/medias\/cartes\/photo-480\.webp"/);
+        expect(lireEtat(site).images_a_regulariser.map((i) => i.message).join('\n')).toMatch(message);
+      });
+    });
+  }
+});
+
+// Lot 1h : image enregistrée par Sveltia dans le dossier de la fiche (rubrique Contenus, avant le correctif de
+// admin/config.yml) : nom seul, ou chemin relatif au dossier de la fiche.
+test.describe('image rangée dans le dossier de sa fiche (lot 1h)', () => {
+  const carte = (site) => fs.readFileSync(path.join(site, 'catalogue', 'index.html'), 'utf8')
+    .match(/<a class="carte[^"]*" href="\.\.\/essai\/un\/"[\s\S]*?<\/a>/)[0];
+  const ranger = (racine, nom = 'calculatrice-18826194.jpg') => fs.copyFileSync(path.join(imagesEssai(), 'photo.jpg'),
+    path.join(racine, 'contenus', 'essai', 'un', nom));
+
+  for (const [cas, fichier] of [['nom seul', 'calculatrice-18826194.jpg'], ['chemin relatif', './calculatrice-18826194.jpg'],
+    ['chemin depuis la racine', '/contenus/essai/un/calculatrice-18826194.jpg']]) {
+    test(`crédit complet (${cas}) : image publiée comme une image de carte, citée sur /credits/, pas orpheline`, () => avecConstruction((ecrire, racine) => {
+      ranger(racine);
+      ecrire('contenus/essai/un/contenu.json', contenuUn(image(fichier, 'Calculatrice', { licence: 'oeuvre-personnelle', source: '' })));
+    }, (resultat, site) => {
+      expect(resultat.status, resultat.stderr).toBe(0);
+      expect(carte(site)).toMatch(/<img src="\.\.\/medias\/fiches\/contenus\/essai\/un\/calculatrice-18826194-480\.webp"[^>]* alt="Calculatrice"/);
+      expect(fs.existsSync(path.join(site, 'medias', 'fiches', 'contenus', 'essai', 'un', 'calculatrice-18826194-480.webp'))).toBe(true);
+      expect(fs.readFileSync(path.join(site, 'credits', 'index.html'), 'utf8')).toContain('Carte du contenu « Contenu un »');
+      const etat = lireEtat(site);
+      expect(etat.a_corriger.images_non_publiees).toEqual([]);
+      // medias/cartes/photo.jpg n'est plus citée : seule orpheline.
+      expect(etat.a_corriger.images_orphelines.map((i) => i.fichier)).toEqual(['medias/cartes/photo.jpg']);
+    }));
+  }
+
+  test('sans crédit ni case : non publiée, signalée comme les autres (fiches « Ajustements » et « Pied à coulisse »)', () => avecConstruction((ecrire, racine) => {
+    ranger(racine);
+    ecrire('contenus/essai/un/contenu.json', contenuUn({ fichier: 'calculatrice-18826194.jpg', risque_accepte: false }));
+  }, (resultat, site) => {
+    expect(resultat.status, resultat.stderr).toBe(0);
+    expect(carte(site)).toContain('carte-bandeau');
+    const [signal] = lireEtat(site).a_corriger.images_non_publiees;
+    expect(signal.fichier).toBe('contenus/essai/un/calculatrice-18826194.jpg');
+    expect(signal.message).toContain('sans crédit complet (licence manquante)');
+    expect(lireEtat(site).a_corriger.images_orphelines.map((i) => i.fichier)).not.toContain('contenus/essai/un/calculatrice-18826194.jpg');
+  }));
+
+  test('case cochée : publiée, « à régulariser »', () => avecConstruction((ecrire, racine) => {
+    ranger(racine);
+    ecrire('contenus/essai/un/contenu.json', contenuUn({ fichier: 'calculatrice-18826194.jpg', risque_accepte: true }));
+  }, (resultat, site) => {
+    expect(resultat.status, resultat.stderr).toBe(0);
+    expect(carte(site)).toContain('<img src="../medias/fiches/contenus/essai/un/calculatrice-18826194-480.webp"');
+    expect(lireEtat(site).images_a_regulariser.map((i) => i.fichier)).toEqual(['contenus/essai/un/calculatrice-18826194.jpg']);
+  }));
+
+  test('hors du dossier de la fiche, ou d’un autre format : refusée, fiche publiée', () => avecConstruction((ecrire, racine) => {
+    ranger(racine);
+    ecrire('contenus/essai/un/contenu.json', contenuUn(image('../deux/calculatrice-18826194.jpg', 'Calculatrice')));
+    ecrire('contenus/essai/deux/contenu.json', { id: 'deux', titre: 'Contenu deux', type: 'cours', niveau: 1,
+      description: 'Contenu factice pour les tests.', mode: 'natif', image: image('dessin.svg', 'Dessin') });
+  }, (resultat, site) => {
+    expect(resultat.status, resultat.stderr).toBe(0);
+    expect(fs.existsSync(path.join(site, 'essai', 'un', 'index.html'))).toBe(true);
+    const messages = lireEtat(site).a_corriger.images_non_publiees.map((i) => i.message).join('\n');
+    expect(messages).toContain('../deux/calculatrice-18826194.jpg');
+    expect(messages).toContain('dessin.svg');
+    expect(messages).toMatch(/medias\/cartes\/, de medias\/illustrations\/ ou du dossier de la fiche est attendue/);
+  }));
+
+  test('image du dossier d’une fiche que plus rien ne cite : orpheline ; celle qu’affiche une page du dossier ne l’est pas', () => avecConstruction((ecrire, racine) => {
+    ranger(racine, 'oubliee.jpg');
+    ranger(racine, 'figure.jpg');
+    ecrire('contenus/essai/un/index.html', '<p>Contenu factice.</p>\n<img src="figure.jpg" alt="Figure">\n');
+  }, (resultat, site) => {
+    expect(resultat.status, resultat.stderr).toBe(0);
+    const orphelines = lireEtat(site).a_corriger.images_orphelines;
+    expect(orphelines.map((i) => i.fichier)).toEqual(['contenus/essai/un/oubliee.jpg']);
+    expect(orphelines[0].correction).toContain('dossier d\'une fiche');
+  }));
+});
+
 test('fichier autonome qui charge une ressource extérieure : annale retenue, le reste se construit', () => avecConstruction((ecrire) => {
   ecrire('medias/depots/essai-relu.html', AUTONOME('Annale essai-relu')
     .replace('</head>', '<script src="https://cdn.exemple.com/outil.js"></script>\n</head>'));

@@ -178,6 +178,29 @@ test.describe('bandeau d’état de la publication', () => {
     await contexte.close();
   });
 
+  test('dernier import : image posée, fichier déjà déposé, titre déjà utilisé, listés avec un lien vers la fiche (lot 1h)', async ({ browser, baseURL }) => {
+    const etat = structuredClone(ETAT);
+    etat.dernier_import = [
+      { fichier: 'medias/import/ajustements.html', fiche: 'contenus/exercices/ajustements/contenu.json',
+        message: 'Fichier déjà déposé : Ajustements (contenus/exercices/ajustements/contenu.json) : rien de créé' },
+      { fichier: '', fiche: 'annales/pont-roulant.json',
+        message: 'Image `medias/cartes/pont-roulant.jpg` posée sur la fiche mais non publiée : sans crédit complet (licence manquante) → Cochez la case ou complétez le crédit.' },
+    ];
+    const { contexte, page, erreurs } = await ouvrir(browser, baseURL, { runs: RUNS['en ligne'], etat });
+    const bandeau = page.locator('#etat-publication');
+    await expect(bandeau.locator('[data-compte="dernier-import"]')).toHaveText('Dernier import : 2 messages');
+    // Rien n'est compté « à corriger » de plus.
+    await expect(bandeau.locator('[data-compte="autres"]')).toHaveText('2 autres points à corriger');
+    await bandeau.locator('[data-compte="dernier-import"]').click();
+    const liste = bandeau.locator('#etat-import');
+    await expect(liste).toHaveAttribute('open', '');
+    await expect(liste).toContainText('Fichier déjà déposé : Ajustements (contenus/exercices/ajustements/contenu.json) : rien de créé');
+    await expect(liste).toContainText('posée sur la fiche mais non publiée : sans crédit complet (licence manquante)');
+    await expect(liste.getByRole('link', { name: 'ouvrir la fiche' })).toHaveAttribute('href', '#/collections/annales/entries/pont-roulant');
+    expect(erreurs).toEqual([]);
+    await contexte.close();
+  });
+
   test('API indisponible : « En ligne depuis » d’après le fichier d’état, avec une note', async ({ browser, baseURL }) => {
     const contexte = await browser.newContext({ locale: 'fr-FR' });
     await contexte.route('**/admin/etat.json', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(ETAT) }));

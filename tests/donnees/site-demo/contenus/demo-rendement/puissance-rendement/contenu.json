@@ -1,0 +1,16 @@
+{
+  "id": "puissance-rendement",
+  "titre": "Puissance et rendement",
+  "type": "cours",
+  "niveau": 1,
+  "duree_min": 15,
+  "description": "Démonstration : puissance, énergie, rendement et pertes d’un convertisseur.",
+  "mots_cles": [
+    "Puissance",
+    "Énergie",
+    "Rendement",
+    "Pertes",
+    "Démonstration"
+  ],
+  "mode": "natif"
+}

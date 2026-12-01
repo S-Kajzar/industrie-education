@@ -1,9 +1,10 @@
 // Gabarit « contenu » pour un contenu natif (contenus de démonstration) : fil d'Ariane, cartouche, contenu
 // précédent / suivant, « Signaler une erreur », mode projection, corrections lisibles sans JavaScript.
+// Lot 1h : sur le site d'essai « démonstration » (copie figée, tests/site-demo.js), jamais sur le contenu réel ;
+// suite « code ».
 'use strict';
 
-const { test, expect } = require('@playwright/test');
-const { collections, site } = require('./outils');
+const { test, expect, collections, site } = require('./site-demo');
 
 const leviers = collections().find((c) => c.id === 'demo-leviers');
 const [premier, milieu, dernier] = leviers.ordre;

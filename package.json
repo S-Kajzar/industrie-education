@@ -7,7 +7,8 @@
     "chaine": "node outils/chaine.js",
     "servir": "node tests/serveur.js",
     "test": "node outils/chaine.js && playwright test",
-    "test:publication": "node outils/chaine.js && playwright test --project=publication"
+    "test:publication": "node outils/chaine.js && playwright test --project=publication",
+    "test:critere": "node outils/critere-publication.js"
   },
   "devDependencies": {
     "@fontsource/barlow-condensed": "5.3.0",

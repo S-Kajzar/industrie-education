@@ -1,13 +1,14 @@
 // Aucun lien interne cassé : chaque href, src et action de chaque page construite mène à une ressource qui existe
 // (statut 200, sans redirection), et chaque ancre (#…) à un élément qui porte cet identifiant.
-// Les liens cassés connus du corps des contenus repris sont listés dans liens-connus.json.
+// Lot 1h : d'un fichier autonome (contenu repris, exercice ou annale déposés), seuls les liens de l'enveloppe sont
+// vérifiés ; le corps est publié tel quel (TRAME § 5), et ses liens sont contrôlés au dépôt (outils/annale.py). Plus
+// de liste d'exceptions (tests/liens-connus.json, qui citait un lien du corps de cadre-velo).
 'use strict';
 
 const fs = require('node:fs');
 const path = require('node:path');
 const { test, expect } = require('@playwright/test');
-const { pagesConstruites, fichierDePage, SITE } = require('./outils');
-const CONNUS = require('./liens-connus.json').liens;
+const { pagesConstruites, fichierDePage, SITE, estAutonome } = require('./outils');
 
 const IGNORES = /^(mailto:|tel:|javascript:|data:|blob:)/i;
 
@@ -37,10 +38,13 @@ test('aucun lien interne cassé', async ({ browser, baseURL }) => {
   const casses = [];
   for (const chemin of pagesConstruites()) {
     await page.goto(chemin);
-    const liens = await page.evaluate(() => [...document.querySelectorAll('[href], [src], form[action]')].map((e) => {
-      const attribut = e.hasAttribute('href') ? 'href' : e.hasAttribute('src') ? 'src' : 'action';
-      return e.getAttribute(attribut);
-    }));
+    const liens = await page.evaluate((autonome) => {
+      const zone = autonome ? ':is(.enveloppe-tete, .enveloppe-pied, .enveloppe-fiche, .enveloppe-ancre) ' : '';
+      return [...document.querySelectorAll(`${zone}[href], ${zone}[src], ${zone}form[action]`)].map((e) => {
+        const attribut = e.hasAttribute('href') ? 'href' : e.hasAttribute('src') ? 'src' : 'action';
+        return e.getAttribute(attribut);
+      });
+    }, estAutonome(chemin));
     // Feuilles importées par l'enveloppe des contenus repris : @import url("…").
     const source = fs.readFileSync(fichierDePage(chemin), 'utf8');
     for (const m of source.matchAll(/@import url\("([^"]+)"\)/g)) liens.push(m[1]);
@@ -64,9 +68,6 @@ test('aucun lien interne cassé', async ({ browser, baseURL }) => {
     if (!fs.existsSync(path.join(SITE, '_', m[1]))) casses.push({ page: '_/commun.css', lien: m[1], probleme: 'fichier absent' });
   }
 
-  const estConnu = (c) => CONNUS.some((k) => k.page === c.page && k.lien === c.lien);
-  expect(casses.filter((c) => !estConnu(c)), 'liens cassés').toEqual([]);
-  const inutiles = CONNUS.filter((k) => !casses.some((c) => c.page === k.page && c.lien === k.lien));
-  expect(inutiles, 'exceptions de liens-connus.json devenues inutiles : les retirer').toEqual([]);
+  expect(casses, 'liens cassés').toEqual([]);
   await contexte.close();
 });

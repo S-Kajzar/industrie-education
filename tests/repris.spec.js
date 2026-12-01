@@ -1,16 +1,20 @@
 // Contenu repris (TRAME § 5) : cadre-velo.html de S-Kajzar/STATIQUE, enveloppé sans modification de son corps.
 // On vérifie que le fichier publié est l'original plus les seuls ajouts de l'enveloppe, que commun.css n'écrase
-// aucun style du contenu, et que le contenu fonctionne enveloppé : corrections, impression, plein écran.
+// aucun style du contenu, et que le contenu fonctionne enveloppé : corrections, impression, plein écran, calque
+// Projeter, aucune requête vers un autre hôte, aucun débordement ajouté à 360 px.
+// Lot 1h : sur le site d'essai « démonstration » (copie figée de cadre-velo dans tests/donnees/site-demo/,
+// tests/site-demo.js), jamais sur le contenu réel ; suite « code ». La règle générale (chaque fichier autonome
+// publié n'est que l'original plus l'enveloppe, aucun style écrasé) reste dans la suite « publication » :
+// tests/autonomes.spec.js.
 'use strict';
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { test, expect } = require('@playwright/test');
-const { DEPOT, SITE, contenus, annales, stylesDuCorps } = require('./outils');
+const { test, expect, CADRE_VELO } = require('./site-demo');
 const REPONSES = require('./reponses-cadre-velo');
 
 const CHEMIN = 'statique/cadre-velo/';
-const SOURCE = path.join(DEPOT, 'contenus', 'statique', 'cadre-velo', 'index.html');
+const SOURCE = CADRE_VELO;
 const ENVELOPPE = /<!-- début de l’enveloppe industrie\.education -->[\s\S]*?<!-- fin de l’enveloppe industrie\.education -->/g;
 
 async function ouvrir(page, adresse = CHEMIN) {
@@ -31,9 +35,9 @@ async function tracer(page, croquis, x1, y1, x2, y2) {
   await page.mouse.up();
 }
 
-test('le fichier publié est l’original, plus les seuls ajouts de l’enveloppe, à leur place', () => {
+test('le fichier publié est l’original, plus les seuls ajouts de l’enveloppe, à leur place', ({ demo }) => {
   const original = fs.readFileSync(SOURCE, 'utf8');
-  const publie = fs.readFileSync(path.join(SITE, CHEMIN, 'index.html'), 'utf8');
+  const publie = fs.readFileSync(path.join(demo.racine, '_site', CHEMIN, 'index.html'), 'utf8');
   const [tete, haut, bas, ...reste] = publie.match(ENVELOPPE) || [];
   expect(reste).toHaveLength(0);
   expect(publie.replace(ENVELOPPE, '')).toBe(original);
@@ -76,27 +80,6 @@ test('commun.css n’écrase aucun style du contenu', async ({ browser, baseURL 
   // Les sélecteurs relevés existent bien dans le contenu.
   expect([...original.accueil, ...original.sujet].filter(([, v]) => v === null)).toEqual([]);
   expect(enveloppe).toEqual(original);
-});
-
-// Garde-fou général : pour chaque fichier autonome publié (contenu repris, en dossier ou déposé par le back-office, et
-// annale), chaque élément du corps a exactement les mêmes styles calculés qu'avec le fichier d'origine ; seules les
-// pièces de l'enveloppe sont ignorées.
-const AUTONOMES = [
-  ...contenus().filter((c) => c.mode === 'repris' || c.fichier)
-    .map((c) => [c.chemin, c.fichier ? path.join(DEPOT, c.fichier) : path.join(DEPOT, 'contenus', c.chemin, 'index.html')]),
-  ...annales().map((a) => [a.chemin, a.fichier ? path.join(DEPOT, a.fichier) : path.join(DEPOT, 'annales', a.id, 'index.html')]),
-];
-
-test.describe('aucun style écrasé, élément par élément', () => {
-  for (const [chemin, original] of AUTONOMES) {
-    test(chemin, async ({ browser, baseURL }) => {
-      const avant = await stylesDuCorps(browser, `file://${original}`);
-      const apres = await stylesDuCorps(browser, new URL(chemin, baseURL).href);
-      expect(apres.length).toBe(avant.length);
-      const differences = avant.map((o, i) => [i, o, apres[i]]).filter(([, o, e]) => o !== e).slice(0, 5);
-      expect(differences).toEqual([]);
-    });
-  }
 });
 
 test('corrections : sujet entièrement juste = 20/20 en entraînement, une fois enveloppé', async ({ page }) => {
@@ -197,3 +180,56 @@ test('mode projection : touche P et interrupteur, sauf dans un champ de saisie',
   await expect(page.locator('#in-q2_3')).toHaveValue('p');
   await expect(page.locator('html')).not.toHaveAttribute('data-mode', 'projection');
 });
+
+// Venus de tests/projeter.spec.js, tests/requetes.spec.js et tests/mobile.spec.js (lot 1h).
+test('calque Projeter : il s’ouvre depuis l’enveloppe, Échap le ferme sans toucher au contenu', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  page.on('dialog', (d) => d.accept());
+  await page.goto(CHEMIN);
+  await page.click('[data-mode=training]');
+  await page.locator('.enveloppe-tete [data-projeter]').click();
+  const calque = page.locator('.projeter');
+  await expect(calque.locator('svg')).toBeVisible();
+  const boite = await calque.locator('.projeter-qr').boundingBox();
+  expect(boite.height).toBeGreaterThanOrEqual(0.6 * 720);
+  // Le calque passe au-dessus du bandeau de note et du rail du contenu.
+  expect(await page.evaluate(() => Boolean(document.elementFromPoint(640, 700).closest('.projeter')))).toBe(true);
+  expect(await page.evaluate(() => Boolean(document.elementFromPoint(1270, 100).closest('.projeter')))).toBe(true);
+  // La touche P ne bascule pas le mode projection derrière le calque.
+  await page.keyboard.press('p');
+  await expect(page.locator('html')).not.toHaveAttribute('data-mode', 'projection');
+  await page.keyboard.press('Escape');
+  await expect(calque).toBeHidden();
+  await expect(page.locator('.banner')).toBeVisible();
+});
+
+test('en entraînement, aucune requête vers un autre hôte', async ({ page, baseURL }) => {
+  const origine = new URL(baseURL).origin;
+  const autres = [];
+  page.on('request', (r) => { if (!r.url().startsWith(`${origine}/`) && !/^(data|blob|about):/.test(r.url())) autres.push(r.url()); });
+  page.on('dialog', (d) => d.accept());
+  await page.goto(CHEMIN, { waitUntil: 'networkidle' });
+  await page.click('[data-mode=training]');
+  await page.waitForLoadState('networkidle');
+  expect(autres).toEqual([]);
+});
+
+// En entraînement, cadre-velo.html déborde déjà de 4 px à 360 px dans son dépôt d'origine (cartouche : grille 1fr et
+// champ « Nom ») : la chaîne le signale (outils/controler-fichiers.js). Le corps n'étant pas modifié, on vérifie ici
+// que l'enveloppe n'ajoute aucun débordement à celui de l'original.
+test('ouvert en entraînement, à 360 px : l’enveloppe n’ajoute aucun débordement', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  page.on('dialog', (d) => d.accept());
+  const mesurer = async (adresse) => {
+    await page.goto(adresse);
+    await page.click('[data-mode=training]');
+    return page.evaluate(async () => {
+      await document.fonts.ready;
+      return document.documentElement.scrollWidth - document.documentElement.clientWidth;
+    });
+  };
+  const original = await mesurer(`file://${SOURCE}`);
+  const enveloppe = await mesurer(CHEMIN);
+  expect(enveloppe).toBeLessThanOrEqual(Math.max(0, original));
+});
+

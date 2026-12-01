@@ -225,6 +225,8 @@
     var regulariser = (etat && etat.images_a_regulariser) || [];
     var sources = (etat && etat.sources_a_regulariser) || [];
     var autres = aCorriger - (comptes.fiches_retenues || 0);
+    // Lot 1h : ce que l'import de cette publication a fait (image posée, fichier déjà déposé, titre déjà utilisé).
+    var importees = (etat && etat.dernier_import) || [];
     var ligne = el('p', { class: 'etat-ligne' }, [
       el('span', { class: 'etat-statut etat-' + s.classe, texte: s.texte }),
       s.lien ? el('a', { href: s.lien, target: '_blank', rel: 'noopener', texte: s.libelle }) : null,
@@ -240,6 +242,8 @@
         texte: pluriel(etat.nouvelles_versions.length, 'nouvelle version à relire', 'nouvelles versions à relire') }) : null,
       etat && autres > 0 ? el('a', { href: '#etat-a-corriger', class: 'etat-compte', 'data-compte': 'autres',
         texte: pluriel(autres, 'autre point à corriger', 'autres points à corriger'), onclick: ouvrir('etat-a-corriger') }) : null,
+      importees.length ? el('a', { href: '#etat-import', class: 'etat-compte', 'data-compte': 'dernier-import',
+        texte: 'Dernier import : ' + pluriel(importees.length, 'message', 'messages'), onclick: ouvrir('etat-import') }) : null,
       el('button', { type: 'button', class: 'etat-actualiser', texte: 'Actualiser', onclick: function () { actualiser(true); } }),
     ]);
     var details = [];
@@ -265,6 +269,12 @@
         el('ul', {}, etat.nouvelles_versions.map(function (n) {
           return el('li', {}, [el('strong', { texte: n.rubrique + ' : « ' + n.titre + ' »' }), ' (' + n.fiche + '), déposée le ' + (n.deposee_le || '?') + ' ',
             lienFiche(n.fiche), el('span', { class: 'correction', texte: '→ Téléchargez-la depuis la fiche (« Tester le fichier »), testez-la, puis cochez « Valider la nouvelle version » et enregistrez.' })]);
+        }))]));
+    }
+    if (importees.length) {
+      details.push(el('details', { id: 'etat-import' }, [el('summary', { texte: 'Dernier import (' + importees.length + ')' }),
+        el('ul', {}, importees.map(function (x) {
+          return el('li', {}, [x.message, x.fiche ? ' ' : null, lienFiche(x.fiche)]);
         }))]));
     }
     var ouverts = Array.prototype.filter.call(bandeau.querySelectorAll('details[open]'), function (d) { return d.id; })
@@ -314,6 +324,12 @@
 
   var CMS = window.CMS;
   if (!CMS || !CMS.registerFieldType) return;
+  // Lot 1h : nom du fichier seul, pour le résumé de chaque ressource du dépôt rapide (« exercice.html + image »).
+  if (CMS.registerStringTransformation) {
+    CMS.registerStringTransformation('nom_fichier', function (valeur) {
+      return String(valeur == null ? '' : valeur).split('/').pop();
+    });
+  }
   var React = CMS.React;
   var h = React.createElement;
 

@@ -131,7 +131,8 @@ défaut (lu par les moteurs et sans JavaScript), puis le script le remplace. La 
 ## 8. Ce qu'on ne fait pas
 
 - Pas d'image de carte sans licence déclarée (TRAME § 10) ; pas de scan de manuel.
-- Pas d'image générée par IA, pas d'image de banque sous licence propriétaire (voir § 9).
+- Pas d'image générée par IA, pas d'image de banque sous licence propriétaire, sauf Pexels et Unsplash avec l'adresse
+  de la photo (voir § 9).
 - Pas de police, d'image ou de script chargé depuis un tiers (sauf Umami).
 - Pas de couleur en dur dans une page : uniquement les jetons.
 - Pas de texte jaune sur fond clair.
@@ -159,3 +160,6 @@ Règles :
 - Sur téléphone (< 640 px), l'illustration d'accueil passe au-dessus du titre, en bandeau de 120 px de haut.
 - Une illustration n'est jamais colorisée en jaune ; le jaune reste réservé aux rails, boutons et surlignages.
 - Une seule illustration chargée par page en tête ; les autres en chargement différé (`loading="lazy"`).
+- Images de cartes (lot 1h) : pas d'image de banque sous licence propriétaire, sauf Pexels et Unsplash avec l'adresse
+  de la photo (licence `pexels` ou `unsplash`, crédit cité sur `/credits/`). Ni personne reconnaissable, ni marque ou
+  logo visible.

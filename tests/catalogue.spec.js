@@ -1,9 +1,10 @@
 // Catalogue : filtres par thème, type, filière et niveau ; recherche insensible aux accents ; état dans l'adresse ;
 // « Effacer les filtres » ; message si aucun résultat ; sans JavaScript, toutes les cartes affichées.
+// Lot 1h : ces tests supposent des cartes précises (« treuil », « brouette », « clé de serrage »…) : ils passent sur le
+// site d'essai « démonstration » (copie figée, tests/site-demo.js), jamais sur le contenu réel ; suite « code ».
 'use strict';
 
-const { test, expect } = require('@playwright/test');
-const { cartesCatalogue, themes, publics } = require('./outils');
+const { test, expect, cartesCatalogue, themes, publics } = require('./site-demo');
 
 // Contenus publiés et annales publiées (TRAME § 6 : les annales ont leurs cartes dans le catalogue).
 const TOUS = cartesCatalogue();
@@ -150,3 +151,16 @@ test('sur téléphone, les filtres se replient derrière un bouton « Filtres »
   await expect(bouton).toContainText('1 actif');
   await expect(visibles(page)).toHaveCount(TOUS.filter((c) => c.theme === 'numerique').length);
 });
+
+// Venu de tests/mobile.spec.js (lot 1h) : il suppose une carte de cours.
+test('catalogue, filtres dépliés et filtre choisi, à 360 px : aucun défilement horizontal', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('catalogue/');
+  await page.locator('[data-filtres-ouvrir]').click();
+  await page.locator('[data-filtre="type"][data-valeur="cours"]').click();
+  expect(await page.evaluate(async () => {
+    await document.fonts.ready;
+    return document.documentElement.scrollWidth - document.documentElement.clientWidth;
+  })).toBeLessThanOrEqual(0);
+});
+

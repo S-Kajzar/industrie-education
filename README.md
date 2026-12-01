@@ -39,6 +39,7 @@ python3 production/proteger.py brut.html final.html   # protège les réponses (
 npm run servir                      # http://127.0.0.1:4173/industrie-education/, comme GitHub Pages
 npm test                            # suite complète : chaîne (20/20 + construction), puis tous les tests (sans réseau)
 npm run test:publication            # chaîne, puis la suite « publication » seule (tests du site construit)
+npm run test:critere                # suite « publication » sur trois dépôts factices (sans contenu, hôte tiers, débordement)
 node outils/format-donnees.js       # vérifie que les données sont au format du back-office (--ecrire pour aligner)
 node outils/conformite-admin.js     # compare les données à admin/config.yml (clés, format), sans navigateur
 ```
@@ -106,14 +107,17 @@ outils/illustrations.py  variantes WebP des images (cache hors dépôt dans .cac
 outils/importer.py       import des fichiers déposés : fiches préremplies (brouillon, ou relu si « Déjà relus »), nouvelles versions (lots 1e, 1g)
 outils/verifier-annales.js, annale-parfaite.js   contrôle 20/20 des annales avant la construction
 outils/charge-annale.js  lecture des corrections d'un fichier v1 ou v2 protégé (contrôle 20/20, lot 2)
-outils/chaine.js         chaîne de publication : contrôle 20/20, puis construction
+outils/chaine.js         chaîne de publication : contrôle 20/20, contrôle des fichiers déposés, puis construction
+outils/controler-fichiers.js  fichiers déposés ouverts à 360 px, sans réseau : hôte tiers (fiche retenue), débordement (lot 1h)
+outils/critere-publication.js critère d'acceptation : la suite « publication » sur trois dépôts factices (lot 1h)
 outils/format-donnees.js format des JSON écrit par le back-office (alignement des données)
 outils/conformite-admin.js  conformité des données au back-office, signalée dans le résumé (lot 1f)
 outils/suite-tests.js    choix de la suite de tests de la publication : « publication » ou complète (lot 1f)
 outils/rapport-tests.js  rapport des tests : échec expliqué, tests instables signalés (lot 1f)
 tests/                   tests Playwright (npm test) et serveur local ; tests/suites.js : suites « publication »
                          et « code » ; tests/donnees/depot-admin/ : dépôt d'essai figé des tests de /admin/ ;
-                         tests/donnees/annale-reference/ : annale de référence, en clair (v1) et protégée (v2)
+                         tests/donnees/annale-reference/ : annale de référence, en clair (v1) et protégée (v2) ;
+                         tests/donnees/site-demo/ : copie figée des démonstrations et de cadre-velo (tests/site-demo.js)
 .github/workflows/       publier.yml (publication sur GitHub Pages), verifier.yml (« Vérifier le code »)
 ```
 
