@@ -130,7 +130,8 @@ test.describe('admin/config.yml', () => {
     const planches = [champ(collection('themes').fields, 'illustration'),
       champ(collection('accueil').files.find((f) => f.name === 'a-venir').fields[0].fields, 'illustration'),
       champ(collection('reglages').files[0].fields, 'illustration_accueil')];
-    for (const image of [champ(a, 'image'), champ(c, 'image'), ...planches]) {
+    const ressources = champ(collection('depot-rapide').fields, 'ressources');
+    for (const image of [champ(a, 'image'), champ(c, 'image'), ressources, ...planches]) {
       expect(options(champ(image.fields, 'licence'))).toEqual(CONSTANTES.licences);
     }
     expect(collection('accueil').files.find((f) => f.name === 'a-venir').fields.map((f) => f.name)).toEqual(CONSTANTES.a_venir);
@@ -201,13 +202,28 @@ test.describe('admin/config.yml', () => {
     }
   });
 
-  test('« Dépôt rapide » : seuls les fichiers sont requis ; type, filières, thème, collection, source et « déjà relus » facultatifs (lots 1e, 1g)', () => {
+  test('« Dépôt rapide » : 1 à 10 ressources (fichier HTML seul requis, image et crédit facultatifs) ; type, filières, thème, collection, source et « déjà relus » facultatifs (lots 1e, 1g, 1h)', () => {
     const depot = collection('depot-rapide');
     expect(depot).toMatchObject({ label: 'Dépôt rapide', folder: 'medias/import', create: true });
-    expect(depot.fields.map((f) => f.name)).toEqual(['fichiers', 'type', 'publics', 'theme', 'collection', 'source', 'deja_relus']);
-    expect(depot.fields[0]).toMatchObject({ widget: 'file', multiple: true, min: 1, max: 10, choose_url: false,
-      media_folder: '/medias/import' });
-    expect(depot.fields[0].required).toBeUndefined();
+    expect(depot.fields.map((f) => f.name)).toEqual(['ressources', 'type', 'publics', 'theme', 'collection', 'source', 'deja_relus']);
+    const ressources = depot.fields[0];
+    expect(ressources).toMatchObject({ widget: 'list', min: 1, max: 10 });
+    expect(ressources.required).toBeUndefined();
+    // Résumé : nom du fichier HTML, puis « + image » (transformation nom_fichier, admin/admin.js).
+    expect(ressources.summary).toBe("{{fields.fichier | nom_fichier}}{{fields.image | ternary(' + image', '')}}");
+    expect(fs.readFileSync(path.join(DEPOT, 'admin', 'admin.js'), 'utf8')).toContain("registerStringTransformation('nom_fichier'");
+    expect(ressources.fields.map((f) => f.name)).toEqual(['fichier', 'image', 'alt', 'licence', 'source', 'auteur',
+      'reference_autorisation', 'risque_accepte']);
+    const [fichier, image, ...credit] = ressources.fields;
+    expect(fichier).toMatchObject({ widget: 'file', choose_url: false, media_folder: '/medias/import' });
+    expect(fichier.required).toBeUndefined();
+    expect(fichier.accept.split(',')).toContain('.html');
+    expect(image).toMatchObject({ widget: 'image', required: false, choose_url: false, media_folder: '/medias/import' });
+    expect(image.accept.split(',').sort()).toEqual(['.jpeg', '.jpg', '.png', '.webp']);
+    for (const f of credit) expect(f.required, f.name).toBe(false);
+    // Mêmes champs de crédit, mêmes aides, que l'image de carte d'une fiche.
+    expect(credit).toEqual(champ(collection('annales').fields, 'image').fields.slice(1));
+    expect(champ(credit, 'risque_accepte').default).toBeUndefined();
     for (const f of depot.fields.slice(1)) expect(f.required, f.name).toBe(false);
     expect(options(champ(depot.fields, 'type'))).toEqual(['exercice', 'annale']);
     expect(options(champ(depot.fields, 'publics'))).toEqual(publics.map((p) => p.id));
@@ -223,7 +239,6 @@ test.describe('admin/config.yml', () => {
     // Mots-clés des thèmes (thème proposé à l'import) et synonymes des notions : facultatifs.
     expect(champ(collection('themes').fields, 'mots_cles')).toMatchObject({ widget: 'list', required: false });
     expect(champ(collection('notions').fields, 'synonymes')).toMatchObject({ widget: 'list', required: false });
-    expect(depot.fields[0].accept.split(',')).toContain('.html');
     // Nouvelle version d'une fiche : champ caché, lien de téléchargement, case de validation.
     for (const nom of ['annales', 'contenus']) {
       const champs = collection(nom).fields;
@@ -237,7 +252,11 @@ test.describe('admin/config.yml', () => {
   test('médias : mêmes dossiers, 5 Mo comme outils/annale.py, ni banques d’images ni transformations', () => {
     expect(CONFIG.media_libraries.default.config.max_file_size).toBe(CONSTANTES.taille_max);
     expect(CONFIG.media_libraries.stock_assets).toBe(false);
-    expect(JSON.stringify(CONFIG)).not.toMatch(/transformations|pexels|pixabay|unsplash|translator/i);
+    // Aucune bibliothèque de banque d'images (recherche intégrée : lot ultérieur, elle ajouterait des hôtes), aucune
+    // transformation d'image ni traduction automatique. Lot 1h : « pexels » et « unsplash » ne sont que deux valeurs de
+    // la liste des licences ; les aides citent les banques interdites.
+    expect(JSON.stringify(CONFIG.media_libraries)).not.toMatch(/pexels|pixabay|unsplash/i);
+    expect(JSON.stringify(CONFIG, (cle, valeur) => (cle === 'hint' ? undefined : valeur))).not.toMatch(/transformations|pixabay|translator/i);
     const fichier = champ(collection('annales').fields, 'fichier');
     expect(fichier).toMatchObject({ widget: 'file', choose_url: false, media_folder: '/medias/depots' });
     expect(fichier.accept.split(',')).toContain('.html');
@@ -534,6 +553,63 @@ test.describe('/admin/ dans le navigateur', () => {
       await expect.poll(() => listerDepotLocal(page, 'medias/depots')).toContain('exercice-essai.html');
       await expect.poll(async () => (await lireJSONDepotLocal(page, 'contenus/essai/exercice-essai/contenu.json') || {}).fichier)
         .toBe('/medias/depots/exercice-essai.html');
+      expect(erreurs).toEqual([]);
+    } finally {
+      await contexte.close();
+      fs.rmSync(dossier, { recursive: true, force: true });
+    }
+  });
+
+  test('dépôt rapide : chaque fichier HTML avec, au choix, son image et son crédit ; tout est rangé dans medias/import/ (lot 1h)', async ({ browser, baseURL }) => {
+    const dossier = fs.mkdtempSync(path.join(os.tmpdir(), 'depot-rapide-'));
+    const html = (nom) => {
+      const f = path.join(dossier, nom);
+      fs.writeFileSync(f, `<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<title>${nom}</title>\n</head>\n<body>\n<h1>${nom}</h1>\n</body>\n</html>\n`);
+      return f;
+    };
+    const photo = path.join(dossier, 'Photo Pexels 18826194.png');
+    fs.writeFileSync(photo, Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==', 'base64'));
+    const { contexte, page, erreurs, adresse } = await ouvrirAdmin(browser, baseURL, { locale: 'fr-FR' });
+    try {
+      await entrerEnLocal(page);
+      await page.goto(`${adresse}#/collections/depot-rapide/new`);
+      const liste = page.locator('section[data-key-path="ressources"]');
+      await expect(liste).toBeVisible();
+      const ajouter = liste.getByRole('button', { name: /^Ajouter/ }).first();
+      await ajouter.click();
+      await ajouter.click();
+      const element = (i, cle) => page.locator(`section[data-key-path="ressources.${i}.${cle}"]`);
+      await expect(element(1, 'fichier')).toBeVisible();
+      // Premier fichier : HTML, image, texte alternatif, licence et auteur.
+      await element(0, 'fichier').locator('input[type=file]').first().setInputFiles(html('Exercice Un.html'));
+      await element(0, 'image').locator('input[type=file]').first().setInputFiles(photo);
+      await element(0, 'alt').getByRole('textbox').fill('Calculatrice sur un cahier');
+      await element(0, 'source').getByRole('textbox').fill('https://www.pexels.com/photo/18826194/');
+      await element(0, 'auteur').getByRole('textbox').fill('Ana Photo');
+      await element(0, 'licence').getByRole('combobox').click();
+      await page.getByRole('option', { name: 'Licence Pexels', exact: true }).click();
+      // Second fichier : HTML seul.
+      await element(1, 'fichier').locator('input[type=file]').first().setInputFiles(html('Exercice Deux.html'));
+      await enregistrerFiche(page);
+      await expect.poll(async () => (await listerDepotLocal(page, 'medias/import')).filter((f) => f.endsWith('.json')).length).toBe(1);
+      const [entree] = (await listerDepotLocal(page, 'medias/import')).filter((f) => f.endsWith('.json'));
+      expect(entree).toMatch(/^depot-\d{8}-\d{6}\.json$/);
+      await expect.poll(() => lireJSONDepotLocal(page, `medias/import/${entree}`)).toEqual({
+        ressources: [
+          { fichier: '/medias/import/exercice-un.html', image: '/medias/import/photo-pexels-18826194.png', alt: 'Calculatrice sur un cahier',
+            licence: 'pexels', source: 'https://www.pexels.com/photo/18826194/', auteur: 'Ana Photo', risque_accepte: false },
+          { fichier: '/medias/import/exercice-deux.html', risque_accepte: false },
+        ],
+        deja_relus: false,
+      });
+      expect(await listerDepotLocal(page, 'medias/import')).toEqual(expect.arrayContaining(['exercice-un.html', 'exercice-deux.html',
+        'photo-pexels-18826194.png']));
+      expect(await listerDepotLocal(page, 'medias/cartes')).toEqual(['.gitkeep']);
+      // Résumé de chaque élément : nom du fichier HTML, puis « + image ».
+      await page.goto(`${adresse}#/collections/depot-rapide/entries/${entree.replace(/\.json$/, '')}`);
+      await page.locator('section[data-key-path="ressources"]').getByRole('button', { name: 'Tout réduire' }).click();
+      await expect(page.locator('section[data-key-path="ressources"]')).toContainText('exercice-un.html + image');
+      await expect(page.locator('section[data-key-path="ressources"]')).toContainText('exercice-deux.html');
       expect(erreurs).toEqual([]);
     } finally {
       await contexte.close();

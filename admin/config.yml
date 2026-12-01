@@ -98,10 +98,13 @@ collections:
   # fichier medias/import/<horodatage>.json qui ne sert qu'à téléverser les fichiers dans medias/import/ ; à la
   # publication suivante, outils/importer.py crée une fiche en brouillon par fichier, range le fichier et supprime
   # l'entrée. Un nouvel enregistrement crée toujours une nouvelle entrée : deux dépôts ne se marchent pas dessus.
+  # Lot 1h : une liste de « ressources », chacune un fichier HTML avec, au choix, l'image de sa carte et son crédit
+  # (mêmes champs que dans une fiche). L'import range l'image dans medias/cartes/<id>.<ext> et la pose sur la fiche.
+  # Il lit encore l'ancien format (« fichiers », sélection multiple) d'une entrée en attente.
   - name: depot-rapide
     label: Dépôt rapide
     label_singular: Dépôt
-    description: "Déposer d'un coup 1 à 10 fichiers HTML livrés par le projet Claude : Nouveau, choisir les fichiers, Enregistrer. Rien d'autre à saisir. Environ 3 minutes plus tard, chaque fichier a sa fiche, préremplie (rubrique Annales, ou Contenus pour un exercice) : en brouillon, ou en ligne si vous cochez « Déjà relus et testés ». Le bandeau en haut de page signale ce qui reste à compléter."
+    description: "Déposer d'un coup 1 à 10 fichiers HTML livrés par le projet Claude, chacun avec l'image de sa carte si vous le souhaitez : Nouveau, choisir les fichiers, Enregistrer. Environ 3 minutes plus tard, chaque fichier a sa fiche, préremplie (rubrique Annales, ou Contenus pour un exercice), en brouillon ou en ligne si vous cochez « Déjà relus et testés » ; le bandeau en haut de page dit ce qui reste à compléter."
     icon: upload_file
     folder: medias/import
     extension: json
@@ -109,22 +112,84 @@ collections:
     create: true
     delete: true
     slug: "depot-{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
-    identifier_field: fichiers
-    summary: "Dépôt en attente d'import : {{fichiers}}"
+    identifier_field: ressources
+    summary: "Dépôt en attente d'import : {{filename}}"
     editor:
       preview: false
     fields:
-      - name: fichiers
-        label: Fichiers HTML (1 à 10)
-        widget: file
-        multiple: true
+      - name: ressources
+        label: Fichiers HTML et images (1 à 10)
+        label_singular: fichier
+        widget: list
         min: 1
         max: 10
-        hint: "Les fichiers autonomes livrés par le projet Claude « Exercices interactifs » (5 Mo au plus chacun). Seul champ obligatoire. La fiche intégrée de chaque fichier remplit sa fiche ; sans elle, le titre, la présentation, la durée, le thème et les notions sont tirés du fichier, et le reste vient des champs ci-dessous ou des valeurs par défaut des Réglages."
-        accept: ".html,text/html"
-        choose_url: false
-        media_folder: /medias/import
-        public_folder: /medias/import
+        hint: "Un élément par fichier HTML livré par le projet Claude ; sa fiche intégrée remplit la fiche, le reste vient des champs ci-dessous ou des valeurs par défaut des Réglages."
+        # Nom du fichier HTML, puis « + image » (transformation « nom_fichier » : admin/admin.js).
+        summary: "{{fields.fichier | nom_fichier}}{{fields.image | ternary(' + image', '')}}"
+        collapsed: false
+        fields:
+          - name: fichier
+            label: Fichier HTML
+            widget: file
+            hint: "Le fichier autonome (5 Mo au plus). Seul champ obligatoire du dépôt."
+            accept: ".html,text/html"
+            choose_url: false
+            media_folder: /medias/import
+            public_folder: /medias/import
+          - name: image
+            label: Image de la carte (facultative, JPEG, PNG ou WebP)
+            widget: image
+            required: false
+            hint: "Rangée dans medias/cartes/ sous le nom de la fiche ; sans crédit complet ni case de risque cochée, elle n'est pas publiée."
+            accept: ".jpg,.jpeg,.png,.webp"
+            choose_url: false
+            media_folder: /medias/import
+            public_folder: /medias/import
+          # Texte alternatif et crédit : définis ici (première rubrique du fichier), repris par chaque champ image.
+          - &image-alt
+            name: alt
+            label: Texte alternatif (facultatif)
+            widget: string
+            required: false
+            hint: "Une phrase qui décrit l'image pour qui ne la voit pas (ex. : « Cadre de VTT et ses liaisons »). Laissé vide, l'image est traitée comme décorative, ce qui convient à une image posée à côté de son titre."
+          - &credit-licence
+            name: licence
+            label: Licence de l'image
+            widget: select
+            required: false
+            hint: "Domaine public : œuvre ancienne libre de droits (Encyclopédie, brevets américains anciens…). CC0 : dédiée au domaine public par son auteur (musées en accès ouvert). Œuvre personnelle : votre photo ou dessin. Autorisation écrite : accord écrit du propriétaire, à référencer ci-dessous. Licence Pexels ou Unsplash : collez l'adresse de la page de la photo dans « Source » ; ni personne reconnaissable, ni marque ou logo visible. Jamais d'image générée par IA, ni d'autre banque d'images (Freepik, Adobe Stock, Shutterstock, Pixabay…)."
+            options:
+              - { value: domaine-public, label: Domaine public }
+              - { value: cc0, label: CC0 }
+              - { value: oeuvre-personnelle, label: Œuvre personnelle }
+              - { value: autorisation-ecrite, label: Autorisation écrite }
+              - { value: pexels, label: Licence Pexels }
+              - { value: unsplash, label: Licence Unsplash }
+          - &credit-source
+            name: source
+            label: Source de l'image (adresse de la page d'origine)
+            widget: string
+            required: false
+            hint: "Obligatoire pour une photo Pexels ou Unsplash : l'adresse de sa page sur pexels.com ou unsplash.com."
+            pattern: ['^$|^https?://\S+$', "Une adresse complète qui commence par https://, ou rien."]
+          - &credit-auteur
+            name: auteur
+            label: Auteur de l'image
+            widget: string
+            required: false
+            hint: "Recommandé, surtout pour une photo Pexels ou Unsplash (nom du photographe, cité sur la page Crédits)."
+          - &credit-reference
+            name: reference_autorisation
+            label: Référence de l'autorisation
+            widget: string
+            required: false
+            hint: "Obligatoire pour une autorisation écrite : qui, quand, par quel écrit (ex. : courriel de la société X du 12/03/2027)."
+          - &credit-risque
+            name: risque_accepte
+            label: "J'accepte le risque : image publiée sans crédit"
+            widget: boolean
+            required: false
+            hint: "À régulariser dès que possible ; la case ne couvre que l'absence de crédit."
       # Champs facultatifs (lot 1g), appliqués à tous les fichiers de ce dépôt sauf si leur fiche intégrée en décide
       # autrement ; vides, les valeurs par défaut des Réglages du site s'appliquent. Repris par Annales, Contenus et
       # Réglages du site (ancres YAML).
@@ -279,50 +344,12 @@ collections:
             choose_url: false
             media_folder: /medias/cartes
             public_folder: /medias/cartes
-          - &image-alt
-            name: alt
-            label: Texte alternatif (facultatif)
-            widget: string
-            required: false
-            hint: "Une phrase qui décrit l'image pour qui ne la voit pas (ex. : « Cadre de VTT et ses liaisons »). Laissé vide, l'image est traitée comme décorative, ce qui convient à une image posée à côté de son titre."
-          - &credit-licence
-            name: licence
-            label: Licence de l'image
-            widget: select
-            required: false
-            hint: "Domaine public : œuvre ancienne libre de droits (Encyclopédie, brevets américains anciens…). CC0 : dédiée au domaine public par son auteur (musées en accès ouvert). Œuvre personnelle : votre photo ou dessin. Autorisation écrite : accord écrit du propriétaire, à référencer ci-dessous. Licence Pexels ou Unsplash : collez l'adresse de la page de la photo dans « Source » ; ni personne reconnaissable, ni marque ou logo visible. Jamais d'image générée par IA, ni d'autre banque d'images (Freepik, Adobe Stock, Shutterstock, Pixabay…)."
-            options:
-              - { value: domaine-public, label: Domaine public }
-              - { value: cc0, label: CC0 }
-              - { value: oeuvre-personnelle, label: Œuvre personnelle }
-              - { value: autorisation-ecrite, label: Autorisation écrite }
-              - { value: pexels, label: Licence Pexels }
-              - { value: unsplash, label: Licence Unsplash }
-          - &credit-source
-            name: source
-            label: Source de l'image (adresse de la page d'origine)
-            widget: string
-            required: false
-            hint: "Obligatoire pour une photo Pexels ou Unsplash : l'adresse de sa page sur pexels.com ou unsplash.com."
-            pattern: ['^$|^https?://\S+$', "Une adresse complète qui commence par https://, ou rien."]
-          - &credit-auteur
-            name: auteur
-            label: Auteur de l'image
-            widget: string
-            required: false
-            hint: "Recommandé, surtout pour une photo Pexels ou Unsplash (nom du photographe, cité sur la page Crédits)."
-          - &credit-reference
-            name: reference_autorisation
-            label: Référence de l'autorisation
-            widget: string
-            required: false
-            hint: "Obligatoire pour une autorisation écrite : qui, quand, par quel écrit (ex. : courriel de la société X du 12/03/2027)."
-          - &credit-risque
-            name: risque_accepte
-            label: "J'accepte le risque : image publiée sans crédit"
-            widget: boolean
-            required: false
-            hint: "À régulariser dès que possible ; la case ne couvre que l'absence de crédit."
+          - *image-alt
+          - *credit-licence
+          - *credit-source
+          - *credit-auteur
+          - *credit-reference
+          - *credit-risque
       - <<: *publics
         label: Filières
         hint: "Vide : publiée quand même, mais sur aucune page de filière (signalé « à compléter »)."

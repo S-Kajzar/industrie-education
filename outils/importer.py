@@ -26,6 +26,17 @@ medias/import/ :
   4. le fichier est rangé dans medias/depots/<id>.html sans être modifié ; les notions inconnues vont dans
      « notions_proposees », jamais créées automatiquement.
 
+Image de la carte (lot 1h) : chaque fichier du dépôt rapide peut venir avec son image et son crédit (liste
+« ressources » du formulaire ; l'ancien format « fichiers » est encore lu). L'image est rangée dans
+medias/cartes/<id>.<ext> (suffixe si le nom est pris) et la fiche reçoit l'objet « image » tel que saisi (fichier, alt,
+crédit, case de risque telle que cochée). Une nouvelle version déposée avec une image remplace celle de la fiche.
+L'import dit ce qui arrivera à l'image (publiée, « à régulariser » ou non publiée), avec les règles de la construction.
+
+Dépôt en double (lot 1h) : un fichier identique, octet pour octet, au fichier d'une fiche (medias/depots/) ou à une
+nouvelle version en attente (medias/a-relire/) ne crée rien ; il est retiré de medias/import/ (« Fichier déjà
+déposé ») et l'image déposée avec lui est posée sur la fiche existante. Un fichier sans identifiant explicite dont le
+titre est celui d'une fiche existante crée une fiche suffixée (-2), signalée « Titre déjà utilisé ».
+
 Nouvelle version d'une fiche existante : un fichier dont la fiche intégrée donne l'identifiant d'une fiche existante
 est rangé dans medias/a-relire/<id>.html et la fiche reçoit « nouvelle_version » ; la version en ligne reste en
 ligne. (Un identifiant DÉDUIT du titre, lui, est rendu unique : le fichier crée une nouvelle fiche.) Quand Sébastien
@@ -45,6 +56,7 @@ Usage : python3 outils/importer.py [--racine DÉPÔT] [--rapport FICHIER.md] [--
 
 import argparse
 import datetime
+import hashlib
 import json
 import re
 import shutil
@@ -62,6 +74,9 @@ DEPOT = Path(__file__).resolve().parent.parent
 DOSSIER_IMPORT = "medias/import"
 DOSSIER_DEPOTS = "medias/depots"
 DOSSIER_A_RELIRE = "medias/a-relire"
+DOSSIER_CARTES = "medias/cartes"
+EXTENSIONS_IMAGES = (".jpg", ".jpeg", ".png", ".webp")
+CHAMPS_IMAGE = ("alt", "licence", "source", "auteur", "reference_autorisation")
 ID_BLOC = "fiche-industrie-education"
 FORMAT_BLOC = 1
 TYPES_BLOC = ("annale", "exercice")
@@ -176,6 +191,25 @@ class Lecture(HTMLParser):
         return next((t for i, t in self.h1 if i == "home-title" and t), None) or next((t for _, t in self.h1 if t), "")
 
 
+def empreinte_fichier(chemin):
+    """Empreinte SHA-256 du contenu d'un fichier (dépôt en double, lot 1h)."""
+    return hashlib.sha256(Path(chemin).read_bytes()).hexdigest()
+
+
+def cle_titre(titre):
+    """Titre comparable : sans accents, sans casse ni ponctuation (« Titre déjà utilisé », lot 1h)."""
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", sans_accents(titre or "")).split())
+
+
+def diagnostic_image(racine, image, fiche, titre, annale):
+    """(état, raison, correction) d'une image de carte, avec les règles de la construction (outils/construire.py) :
+    « publiee », « a-regulariser » ou « non-publiee »."""
+    import construire  # noqa: E402  (outils/construire.py : une seule règle, celle de la construction)
+    declaree = construire.image_declaree(image, fiche, f"Carte {'de l’annale' if annale else 'du contenu'} « {titre} »",
+                                         "Image de la carte", str(Path(fiche).parent))
+    return construire.Images(construire.Lecteur(racine)).diagnostic(declaree)
+
+
 def configuration_gabarit(scripts, nom):
     """Valeur JSON affectée à window.<nom> dans un script du gabarit (ex. __PARTS__ = [...]) ; None sinon."""
     for texte in scripts:
@@ -254,6 +288,20 @@ class Catalogue:
                     return chemin
         return None
 
+    def fiches(self):
+        """Fiches d'annales et de contenus du dépôt : [(chemin, données)]."""
+        resultat = []
+        for fiche in sorted([*(self.racine / "annales").glob("*.json"), *(self.racine / "annales").glob("*/annale.json"),
+                             *(self.racine / "contenus").glob("*/*/contenu.json"),
+                             *(f for f in (self.racine / "contenus").glob("*/*.json") if f.name != "collection.json")]):
+            try:
+                donnees = json.loads(fiche.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if isinstance(donnees, dict):
+                resultat.append((fiche, donnees))
+        return resultat
+
     def fichiers_cites(self):
         """Fichiers HTML cités par les fiches (champ « fichier ») : un fichier déposé ne les écrase jamais."""
         cites = set()
@@ -316,6 +364,11 @@ class Importeur:
         self.pris = self.catalogue.identifiants_pris()
         self.collections_creees = []
         self.reimportees = []
+        self.doublons = []  # fichiers déjà déposés (lot 1h) : rien de créé
+        self.images_deposees = set()  # images citées par un formulaire du dépôt rapide (lot 1h)
+        self.evenements = []  # lignes du bandeau de /admin/ (image, doublon, titre déjà utilisé)
+        self._empreintes = None
+        self._titres = None
 
     def rel(self, chemin):
         return Path(chemin).relative_to(self.racine).as_posix()
@@ -385,17 +438,31 @@ class Importeur:
     # --- fichiers déposés ---
 
     def entrees_depot(self, dossier):
-        """Formulaires « Dépôt rapide » (medias/import/depot-….json) : {nom de fichier : champs du formulaire}."""
+        """Formulaires « Dépôt rapide » (medias/import/depot-….json) : {nom de fichier : champs du formulaire}.
+
+        Lot 1h : « ressources », une liste d'objets {fichier, image, alt, licence, source, auteur,
+        reference_autorisation, risque_accepte} ; l'ancien format « fichiers » (liste de chemins) est encore lu. La
+        ressource d'un fichier est rangée sous la clé « _ressource » de ses champs."""
         options = {}
+        self.images_deposees = set()
         for entree in sorted(dossier.glob("*.json")):
             try:
                 donnees = json.loads(entree.read_text(encoding="utf-8"))
             except (OSError, ValueError):
                 donnees = {}
-            fichiers = donnees.get("fichiers") if isinstance(donnees, dict) else None
+            if not isinstance(donnees, dict):
+                continue
+            communs = {k: v for k, v in donnees.items() if k not in ("fichiers", "ressources")}
+            ressources = donnees.get("ressources") if isinstance(donnees.get("ressources"), list) else []
+            fichiers = donnees.get("fichiers")
             for f in fichiers if isinstance(fichiers, list) else ([fichiers] if isinstance(fichiers, str) else []):
-                if isinstance(f, str) and f.strip():
-                    options[Path(f.strip()).name] = {k: v for k, v in donnees.items() if k != "fichiers"}
+                ressources.append({"fichier": f})
+            for r in ressources:
+                if not isinstance(r, dict) or not isinstance(r.get("fichier"), str) or not r["fichier"].strip():
+                    continue
+                options[Path(r["fichier"].strip()).name] = {**communs, "_ressource": r}
+                if isinstance(r.get("image"), str) and r["image"].strip():
+                    self.images_deposees.add(r["image"].strip().lstrip("/"))
         return options
 
     def importer(self):
@@ -413,15 +480,28 @@ class Importeur:
                 self.modifies.add(self.rel(fichier))
                 continue
             if fichier.suffix.lower() not in (".html", ".htm"):
-                self.refuses.append({"fichier": self.rel(fichier), "problemes": ["seuls les fichiers HTML se déposent ici"]})
+                if self.rel(fichier) in self.images_deposees:
+                    continue  # image d'un fichier du dépôt : traitée avec lui
+                self.refuses.append({"fichier": self.rel(fichier), "problemes": [
+                    "seuls les fichiers HTML se déposent ici (une image se dépose avec son fichier HTML, champ "
+                    "« Image de la carte » du dépôt rapide)"]})
                 continue
             self.importer_fichier(fichier, vus, options.get(fichier.name, {}))
         self.publier_relus()
 
     def importer_fichier(self, fichier, vus, formulaire):
         ou = self.rel(fichier)
+        formulaire = dict(formulaire) if isinstance(formulaire, dict) else {}
+        ressource = formulaire.pop("_ressource", None) or {}
+        # Lot 1h : fichier identique à celui d'une fiche ou à une nouvelle version en attente : rien de créé.
+        if self.doublon(fichier, ressource):
+            return
         problemes = controle_autonome.controler(fichier, ou)
         if problemes:
+            image = str(ressource.get("image") or "").strip().lstrip("/")
+            if image and (self.racine / image).is_file():
+                problemes = [*problemes, f"son image `{image}` reste dans {DOSSIER_IMPORT}/ : redéposez le fichier "
+                                         "corrigé avec elle (Dépôt rapide)"]
             self.refuses.append({"fichier": ou, "problemes": problemes})
             return
         texte = fichier.read_text(encoding="utf-8")
@@ -454,9 +534,17 @@ class Importeur:
         if explicite:
             existante = self.catalogue.fiche_existante(ident)
             if existante:
-                self.nouvelle_version(fichier, existante, ident, notes)
+                self.nouvelle_version(fichier, existante, ident, notes, ressource)
                 vus.add(ident)
                 return
+        else:
+            # Lot 1h : même titre qu'une fiche existante (ou créée par ce dépôt) : fiche suffixée, mais signalée.
+            deja = self.titres().get(cle_titre(fiche.get("titre")))
+            if deja:
+                message = (f"Titre déjà utilisé par {deja} : supprimez la fiche en trop, ou déposez le fichier comme "
+                           "nouvelle version (fiche intégrée avec le même identifiant)")
+                notes.append(f"**Attention** : {message}")
+                self.evenements.append({"fichier": ou, "message": message})
         vus.add(ident)
         self.pris.add(ident)
         type_ = fiche.pop("_type")
@@ -466,12 +554,19 @@ class Importeur:
             chemin_fiche = self.racine / "contenus" / collection / ident / "contenu.json"
         else:
             chemin_fiche = self.racine / "annales" / f"{ident}.json"
-        cible = self.cible_depot(ident)
+        cible = self.cible_depot(ident, fichier)
         fiche["fichier"] = "/" + cible
+        image = self.poser_image(ressource, ident, self.rel(chemin_fiche), fiche.get("titre") or ident, notes,
+                                 type_ == "annale")
+        if image:
+            fiche["image"] = image
+        empreinte = empreinte_fichier(fichier)
         (self.racine / cible).parent.mkdir(parents=True, exist_ok=True)
         shutil.move(str(fichier), str(self.racine / cible))
         self.modifies |= {ou, cible}
         self.ecrire_fiche(chemin_fiche, fiche)
+        self.empreintes()[empreinte] = (self.rel(chemin_fiche), fiche.get("titre") or ident)
+        self.titres().setdefault(cle_titre(fiche.get("titre")), self.rel(chemin_fiche))
         relire = formulaire.get("deja_relus") is True
         self.creees.append({"fiche": self.rel(chemin_fiche), "chemin": chemin_fiche, "titre": fiche.get("titre") or ident,
                             "depuis": ou, "fichier": cible, "bloc": bloc is not None, "a_completer": a_completer,
@@ -650,26 +745,148 @@ class Importeur:
         self.collections_creees.append(nom)
         notes.append(f"collection « {nom} » créée")
 
-    def cible_depot(self, ident):
-        """medias/depots/<id>.html ; un fichier déjà cité par une fiche n'est jamais écrasé."""
+    def cible_depot(self, ident, source=None):
+        """medias/depots/<id>.html ; un fichier déjà cité par une fiche n'est jamais écrasé. Un fichier identique que
+        plus aucune fiche ne cite (fiche supprimée) est réutilisé, sous son nom (lot 1h)."""
         cites = self.catalogue.fichiers_cites()
         cible, n = f"{DOSSIER_DEPOTS}/{ident}.html", 2
         while cible in cites or (self.racine / cible).exists():
+            if (cible not in cites and source is not None and (self.racine / cible).is_file()
+                    and empreinte_fichier(self.racine / cible) == empreinte_fichier(source)):
+                break
             cible, n = f"{DOSSIER_DEPOTS}/{ident}-{n}.html", n + 1
         return cible
 
-    def nouvelle_version(self, fichier, existante, ident, notes):
+    def nouvelle_version(self, fichier, existante, ident, notes, ressource=None):
         cible = f"{DOSSIER_A_RELIRE}/{ident}.html"
         remplacee = (self.racine / cible).is_file()
+        empreinte = empreinte_fichier(fichier)
         (self.racine / cible).parent.mkdir(parents=True, exist_ok=True)
         shutil.move(str(fichier), str(self.racine / cible))
         donnees = json.loads(existante.read_text(encoding="utf-8"))
         donnees["nouvelle_version"] = {"fichier": "/" + cible, "deposee_le": self.date}
         donnees.pop("valider_nouvelle_version", None)
+        # Lot 1h : une image déposée avec la nouvelle version remplace celle de la fiche (l'ancienne devient orpheline,
+        # signalée par la construction).
+        image = self.poser_image(ressource or {}, ident, self.rel(existante), donnees.get("titre") or ident, notes,
+                                 existante.parent.name == "annales" or existante.name == "annale.json")
+        if image:
+            donnees["image"] = image
         self.ecrire_fiche(existante, donnees)
+        self.empreintes()[empreinte] = (self.rel(existante), donnees.get("titre") or ident)
         self.modifies |= {self.rel(fichier), cible}
         self.nouvelles.append({"fiche": self.rel(existante), "titre": donnees.get("titre") or ident, "fichier": cible,
                                "remplacee": remplacee, "notes": notes})
+
+    # --- lot 1h : empreintes, titres, doublons, images ---
+
+    def empreintes(self):
+        """{empreinte SHA-256 : (fiche, titre)} des fichiers des fiches (medias/depots/…) et des nouvelles versions en
+        attente (medias/a-relire/…), complété au fil de l'import."""
+        if self._empreintes is None:
+            self._empreintes = {}
+            for fiche, donnees in self.catalogue.fiches():
+                nouvelle = donnees.get("nouvelle_version") if isinstance(donnees.get("nouvelle_version"), dict) else {}
+                for valeur in (donnees.get("fichier"), nouvelle.get("fichier")):
+                    chemin = self.racine / str(valeur or "").strip().lstrip("/") if isinstance(valeur, str) else None
+                    if chemin and valeur.strip() and chemin.is_file():
+                        self._empreintes.setdefault(empreinte_fichier(chemin),
+                                                    (self.rel(fiche), donnees.get("titre") or fiche.stem))
+        return self._empreintes
+
+    def titres(self):
+        """{titre normalisé : fiche} des fiches existantes, complété au fil de l'import."""
+        if self._titres is None:
+            self._titres = {}
+            for fiche, donnees in self.catalogue.fiches():
+                cle = cle_titre(donnees.get("titre"))
+                if cle:
+                    self._titres.setdefault(cle, self.rel(fiche))
+        return self._titres
+
+    def doublon(self, fichier, ressource):
+        """Fichier identique à celui d'une fiche : retiré de medias/import/, rien de créé ; l'image déposée avec lui
+        est posée sur la fiche existante. Renvoie True s'il s'agit d'un doublon."""
+        trouve = self.empreintes().get(empreinte_fichier(fichier))
+        if not trouve:
+            return False
+        fiche_rel, titre = trouve
+        ou = self.rel(fichier)
+        fichier.unlink()
+        self.modifies.add(ou)
+        message = f"Fichier déjà déposé : {titre} ({fiche_rel}) : rien de créé"
+        notes = []
+        chemin = self.racine / fiche_rel
+        if str(ressource.get("image") or "").strip() and chemin.is_file():
+            donnees = json.loads(chemin.read_text(encoding="utf-8"))
+            ident = donnees.get("id") if isinstance(donnees.get("id"), str) and donnees.get("id") else chemin.stem
+            image = self.poser_image(ressource, ident, fiche_rel, donnees.get("titre") or ident, notes,
+                                     chemin.parent.name == "annales" or chemin.name == "annale.json")
+            if image:
+                donnees["image"] = image
+                self.ecrire_fiche(chemin, donnees)
+        self.doublons.append({"fichier": ou, "fiche": fiche_rel, "titre": titre, "message": message, "notes": notes})
+        self.evenements.append({"fichier": ou, "fiche": fiche_rel, "message": message})
+        return True
+
+    def poser_image(self, ressource, ident, fiche_rel, titre, notes, annale):
+        """Image déposée avec un fichier (lot 1h) : rangée dans medias/cartes/<id>.<ext>, objet « image » de la fiche
+        avec le crédit TEL QUE SAISI (rien n'est ajouté ni coché). Renvoie l'objet, ou None (pas d'image, ou image
+        refusée : notée). L'avenir de l'image (publiée, à régulariser, non publiée) est dit dans les notes."""
+        brut = str(ressource.get("image") or "").strip()
+        if not brut:
+            return None
+        chemin = brut.lstrip("/")
+        source = self.racine / chemin
+        if not source.is_file():
+            message = f"Image introuvable « {brut} » : la fiche est créée sans image ; redéposez l'image dans la fiche"
+            notes.append(f"**Attention** : {message}")
+            self.evenements.append({"fiche": fiche_rel, "message": message})
+            return None
+        extension = source.suffix.lower()
+        if extension not in EXTENSIONS_IMAGES:
+            message = (f"Image refusée « {brut} » : JPEG, PNG ou WebP attendu ; la fiche est créée sans image et le "
+                       f"fichier reste dans {DOSSIER_IMPORT}/")
+            notes.append(f"**Attention** : {message}")
+            self.evenements.append({"fiche": fiche_rel, "message": message})
+            return None
+        a_ranger = chemin.startswith(DOSSIER_IMPORT + "/") or (
+            chemin.startswith(DOSSIER_CARTES + "/") and chemin not in self.images_citees())
+        if a_ranger:
+            cible, n = f"{DOSSIER_CARTES}/{ident}{extension}", 2
+            while (self.racine / cible).exists():
+                cible, n = f"{DOSSIER_CARTES}/{ident}-{n}{extension}", n + 1
+            (self.racine / cible).parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(source), str(self.racine / cible))
+            self.modifies |= {chemin, cible}
+        else:
+            cible = chemin
+        image = {"fichier": "/" + cible}
+        for cle in CHAMPS_IMAGE:
+            valeur = ressource.get(cle)
+            if isinstance(valeur, str) and valeur.strip():
+                image[cle] = valeur.strip()
+        image["risque_accepte"] = ressource.get("risque_accepte") is True
+        etat, raison, correction = diagnostic_image(self.racine, image, fiche_rel, titre, annale)
+        if etat == "publiee":
+            message = f"Image `{cible}` posée sur la fiche : crédit complet, publiée avec la fiche"
+        elif etat == "a-regulariser":
+            message = (f"Image `{cible}` posée sur la fiche : publiée avec la fiche, mais « à régulariser » ({raison}) "
+                       f"→ {correction}")
+        else:
+            message = f"**Attention** : image `{cible}` posée sur la fiche mais non publiée : {raison} → {correction}"
+        notes.append(message)
+        self.evenements.append({"fiche": fiche_rel, "message": message.replace("**Attention** : ", "")})
+        return image
+
+    def images_citees(self):
+        """Images de medias/cartes/ citées par une fiche (une image choisie dans la médiathèque n'est jamais déplacée)."""
+        citees = set()
+        for _, donnees in self.catalogue.fiches():
+            image = donnees.get("image")
+            if isinstance(image, dict) and isinstance(image.get("fichier"), str):
+                citees.add(image["fichier"].strip().lstrip("/"))
+        return citees
 
     def notions(self, valeurs, proposees, notes):
         connues, autres = [], list(proposees)
@@ -753,6 +970,9 @@ class Importeur:
             morceaux.append(texte)
         if self.nouvelles:
             morceaux.append(pluriel(len(self.nouvelles), "nouvelle version", "nouvelles versions") + " à relire")
+        if self.doublons:
+            morceaux.append(pluriel(len(self.doublons), "fichier déjà déposé", "fichiers déjà déposés")
+                            + " (rien de créé)")
         if self.reimportees:
             morceaux.insert(0, pluriel(len(self.reimportees), "fiche réimportée", "fiches réimportées"))
         validees = [v for v in self.validees if v["message"].startswith("nouvelle version validée")]
@@ -762,7 +982,7 @@ class Importeur:
 
     def rapport(self):
         """Rapport Markdown, repris dans le résumé de publication."""
-        if not (self.creees or self.nouvelles or self.validees or self.refuses):
+        if not (self.creees or self.nouvelles or self.validees or self.refuses or self.doublons):
             return ""
         lignes = ["## Import de cette publication", ""]
         for r in self.reimportees:
@@ -779,6 +999,9 @@ class Importeur:
             lignes.append(f"- Nouvelle version à relire pour `{n['fiche']}` (« {n['titre']} ») : `{n['fichier']}`"
                           + (" (remplace une version précédente non validée)." if n["remplacee"] else "."))
             lignes += [f"  - {note}." for note in n["notes"]]
+        for d in self.doublons:
+            lignes.append(f"- {d['message']} (`{d['fichier']}` retiré du dépôt rapide).")
+            lignes += [f"  - {note}." for note in d["notes"]]
         for v in self.validees:
             lignes.append(f"- `{v['fiche']}` : {v['message']}.")
         for r in self.refuses:
@@ -837,6 +1060,11 @@ def main(arguments=None):
     if options.rapport:
         options.rapport.parent.mkdir(parents=True, exist_ok=True)
         options.rapport.write_text(rapport, encoding="utf-8")
+        # Lot 1h : lignes du bandeau de /admin/ (image posée, fichier déjà déposé, titre déjà utilisé), reprises par
+        # la construction (--import) dans _site/admin/etat.json.
+        options.rapport.with_suffix(".json").write_text(json.dumps(
+            {"format": 1, "date": importeur.date, "lignes": importeur.evenements}, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8")
     message = importeur.message()
     if options.commit and message and importeur.modifies:
         commiter(racine, message, importeur.modifies)

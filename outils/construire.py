@@ -1538,11 +1538,14 @@ class Images:
 # ---------------------------------------------------------------------------
 
 class Constructeur:
-    def __init__(self, racine, sortie, verifications=None, precedentes=None):
+    def __init__(self, racine, sortie, verifications=None, precedentes=None, dernier_import=None):
         self.racine = racine
         self.sortie = sortie
         self.lecteur = Lecteur(racine)
         self.pages = []
+        # Lignes du bandeau de /admin/ écrites par l'import de cette publication (lot 1h : image posée, fichier déjà
+        # déposé, titre déjà utilisé), lues à côté du rapport d'import (--import rapport.md → rapport.json).
+        self.dernier_import = dernier_import or []
         # Résultats du contrôle 20/20 (outils/verifier-annales.js), par fichier ; pages en ligne à la version précédente.
         self.verifications = verifications or {}
         self.precedentes = set(precedentes or ())
@@ -1649,8 +1652,14 @@ class Constructeur:
                 if fichier.name.startswith(".") or fichier.suffix.lower() == ".json":
                     continue
                 ou = self.lecteur.rel(fichier)
-                problemes = (controle_autonome.controler(fichier, ou) if fichier.suffix.lower() in (".html", ".htm")
-                             else [f"{ou} : seuls les fichiers HTML se déposent ici."])
+                if fichier.suffix.lower() in (".html", ".htm"):
+                    problemes = controle_autonome.controler(fichier, ou)
+                elif fichier.suffix.lower() in EXTENSIONS_IMAGES:
+                    # Lot 1h : une image s'importe avec son fichier HTML (champ « Image de la carte » du dépôt rapide).
+                    problemes = [f"{ou} : image en attente ; elle s'importe avec son fichier HTML. Si celui-ci a été "
+                                 "refusé, corrigez-le et redéposez les deux ensemble (Dépôt rapide)."]
+                else:
+                    problemes = [f"{ou} : seuls les fichiers HTML se déposent ici."]
                 self.non_importes.append({"fichier": ou, "problemes": problemes})
 
     def images_de_fiches_orphelines(self, citees):
@@ -2115,6 +2124,8 @@ class Constructeur:
             "images_a_regulariser": [image(i) for i in evaluees if i["etat"] == "a-regulariser"],
             "sources_a_regulariser": self.sources_a_regulariser,
             "nouvelles_versions": self.nouvelles_versions,
+            # Lot 1h : ce que l'import de cette publication a fait des images et des doublons (bandeau de /admin/).
+            "dernier_import": self.dernier_import,
         }
         return self._etat
 
@@ -2325,8 +2336,16 @@ def main(arguments=None):
     verifications = lire(options.verifications, "résultat du contrôle 20/20") or {}
     precedent = lire(options.precedent, "état de la version en ligne") or {}
     rapport_import = lire(options.rapport_import, "rapport d’import") or ""
+    lignes_import = []
+    if options.rapport_import and options.rapport_import.with_suffix(".json").is_file():
+        donnees_import = lire(options.rapport_import.with_suffix(".json"), "lignes de l’import") or {}
+        lignes_import = [{"fichier": str(x.get("fichier") or ""), "fiche": str(x.get("fiche") or ""),
+                          "message": str(x.get("message") or "")}
+                         for x in (donnees_import.get("lignes") if isinstance(donnees_import, dict) else None) or []
+                         if isinstance(x, dict) and x.get("message")]
     constructeur = Constructeur(racine, sortie, verifications=verifications.get("resultats") or {},
-                                precedentes=precedent.get("publiees") if isinstance(precedent, dict) else None)
+                                precedentes=precedent.get("publiees") if isinstance(precedent, dict) else None,
+                                dernier_import=lignes_import)
     try:
         print(constructeur.construire())
     except ErreurConstruction as erreur:
