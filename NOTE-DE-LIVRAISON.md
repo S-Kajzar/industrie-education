@@ -1,214 +1,195 @@
-# Note de livraison — lot 2 : gabarit v2, réponses illisibles avant validation, fiche intégrée, résultats
+# Note de livraison — lot 1h : image au dépôt rapide, images bien rangées, publication indépendante du contenu
 
-Branche `claude/gifted-mccarthy-1rs5w8`, repartie de `main` (`7310250`, après le lot 1g, PR n° 11, et son correctif,
-PR n° 12). Pull request du lot : n° 13. Prompt : `prompts/LOT-2.md`. `npm test` (suite complète) : **426 tests, tous verts** (259 « publication »,
-167 « code », 2 min 55 s, sans réseau). **Aucune nouvelle dépendance** : `production/proteger.py` n'utilise que la
-bibliothèque standard de Python, `outils/charge-annale.js` que Node.
+Branche `claude/gifted-mccarthy-1rs5w8`, repartie de `main` (`0e3f070`, après le lot 2, PR n° 13, et les dépôts du
+30/11). Pull request du lot : n° XX. Prompt : `prompts/LOT-1H.md` (§ 3, licences Pexels et Unsplash : présent dans le
+prompt, donc confirmé par Sébastien). `npm test` (suite complète) : **462 tests, tous verts** (229 « publication »,
+233 « code », 3 min 50 s, sans réseau). Critère d'acceptation (`npm run test:critere`) : **suite « publication » verte
+sur les trois dépôts factices**. **Aucune nouvelle dépendance.**
 
-Aucune annale n'est publiée : rien n'a été déposé dans `medias/import/`, aucune fiche créée dans `annales/`. Les
-nouveaux tests travaillent sur `tests/donnees/` et des dépôts factices, jamais sur `medias/depots/` ni `annales/`.
+Aucune fiche ni aucun contenu réel n'a été supprimé : `contenus/exercices/ajustements-2/` est à supprimer par
+Sébastien, depuis le back-office.
 
-## Inventaire de ce qui doit être caché (§ 1)
+## Cause établie (§ 2) et correctif retenu
 
-Établi sur le gabarit et sur l'annale de référence (32 questions, 1 groupe FAST de 7 cases, 4 tracés dont 2 avec un
-dessin de correction). Chaque élément caché va dans la charge encodée, sous un identifiant propre, et n'est décodé
-qu'au moment indiqué.
+**Reproduit** dans `tests/admin.spec.js`, sur le dépôt d'essai figé : une image choisie dans la fiche
+`contenus/essai/exercice-essai` arrive dans `contenus/essai/exercice-essai/photo-….png`, et la fiche ne garde que
+`"fichier": "photo-….png"`. Le même champ, dans une annale, range l'image dans `medias/cartes/`.
 
-| Élément | Où il était (v1) | Ce qu'il révèle | v2 : identifiant dans la charge, décodé quand |
-|---|---|---|---|
-| Correcteur de chaque question (`grader` : valeur, `absTol`, `relTol`, `abs`, unité, variantes ; mots-clés `any`, `all`, `none`, `forbid` ; `equals`, `contains`, `rejectContains`, `rejectRaw` ; ensemble `intset` ; oui/non ; solides de Chasles) | `window.__QCFG__`, en clair | la réponse attendue, ses tolérances et ses unités | `q:<id>` ; à la validation de la question (entraînement), à la remise (examen) |
-| Bloc `.q-expl` de chaque question : `.q-expected` (« Réponse attendue »), `.q-why` (démarche), message d'unité, images | dans la page, masqué par `hidden` | la réponse et la démarche | `q:<id>` (HTML), inséré au même moment |
-| Groupe FAST : correcteurs de ses cases et bloc de correction | `__QCFG__` et la page | la fonction de chaque case | `f:<id du groupe>` ; à la validation du groupe, à la remise |
-| Tracé : bloc de correction | la page, masqué | la solution graphique | `s:<id du tracé>` ; au dévoilement de la correction (tracé validé et questions de `deps` validées), à la remise |
-| Tracé : libellés de la grille d'auto-évaluation | la page et `__SKCFG__[…].criteria` | ce que le tracé doit montrer (« forces horizontales, normales au contact ») | `s:<id>` ; critères retirés de `__SKCFG__` |
-| Tracé : dessin de correction superposé (`DECOR[fond].correction`) | code du moteur, en clair | la solution graphique | `d:<fond>` (code de la fonction) ; au dévoilement |
-| Tracé : image de correction imprimée | générée au chargement | la solution graphique | générée au dévoilement seulement |
-| Autre élément trouvé : commentaires HTML du corps de la page | dans le fichier | notes de production, parfois des réponses | supprimés |
+**Cause**, lue dans le code de Sveltia 5.0.2 (`src/lib/services/config/folders/assets.js`), deux règles combinées :
 
-Restent en clair, parce qu'ils ne révèlent rien : énoncés, consignes, libellés, parties et durées (`__PARTS__`),
-barème (`pts`), dépendances (`deps`), fonds de tracé et leurs annotations (`DECOR[…].decorate`), `pxPerCm`.
+1. « When specifying a `path` on an entry collection, `media_folder` defaults to an empty string » : la collection
+   Contenus a `path: "{{slug}}/contenu"`, donc un dossier de médias **relatif à chaque fiche** (son dossier) ;
+2. un dossier de champ identique au dossier global n'est pas enregistré (`addFolderIfNeeded` : « internalPath ===
+   globalMediaFolder ») : le champ « Image » déclare `/medias/cartes`, qui est le `media_folder` global ; il est donc
+   ignoré, et c'est le dossier de la collection (la fiche) qui sert.
 
-## Choix d'encodage
+Les Annales n'ont pas de `path` : elles retombent sur le dossier global, `medias/cartes`, ce qui fonctionnait par
+coïncidence. Les planches (Thèmes, Réglages, Labo et Maquettes) déclarent `/medias/illustrations`, différent du dossier
+global : leur dossier de champ est enregistré, aucun défaut (vérifié pour un thème).
 
-**XOR avec un flux pseudo-aléatoire, puis base64, décodage synchrone.** Pour chaque élément, le JSON (UTF-8) est
-combiné par XOR à un flux mulberry32 amorcé par FNV-1a 32 bits de « clé:identifiant » (`q:Q1_1`, `s:sk_q3_1`…), puis
-écrit en base64. La clé (16 octets aléatoires, en hexadécimal) est propre au fichier et tirée à chaque protection. La
-charge est un bloc inerte `<script type="application/json" id="charge-industrie-education">{"v":2,"k":…,"q":{…},
-"f":{…},"s":{…},"d":{…}}</script>`. Même spécification dans le moteur du gabarit, dans `production/proteger.py` et
-dans `outils/charge-annale.js` (contrôle 20/20 côté Node).
+**Correctif** : `media_folder: /medias/cartes` et `public_folder: /medias/cartes` sur la collection Contenus
+(`admin/config.yml`, commenté). Le test passe avec, échoue sans ; le fichier HTML d'un contenu reste rangé dans
+`medias/depots/` (vérifié dans le même test).
 
-Pourquoi pas AES-GCM : WebCrypto est asynchrone. Il aurait fallu rendre asynchrones la validation, la notation, la
-remise, le récapitulatif et l'impression (qui lit les corrections au moment de `window.print()`), avec des risques
-d'ordre et de double clic, pour une sécurité qui reste nulle face à un programme (la clé est dans le fichier). Le XOR
-par élément suffit à l'objectif : rien de lisible à l'inspection. Le flux propre à chaque élément évite qu'un
-élément décodé aide à lire les autres. **Limite, écrite telle quelle dans la documentation : « illisible à
-l'inspection, pas inviolable ».**
-
-La fonction de décodage est privée au moteur (fermeture). Aucun objet global ne contient de données décodées : les
-correcteurs décodés restent dans une table interne, les corrections sont insérées dans la page au moment du
-dévoilement seulement.
-
-**Taille de l'annale de référence** : 1 856 440 octets (1,77 Mo) en clair, v1 ; **1 943 286 octets (1,85 Mo)**
-protégée, v2, avec sa fiche intégrée (+ 4,7 %). Gabarit d'exemple : 119 238 → 119 376 octets.
+**Et dans tous les cas**, la construction accepte une image rangée dans le dossier de sa fiche (nom seul, `./nom`, ou
+chemin complet à l'intérieur de ce dossier ; JPEG, PNG ou WebP ; jamais hors du dossier) et la traite comme une image
+de carte (mêmes recadrage, budgets, crédit, case de risque), publiée sous `/medias/fiches/<dossier de la fiche>/`. Une
+image d'un dossier de fiche que ni la fiche ni une page du même dossier ne citent est signalée orpheline. Les fiches
+« Ajustements » et « Pied à coulisse » sont reconnues sans retouche : « sans crédit complet (licence manquante) : non
+publiée » ; il ne leur manque que le crédit ou la case.
 
 ## Fait
 
-### 1. Gabarit v2 (`production/gabarit-exercice-interactif.html`)
+### 1. Image au dépôt rapide (§ 1)
 
-- Commentaire d'en-tête « GABARIT v2 (29/11/2026) », étapes à suivre (dont la protection en dernière étape) et règles
-  « NE PAS MODIFIER » conservées ; `<html data-gabarit="2">` posé par le moteur.
-- Charge encodée lue par le moteur (`dechiffrer`, `questionSecrete`, `groupeSecret`, `poserCorrection`,
-  `Sketch.devoiler`) : décodage de la question validée (entraînement), de tout à la remise (examen). Un fichier en
-  clair reste accepté (travail du projet Claude, tests).
-- Impression : avant la remise, aucune correction (« Copie non corrigée ») ; après, identique à la v1 (testé).
-- Fiche intégrée : bloc `fiche-industrie-education` juste avant `</head>` (format de `FICHE-INTEGREE.md`), aux
-  champs vides à remplir : oublié, il ne donne ni identifiant d'exemple commun à tous les fichiers (qui en ferait des
-  « nouvelles versions » les uns des autres), ni titre d'exemple ; le site déduit ce qui est vide.
-- Ligne de crédit : paragraphe `.home-note.small.home-credit` en bas de l'accueil (classes existantes).
-- Accueil statique : `h1`, présentation et les deux cartes de mode écrits dans le HTML (`#home`), visibles sans
-  JavaScript.
-- Champs : chaque `input`, `select` et `textarea` a un `id` ou un `name` (`nommerChamps` nomme les cases FAST, les
-  critères d'auto-évaluation et les cases « Superposer la correction ») ; console sans erreur ni avertissement.
-- Résultats : `envoyerResultat` émet `industrie-education:resultat` sur `window` (`{ id, mode, question, note_sur_20,
-  parties: [{num, points, obtenus}], duree_s, termine }`) à chaque validation en entraînement et à la remise en
-  examen, et le transmet par `postMessage` au parent s'il est dans un cadre. Ni réseau, ni stockage, ni donnée
-  personnelle.
+- **Formulaire** (`admin/config.yml`) : le champ `fichiers` devient la liste `ressources`, de 1 à 10 éléments :
+  `fichier` (HTML, seul champ obligatoire du dépôt), `image` (facultative, JPEG, PNG ou WebP, téléversée dans
+  `medias/import/`), puis `alt`, `licence`, `source`, `auteur`, `reference_autorisation`, `risque_accepte` : les ancres
+  `&image-alt` et `&credit-…`, mêmes aides que dans une fiche (définies désormais dans cette première rubrique, reprises
+  par toutes les autres). Résumé de chaque élément : `{{fields.fichier | nom_fichier}}{{fields.image | ternary(' +
+  image', '')}}`, la transformation `nom_fichier` étant enregistrée par `admin/admin.js` (`registerStringTransformation`).
+  Description de la collection et aides mises à jour.
+- **Import** (`outils/importer.py`) : l'image est rangée dans `medias/cartes/<id>.<ext>` (suffixe `-2`… si le nom est
+  pris) ; la fiche reçoit l'objet `image` avec le crédit **tel que saisi** et `risque_accepte` tel que coché. L'avenir
+  de l'image est calculé avec les règles de la construction (`construire.Images.diagnostic`) : « crédit complet,
+  publiée avec la fiche », « publiée, mais à régulariser », ou « non publiée : raison → correction ». Une nouvelle
+  version déposée avec une image remplace celle de la fiche (l'ancienne devient orpheline). Ancien format `fichiers`
+  encore lu. Une image déposée seule reste dans `medias/import/` (« image en attente ; elle s'importe avec son fichier
+  HTML »).
+- **Bandeau de `/admin/`** : rubrique **Dernier import** (compte « Dernier import : N messages », liste avec lien vers
+  la fiche). L'import écrit ses lignes à côté de son rapport (`.cache/import.json`) ; la construction les reprend dans
+  `_site/admin/etat.json` (`dernier_import`).
 
-### 2. Outil de protection (`production/proteger.py`)
+### 2. Licences Pexels et Unsplash (§ 3)
 
-`python3 proteger.py brut.html final.html` ; `--verifier fichier.html` (code 0 si protégé, 1 sinon) ; `--fiche
-fiche.json` (ajoute ou remplace la fiche intégrée à partir d'une fiche du site) ; `--gabarit` (autre gabarit v2).
-Moteur reconnu à son empreinte (Grading et moteur applicatif, hors parties propres au sujet) : v1 remplacé par le
-moteur et le style du gabarit v2 (contenu, `DECOR`, `DR_NAMES`, `CONSEIL_MIN` gardés) ; moteur inconnu refusé avec un
-message qui dit quoi faire, rien n'est écrit. Idempotent : un fichier déjà protégé est signalé et recopié tel quel
-(seule la fiche intégrée peut changer). Sortie contrôlée par `outils/annale.py`. Compte rendu, par exemple :
+`pexels` (« Licence Pexels ») et `unsplash` (« Licence Unsplash ») ajoutées à `LICENCES` et aux listes du back-office.
+Crédit complet seulement avec l'adresse de la page de la photo, sur `pexels.com` ou `unsplash.com` (sous-domaines
+compris, `notpexels.com` ou `pexels.com.exemple.test` refusés) ; sinon crédit incomplet, case de risque comme
+aujourd'hui, et la correction dit où coller l'adresse. Page Crédits : « Photo : <auteur>, Pexels (licence Pexels) »,
+lien sur « Pexels » vers la page de la photo (sans auteur : « Photo : Pexels (licence Pexels) »). Aides de la licence,
+de la source et de l'auteur ; TRAME § 10, DESIGN § 8 et § 9, CLAUDE.md, guide. La recherche intégrée dans les banques
+(`stock_assets`) reste désactivée.
 
-```
-Fichier protégé : …/levage-dechargement-sacs-linge.html → …/levage-dechargement-sacs-linge-v2.html
-  - moteur v1 remplacé par le moteur v2 du gabarit
-  - fiche intégrée tirée de …/levage-dechargement-sacs-linge.json
-  - 32 questions, 1 groupe(s) FAST (7 cases), 4 tracé(s) protégés, dont 2 dessin(s) de correction
-  - taille : 1,77 Mo → 1,85 Mo
-  - contrôle du site (outils/annale.py) : aucun problème
-  Réponses illisibles à l'inspection, pas inviolables. Relancez le contrôle 20/20 sur ce fichier.
-```
+### 3. Dépôt en double (§ 4)
 
-### 3. Contrôles du site
+- **Fichier identique** (empreinte SHA-256) au fichier d'une fiche ou à une nouvelle version en attente, ou à un
+  fichier importé plus tôt dans le même dépôt : aucune fiche, fichier retiré de `medias/import/`, « Fichier déjà
+  déposé : <titre> (<fiche>) : rien de créé » (résumé, bandeau, message du commit) ; une image déposée avec lui est
+  posée sur la fiche existante.
+- **Titre déjà utilisé** (sans accents, casse ni ponctuation), sans identifiant explicite : fiche `-2` comme avant,
+  signalée « Titre déjà utilisé par <fiche> : supprimez la fiche en trop, ou déposez le fichier comme nouvelle version
+  (fiche intégrée avec le même identifiant) ».
 
-- **20/20** : `outils/charge-annale.js` (nouveau) lit la configuration d'un fichier v1 ou v2 (décodage de la charge
-  côté Node, même spécification, sans variable globale dans la page) ; `outils/annale-parfaite.js` et
-  `outils/verifier-annales.js` s'en servent.
-- **« Réponses lisibles à l'inspection : passez le fichier dans production/proteger.py »** : `outils/annale.py`
-  (fichier ou fiche), l'import (résumé) et la construction (« À corriger » : brouillons, fiches « à compléter »,
-  nouvelles versions), pour un fichier déposé, annale ou exercice. Jamais bloquant. Règle : configuration du gabarit
-  sans charge encodée, correcteurs encore dans `__QCFG__` ou correction écrite dans la page (même règle que
-  `--verifier`).
-- **« Accueil construit par script : régénérez le fichier sur le gabarit v2 »** : aucun `h1` écrit dans l'accueil
-  (`#home`) du fichier, ou nulle part sans `#home`. Mêmes endroits, jamais bloquant.
-- **Import** : un objet de la fiche intégrée dont tous les champs sont vides (la `source` du bloc du gabarit laissé
-  tel quel) compte comme absent ; la source vient alors du formulaire ou des Réglages (`vide()` dans
-  `outils/importer.py`).
-- **Mesure d'audience** (`statique/commun.js`) : pour un fichier v2, la copie corrigée est comptée sur l'événement de
-  la remise (mode examen, `question` nulle), et non plus sur le clic, qui n'ouvre que la confirmation ; pour un
-  fichier v1, détection par libellé inchangée. Noms d'événements Umami inchangés.
+### 4. Publication indépendante du contenu (§ 5)
 
-### 4. Annale de référence protégée
+- **Site d'essai « démonstration »** (`tests/site-demo.js`) : copie figée de `demo-leviers`, `demo-binaire`,
+  `demo-rendement` et `statique/cadre-velo` dans `tests/donnees/site-demo/`, avec les réglages et le catalogue du dépôt
+  d'essai figé ; construit et servi une fois par processus (`baseURL` le désigne).
+- **Contrôle des fichiers déposés dans la chaîne** (`outils/controler-fichiers.js`, appelé par `outils/chaine.js` entre
+  le 20/20 et la construction, option `--controles` de la construction) : chaque fichier brut (contenu repris,
+  exercice, annale, nouvelle version) ouvert à 360 px sans réseau, puis en entraînement s'il est bâti sur le gabarit.
+  Requête vers un autre hôte (même lancée par un script) : fiche **retenue**, « Requête vers <hôte> : fichier non
+  publié, public mineur » ; débordement : « à compléter ».
+- **Critère d'acceptation** (`outils/critere-publication.js`, `npm run test:critere`, étape de « Vérifier le code »
+  après `npm test`) : trois dépôts factices (« vide », « hote », « debordement »), chaîne, état attendu (fiche retenue,
+  fiche signalée), puis la suite « publication » (`DEPOT_PUBLICATION`, port à part). Pour cela : `tests/outils.js`
+  distingue `CODE` et `DEPOT` (dépôt vérifié), `playwright.config.js` sert le site de `DEPOT_PUBLICATION`,
+  `outils/chaine.js` accepte `--racine`, et la construction accepte un dépôt sans dossier `contenus/`.
+- Règle ajoutée à la checklist de `CLAUDE.md` : « La suite publication passe sur un dépôt sans contenu ».
 
-`tests/donnees/annale-reference/levage-dechargement-sacs-linge-v2.html`, produite par `proteger.py --fiche` à partir
-de la copie en clair et de sa fiche figée `levage-dechargement-sacs-linge.json` (copie de la fiche publiée jusqu'au
-30/11, dans `tests/donnees/`). La version en clair reste à côté. L'exercice `pied-a-coulisse-et-micrometre.html` est
-copié dans `tests/donnees/exercice-cours/` pour les tests d'avertissement.
+## Tests déplacés, suite par suite
 
-### 5. Documentation
+**De « publication » vers « code »**, sur un site d'essai :
 
-- `production/INSTRUCTIONS-PROJET.md` en v2 : accueil écrit dans le HTML, ligne de crédit, fiche intégrée, `id` ou
-  `name` de chaque champ, résultats, impression, méthode en 5 étapes (fichier en clair, tests, `proteger.py`, 20/20
-  sur le fichier protégé, livraison du fichier protégé avec le fichier en clair et le script), limite écrite telle
-  quelle, points de vigilance complétés.
-- `production/PROMPT-ANNALES-EDUSCOL.md`, bloc A : `FICHE-INTEGREE.md` (joint au projet) comme référence du bloc ;
-  champ `collection` (et `niveau`) pour les exercices ; fichier protégé livré avec le fichier en clair ; tests avant
-  et après protection.
-- `production/LISEZ-MOI.md` : liste exacte des fichiers à charger, avec leur rôle et leur place ; étapes en 4 lignes.
-- `production/FICHE-INTEGREE.md` : bloc d'exemple du gabarit v2, `--fiche`, avertissements du lot 2.
-- `TRAME.md` : § 4 (fichiers de `production/`, `charge-annale.js`), § 7 (lot 2 livré, ligne « 2b Tracés », filtres de
-  l'index au lot 3), § 11 (protection, mise à niveau, avertissements et règle qui pourra devenir bloquante,
-  résultats).
-- `GUIDE-BACK-OFFICE.md` (les deux avertissements et quoi faire) et `README.md` (commande, fichiers).
+| Fichier | Avant | Maintenant |
+|---|---|---|
+| `contenu.spec.js` (5 tests) | `demo-leviers`, `demo-binaire` réels | site d'essai « démonstration » |
+| `catalogue.spec.js` (9 tests + 1) | cartes réelles (« treuil », « brouette »…) | site d'essai ; plus le test des filtres à 360 px, venu de `mobile.spec.js` |
+| `repris.spec.js` (8 tests + 3) | `statique/cadre-velo` réel | site d'essai ; plus le calque Projeter (venu de `projeter.spec.js`), les requêtes en entraînement (venu de `requetes.spec.js`) et le débordement en entraînement (venu de `mobile.spec.js`) |
+| `annale.spec.js`, `mesure.spec.js` | déjà sur un site d'essai | reclassés « code » |
 
-## Tests
+**Restent en « publication »**, généralisés à n'importe quel contenu :
 
-Nouveaux fichiers, suite « code » (`tests/suites.js`) :
+| Fichier | Changement |
+|---|---|
+| `autonomes.spec.js` (nouveau) | pour chaque fichier autonome publié : l'original plus l'enveloppe, à sa place ; aucun style écrasé (venus de `repris.spec.js`) |
+| `mobile.spec.js` | une page construite : aucun débordement ; un fichier autonome : l'enveloppe n'ajoute rien au débordement du fichier brut |
+| `pages.spec.js` | d'un fichier autonome, seule l'enveloppe (titre et description seulement pour une annale, que l'enveloppe fournit) |
+| `liens.spec.js` | d'un fichier autonome, seuls les liens de l'enveloppe ; `tests/liens-connus.json` supprimé |
+| `requetes.spec.js` | parcours « Projeter et catalogue filtré », sans contenu précis |
+| `projeter.spec.js` | sans le test sur `cadre-velo` |
 
-- `tests/protection.spec.js` (26 tests) :
-  - **inspection**, sur le gabarit d'exemple protégé et sur l'annale de référence protégée : les « textes secrets »
-    relevés dans la version en clair (valeurs attendues avec virgule et avec point, mots-clés, références, textes de
-    `.q-expected`, fragments de `.q-why` et des grilles d'au moins 12 caractères ; 37 groupes, 236 textes et 42
-    valeurs de correcteurs pour l'annale) n'apparaissent ni dans le texte brut, ni dans `outerHTML` (au chargement,
-    puis après saisie sans validation), ni dans la sérialisation des propriétés de `window` ; après validation de Q1
-    en entraînement, seuls ceux de Q1 ; en examen, aucun avant la remise, tous après ;
-  - **équivalence v1 / v2** : quatre réponses par question (bonne, fausse, bonne valeur sans unité, avec une
-    mauvaise unité), dans les deux modes : statut, points et message identiques, tracés aux mêmes points, note
-    globale identique ;
-  - **20/20** sur la référence v1, la référence v2, le gabarit et le gabarit protégé ;
-  - **console** : zéro erreur, zéro avertissement et zéro problème signalé par Chromium (panneau « Issues ») ;
-    chaque champ a un `id` ou un `name` ;
-  - **impression** avant la remise (média `print`) : aucune correction visible ; après la remise : copie identique
-    entre v1 et v2 ;
-  - **accueil statique** sans JavaScript : `h1`, présentation et deux cartes de mode visibles (gabarit, gabarit
-    protégé, référence v2) ;
-  - **événement** `industrie-education:resultat` : contenu en entraînement et en examen, transmission au parent dans
-    un cadre, aucune requête réseau.
-- `tests/proteger.spec.js` (5 tests) : empreintes à jour, mise à niveau v1 (compte rendu, `annale.py`,
-  `--verifier`), moteur inconnu refusé, idempotence, `--fiche`.
-
-Tests ajoutés à des fichiers existants :
-
-- `tests/import.spec.js` (« code ») : avertissement « réponses lisibles » pour le gabarit en clair, aucun pour un
-  fichier protégé ; « accueil construit par script » pour `pied-a-coulisse-et-micrometre.html` (copié dans un dépôt
-  factice), aucun pour un fichier v2 ; les deux rangés dans « À corriger » sans rien retenir ; la référence v2 déposée
-  comme nouvelle version de la référence v1 publiée (dépôt factice) : rangée à relire, l'ancienne reste en ligne.
-- `tests/mesure.spec.js` (« publication », site d'essai) : avec la référence v2, copie corrigée comptée une seule
-  fois, à la remise ; une validation en entraînement n'en compte aucune.
+**Nouveaux tests** (« code ») : `/admin/` (image choisie dans Contenus, Annales et une planche de thème : rangée dans
+`medias/`, chemin complet dans la fiche ; formulaire du dépôt rapide : ressources, image, crédit, résumé) ; bandeau
+(« Dernier import ») ; import (7 : image et crédit complet, sans crédit avec et sans case, ancien format, nouvelle
+version avec image, fichier identique, titre déjà utilisé) ; construction (16 : image du dossier de la fiche, licences
+Pexels et Unsplash) ; chaîne (hôte tiers retenu, débordement signalé) ; workflows (étape du critère).
 
 ## Testé
 
-- `npm test` : **426 tests verts** (34 de plus qu'au correctif du lot 1g : 26 + 5 nouveaux, 3 ajoutés), chaîne comprise.
-- Gabarit protégé et référence v2 ouverts tels quels dans Chromium : 20/20 dans les deux modes, console vide, aucun
-  champ sans `id` ni `name` (la référence v1 en a 21), 37 événements en entraînement et 5 en examen pour la référence.
-- `outils/annale.py` sur les fichiers déposés réels (`medias/depots/`, lecture seule) : « réponses lisibles » pour les
-  cinq ; « accueil construit par script » pour `pied-a-coulisse-et-micrometre.html` et `ajustements.html`.
-  `proteger.py` refuse ces trois exercices (moteur modifié, écart n° 1).
+- `npm test` : 462 tests verts. `npm run test:critere` : trois dépôts verts (126, 126 et 142 tests « publication »).
+- Dépôt réel : la chaîne signale « déborde de 4 px à 360 px » pour `cadre-velo` et l'exercice « Réseaux » (« à
+  compléter ») ; les images d'« Ajustements » et « Pied à coulisse » sont reconnues, non publiées faute de crédit.
 
 ## Recette à faire par Sébastien
 
-1. **Recharger le projet Claude** selon `production/LISEZ-MOI.md` : champ « Instructions » = `INSTRUCTIONS-PROJET.md`
-   puis le bloc A ; connaissances = `gabarit-exercice-interactif.html`, `proteger.py`, `FICHE-INTEGREE.md` (en
-   remplaçant les anciennes versions).
-2. **Vérifier la protection** : dans la pull request, ouvrir
-   `tests/donnees/annale-reference/levage-dechargement-sacs-linge-v2.html`, bouton « Download raw file », puis ouvrir
-   le fichier dans le navigateur. Avec F12 (onglet Éléments, puis Ctrl+F) et Ctrl+U, chercher une réponse connue
-   avant toute validation : une valeur (« 84,80 », la masse à lever, ou « 831,89 »), un morceau de démarche (« λ·L ») ou de réponse rédigée (« frein convient ») :
-   rien ne doit apparaître. Mode entraînement : valider la question, la correction s'affiche. Mode examen : rien
-   avant la remise, tout après « J'ai fini, je fais corriger ma copie » puis « Confirmer ».
-3. **Produire un exercice court** avec le projet Claude rechargé, puis le déposer par « Dépôt rapide » sans rien
-   saisir : la fiche se crée seule, sans avertissement « réponses lisibles » ni « accueil construit par script » dans
-   le résumé et le bandeau. Sans JavaScript (paramètres du navigateur), la page de l'exercice montre son titre et sa
-   présentation.
+1. **Dépôt rapide d'un fichier HTML avec une image**, licence « Œuvre personnelle » et une source : environ
+   3 minutes plus tard, la carte montre l'image, et la page **Crédits** la cite. Le bandeau, **Dernier import**, dit
+   « crédit complet, publiée avec la fiche ».
+2. **Même dépôt, image sans crédit, case de risque cochée** (un autre fichier) : l'image s'affiche et elle est listée
+   **Images à régulariser**.
+3. **Redéposer le même fichier** : aucune fiche créée ; **Dernier import** : « Fichier déjà déposé : … : rien de
+   créé ».
+4. **Fiches « Ajustements » et « Pied à coulisse »** : le bandeau cite leur image (« sans crédit complet (licence
+   manquante) : non publiée ») ; complétez le crédit (si c'est une photo Pexels, licence « Licence Pexels » et
+   l'adresse de sa page) ou cochez la case : elle s'affiche à la publication suivante.
+5. **Facultatif** : supprimer la collection `demo-rendement` depuis le back-office ; la publication passe.
 
 ## À faire par Sébastien
 
 1. **Recette** ci-dessus.
-2. **Exercices déjà en ligne** : après la fusion, le bandeau liste « réponses lisibles » pour « Pied à coulisse et
-   micromètre » et « Réseaux informatiques » (et « accueil construit par script » pour le premier), et le brouillon
-   « Ajustements ». Leur moteur a été modifié à la main : `proteger.py` les refuse. Les faire régénérer sur le gabarit
-   v2 dans le projet Claude, puis les redéposer (nouvelle version à relire). Rien n'est bloqué en attendant.
-3. **Annales à venir** : les produire avec le projet rechargé (fichier protégé). Pour remettre en ligne l'annale de
-   référence, `python3 production/proteger.py ancien.html nouveau.html --fiche fiche.json` (TRAME § 11), ou
-   directement la version de `tests/donnees/annale-reference/…-v2.html`, déposée par « Dépôt rapide ».
-4. **Trancher** les écarts ci-dessous, en particulier le n° 1 (variante « exercice avec cours ») et le moment où
-   « réponses lisibles » deviendra bloquant (TRAME § 11).
+2. **Supprimer la fiche `ajustements-2`** (brouillon créé par le dépôt en double du 30/11), depuis le back-office.
+3. Les images `calculatrice-scientifique-sur-le-papier-de-cahier-18826194.webp` (nom d'une photo de banque) : ne les
+   garder que si elles viennent de Pexels ou Unsplash, avec l'adresse de leur page ; sinon les retirer des fiches.
+4. Nouveaux signalements « à compléter » : `cadre-velo` et « Réseaux » débordent de 4 px à 360 px (défaut des
+   fichiers, connu pour `cadre-velo`) ; rien n'est bloqué.
+5. **Trancher** les écarts ci-dessous.
 
 ## Écarts avec TRAME, DESIGN, CLAUDE.md et le prompt
+
+1. **Tests de site d'essai classés « code »** : `contenu`, `catalogue`, `repris`, et aussi `annale` et `mesure` (déjà
+   sur un site d'essai, restés en « publication » au correctif du lot 1g). Ils ne dépendent plus du contenu : un
+   commit de contenu seul ne les lance plus, la suite complète (code modifié, pull request) si. **À valider.**
+2. **Images d'un dossier de fiche publiées sous `/medias/fiches/<dossier>/`** (adresse nouvelle, « medias » est un
+   nom réservé) ; celles de `medias/cartes/` gardent la leur.
+3. **Liens du corps d'un fichier autonome plus vérifiés par les tests** : seule l'enveloppe l'est ; un fichier déposé
+   est contrôlé au dépôt (`outils/annale.py`), un contenu repris ne l'est plus. Le lien cassé connu de `cadre-velo`
+   (annexe I, n° 2 du lot 0) reste, sans exception à tenir à jour (`tests/liens-connus.json` supprimé).
+4. **Titre, description, langue et `h1` d'un fichier autonome** (hors annale) plus vérifiés par `pages.spec.js` : ce
+   sont ceux du fichier. Un exercice déposé n'a pas de titre ni de description fournis par l'enveloppe, contrairement
+   à une annale (à voir avec le référencement, lot 3 ou 4).
+5. **« Dernier import »** : il reflète l'import de la publication qui a construit la version en ligne ; une
+   publication suivante sans dépôt le vide (le résumé de chaque exécution sur GitHub garde l'historique).
+6. **Fichier identique dont la fiche a été supprimée** : réimporté normalement (son nom est réutilisé), et non
+   « déjà déposé ».
+7. **Image choisie dans la médiathèque** (`medias/cartes/`, déjà citée par une fiche) : gardée telle quelle, ni
+   déplacée ni renommée ; non citée, elle est déplacée et renommée comme une image téléversée.
+8. **Fichier refusé à l'import** : son image reste dans `medias/import/` (« image en attente ») ; l'entrée du
+   formulaire étant supprimée, il faut redéposer les deux.
+9. **Contrôle des fichiers** : au chargement, puis en mode entraînement (gabarit) ; une requête ou un débordement
+   provoqués par une autre action ne sont pas vus. Le seuil est de 1 px (`cadre-velo` et « Réseaux » signalés pour
+   4 px).
+10. **Critère d'acceptation hors de `npm test`** : lancé par « Vérifier le code » (environ 1,5 min de plus) et par
+    `npm run test:critere`.
+11. **Résumé des éléments du dépôt rapide** : sans la transformation `nom_fichier` (script `admin/admin.js` absent),
+    Sveltia afficherait le chemin complet ; rien d'autre ne change.
+12. **Écart n° 2 du correctif du lot 1g** : résolu par ce lot (annexe B mise à jour).
+
+---
+
+# Annexe A : écarts du lot 2 encore ouverts
+
+Ceux de la note du lot 2 (PR n° 13), tous encore ouverts.
 
 1. **Variante « exercice avec cours » non intégrée** : les instructions du projet ne la prévoient pas (aucune mention
    d'un cours ni d'onglets DP et DT dans `INSTRUCTIONS-PROJET.md`), donc, comme le demande le prompt, elle est
@@ -245,8 +226,8 @@ Tests ajoutés à des fichiers existants :
 11. **Détection « accueil construit par script »** : aucun `h1` écrit dans `#home` (scripts, `<template>` et
     `<noscript>` ignorés), ou aucun `h1` dans tout le fichier s'il n'a pas de `#home`. Un fichier non bâti sur le
     gabarit, sans `h1`, est donc signalé aussi.
-12. **Test de mesure d'audience dans la suite « publication »** : comme les autres tests de `tests/mesure.spec.js`, il
-    porte sur un site d'essai (correctif du lot 1g) et ne dépend d'aucun contenu réel.
+12. ~~Test de mesure d'audience dans la suite « publication »~~ : `tests/mesure.spec.js` est classé « code » depuis le
+    lot 1h (écart n° 1 du lot 1h).
 13. **Ajouts non demandés** : option `--gabarit` de `proteger.py` (tests, gabarit d'un autre dossier) ; bloc de fiche
     intégrée du gabarit aux champs vides, et règle d'import « un objet aux champs vides compte comme absent » (sinon
     la `source` vide du bloc masquait celle des Réglages) ; correction proposée dans « À corriger » qui renvoie à la
@@ -254,7 +235,7 @@ Tests ajoutés à des fichiers existants :
 
 ---
 
-# Annexe A : écarts du correctif du lot 1g encore ouverts
+# Annexe B : écarts du correctif du lot 1g encore ouverts
 
 Ceux de la note du correctif (PR n° 12).
 
@@ -262,14 +243,12 @@ Ceux de la note du correctif (PR n° 12).
    (avis « sans JavaScript »). Le gabarit des exercices avec cours construit l'accueil par script. **Lot 2** : le
    gabarit v2 a un accueil statique, et l'import signale « accueil construit par script » ; reste à régénérer les
    fichiers concernés (écart n° 1 du lot 2).
-2. **Tests encore liés au contenu réel** dans la suite « publication » : `contenu.spec.js` (collections
-   `demo-leviers`, `demo-binaire`), `repris.spec.js`, `projeter.spec.js`, `requetes.spec.js` et `mobile.spec.js`
-   (`statique/cadre-velo`). Supprimer ces contenus de démonstration depuis le back-office bloquerait la publication.
-   À traiter dans un lot dédié, avec la règle « la suite publication passe sur un dépôt sans contenu ».
+2. ~~Tests encore liés au contenu réel dans la suite « publication »~~ : **résolu par le lot 1h** (sites d'essai,
+   règle « la suite publication passe sur un dépôt sans contenu », critère d'acceptation sur trois dépôts factices).
 
 ---
 
-# Annexe B : écarts du lot 1g encore ouverts
+# Annexe C : écarts du lot 1g encore ouverts
 
 Ceux de la note du lot 1g (PR n° 11), toujours ouverts.
 
@@ -303,7 +282,7 @@ Ceux de la note du lot 1g (PR n° 11), toujours ouverts.
 
 ---
 
-# Annexe C : écarts du lot 1f encore ouverts
+# Annexe D : écarts du lot 1f encore ouverts
 
 Ceux du lot 1f (NOTE de la PR n° 10), tous encore ouverts.
 
@@ -330,10 +309,10 @@ Ceux du lot 1f (NOTE de la PR n° 10), tous encore ouverts.
    tourné ; un échec plus tôt (construction) garde son propre message.
 10. **`retries: 1` aussi pour la suite complète et pour « Vérifier le code »** (`CI` y est défini) : un test instable de
     code ne bloque pas non plus une publication de code ; il est signalé de la même manière.
-11. **Avertissement de l'Action** sur `actions/cache@v4` (Node.js 20) : toujours là (annexe E, n° 13), repris dans
+11. **Avertissement de l'Action** sur `actions/cache@v4` (Node.js 20) : toujours là (annexe F, n° 13), repris dans
     « Vérifier le code ».
 
-# Annexe D : écarts du lot 1e encore ouverts
+# Annexe E : écarts du lot 1e encore ouverts
 
 Ceux du lot 1e (NOTE de la PR n° 9). Le lot 1g en règle deux : le **n° 2** (présentation ou description de 20 à 300
 caractères) n'est plus qu'un avertissement, et le **n° 1** (champ `collection`) a une valeur par défaut (la collection
@@ -372,9 +351,9 @@ page (lot 1g), et un test en échec est expliqué (lot 1f).
 13. **Requêtes d'élèves** (`requetes`) : stockées dans les fiches et ajoutées au texte de recherche du catalogue ;
     `pistes_image` est seulement affiché dans /admin/.
 
-# Annexe E : écarts du lot 1d encore ouverts
+# Annexe F : écarts du lot 1d encore ouverts
 
-Ceux du lot 1d (NOTE de la PR n° 6), toujours ouverts. Le n° 15 de l'annexe F (double construction dans l'Action) est résolu par le lot 1e.
+Ceux du lot 1d (NOTE de la PR n° 6), toujours ouverts. Le n° 15 de l'annexe G (double construction dans l'Action) est résolu par le lot 1e.
 
 1. **Titres et planche de l'accueil déplacés de la rubrique « Accueil » vers « Réglages du site »**.
    - Ils sont dans `site.json`, comme les réglages. Avec deux rubriques sur ce même fichier, Sveltia réécrivait, en
@@ -413,7 +392,7 @@ Ceux du lot 1d (NOTE de la PR n° 6), toujours ouverts. Le n° 15 de l'annexe F 
 12. **« À la une »** : reste une liste d'identifiants (l'ordre d'affichage compte), et non une relation.
 13. **Avertissement de l'Action** sur `actions/cache@v4` (Node.js 20, voir le correctif du lot 1c) : inchangé.
 
-# Annexe F : écarts du lot 1c encore ouverts
+# Annexe G : écarts du lot 1c encore ouverts
 
 À trancher : **n° 1** annales sur les pages de filière et de thème ; **n° 2** bandeau des cartes tramé ; **n° 9**
 `catalogue/a-venir.json` en objet `{labo, maquettes}` sans date ; **n° 11** titre « Crédits ».
@@ -443,7 +422,7 @@ Pour information :
 - dans le projet Claude, `id` ou `name` des champs du gabarit et ligne de crédit dans le fichier ;
 - autorisation de la DGESCO (TRAME § 13).
 
-# Annexe G : écarts du lot 1b encore ouverts
+# Annexe H : écarts du lot 1b encore ouverts
 
 - **n° 2 `catalogue/a-la-une.json`** en `{"contenus": […]}` (l'ancien format reste accepté). **À valider.**
 - **n° 3 Bandeau des cartes en 16/9** au lieu de 16/7. **À trancher.**
@@ -463,10 +442,11 @@ Pour information :
 
 Les limites de Pages CMS de l'annexe A du lot 1c sont traitées au point 3 de « Fait » ci-dessus.
 
-# Annexe H : écarts du lot 0 encore ouverts (TRAME § 13)
+# Annexe I : écarts du lot 0 encore ouverts (TRAME § 13)
 
 - **n° 2 Liens d'origine des contenus repris** : `cadre-velo.html` cite `cours-statique-analytique.html`, cassé
-  tant que le cours n'est pas repris (exception de `tests/liens-connus.json`). **À trancher pour le lot 1.**
+  tant que le cours n'est pas repris. Depuis le lot 1h, les tests ne vérifient plus les liens du corps d'un fichier
+  autonome (`tests/liens-connus.json` supprimé). **À trancher pour le lot 1.**
 - **n° 3 Hauteur du titre d'accueil** : hauteur du plus long des six titres, sans saut. **À choisir.**
 - **n° 5 Champs ajoutés au lot 0** : `origine`, `hebergeur`, `editeur` en objet (désormais facultatif),
   `court`, `niveau` et `duree_min` facultatifs. **À valider.**
