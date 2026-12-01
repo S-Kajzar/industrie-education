@@ -27,15 +27,14 @@ test.describe('aucune requête vers un autre hôte', () => {
     });
   }
 
-  test('Projeter, catalogue filtré et contenu repris en entraînement', async ({ page, baseURL }) => {
+  // Lot 1h : le parcours « contenu repris en entraînement » passe sur le site d'essai (tests/repris.spec.js) ; un fichier
+  // déposé qui appelle un autre hôte est retenu par la chaîne (outils/controler-fichiers.js), jamais publié.
+  test('Projeter et catalogue filtré', async ({ page, baseURL }) => {
     const autres = surveiller(page, baseURL);
     await page.goto('', { waitUntil: 'networkidle' });
     await page.getByRole('link', { name: 'Projeter' }).click();
     await expect(page.locator('.projeter-qr svg')).toBeVisible();
     await page.goto('catalogue/?theme=mecanique&q=velo', { waitUntil: 'networkidle' });
-    await page.goto('statique/cadre-velo/', { waitUntil: 'networkidle' });
-    await page.click('[data-mode=training]');
-    await page.waitForLoadState('networkidle');
     expect(autres).toEqual([]);
   });
 });

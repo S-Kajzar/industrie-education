@@ -72,26 +72,6 @@ test.describe('au vidéoprojecteur (1280 × 720)', () => {
     await page.getByRole('button', { name: /Fermer/ }).click();
     await expect(page.locator('.projeter')).toBeHidden();
   });
-
-  test('contenu repris : le calque s’ouvre depuis l’enveloppe, Échap le ferme sans toucher au contenu', async ({ page }) => {
-    page.on('dialog', (d) => d.accept());
-    await page.goto('statique/cadre-velo/');
-    await page.click('[data-mode=training]');
-    await page.locator('.enveloppe-tete [data-projeter]').click();
-    const calque = page.locator('.projeter');
-    await expect(calque.locator('svg')).toBeVisible();
-    const boite = await calque.locator('.projeter-qr').boundingBox();
-    expect(boite.height).toBeGreaterThanOrEqual(0.6 * 720);
-    // Le calque passe au-dessus du bandeau de note et du rail du contenu.
-    expect(await page.evaluate(() => Boolean(document.elementFromPoint(640, 700).closest('.projeter')))).toBe(true);
-    expect(await page.evaluate(() => Boolean(document.elementFromPoint(1270, 100).closest('.projeter')))).toBe(true);
-    // La touche P ne bascule pas le mode projection derrière le calque.
-    await page.keyboard.press('p');
-    await expect(page.locator('html')).not.toHaveAttribute('data-mode', 'projection');
-    await page.keyboard.press('Escape');
-    await expect(calque).toBeHidden();
-    await expect(page.locator('.banner')).toBeVisible();
-  });
 });
 
 test.describe('sans JavaScript', () => {

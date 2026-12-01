@@ -63,16 +63,22 @@ python3 -m http.server -d _site 8000
 npm test                            # suite complète : chaîne (20/20 + construction), puis tous les tests
 npm run test:publication            # chaîne, puis la suite « publication » seule (site construit)
 npx playwright test --project=code  # suite « code » seule (après une chaîne ou une construction)
+npm run test:critere                # suite « publication » sur trois dépôts factices (sans contenu, hôte tiers, débordement)
 ```
 
-Deux suites de tests (lot 1f, `tests/suites.js`) : « publication » vérifie le site construit avec le contenu réel ;
-« code » vérifie le code sur des données d'essai (`/admin/`, bandeau, import, construction, outils de l'intégration
-continue). « Publier le site » lance la suite « publication » pour un commit de contenu seul, la suite complète dès
+Deux suites de tests (lot 1f, `tests/suites.js`) : « publication » vérifie le site construit avec le contenu réel,
+seulement par des règles valables pour n'importe quel contenu (lot 1h : liens, requêtes, `noindex`, poids, `h1`,
+360 px, sans JavaScript ; d'un fichier autonome, seulement l'enveloppe) ; « code » vérifie le code sur des données
+d'essai (`/admin/`, bandeau, import, construction, outils de l'intégration continue, et les tests de comportement sur
+les sites d'essai : `tests/site-demo.js`, annale de référence). La chaîne contrôle chaque fichier déposé
+(`outils/controler-fichiers.js`) : un appel à un autre hôte retient la fiche, un débordement à 360 px la signale. « Publier le site » lance la suite « publication » pour un commit de contenu seul, la suite complète dès
 que le code change ; « Vérifier le code » lance la suite complète sur chaque pull request et chaque poussée de code.
 
 ## Checklist avant de livrer
 
 - [ ] Tests verts (`npm test`), y compris : aucun lien cassé, aucune requête tierce, poids de l'accueil.
+- [ ] La suite publication passe sur un dépôt sans contenu (`npm run test:critere`, lot 1h) : aucun test de la suite
+      « publication » ne suppose un contenu précis ; un test de comportement passe sur un site d'essai.
 - [ ] Chaque nouveau fichier de tests est classé « publication » ou « code » dans `tests/suites.js` (lot 1f) ; les tests
       de `/admin/` travaillent sur le dépôt d'essai figé `tests/donnees/depot-admin/`, jamais sur le contenu réel.
 - [ ] Aucun test ne dépend d'un choix éditorial modifiable dans `/admin/` (lot 1e) : une erreur de contenu retient sa

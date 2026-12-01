@@ -803,10 +803,11 @@ def charger_contenus(lecteur, themes, publics, reserves, notions, verifications=
     themes_par_id = {t["id"]: t for t in themes}
     publics_par_id = {p["id"]: p for p in publics}
     dossier_contenus = lecteur.racine / "contenus"
-    if not dossier_contenus.is_dir():
-        raise ErreurConstruction("Dossier manquant : contenus/.")
     resultat = {"collections": [], "publies": {}, "retenues": [], "brouillons": [], "alertes": [],
                 "images_citees": set(), "notions_proposees": [], "nouvelles_versions": [], "a_completer": []}
+    # Lot 1h : un dépôt sans aucun contenu (toutes les collections supprimées depuis /admin/) se construit aussi.
+    if not dossier_contenus.is_dir():
+        return resultat
     vus = {}
 
     for dossier in sorted(d for d in dossier_contenus.iterdir() if d.is_dir() and not d.name.startswith(".")):
@@ -908,9 +909,14 @@ def essayer_enveloppe(chemin, ou):
     envelopper(chemin.read_text(encoding="utf-8"), ou, "", "", "")
 
 
+CORRECTION_HOTE = ("Faites retirer du fichier tout appel à un autre site (script, police, image, mesure d'audience), "
+                   "dans le projet Claude, puis déposez-le de nouveau (Dépôt rapide).")
+
+
 def controler_fichier(lecteur, controle, chemin, dossier_ressources, verifications, cle="fichier"):
     """Fichier autonome d'une fiche : contrôles de outils/annale.py, enveloppe possible, note de 20/20 (résultats de
-    outils/verifier-annales.js, s'ils sont fournis)."""
+    outils/verifier-annales.js, s'ils sont fournis) ; lot 1h : requêtes vers un autre hôte et débordement à 360 px du
+    fichier brut ouvert dans le navigateur (outils/controler-fichiers.js, s'il a tourné)."""
     ou = lecteur.rel(chemin)
     problemes = controle_autonome.controler(chemin, ou, dossier_ressources)
     for probleme in problemes:
@@ -931,7 +937,16 @@ def controler_fichier(lecteur, controle, chemin, dossier_ressources, verificatio
                 controle.avertir(cle, f"{ou} : {controle_autonome.MESSAGE_ACCUEIL_SCRIPT}.",
                                  "Faites régénérer le fichier sur le gabarit v2 dans le projet Claude (accueil écrit dans "
                                  "le HTML), puis déposez-le (Dépôt rapide).")
-    verification = (verifications or {}).get(ou)
+    verification = (verifications or {}).get(ou) or {}
+    # Lot 1h : un fichier qui appelle un autre hôte n'est pas publié (public mineur, CLAUDE.md) ; le reste du site l'est.
+    for hote in verification.get("hotes") or []:
+        controle.noter(cle, f"Requête vers {hote} : fichier non publié, public mineur ({ou}).", CORRECTION_HOTE)
+    debordement = verification.get("debordement")
+    if isinstance(debordement, (int, float)) and not isinstance(debordement, bool) and debordement > 0:
+        controle.avertir(cle, f"{ou} : la page déborde de {debordement:g} px à 360 px de large (téléphone) : elle défile "
+                              "de côté.",
+                         "Faites corriger la mise en page dans le projet Claude (largeurs fixes, tableaux ou images "
+                         "trop larges), puis déposez la nouvelle version (Dépôt rapide).")
     if verification and not verification.get("ok", True):
         controle.noter(cle, f"{ou} : une copie entièrement juste n’obtient pas 20/20 : "
                             + " ; ".join(verification.get("erreurs") or ["note inattendue"]),
@@ -2311,6 +2326,8 @@ def main(arguments=None):
                            help="résultats du contrôle 20/20 des annales (outils/verifier-annales.js)")
     analyseur.add_argument("--precedent", type=Path, default=None,
                            help="etat.json de la version en ligne : une fiche retenue qui y figure est « retirée »")
+    analyseur.add_argument("--controles", type=Path, default=None,
+                           help="contrôle des fichiers déposés (outils/controler-fichiers.js) : hôtes, débordement")
     analyseur.add_argument("--import", dest="rapport_import", type=Path, default=None,
                            help="rapport Markdown de outils/importer.py, repris dans le résumé")
     options = analyseur.parse_args(arguments)
@@ -2334,6 +2351,13 @@ def main(arguments=None):
             return None
 
     verifications = lire(options.verifications, "résultat du contrôle 20/20") or {}
+    # Lot 1h : hôtes appelés et débordement à 360 px de chaque fichier déposé, ajoutés aux résultats par fichier.
+    controles = lire(options.controles, "contrôle des fichiers déposés") or {}
+    resultats = dict(verifications.get("resultats") or {}) if isinstance(verifications, dict) else {}
+    for fichier, controle in ((controles.get("resultats") or {}) if isinstance(controles, dict) else {}).items():
+        if isinstance(controle, dict):
+            resultats[fichier] = {**resultats.get(fichier, {}), "hotes": controle.get("hotes") or [],
+                                  "debordement": controle.get("debordement") or 0}
     precedent = lire(options.precedent, "état de la version en ligne") or {}
     rapport_import = lire(options.rapport_import, "rapport d’import") or ""
     lignes_import = []
@@ -2343,7 +2367,7 @@ def main(arguments=None):
                           "message": str(x.get("message") or "")}
                          for x in (donnees_import.get("lignes") if isinstance(donnees_import, dict) else None) or []
                          if isinstance(x, dict) and x.get("message")]
-    constructeur = Constructeur(racine, sortie, verifications=verifications.get("resultats") or {},
+    constructeur = Constructeur(racine, sortie, verifications=resultats,
                                 precedentes=precedent.get("publiees") if isinstance(precedent, dict) else None,
                                 dernier_import=lignes_import)
     try:

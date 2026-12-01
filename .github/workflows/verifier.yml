@@ -1,5 +1,7 @@
 # Vérification du code (lot 1f) : suite complète des tests (npm test : contrôle 20/20, construction, puis les suites
-# « publication » et « code » de tests/suites.js), sans rien publier.
+# « publication » et « code » de tests/suites.js), sans rien publier. Lot 1h : puis le critère d'acceptation de la
+# suite « publication » (outils/critere-publication.js) : elle passe sur trois dépôts factices (sans aucun contenu,
+# avec un fichier qui appelle un autre hôte, avec un fichier qui déborde à 360 px).
 #   - sur chaque pull request vers main ;
 #   - sur une poussée vers main qui touche au code (mêmes chemins que outils/suite-tests.js, comparés par
 #     tests/outils-ci.spec.js).
@@ -73,6 +75,10 @@ jobs:
 
       - name: Contrôle 20/20, construction et tests (suite complète)
         run: npm test
+
+      # Lot 1h : la suite « publication » ne dépend d'aucun contenu.
+      - name: Critère d'acceptation de la suite « publication » (dépôts factices)
+        run: npm run test:critere
 
       # Seulement si les tests ont tourné (rapport écrit par Playwright).
       - name: Rapport des tests

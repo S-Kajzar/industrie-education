@@ -37,7 +37,9 @@ module.exports = defineConfig({
   ],
   webServer: {
     command: 'node tests/serveur.js',
-    env: { PORT: String(PORT) },
+    // Lot 1h : DEPOT_PUBLICATION, autre dépôt dont on sert le site construit (critère d'acceptation de la suite
+    // « publication », outils/critere-publication.js) ; par défaut, _site/ de ce dépôt.
+    env: { PORT: String(PORT), ...(process.env.DEPOT_PUBLICATION ? { DOSSIER_SITE: require('node:path').join(process.env.DEPOT_PUBLICATION, '_site') } : {}) },
     url: ADRESSE,
     reuseExistingServer: !CI,
   },
