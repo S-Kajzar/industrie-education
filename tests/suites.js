@@ -44,6 +44,7 @@ const SUITES = {
     'protection', // gabarit v2 : réponses illisibles à l'inspection, équivalence v1/v2, 20/20, console, accueil, résultats
     'proteger', // production/proteger.py : mise à niveau v1, refus, idempotence, --fiche, --verifier
     'repris', // contenu repris cadre-velo enveloppé, site d'essai « démonstration » (lot 1h : venu de « publication »)
+    'reprise', // outils/reprendre.py (lot 1-A) sur des dépôts factices, et la construction des contenus repris
     'umami', // mesure d'audience configurée, site factice
   ],
 };

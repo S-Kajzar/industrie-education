@@ -99,7 +99,10 @@ function pagesAttendues() {
 
 // Toutes les pages HTML du site public écrites dans _site/ (adresses relatives à la base). Le back-office /admin/
 // en est exclu : les règles du site public (requêtes, poids, h1…) ne s'y appliquent pas (tests/admin.spec.js).
-function pagesConstruites() {
+// Lot 1-A : sans les pages de correspondance des anciens noms de pages des dépôts repris (redirections noindex,
+// <html data-correspondance>) : pagesDeCorrespondance() les liste, tests/liens.spec.js vérifie leur cible.
+const estCorrespondance = (fichier) => /<html[^>]*\sdata-correspondance[\s>]/.test(fs.readFileSync(fichier, 'utf8').slice(0, 400));
+function fichiersHtml() {
   const pages = [];
   (function parcourir(dossier, prefixe) {
     for (const e of fs.readdirSync(dossier, { withFileTypes: true })) {
@@ -112,6 +115,8 @@ function pagesConstruites() {
   }(SITE, ''));
   return pages.sort();
 }
+const pagesConstruites = () => fichiersHtml().filter((c) => !estCorrespondance(fichierDePage(c)));
+const pagesDeCorrespondance = () => fichiersHtml().filter((c) => estCorrespondance(fichierDePage(c)));
 
 const fichierDePage = (chemin) => path.join(SITE, chemin.endsWith('.html') ? chemin : `${chemin}index.html`);
 const estRepris = (chemin) => contenus().some((c) => c.chemin === chemin && (c.mode === 'repris' || c.fichier));
@@ -191,6 +196,6 @@ function construire(racine, env = {}) {
 
 module.exports = {
   CODE, DEPOT, SITE, ANNALE_REFERENCE, site, themes, publics, collections, contenus, annales, etat, cartesCatalogue, themeActif, themesActifs, pagesAttendues,
-  pagesConstruites, fichierDePage, estRepris, estAutonome, depotFactice, construire, servirSite, stylesDuCorps, lireJSON,
+  pagesConstruites, pagesDeCorrespondance, fichierDePage, estRepris, estAutonome, depotFactice, construire, servirSite, stylesDuCorps, lireJSON,
   DONNEES_ESSAI, lireEssai,
 };

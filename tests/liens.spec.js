@@ -8,7 +8,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { test, expect } = require('@playwright/test');
-const { pagesConstruites, fichierDePage, SITE, estAutonome } = require('./outils');
+const { pagesConstruites, pagesDeCorrespondance, fichierDePage, SITE, estAutonome, site } = require('./outils');
 
 const IGNORES = /^(mailto:|tel:|javascript:|data:|blob:)/i;
 
@@ -71,3 +71,24 @@ test('aucun lien interne cassé', async ({ browser, baseURL }) => {
   expect(casses, 'liens cassés').toEqual([]);
   await contexte.close();
 });
+
+// Lot 1-A : pages de correspondance des anciens noms de pages des dépôts repris (cours-statique-analytique.html…) :
+// noindex, et leur redirection comme leur lien mènent à une page publiée du site (jamais à une autre correspondance).
+test('pages de correspondance : noindex, elles mènent à une page publiée', () => {
+  const problemes = [];
+  for (const chemin of pagesDeCorrespondance()) {
+    const texte = fs.readFileSync(fichierDePage(chemin), 'utf8');
+    if (!/<meta name="robots" content="noindex/.test(texte)) problemes.push(`${chemin} : sans noindex`);
+    const refresh = (texte.match(/http-equiv="refresh" content="0; url=([^"]+)"/) || [])[1];
+    const lien = (texte.match(/<a href="([^"]+)"/) || [])[1];
+    if (!refresh || refresh !== lien) problemes.push(`${chemin} : redirection et lien différents (${refresh} / ${lien})`);
+    if (!refresh) continue;
+    const adresse = new URL(refresh, `https://exemple.test${site.base}${chemin}`);
+    const relatif = decodeURIComponent(adresse.pathname).slice(site.base.length);
+    const cible = path.join(SITE, relatif.endsWith('/') || !relatif ? `${relatif}index.html` : relatif);
+    if (!fs.existsSync(cible)) problemes.push(`${chemin} : cible absente ${relatif}`);
+    else if (pagesDeCorrespondance().includes(relatif)) problemes.push(`${chemin} : mène à une autre correspondance`);
+  }
+  expect(problemes).toEqual([]);
+});
+
