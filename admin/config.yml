@@ -541,9 +541,12 @@ collections:
           - { value: brouillon, label: Brouillon (non publié) }
           - { value: relu, label: Relu (publié) }
       # Champs techniques, conservés tels quels : mode et provenance d'un contenu repris (texte), ou source d'un
-      # exercice importé (objet, lot 1g).
+      # exercice importé (objet, lot 1g) ; lot 1-A : exercice d'un gros dépôt repris (« ex » : sa page est
+      # /<collection>/module/?ex=<ex>) et page de ce module (« module » : publiée, sans carte).
       - { name: mode, widget: hidden }
       - { name: source, widget: hidden }
+      - { name: ex, widget: hidden }
+      - { name: module, widget: hidden }
 
   # --------------------------------------------------------------------------------------------------------------
   - name: accueil
