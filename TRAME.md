@@ -113,7 +113,9 @@ gabarits/                gabarits Jinja2
 statique/                publié sous /_/ : commun.css, commun.js, projeter.js, polices/, lib/
 outils/
   construire.py          génération du site
-  reprendre.py           lot 1 : import d'un ancien dépôt
+  reprendre.py           lot 1-A : reprise des anciens dépôts (outils/reprise.json : dépôts et décisions ;
+                         outils/reprise-etat.json : valeurs écrites, pour une relance sans écraser ;
+                         outils/rapport-reprise.md : rapport régénéré)
   illustrations.py       traitement des illustrations (§ 10)
   annale.py              contrôle d'une annale ou d'un contenu autonome (§ 11)
   importer.py            import des fichiers déposés : fiches en brouillon, nouvelles versions (§ 11, lot 1e)
@@ -159,6 +161,17 @@ tests/
   Claude « Exercices interactifs »), copié tel quel. La construction l'enveloppe (fil d'Ariane, précédent / suivant,
   Signaler) sans modifier son corps.
 - `mode: "natif"` : le corps est écrit pour le gabarit `contenu`.
+- **Contenus repris d'un ancien dépôt** (lot 1-A, `outils/reprendre.py`) : `source` « S-Kajzar/<dépôt> : <fichier> »,
+  statut `relu`, ressources du fichier à côté de lui (chemin relatif d'origine). `collection.json` reçoit
+  `pages_d_origine` (`{"cours-statique-analytique.html": "cours-statique-analytique", "index.html": ""}`) : dans le
+  dossier de chaque contenu repris, la construction écrit une **page de correspondance** noindex par ancien nom de
+  page (hors du sitemap), qui renvoie vers le contenu qui la remplace (vide ou non publié : la page de la collection) ;
+  les liens relatifs d'origine du fichier, jamais modifié, mènent ainsi à la bonne page. Un nom déjà pris dans le
+  dossier (`index.html`) est laissé tel quel.
+- **Gros dépôt à une seule page** (`?ex=`, lot 1-A) : la page est copiée une fois dans
+  `contenus/<collection>/module/` (fiche `"module": true` : page publiée, sans carte) ; chaque exercice a sa fiche
+  (`"ex": "<id>"`, sans fichier), dont la carte et l'adresse mènent à `/<collection>/module/?ex=<id>`. Sans page de
+  module publiée, ses exercices sont retenus. Découpage en une page par exercice : lot 3.
 
 ## 6. Gabarits
 

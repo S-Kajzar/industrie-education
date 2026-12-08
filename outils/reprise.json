@@ -1,0 +1,109 @@
+{
+  "explication": "Dépôts repris par outils/reprendre.py (lot 1-A) et décisions de Sébastien du 8/12/2026 : filières par collection (si et sti2d par défaut), gros dépôts à une page avec ?ex= (« gros »), dépôts écartés. Thème, titre et contenus (titre, type, niveau, mots-clés, description, ?ex=) : ceux de l'ancien catalogue (S-Kajzar/industrie.education, catalogue/depots.json et contenus.json) ; à défaut, lus dans le dépôt.",
+  "format": 1,
+  "proprietaire": "S-Kajzar",
+  "publics_par_defaut": [
+    "si",
+    "sti2d"
+  ],
+  "depots": {
+    "ACV-agroalimentaire": {},
+    "Ajustement": {
+      "publics": [
+        "si",
+        "sti2d",
+        "bts-ms",
+        "bac-pro-mspc"
+      ]
+    },
+    "algorithmie": {},
+    "binaire-hexa-IPv4-IPv6": {},
+    "CAN": {},
+    "capteurs": {},
+    "chaine-energie-electricite": {},
+    "chaine-energie-information-diagramme": {},
+    "Chaine-Fonctionnelle": {
+      "gros": true
+    },
+    "CINEMATIQUE": {
+      "gros": true
+    },
+    "Descente-de-charges": {},
+    "Energetique": {
+      "gros": true
+    },
+    "etude-systeme-dechargement-et-levage-de-linge": {},
+    "Frottement-et-roulement": {
+      "gros": true,
+      "publics": [
+        "si",
+        "sti2d",
+        "bts-ms",
+        "bac-pro-mspc"
+      ]
+    },
+    "Habitat-durable": {
+      "gros": true
+    },
+    "LABO-TP-chaine-information": {},
+    "logique-combinatoire": {},
+    "math-conversion-puissancede10-pourcentage": {},
+    "Modelisation-des-actions-mecanique": {},
+    "pied-a-coulisse-lecture-vernier": {
+      "publics": [
+        "si",
+        "sti2d",
+        "bts-ms",
+        "bac-pro-mspc"
+      ]
+    },
+    "qcm-chaine-info-et-energie": {},
+    "RDM": {
+      "gros": true
+    },
+    "refrigirateur-efficacite-energetique": {},
+    "rendement-voiture": {},
+    "Reseau-informatique": {
+      "gros": true
+    },
+    "resitance-thermique-mur": {},
+    "ressources-energetique": {},
+    "SchemaCinematique": {},
+    "solaire-PV": {},
+    "Specification-geometrique": {
+      "publics": [
+        "si",
+        "sti2d",
+        "bts-ms",
+        "bac-pro-mspc"
+      ]
+    },
+    "STATIQUE": {},
+    "transformationdemouvement": {},
+    "transmissiondemouvement": {
+      "publics": [
+        "si",
+        "sti2d",
+        "bts-ms",
+        "bac-pro-mspc"
+      ]
+    }
+  },
+  "ecartes": {
+    "acc-test2": "supprimé (décision du 8/12)",
+    "annales-sources": "privé (décision du 8/12)",
+    "carte-vent-arome": "hors sujet (décision du 8/12)",
+    "efficacit-nerg-tique-r-frig-rateur": "vide (décision du 8/12)",
+    "force-moment": "repris dans Modelisation-des-actions-mecanique (décision du 8/12)",
+    "industrie-education": "ce dépôt",
+    "industrie.education": "ancienne vitrine (décision du 8/12)",
+    "QCM-chaine-information": "doublon : qcm-chaine-info-et-energie est gardé (décision du 8/12)",
+    "RDM-Cisaillement": "doublon : RDM est gardé, supprimé de GitHub (décision du 8/12)",
+    "RDM-traction": "doublon : RDM est gardé, supprimé de GitHub (décision du 8/12)",
+    "reseaux-informatiques": "doublon : Reseau-informatique est gardé (décision du 8/12)",
+    "schema_chaine-energie-information": "doublon (décision du 8/12)",
+    "statique-potence": "repris dans STATIQUE (décision du 8/12)",
+    "test-depot-claude": "vide (décision du 8/12)",
+    "test-groupir": "ancienne vitrine (décision du 8/12)"
+  }
+}
