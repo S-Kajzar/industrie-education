@@ -294,13 +294,18 @@ def type_de_rubrique(texte, defaut="exercice"):
     return defaut
 
 
-def type_de_fichier(nom):
-    t = sans_accents(Path(nom).stem)
-    for prefixe, type_ in (("cours", "cours"), ("qcm", "qcm"), ("formulaire", "formulaire"), ("etude", "etude"),
-                           ("activite", "activite"), ("exercice", "exercice"), ("exo", "exercice")):
-        if t.startswith(prefixe):
-            return type_
+def type_de_fichier(nom, titre=""):
+    """Type d'une page : préfixe du nom de fichier (« qcm-… »), sinon premier mot du titre (« QCM — … »)."""
+    for t, mot_entier in ((sans_accents(Path(nom).stem), False), (sans_accents(titre).strip(), True)):
+        for prefixe, type_ in (("cours", "cours"), ("qcm", "qcm"), ("formulaire", "formulaire"), ("etude", "etude"),
+                               ("activite", "activite"), ("exercice", "exercice"), ("exo", "exercice")):
+            if re.match(rf"{prefixe}(?![a-z])" if mot_entier else prefixe, t):
+                return type_
     return "exercice"
+
+
+# « Exercice — ACV de l'alimentation » : le type est déjà dit par la carte.
+PREFIXE_DE_TYPE = re.compile(r"^(exercice|qcm|cours)\s*[—–-]\s*", re.IGNORECASE)
 
 
 def ressources_utilisees(dossier, page, depart="."):
@@ -395,7 +400,7 @@ def plan_du_depot(nom, dossier, reglages, reserves):
             autres = [p for p in pages if p != accueil] or pages
         for p in autres:
             contenus.append({"fichier": p, "ex": None, "titre": titre_de_page(lues[p], Path(p).stem),
-                             "type": type_de_fichier(p)})
+                             "type": type_de_fichier(p, titre_de_page(lues[p], ""))})
     # Identifiants : ceux du catalogue, sinon le nom du fichier (index.html d'un dépôt d'une page : la collection),
     # sinon l'identifiant ?ex=.
     for c in contenus:
@@ -526,8 +531,9 @@ class Reprise:
         base = self.racine / "contenus" / col
         rapport = {"depot": nom, "collection": col, "crees": [], "mis_a_jour": [], "supprimes": [], "gardes": {},
                    "brouillons": [],
-                   "retenus": [], "tiers": [], "notions": [], "liens_casses": [], "fichiers_gardes": [], "octets": 0}
+                   "retenus": [], "tiers": [], "notions": [], "notions_ecartees": [], "liens_casses": [], "fichiers_gardes": [], "octets": 0}
         pris = self.identifiants_pris(col)
+        themes_des_notions = self.themes_des_notions(col)
 
         # Titre et thème de la collection : reprise.json (ancien catalogue), sinon la page d'accueil du dépôt.
         accueil = plan["lues"].get(plan["accueil"]) if plan["accueil"] else None
@@ -560,14 +566,21 @@ class Reprise:
                 continue
             page = plan["lues"][c["fichier"]]
             titre = espaces(c.get("titre") or "") or titre_de_page(page, ident)
+            titre = PREFIXE_DE_TYPE.sub("", titre) or titre
             type_ = c.get("type") if c.get("type") in TYPES else "exercice"
             description = espaces(c.get("description") or "")
             if not description and not c["ex"]:
                 description = description_de_page(page)
             if len(description) < TEXTE_MIN:
-                description = f"{PHRASES[type_]} : {titre.rstrip('.')}."
+                sujet = re.sub(rf"^{re.escape(TYPES[type_])}\s*:\s*", "", titre, flags=re.IGNORECASE) or titre
+                description = f"{PHRASES[type_]} : {sujet.rstrip('.')}."
             mots_cles = [espaces(m) for m in c.get("mots_cles") or [] if espaces(m)]
-            notions = self.catalogue.notions_deduites(titre, " ; ".join(mots_cles))
+            notions = []
+            for n in self.catalogue.notions_deduites(titre, " ; ".join(mots_cles)):
+                if n in themes_des_notions and theme not in themes_des_notions[n]:
+                    rapport["notions_ecartees"].append(f"{ident} : {n}")
+                else:
+                    notions.append(n)
             for m in mots_cles:
                 if not self.catalogue.notions_deduites(m):
                     rapport["notions"].append(m)
@@ -647,6 +660,27 @@ class Reprise:
         rapport["notions"] = sorted(set(rapport["notions"]), key=str.lower)
         self.etat["depots"][nom] = rapport
         return rapport
+
+    def themes_des_notions(self, collection):
+        """Thèmes où chaque notion du catalogue sert déjà (AUTRES collections). Une notion n'est rapprochée que dans un
+        de ses thèmes : le mot-clé « Liaisons » d'un cours de réseau n'est pas la liaison mécanique."""
+        themes = {}
+        contenus = self.racine / "contenus"
+        for col in sorted(contenus.iterdir()) if contenus.is_dir() else []:
+            if not col.is_dir() or col.name == collection:
+                continue
+            try:
+                theme = json.loads((col / "collection.json").read_text(encoding="utf-8")).get("theme")
+            except (OSError, ValueError, AttributeError):
+                continue
+            for f in col.glob("*/contenu.json"):
+                try:
+                    notions = json.loads(f.read_text(encoding="utf-8")).get("notions") or []
+                except (OSError, ValueError, AttributeError):
+                    continue
+                for n in notions if isinstance(notions, list) and theme else []:
+                    themes.setdefault(n, set()).add(theme)
+        return themes
 
     def identifiants_pris(self, collection):
         """Identifiants de contenus et d'annales des AUTRES collections (unicité sur tout le site)."""
@@ -735,6 +769,9 @@ def rapport_markdown(etat, config):
             lignes.append("- **Ressources d'un autre site** (contenu retenu) : " + " ; ".join(r["tiers"][:10]) + ".")
         if r["notions"]:
             lignes.append("- Mots-clés sans notion du catalogue (rien n'est créé) : " + ", ".join(r["notions"][:30]) + ".")
+        if r.get("notions_ecartees"):
+            lignes.append("- Notions non rapprochées (elles servent dans un autre thème) : "
+                          + ", ".join(r["notions_ecartees"]) + ".")
         if r["liens_casses"]:
             lignes.append("- Liens internes encore cassés (page absente du dépôt) : " + " ; ".join(r["liens_casses"][:15]) + ".")
         lignes.append("")

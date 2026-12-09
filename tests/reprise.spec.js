@@ -8,6 +8,7 @@
 //   - ressource d'un autre site : listée dans le rapport, contenu retenu par la construction, le reste publié ;
 //   - relance sans doublon ; champ modifié depuis le back-office conservé ; fiche supprimée jamais recréée ;
 //   - métadonnées de l'ancien catalogue (reprise.json → contenus) prioritaires ; notions rapprochées ; noms réservés.
+//   - page seule : type lu dans le titre (« QCM — … ») ; notion rapprochée seulement dans un thème où elle sert déjà.
 // Suite « code ».
 'use strict';
 
@@ -74,6 +75,9 @@ function anciensDepots() {
     tete: '<meta name="description" content="Description de la balise meta, écrite pour les moteurs de recherche.">\n',
     corps: '<p>Accueil · Cours A : fil d’Ariane, jamais une description.</p>' }));
   ecrire('Pages-Meta/cours-b.html', page({ titre: 'Cours B', corps: '<p>Ce cours est en cours d’édition : il sera mis en ligne prochainement.</p>' }));
+  // Même mot-clé, deux thèmes : « liaisons » mécaniques, puis les liaisons d'un réseau (QCM d'une seule page).
+  ecrire('Liaisons-Meca/index.html', page({ titre: 'Liaisons mécaniques', corps: '<p>Reconnaître les liaisons mécaniques d’un mécanisme.</p>' }));
+  ecrire('Reseau-Qcm/index.html', page({ titre: 'QCM — Les liaisons d’un réseau', corps: '<p>Questions sur les liaisons filaires et sans fil d’un réseau local.</p>' }));
   return source;
 }
 
@@ -88,6 +92,8 @@ const CONFIG = {
     'Avec-Tiers': { theme: 'mecanique' },
     Etiquettes: { theme: 'mecanique' },
     'Pages-Meta': { theme: 'mecanique' },
+    'Liaisons-Meca': { theme: 'mecanique' },
+    'Reseau-Qcm': { theme: 'numerique' },
     // Ancien catalogue : ses métadonnées font foi.
     Catalogue: {},
   },
@@ -326,3 +332,12 @@ test('cartes étiquetées : type et niveau lus sur la carte, titres en double di
   expect(lire(racine, 'outils/rapport-reprise.md')).toContain('En brouillon : cours-b : page « en cours d\'édition » dans l\'ancien dépôt.');
 }));
 
+test('page seule : type et titre lus sans le préfixe « QCM — » ; une notion d’un autre thème n’est pas rapprochée', () => avecSite(CONFIG, (racine) => {
+  const r = reprendre(racine, 'Liaisons-Meca', 'Reseau-Qcm');
+  expect(r.status, r.stderr).toBe(0);
+  expect(lireJSON(racine, 'contenus/liaisons-meca/liaisons-meca/contenu.json').notions).toEqual(['liaisons']);
+  const qcm = lireJSON(racine, 'contenus/reseau-qcm/reseau-qcm/contenu.json');
+  expect(qcm).toMatchObject({ titre: 'Les liaisons d’un réseau', type: 'qcm' });
+  expect(qcm.notions || []).toEqual([]);
+  expect(lire(racine, 'outils/rapport-reprise.md')).toContain('Notions non rapprochées (elles servent dans un autre thème) : reseau-qcm : liaisons.');
+}));
