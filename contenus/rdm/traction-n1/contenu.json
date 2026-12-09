@@ -1,0 +1,17 @@
+{
+  "id": "traction-n1",
+  "titre": "Traction (exercice 1.1)",
+  "type": "exercice",
+  "niveau": 1,
+  "description": "Exercice corrigé et interactif : Traction (exercice 1.1).",
+  "mots_cles": [
+    "Câble",
+    "Section",
+    "Contrainte",
+    "Coefficient de sécurité"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/RDM : index.html?ex=traction-n1",
+  "ex": "traction-n1"
+}

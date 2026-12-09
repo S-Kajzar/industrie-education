@@ -1,0 +1,1843 @@
+{
+  "depots": {
+    "Ajustement": {
+      "brouillons": [],
+      "collection": "ajustement",
+      "crees": [
+        "ajustement"
+      ],
+      "depot": "Ajustement",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [],
+      "notions": [],
+      "octets": 1143905,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "CINEMATIQUE": {
+      "brouillons": [],
+      "collection": "cinematique",
+      "crees": [
+        "cours-cinematique-analytique",
+        "cours-cinematique-graphique",
+        "atelier-libre",
+        "imprimante-3d",
+        "vanne-admission",
+        "agv",
+        "moteur-electrique",
+        "arbre-transmission",
+        "embiellage-moto",
+        "pompe-petrole",
+        "ellipsographe",
+        "portail-vis",
+        "chargeur-bobcat",
+        "suspension-vtt",
+        "module"
+      ],
+      "depot": "CINEMATIQUE",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [],
+      "notions": [
+        "Abscisse angulaire",
+        "Accélération",
+        "Amortisseur",
+        "Bielle-manivelle",
+        "CIR",
+        "Compas",
+        "Composition",
+        "Continuité",
+        "Diagramme des vitesses",
+        "Distance parcourue",
+        "Débit",
+        "Décélération",
+        "Engrenages",
+        "Feuille vierge",
+        "Glissière hélicoïdale",
+        "Graphes x, v, γ",
+        "MCU",
+        "Moteur en V",
+        "Mouvement plan",
+        "MRU",
+        "MRUV",
+        "Position fermée",
+        "Projection",
+        "Repère absolu",
+        "Rotation",
+        "Règle",
+        "Référentiel",
+        "Sécurité",
+        "Trajectoire",
+        "Translation",
+        "V = R·ω",
+        "Vecteur vitesse",
+        "Vecteurs",
+        "Vis-écrou",
+        "Vitesse",
+        "Vitesse angulaire",
+        "Équation horaire",
+        "Équerre"
+      ],
+      "octets": 3206524,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "Frottement-et-roulement": {
+      "brouillons": [],
+      "collection": "frottement-et-roulement",
+      "crees": [
+        "cours-frottement-roulement",
+        "cle-excentrique",
+        "voiture-pente",
+        "voiture-pente-variantes",
+        "voiture-route-mouillee",
+        "resistance-roulement",
+        "barbecue-arc-boutement",
+        "module"
+      ],
+      "depot": "Frottement-et-roulement",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [],
+      "notions": [
+        "Adhérence",
+        "Adhérence en A et B",
+        "Arc-boutement",
+        "Couple de serrage",
+        "Distance minimale",
+        "Effort moteur",
+        "Facteur f_R",
+        "Forces parallèles",
+        "Frein arrière",
+        "Frein à main",
+        "Frottement",
+        "Glissement en A",
+        "Lois de Coulomb",
+        "Patinage",
+        "Pente limite",
+        "Position limite",
+        "Puissance",
+        "Quatre roues",
+        "Résistance de l'air",
+        "Traction ou propulsion"
+      ],
+      "octets": 454781,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "Modelisation-des-actions-mecanique": {
+      "brouillons": [],
+      "collection": "modelisation-des-actions-mecanique",
+      "crees": [
+        "cours-couple-moment",
+        "cours-modelisation",
+        "cours-projection",
+        "cours-torseur",
+        "exercice-couples-moments",
+        "exercice-projections",
+        "exercice-quadrants",
+        "exercice-torseurs",
+        "force-moment"
+      ],
+      "depot": "Modelisation-des-actions-mecanique",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [],
+      "notions": [],
+      "octets": 2526346,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "RDM": {
+      "brouillons": [],
+      "collection": "rdm",
+      "crees": [
+        "cours-traction-n1",
+        "cours-cisaillement-n1",
+        "cours-rdm",
+        "traction-n1",
+        "cisaillement-n1",
+        "traction",
+        "cisaillement",
+        "traction-essais",
+        "cisaillement-poinconnage",
+        "concentration",
+        "etude-potence",
+        "etude-transbordeur",
+        "etude-futuroscope",
+        "module"
+      ],
+      "depot": "RDM",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [],
+      "notions": [
+        "Abaques",
+        "Accessibilité",
+        "Allongement",
+        "Articulation",
+        "Axe de chape",
+        "Axe de pliage",
+        "Boulons",
+        "Chaîne",
+        "Clavette",
+        "Coefficient de sécurité",
+        "Compression",
+        "Concentration",
+        "Condition de résistance",
+        "Contrainte",
+        "Contrainte maximale",
+        "Contrainte tangentielle",
+        "Contraintes",
+        "Câble",
+        "Câble d'ascenseur",
+        "Câbles",
+        "Diamètre",
+        "Dilatation",
+        "Dimensionnement",
+        "Effort de découpe",
+        "Effort normal",
+        "Effort tranchant",
+        "Essai de traction",
+        "Glissement",
+        "Goupilles",
+        "Jauge",
+        "Kt",
+        "Loi de Hooke",
+        "Norme ERP",
+        "Poinçonnage",
+        "Section",
+        "Sections cisaillées",
+        "Simple / double",
+        "Simulation",
+        "Sollicitations",
+        "Sécurité",
+        "Torseur de cohésion"
+      ],
+      "octets": 4890735,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "STATIQUE": {
+      "brouillons": [],
+      "collection": "statique",
+      "crees": [
+        "coffre-fort",
+        "cours-statique-analytique",
+        "echelle-pompier",
+        "potence"
+      ],
+      "depot": "STATIQUE",
+      "fichiers_gardes": [],
+      "gardes": {
+        "cadre-velo": [
+          "niveau",
+          "description",
+          "mots_cles",
+          "notions"
+        ],
+        "collection.json": [
+          "description",
+          "ordre"
+        ]
+      },
+      "liens_casses": [],
+      "mis_a_jour": [
+        "cadre-velo"
+      ],
+      "notions": [],
+      "octets": 2711110,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "SchemaCinematique": {
+      "brouillons": [
+        "cours-1-2-liaisons-mecaniques : page « en cours d'édition » dans l'ancien dépôt",
+        "cours-2-1-schema-cinematique : page « en cours d'édition » dans l'ancien dépôt",
+        "cours-2-2-schema-cinematique : page « en cours d'édition » dans l'ancien dépôt"
+      ],
+      "collection": "schemacinematique",
+      "crees": [
+        "cours-1-1-liaisons-mecaniques",
+        "cours-1-2-liaisons-mecaniques",
+        "cours-2-1-schema-cinematique",
+        "cours-2-2-schema-cinematique",
+        "exercice-1-degres-de-liberte-serie-1",
+        "exercice-1-degres-de-liberte-serie-2",
+        "exercice-1-degres-de-liberte-serie-3",
+        "exercice-1-degres-de-liberte",
+        "exercice-2-eolienne",
+        "exercice-2-grue-camera",
+        "exercice-2-imprimante-3d",
+        "exercice-2-support-smartphone"
+      ],
+      "depot": "SchemaCinematique",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [],
+      "notions": [],
+      "octets": 3033118,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "Specification-geometrique": {
+      "brouillons": [],
+      "collection": "specification-geometrique",
+      "crees": [
+        "specification-geometrique"
+      ],
+      "depot": "Specification-geometrique",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [],
+      "notions": [],
+      "octets": 3490147,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "etude-systeme-dechargement-et-levage-de-linge": {
+      "brouillons": [],
+      "collection": "etude-systeme-dechargement-et-levage-de-linge",
+      "crees": [
+        "etude-systeme-dechargement-et-levage-de-linge"
+      ],
+      "depot": "etude-systeme-dechargement-et-levage-de-linge",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [],
+      "notions": [],
+      "octets": 1856440,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "pied-a-coulisse-lecture-vernier": {
+      "brouillons": [],
+      "collection": "pied-a-coulisse-lecture-vernier",
+      "crees": [
+        "pied-a-coulisse-lecture-vernier"
+      ],
+      "depot": "pied-a-coulisse-lecture-vernier",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [],
+      "notions": [],
+      "octets": 804462,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "transformationdemouvement": {
+      "brouillons": [],
+      "collection": "transformationdemouvement",
+      "crees": [
+        "transformationdemouvement"
+      ],
+      "depot": "transformationdemouvement",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [],
+      "notions": [],
+      "octets": 488651,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "transmissiondemouvement": {
+      "brouillons": [],
+      "collection": "transmissiondemouvement",
+      "crees": [
+        "transmissiondemouvement"
+      ],
+      "depot": "transmissiondemouvement",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [],
+      "notions": [],
+      "octets": 1177337,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    }
+  },
+  "fiches": {
+    "contenus/ajustement/ajustement/contenu.json": {
+      "champs": {
+        "description": "Cours et exercices interactifs sur les ajustements : lecture du tableau des principaux écarts (ISO 286), cotes limites, intervalle de tolérance, jeux, serrages et ajustements usuels.",
+        "id": "ajustement",
+        "mode": "repris",
+        "source": "S-Kajzar/Ajustement : index.html",
+        "statut": "relu",
+        "titre": "Ajustements",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "7439d95b20aa60bb4288b8bd7272d843ae675cf95ebf132197d8a53f294d2977"
+    },
+    "contenus/ajustement/collection.json": {
+      "champs": {
+        "description": "Ajustements : cours et exercices interactifs repris de l'ancien dépôt Ajustement.",
+        "ordre": [
+          "ajustement"
+        ],
+        "pages_d_origine": {
+          "index.html": "ajustement"
+        },
+        "publics": [
+          "si",
+          "sti2d",
+          "bts-ms",
+          "bac-pro-mspc"
+        ],
+        "theme": "mecanique",
+        "titre": "Ajustements"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/cinematique/agv/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Automotrice à grande vitesse.",
+        "ex": "agv",
+        "id": "agv",
+        "mode": "repris",
+        "mots_cles": [
+          "MRUV",
+          "Continuité",
+          "Repère absolu",
+          "Diagramme des vitesses"
+        ],
+        "source": "S-Kajzar/CINEMATIQUE : index.html?ex=agv",
+        "statut": "relu",
+        "titre": "Automotrice à grande vitesse",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/cinematique/arbre-transmission/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Arbre de transmission.",
+        "ex": "arbre-transmission",
+        "id": "arbre-transmission",
+        "mode": "repris",
+        "mots_cles": [
+          "Rotation",
+          "V = R·ω",
+          "Projection",
+          "Équiprojectivité"
+        ],
+        "notions": [
+          "cinematique-graphique"
+        ],
+        "source": "S-Kajzar/CINEMATIQUE : index.html?ex=arbre-transmission",
+        "statut": "relu",
+        "titre": "Arbre de transmission",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/cinematique/atelier-libre/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Atelier de construction libre.",
+        "ex": "atelier-libre",
+        "id": "atelier-libre",
+        "mode": "repris",
+        "mots_cles": [
+          "Feuille vierge",
+          "Règle",
+          "Équerre",
+          "Compas",
+          "Vecteurs"
+        ],
+        "source": "S-Kajzar/CINEMATIQUE : index.html?ex=atelier-libre",
+        "statut": "relu",
+        "titre": "Atelier de construction libre",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/cinematique/chargeur-bobcat/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Chargeur Bobcat S185.",
+        "ex": "chargeur-bobcat",
+        "id": "chargeur-bobcat",
+        "mode": "repris",
+        "mots_cles": [
+          "CIR",
+          "Composition",
+          "Équiprojectivité",
+          "Sécurité"
+        ],
+        "notions": [
+          "cinematique-graphique"
+        ],
+        "source": "S-Kajzar/CINEMATIQUE : index.html?ex=chargeur-bobcat",
+        "statut": "relu",
+        "titre": "Chargeur Bobcat S185",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/cinematique/collection.json": {
+      "champs": {
+        "description": "Cinématique : cours et exercices interactifs repris de l'ancien dépôt CINEMATIQUE.",
+        "ordre": [
+          "cours-cinematique-analytique",
+          "cours-cinematique-graphique",
+          "atelier-libre",
+          "imprimante-3d",
+          "vanne-admission",
+          "agv",
+          "moteur-electrique",
+          "arbre-transmission",
+          "embiellage-moto",
+          "pompe-petrole",
+          "ellipsographe",
+          "portail-vis",
+          "chargeur-bobcat",
+          "suspension-vtt"
+        ],
+        "pages_d_origine": {
+          "index.html": "module"
+        },
+        "publics": [
+          "si",
+          "sti2d"
+        ],
+        "theme": "mecanique",
+        "titre": "Cinématique"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/cinematique/cours-cinematique-analytique/contenu.json": {
+      "champs": {
+        "description": "Cours interactif : Cinématique analytique.",
+        "ex": "cours-cinematique-analytique",
+        "id": "cours-cinematique-analytique",
+        "mode": "repris",
+        "mots_cles": [
+          "Référentiel",
+          "Trajectoire",
+          "Vitesse",
+          "Accélération",
+          "MRUV"
+        ],
+        "notions": [
+          "cinematique-graphique"
+        ],
+        "source": "S-Kajzar/CINEMATIQUE : index.html?ex=cours-cinematique-analytique",
+        "statut": "relu",
+        "titre": "Cinématique analytique",
+        "type": "cours"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/cinematique/cours-cinematique-graphique/contenu.json": {
+      "champs": {
+        "description": "Cours interactif : Cinématique graphique.",
+        "ex": "cours-cinematique-graphique",
+        "id": "cours-cinematique-graphique",
+        "mode": "repris",
+        "mots_cles": [
+          "Vecteur vitesse",
+          "Équiprojectivité",
+          "CIR",
+          "Composition"
+        ],
+        "notions": [
+          "cinematique-graphique"
+        ],
+        "source": "S-Kajzar/CINEMATIQUE : index.html?ex=cours-cinematique-graphique",
+        "statut": "relu",
+        "titre": "Cinématique graphique",
+        "type": "cours"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/cinematique/ellipsographe/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Ellipsographe.",
+        "ex": "ellipsographe",
+        "id": "ellipsographe",
+        "mode": "repris",
+        "mots_cles": [
+          "Translation",
+          "Mouvement plan",
+          "CIR"
+        ],
+        "source": "S-Kajzar/CINEMATIQUE : index.html?ex=ellipsographe",
+        "statut": "relu",
+        "titre": "Ellipsographe",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/cinematique/embiellage-moto/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Embiellage de moto.",
+        "ex": "embiellage-moto",
+        "id": "embiellage-moto",
+        "mode": "repris",
+        "mots_cles": [
+          "Bielle-manivelle",
+          "Équiprojectivité",
+          "Moteur en V"
+        ],
+        "notions": [
+          "cinematique-graphique"
+        ],
+        "source": "S-Kajzar/CINEMATIQUE : index.html?ex=embiellage-moto",
+        "statut": "relu",
+        "titre": "Embiellage de moto",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/cinematique/imprimante-3d/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Imprimante 3D.",
+        "ex": "imprimante-3d",
+        "id": "imprimante-3d",
+        "mode": "repris",
+        "mots_cles": [
+          "MRUV",
+          "Équation horaire",
+          "Graphes x, v, γ",
+          "Décélération"
+        ],
+        "source": "S-Kajzar/CINEMATIQUE : index.html?ex=imprimante-3d",
+        "statut": "relu",
+        "titre": "Imprimante 3D",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/cinematique/module/contenu.json": {
+      "champs": {
+        "description": "Cinématique : cours, exercices et activités interactifs, en une seule page (ancien dépôt CINEMATIQUE).",
+        "id": "module",
+        "mode": "repris",
+        "module": true,
+        "source": "S-Kajzar/CINEMATIQUE : index.html",
+        "statut": "relu",
+        "titre": "Cinématique",
+        "type": "activite"
+      },
+      "cree_par_reprise": true,
+      "index": "726f5b9394b2db9d9a2cdf192bd536b48427bc9d53f7555d0bf7ef55df3d4da4"
+    },
+    "contenus/cinematique/moteur-electrique/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Moteur électrique.",
+        "ex": "moteur-electrique",
+        "id": "moteur-electrique",
+        "mode": "repris",
+        "mots_cles": [
+          "MCU",
+          "Abscisse angulaire",
+          "Vitesse angulaire",
+          "Repère absolu"
+        ],
+        "source": "S-Kajzar/CINEMATIQUE : index.html?ex=moteur-electrique",
+        "statut": "relu",
+        "titre": "Moteur électrique",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/cinematique/pompe-petrole/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Pompe à pétrole brut.",
+        "ex": "pompe-petrole",
+        "id": "pompe-petrole",
+        "mode": "repris",
+        "mots_cles": [
+          "Rotation",
+          "Équiprojectivité",
+          "Débit"
+        ],
+        "notions": [
+          "cinematique-graphique"
+        ],
+        "source": "S-Kajzar/CINEMATIQUE : index.html?ex=pompe-petrole",
+        "statut": "relu",
+        "titre": "Pompe à pétrole brut",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/cinematique/portail-vis/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Portail à vis.",
+        "ex": "portail-vis",
+        "id": "portail-vis",
+        "mode": "repris",
+        "mots_cles": [
+          "Vis-écrou",
+          "CIR",
+          "Position fermée",
+          "Engrenages"
+        ],
+        "source": "S-Kajzar/CINEMATIQUE : index.html?ex=portail-vis",
+        "statut": "relu",
+        "titre": "Portail à vis",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/cinematique/suspension-vtt/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Suspension du VTT Vario Bomba.",
+        "ex": "suspension-vtt",
+        "id": "suspension-vtt",
+        "mode": "repris",
+        "mots_cles": [
+          "CIR",
+          "Équiprojectivité",
+          "Composition",
+          "Amortisseur"
+        ],
+        "notions": [
+          "cinematique-graphique"
+        ],
+        "source": "S-Kajzar/CINEMATIQUE : index.html?ex=suspension-vtt",
+        "statut": "relu",
+        "titre": "Suspension du VTT Vario Bomba",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/cinematique/vanne-admission/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Vanne d'admission d'air.",
+        "ex": "vanne-admission",
+        "id": "vanne-admission",
+        "mode": "repris",
+        "mots_cles": [
+          "MRU",
+          "MRUV",
+          "Glissière hélicoïdale",
+          "Distance parcourue"
+        ],
+        "source": "S-Kajzar/CINEMATIQUE : index.html?ex=vanne-admission",
+        "statut": "relu",
+        "titre": "Vanne d'admission d'air",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/etude-systeme-dechargement-et-levage-de-linge/collection.json": {
+      "champs": {
+        "description": "Système de levage et de déchargement des sacs de linge : cours et exercices interactifs repris de l'ancien dépôt etude-systeme-dechargement-et-levage-de-linge.",
+        "ordre": [
+          "etude-systeme-dechargement-et-levage-de-linge"
+        ],
+        "pages_d_origine": {
+          "index.html": "etude-systeme-dechargement-et-levage-de-linge"
+        },
+        "publics": [
+          "si",
+          "sti2d"
+        ],
+        "theme": "mecanique",
+        "titre": "Système de levage et de déchargement des sacs de linge"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/etude-systeme-dechargement-et-levage-de-linge/etude-systeme-dechargement-et-levage-de-linge/contenu.json": {
+      "champs": {
+        "description": "Exercice interactif d'analyse fonctionnelle et structurelle : statique, dynamique, cinématique graphique, durée de vie de roulements et conception de liaisons, avec correction autonome et dossier technique intégré.",
+        "id": "etude-systeme-dechargement-et-levage-de-linge",
+        "mode": "repris",
+        "source": "S-Kajzar/etude-systeme-dechargement-et-levage-de-linge : index.html",
+        "statut": "relu",
+        "titre": "Système de levage et de déchargement des sacs de linge",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "86c32c89a85d0d673969ce8e10cf983c714784641ec6a83bd6678efd7657702d"
+    },
+    "contenus/frottement-et-roulement/barbecue-arc-boutement/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Barbecue de cheminée : arc-boutement.",
+        "ex": "barbecue-arc-boutement",
+        "id": "barbecue-arc-boutement",
+        "mode": "repris",
+        "mots_cles": [
+          "Arc-boutement",
+          "Adhérence en A et B",
+          "Distance minimale"
+        ],
+        "source": "S-Kajzar/Frottement-et-roulement : index.html?ex=barbecue-arc-boutement",
+        "statut": "relu",
+        "titre": "Barbecue de cheminée : arc-boutement",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/frottement-et-roulement/cle-excentrique/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Clé à excentrique.",
+        "ex": "cle-excentrique",
+        "id": "cle-excentrique",
+        "mode": "repris",
+        "mots_cles": [
+          "Glissement en A",
+          "Équilibre du manche",
+          "Couple de serrage"
+        ],
+        "notions": [
+          "statique"
+        ],
+        "source": "S-Kajzar/Frottement-et-roulement : index.html?ex=cle-excentrique",
+        "statut": "relu",
+        "titre": "Clé à excentrique",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/frottement-et-roulement/collection.json": {
+      "champs": {
+        "description": "Frottement et roulement : cours et exercices interactifs repris de l'ancien dépôt Frottement-et-roulement.",
+        "ordre": [
+          "cours-frottement-roulement",
+          "cle-excentrique",
+          "voiture-pente",
+          "voiture-pente-variantes",
+          "voiture-route-mouillee",
+          "resistance-roulement",
+          "barbecue-arc-boutement"
+        ],
+        "pages_d_origine": {
+          "index.html": "module"
+        },
+        "publics": [
+          "si",
+          "sti2d",
+          "bts-ms",
+          "bac-pro-mspc"
+        ],
+        "theme": "mecanique",
+        "titre": "Frottement et roulement"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/frottement-et-roulement/cours-frottement-roulement/contenu.json": {
+      "champs": {
+        "description": "Cours interactif : Frottement et roulement.",
+        "ex": "cours-frottement-roulement",
+        "id": "cours-frottement-roulement",
+        "mode": "repris",
+        "mots_cles": [
+          "Adhérence",
+          "Frottement",
+          "Lois de Coulomb",
+          "Roulement"
+        ],
+        "notions": [
+          "roulements"
+        ],
+        "source": "S-Kajzar/Frottement-et-roulement : index.html?ex=cours-frottement-roulement",
+        "statut": "relu",
+        "titre": "Frottement et roulement",
+        "type": "cours"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/frottement-et-roulement/module/contenu.json": {
+      "champs": {
+        "description": "Frottement et roulement : cours, exercices et activités interactifs, en une seule page (ancien dépôt Frottement-et-roulement).",
+        "id": "module",
+        "mode": "repris",
+        "module": true,
+        "source": "S-Kajzar/Frottement-et-roulement : index.html",
+        "statut": "relu",
+        "titre": "Frottement et roulement",
+        "type": "activite"
+      },
+      "cree_par_reprise": true,
+      "index": "5bfd1fa590c39a9bf4c0e3641c332730a3f6734b920f87ebc8b048fbf0841ff9"
+    },
+    "contenus/frottement-et-roulement/resistance-roulement/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Résistance au roulement.",
+        "ex": "resistance-roulement",
+        "id": "resistance-roulement",
+        "mode": "repris",
+        "mots_cles": [
+          "Facteur f_R",
+          "Effort moteur",
+          "Puissance",
+          "Patinage"
+        ],
+        "notions": [
+          "roulements"
+        ],
+        "source": "S-Kajzar/Frottement-et-roulement : index.html?ex=resistance-roulement",
+        "statut": "relu",
+        "titre": "Résistance au roulement",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/frottement-et-roulement/voiture-pente-variantes/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Voiture en pente : trois variantes.",
+        "ex": "voiture-pente-variantes",
+        "id": "voiture-pente-variantes",
+        "mode": "repris",
+        "mots_cles": [
+          "Position limite",
+          "Frein arrière",
+          "Quatre roues",
+          "Forces parallèles"
+        ],
+        "source": "S-Kajzar/Frottement-et-roulement : index.html?ex=voiture-pente-variantes",
+        "statut": "relu",
+        "titre": "Voiture en pente : trois variantes",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/frottement-et-roulement/voiture-pente/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Voiture à l'arrêt dans une pente.",
+        "ex": "voiture-pente",
+        "id": "voiture-pente",
+        "mode": "repris",
+        "mots_cles": [
+          "Frein à main",
+          "Adhérence",
+          "Pente limite"
+        ],
+        "source": "S-Kajzar/Frottement-et-roulement : index.html?ex=voiture-pente",
+        "statut": "relu",
+        "titre": "Voiture à l'arrêt dans une pente",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/frottement-et-roulement/voiture-route-mouillee/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Voiture sur route mouillée.",
+        "ex": "voiture-route-mouillee",
+        "id": "voiture-route-mouillee",
+        "mode": "repris",
+        "mots_cles": [
+          "Adhérence",
+          "Traction ou propulsion",
+          "Résistance de l'air"
+        ],
+        "source": "S-Kajzar/Frottement-et-roulement : index.html?ex=voiture-route-mouillee",
+        "statut": "relu",
+        "titre": "Voiture sur route mouillée",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/modelisation-des-actions-mecanique/collection.json": {
+      "champs": {
+        "description": "Modélisation des actions mécaniques : cours et exercices interactifs repris de l'ancien dépôt Modelisation-des-actions-mecanique.",
+        "ordre": [
+          "cours-couple-moment",
+          "cours-modelisation",
+          "cours-projection",
+          "cours-torseur",
+          "exercice-couples-moments",
+          "exercice-projections",
+          "exercice-quadrants",
+          "exercice-torseurs",
+          "force-moment"
+        ],
+        "pages_d_origine": {
+          "cours-couple-moment.html": "cours-couple-moment",
+          "cours-modelisation.html": "cours-modelisation",
+          "cours-projection.html": "cours-projection",
+          "cours-torseur.html": "cours-torseur",
+          "exercice-couples-moments.html": "exercice-couples-moments",
+          "exercice-projections.html": "exercice-projections",
+          "exercice-quadrants.html": "exercice-quadrants",
+          "exercice-torseurs.html": "exercice-torseurs",
+          "force-moment.html": "force-moment",
+          "index.html": ""
+        },
+        "publics": [
+          "si",
+          "sti2d"
+        ],
+        "theme": "mecanique",
+        "titre": "Modélisation des actions mécaniques"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/modelisation-des-actions-mecanique/cours-couple-moment/contenu.json": {
+      "champs": {
+        "description": "Cours interactif : moment d'une force, théorème de Varignon, vecteur-moment, moment par rapport à un axe, couple et vecteur-couple, avec des simulateurs (navette, clé, couple) et un quiz.",
+        "id": "cours-couple-moment",
+        "mode": "repris",
+        "source": "S-Kajzar/Modelisation-des-actions-mecanique : cours-couple-moment.html",
+        "statut": "relu",
+        "titre": "Moments et couples",
+        "type": "cours"
+      },
+      "cree_par_reprise": true,
+      "index": "76e91853d51772e0f29b09740bbde6a6cf4dc972bfc5c67f0150c12cd8d8bc99"
+    },
+    "contenus/modelisation-des-actions-mecanique/cours-modelisation/contenu.json": {
+      "champs": {
+        "description": "Cours interactif : vecteur-force, composantes et coordonnées d'une force, poids, actions de contact concentrées ou réparties, pression, avec des simulateurs, des jeux et un quiz.",
+        "id": "cours-modelisation",
+        "mode": "repris",
+        "source": "S-Kajzar/Modelisation-des-actions-mecanique : cours-modelisation.html",
+        "statut": "relu",
+        "titre": "Modélisation des actions mécaniques",
+        "type": "cours"
+      },
+      "cree_par_reprise": true,
+      "index": "8ca95fd3f7ae628aaf880a5eec1b6000c83d8531abee92f90c2ebc314ab68efa"
+    },
+    "contenus/modelisation-des-actions-mecanique/cours-projection/contenu.json": {
+      "champs": {
+        "description": "Cours interactif : coordonnées d'un vecteur, norme, relations trigonométriques et projection d'une force sur les axes d'un repère, avec simulateurs et quiz.",
+        "id": "cours-projection",
+        "mode": "repris",
+        "source": "S-Kajzar/Modelisation-des-actions-mecanique : cours-projection.html",
+        "statut": "relu",
+        "titre": "Projection d'une force",
+        "type": "cours"
+      },
+      "cree_par_reprise": true,
+      "index": "dfa9b4af6c3d47e7b224e81ca9525ce9818a7d8312fa4a15a003b087dd09a9b6"
+    },
+    "contenus/modelisation-des-actions-mecanique/cours-torseur/contenu.json": {
+      "champs": {
+        "description": "Cours interactif : écrire une action mécanique sous forme de torseur, changer de point de réduction et additionner des torseurs, avec un simulateur, un exemple pas à pas et un quiz.",
+        "id": "cours-torseur",
+        "mode": "repris",
+        "source": "S-Kajzar/Modelisation-des-actions-mecanique : cours-torseur.html",
+        "statut": "relu",
+        "titre": "Torseur d'action mécanique",
+        "type": "cours"
+      },
+      "cree_par_reprise": true,
+      "index": "e0735b49b3c3cf85f5c75b878ea810da45a0f25c7c1d41935c9e3d4ea26f6e25"
+    },
+    "contenus/modelisation-des-actions-mecanique/exercice-couples-moments/contenu.json": {
+      "champs": {
+        "description": "Couples et moments sur cinq systèmes réels : engrenage, poulie et courroie, balance romaine, chargeur sur pneus et écran d'affichage (produit vectoriel).",
+        "id": "exercice-couples-moments",
+        "mode": "repris",
+        "source": "S-Kajzar/Modelisation-des-actions-mecanique : exercice-couples-moments.html",
+        "statut": "relu",
+        "titre": "Couples et moments",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "65b6f45f7172627c409301fcb3fce9679d29bdaa6ced77ad0736d77177a25955"
+    },
+    "contenus/modelisation-des-actions-mecanique/exercice-projections/contenu.json": {
+      "champs": {
+        "description": "Coordonnées d'une force dans un repère : composantes, supports inclinés, changement de repère et équilibre d'un gousset. Quatre parties à faire en mode entraînement ou en mode examen.",
+        "id": "exercice-projections",
+        "mode": "repris",
+        "source": "S-Kajzar/Modelisation-des-actions-mecanique : exercice-projections.html",
+        "statut": "relu",
+        "titre": "Projections d'une force",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "e14bf705c3c152e13c558f18e741909f9fe8d8b8a6c86a106dbf089e8c521cf1"
+    },
+    "contenus/modelisation-des-actions-mecanique/exercice-quadrants/contenu.json": {
+      "champs": {
+        "description": "Entraînement à valeurs aléatoires (niveau 1) : séries de 5 à 20 questions pour projeter une force sur les axes x et y dans les quatre quadrants, vecteur écrit en colonne, correction pas à pas et note sur 20.",
+        "id": "exercice-quadrants",
+        "mode": "repris",
+        "source": "S-Kajzar/Modelisation-des-actions-mecanique : exercice-quadrants.html",
+        "statut": "relu",
+        "titre": "Projections : les quatre quadrants",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "c63c180fe64e8549ef781d738035636aa958bbec92256071c16ab6ad2f485fd3"
+    },
+    "contenus/modelisation-des-actions-mecanique/exercice-torseurs/contenu.json": {
+      "champs": {
+        "description": "Écrire le torseur d'une action mécanique en un point et le transporter : agrafeuse, roue hélicoïdale, transmission par courroies, barre coudée et clé à cliquet.",
+        "id": "exercice-torseurs",
+        "mode": "repris",
+        "source": "S-Kajzar/Modelisation-des-actions-mecanique : exercice-torseurs.html",
+        "statut": "relu",
+        "titre": "Torseurs : les bases",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "befa6c01c8fec44bf1b3397da6bf2b68b6185381fc6594bc3aec4b40a8701ce6"
+    },
+    "contenus/modelisation-des-actions-mecanique/force-moment/contenu.json": {
+      "champs": {
+        "description": "Moment d'une force, bras de levier, équilibre, basculement, double levier et composantes d'une force : neuf parties à faire en mode entraînement ou en mode examen.",
+        "id": "force-moment",
+        "mode": "repris",
+        "source": "S-Kajzar/Modelisation-des-actions-mecanique : force-moment.html",
+        "statut": "relu",
+        "titre": "Force, moment et couple",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "dc0512a4a324aec0b18e8736d9e99b69e14f27018cea05265049ab25cb4651d2"
+    },
+    "contenus/pied-a-coulisse-lecture-vernier/collection.json": {
+      "champs": {
+        "description": "Pied à coulisse et micromètre : cours et exercices interactifs repris de l'ancien dépôt pied-a-coulisse-lecture-vernier.",
+        "ordre": [
+          "pied-a-coulisse-lecture-vernier"
+        ],
+        "pages_d_origine": {
+          "index.html": "pied-a-coulisse-lecture-vernier"
+        },
+        "publics": [
+          "si",
+          "sti2d",
+          "bts-ms",
+          "bac-pro-mspc"
+        ],
+        "theme": "mecanique",
+        "titre": "Pied à coulisse et micromètre"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/pied-a-coulisse-lecture-vernier/pied-a-coulisse-lecture-vernier/contenu.json": {
+      "champs": {
+        "description": "Cours et exercices interactifs de métrologie : lire un pied à coulisse à vernier (1/10, 1/20, 1/50) et un micromètre (douille, demi-millimètre, tambour).",
+        "id": "pied-a-coulisse-lecture-vernier",
+        "mode": "repris",
+        "source": "S-Kajzar/pied-a-coulisse-lecture-vernier : index.html",
+        "statut": "relu",
+        "titre": "Pied à coulisse et micromètre",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "787d4a0620342ca28e04578ed4be037653d7bac4afb43d16e04b5240e1e2ff2a"
+    },
+    "contenus/rdm/cisaillement-n1/contenu.json": {
+      "champs": {
+        "description": "Exercice corrigé et interactif : Cisaillement (exercice 1.2).",
+        "ex": "cisaillement-n1",
+        "id": "cisaillement-n1",
+        "mode": "repris",
+        "mots_cles": [
+          "Articulation",
+          "Clavette",
+          "Effort tranchant",
+          "Glissement"
+        ],
+        "niveau": 1,
+        "source": "S-Kajzar/RDM : index.html?ex=cisaillement-n1",
+        "statut": "relu",
+        "titre": "Cisaillement (exercice 1.2)",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/rdm/cisaillement-poinconnage/contenu.json": {
+      "champs": {
+        "description": "Exercice corrigé et interactif : Cisaillement (exercice 2.4).",
+        "ex": "cisaillement-poinconnage",
+        "id": "cisaillement-poinconnage",
+        "mode": "repris",
+        "mots_cles": [
+          "Axe de chape",
+          "Poinçonnage",
+          "Effort de découpe"
+        ],
+        "niveau": 2,
+        "source": "S-Kajzar/RDM : index.html?ex=cisaillement-poinconnage",
+        "statut": "relu",
+        "titre": "Cisaillement (exercice 2.4)",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/rdm/cisaillement/contenu.json": {
+      "champs": {
+        "description": "Exercice corrigé et interactif : Cisaillement (exercice 2.2).",
+        "ex": "cisaillement",
+        "id": "cisaillement",
+        "mode": "repris",
+        "mots_cles": [
+          "Goupilles",
+          "Boulons",
+          "Sections cisaillées",
+          "Diamètre"
+        ],
+        "niveau": 2,
+        "source": "S-Kajzar/RDM : index.html?ex=cisaillement",
+        "statut": "relu",
+        "titre": "Cisaillement (exercice 2.2)",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/rdm/collection.json": {
+      "champs": {
+        "description": "Résistance des matériaux : cours et exercices interactifs repris de l'ancien dépôt RDM.",
+        "ordre": [
+          "cours-traction-n1",
+          "cours-cisaillement-n1",
+          "cours-rdm",
+          "traction-n1",
+          "cisaillement-n1",
+          "traction",
+          "cisaillement",
+          "traction-essais",
+          "cisaillement-poinconnage",
+          "concentration",
+          "etude-potence",
+          "etude-transbordeur",
+          "etude-futuroscope"
+        ],
+        "pages_d_origine": {
+          "index.html": "module"
+        },
+        "publics": [
+          "si",
+          "sti2d"
+        ],
+        "theme": "mecanique",
+        "titre": "Résistance des matériaux"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/rdm/concentration/contenu.json": {
+      "champs": {
+        "description": "Exercice corrigé et interactif : Concentration de contraintes.",
+        "ex": "concentration",
+        "id": "concentration",
+        "mode": "repris",
+        "mots_cles": [
+          "Abaques",
+          "Kt",
+          "Contrainte maximale",
+          "Sécurité"
+        ],
+        "niveau": 2,
+        "source": "S-Kajzar/RDM : index.html?ex=concentration",
+        "statut": "relu",
+        "titre": "Concentration de contraintes",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/rdm/cours-cisaillement-n1/contenu.json": {
+      "champs": {
+        "description": "Cours interactif : Cisaillement (cours 1.2).",
+        "ex": "cours-cisaillement-n1",
+        "id": "cours-cisaillement-n1",
+        "mode": "repris",
+        "mots_cles": [
+          "Simple / double",
+          "Contrainte tangentielle",
+          "Condition de résistance"
+        ],
+        "niveau": 1,
+        "source": "S-Kajzar/RDM : index.html?ex=cours-cisaillement-n1",
+        "statut": "relu",
+        "titre": "Cisaillement (cours 1.2)",
+        "type": "cours"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/rdm/cours-rdm/contenu.json": {
+      "champs": {
+        "description": "Cours interactif : Résistance des matériaux.",
+        "ex": "cours-rdm",
+        "id": "cours-rdm",
+        "mode": "repris",
+        "mots_cles": [
+          "Torseur de cohésion",
+          "Sollicitations",
+          "Contraintes",
+          "Concentration"
+        ],
+        "niveau": 2,
+        "source": "S-Kajzar/RDM : index.html?ex=cours-rdm",
+        "statut": "relu",
+        "titre": "Résistance des matériaux",
+        "type": "cours"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/rdm/cours-traction-n1/contenu.json": {
+      "champs": {
+        "description": "Cours interactif : Traction (cours 1.1).",
+        "ex": "cours-traction-n1",
+        "id": "cours-traction-n1",
+        "mode": "repris",
+        "mots_cles": [
+          "Essai de traction",
+          "Contrainte",
+          "Condition de résistance"
+        ],
+        "niveau": 1,
+        "source": "S-Kajzar/RDM : index.html?ex=cours-traction-n1",
+        "statut": "relu",
+        "titre": "Traction (cours 1.1)",
+        "type": "cours"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/rdm/etude-futuroscope/contenu.json": {
+      "champs": {
+        "description": "Étude de cas corrigée et interactive : Futuroscope : sièges basculants.",
+        "ex": "etude-futuroscope",
+        "id": "etude-futuroscope",
+        "mode": "repris",
+        "mots_cles": [
+          "Statique graphique",
+          "Compression",
+          "Simulation",
+          "Norme ERP"
+        ],
+        "niveau": 2,
+        "notions": [
+          "statique"
+        ],
+        "source": "S-Kajzar/RDM : index.html?ex=etude-futuroscope",
+        "statut": "relu",
+        "titre": "Futuroscope : sièges basculants",
+        "type": "etude"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/rdm/etude-potence/contenu.json": {
+      "champs": {
+        "description": "Étude de cas corrigée et interactive : Potence de trottinette.",
+        "ex": "etude-potence",
+        "id": "etude-potence",
+        "mode": "repris",
+        "mots_cles": [
+          "Statique graphique",
+          "Simulation",
+          "Axe de pliage"
+        ],
+        "niveau": 2,
+        "notions": [
+          "statique"
+        ],
+        "source": "S-Kajzar/RDM : index.html?ex=etude-potence",
+        "statut": "relu",
+        "titre": "Potence de trottinette",
+        "type": "etude"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/rdm/etude-transbordeur/contenu.json": {
+      "champs": {
+        "description": "Étude de cas corrigée et interactive : Pont transbordeur.",
+        "ex": "etude-transbordeur",
+        "id": "etude-transbordeur",
+        "mode": "repris",
+        "mots_cles": [
+          "Câbles",
+          "Allongement",
+          "Dilatation",
+          "Accessibilité"
+        ],
+        "niveau": 2,
+        "source": "S-Kajzar/RDM : index.html?ex=etude-transbordeur",
+        "statut": "relu",
+        "titre": "Pont transbordeur",
+        "type": "etude"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/rdm/module/contenu.json": {
+      "champs": {
+        "description": "Résistance des matériaux : cours, exercices et activités interactifs, en une seule page (ancien dépôt RDM).",
+        "id": "module",
+        "mode": "repris",
+        "module": true,
+        "source": "S-Kajzar/RDM : index.html",
+        "statut": "relu",
+        "titre": "Résistance des matériaux",
+        "type": "activite"
+      },
+      "cree_par_reprise": true,
+      "index": "983e1d9973c8c665b5a2046b1022b54a0b49cdc978091b85fe8eb7ed363b826b"
+    },
+    "contenus/rdm/traction-essais/contenu.json": {
+      "champs": {
+        "description": "Exercice corrigé et interactif : Traction (exercice 2.3).",
+        "ex": "traction-essais",
+        "id": "traction-essais",
+        "mode": "repris",
+        "mots_cles": [
+          "Essai de traction",
+          "Chaîne",
+          "Jauge",
+          "Câble d'ascenseur"
+        ],
+        "niveau": 2,
+        "source": "S-Kajzar/RDM : index.html?ex=traction-essais",
+        "statut": "relu",
+        "titre": "Traction (exercice 2.3)",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/rdm/traction-n1/contenu.json": {
+      "champs": {
+        "description": "Exercice corrigé et interactif : Traction (exercice 1.1).",
+        "ex": "traction-n1",
+        "id": "traction-n1",
+        "mode": "repris",
+        "mots_cles": [
+          "Câble",
+          "Section",
+          "Contrainte",
+          "Coefficient de sécurité"
+        ],
+        "niveau": 1,
+        "source": "S-Kajzar/RDM : index.html?ex=traction-n1",
+        "statut": "relu",
+        "titre": "Traction (exercice 1.1)",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/rdm/traction/contenu.json": {
+      "champs": {
+        "description": "Exercice corrigé et interactif : Traction et compression.",
+        "ex": "traction",
+        "id": "traction",
+        "mode": "repris",
+        "mots_cles": [
+          "Effort normal",
+          "Loi de Hooke",
+          "Allongement",
+          "Dimensionnement"
+        ],
+        "niveau": 2,
+        "source": "S-Kajzar/RDM : index.html?ex=traction",
+        "statut": "relu",
+        "titre": "Traction et compression",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/schemacinematique/collection.json": {
+      "champs": {
+        "description": "Liaisons mécaniques et schéma cinématique : cours et exercices interactifs repris de l'ancien dépôt SchemaCinematique.",
+        "ordre": [
+          "cours-1-1-liaisons-mecaniques",
+          "cours-1-2-liaisons-mecaniques",
+          "cours-2-1-schema-cinematique",
+          "cours-2-2-schema-cinematique",
+          "exercice-1-degres-de-liberte-serie-1",
+          "exercice-1-degres-de-liberte-serie-2",
+          "exercice-1-degres-de-liberte-serie-3",
+          "exercice-1-degres-de-liberte",
+          "exercice-2-eolienne",
+          "exercice-2-grue-camera",
+          "exercice-2-imprimante-3d",
+          "exercice-2-support-smartphone"
+        ],
+        "pages_d_origine": {
+          "cours-1-1-liaisons-mecaniques.html": "cours-1-1-liaisons-mecaniques",
+          "cours-1-2-liaisons-mecaniques.html": "cours-1-2-liaisons-mecaniques",
+          "cours-2-1-schema-cinematique.html": "cours-2-1-schema-cinematique",
+          "cours-2-2-schema-cinematique.html": "cours-2-2-schema-cinematique",
+          "exercice-1-degres-de-liberte-serie-1.html": "exercice-1-degres-de-liberte-serie-1",
+          "exercice-1-degres-de-liberte-serie-2.html": "exercice-1-degres-de-liberte-serie-2",
+          "exercice-1-degres-de-liberte-serie-3.html": "exercice-1-degres-de-liberte-serie-3",
+          "exercice-1-degres-de-liberte.html": "exercice-1-degres-de-liberte",
+          "exercice-2-eolienne.html": "exercice-2-eolienne",
+          "exercice-2-grue-camera.html": "exercice-2-grue-camera",
+          "exercice-2-imprimante-3d.html": "exercice-2-imprimante-3d",
+          "exercice-2-support-smartphone.html": "exercice-2-support-smartphone",
+          "index.html": ""
+        },
+        "publics": [
+          "si",
+          "sti2d"
+        ],
+        "theme": "mecanique",
+        "titre": "Liaisons mécaniques et schéma cinématique"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/schemacinematique/cours-1-1-liaisons-mecaniques/contenu.json": {
+      "champs": {
+        "description": "Cours interactif : degrés de liberté, liaisons élémentaires et les 11 liaisons normalisées, avec schémas animés, jeu et quiz.",
+        "id": "cours-1-1-liaisons-mecaniques",
+        "mode": "repris",
+        "notions": [
+          "liaisons"
+        ],
+        "source": "S-Kajzar/SchemaCinematique : cours-1-1-liaisons-mecaniques.html",
+        "statut": "relu",
+        "titre": "Les liaisons mécaniques",
+        "type": "cours"
+      },
+      "cree_par_reprise": true,
+      "index": "f64fb132105a7678a42771bfcde6cdc099f5ee2ca993aae6e39d69c1c8cc3d2a"
+    },
+    "contenus/schemacinematique/cours-1-2-liaisons-mecaniques/contenu.json": {
+      "champs": {
+        "description": "Liaisons et surfaces de contact, orientation des liaisons, liaisons en série et en parallèle.",
+        "id": "cours-1-2-liaisons-mecaniques",
+        "mode": "repris",
+        "notions": [
+          "liaisons"
+        ],
+        "source": "S-Kajzar/SchemaCinematique : cours-1-2-liaisons-mecaniques.html",
+        "statut": "brouillon",
+        "titre": "Les liaisons mécaniques",
+        "type": "cours"
+      },
+      "cree_par_reprise": true,
+      "index": "3cad61f2e22d72961a6e3542000e9dc213c48d44cab5b0e33a9f4d73f0369b98"
+    },
+    "contenus/schemacinematique/cours-2-1-schema-cinematique/contenu.json": {
+      "champs": {
+        "description": "Classes d'équivalence, graphe des liaisons et premier schéma cinématique.",
+        "id": "cours-2-1-schema-cinematique",
+        "mode": "repris",
+        "notions": [
+          "cinematique-graphique"
+        ],
+        "source": "S-Kajzar/SchemaCinematique : cours-2-1-schema-cinematique.html",
+        "statut": "brouillon",
+        "titre": "Le schéma cinématique",
+        "type": "cours"
+      },
+      "cree_par_reprise": true,
+      "index": "3a103c16118a3954c2f1de9022af400b6379fe266dfe77be3beb7c57f8b3fb3a"
+    },
+    "contenus/schemacinematique/cours-2-2-schema-cinematique/contenu.json": {
+      "champs": {
+        "description": "Schéma cinématique minimal, lecture d'un mécanisme réel, mouvements et trajectoires.",
+        "id": "cours-2-2-schema-cinematique",
+        "mode": "repris",
+        "notions": [
+          "cinematique-graphique"
+        ],
+        "source": "S-Kajzar/SchemaCinematique : cours-2-2-schema-cinematique.html",
+        "statut": "brouillon",
+        "titre": "Le schéma cinématique",
+        "type": "cours"
+      },
+      "cree_par_reprise": true,
+      "index": "0219e2d47968dec514262d5c7e31a517fcc6278508fd28d1c5012b037c95a49c"
+    },
+    "contenus/schemacinematique/exercice-1-degres-de-liberte-serie-1/contenu.json": {
+      "champs": {
+        "description": "Exercice interactif : degrés de liberté, série 1.",
+        "id": "exercice-1-degres-de-liberte-serie-1",
+        "mode": "repris",
+        "source": "S-Kajzar/SchemaCinematique : exercice-1-degres-de-liberte-serie-1.html",
+        "statut": "relu",
+        "titre": "Degrés de liberté — série 1 : application",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "d16841db921dff6e18411eca5f5a73c84039560a5de8f06ec103cc2fb912906f"
+    },
+    "contenus/schemacinematique/exercice-1-degres-de-liberte-serie-2/contenu.json": {
+      "champs": {
+        "description": "Exercice interactif : degrés de liberté, série 2.",
+        "id": "exercice-1-degres-de-liberte-serie-2",
+        "mode": "repris",
+        "source": "S-Kajzar/SchemaCinematique : exercice-1-degres-de-liberte-serie-2.html",
+        "statut": "relu",
+        "titre": "Degrés de liberté — série 2 : révision",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "8fbf34a3321da5dd654b535a374582d58869c5c05e6bd10ddc1e86ed350ea7fc"
+    },
+    "contenus/schemacinematique/exercice-1-degres-de-liberte-serie-3/contenu.json": {
+      "champs": {
+        "description": "Exercice interactif : degrés de liberté, série 3.",
+        "id": "exercice-1-degres-de-liberte-serie-3",
+        "mode": "repris",
+        "source": "S-Kajzar/SchemaCinematique : exercice-1-degres-de-liberte-serie-3.html",
+        "statut": "relu",
+        "titre": "Degrés de liberté — série 3 : évaluation",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "36f6030d0ccc7845e4315a2a733de5203a7124442313ba6cba0de507aa533155"
+    },
+    "contenus/schemacinematique/exercice-1-degres-de-liberte/contenu.json": {
+      "champs": {
+        "description": "Exercice interactif sur les degrés de liberté : trois séries.",
+        "id": "exercice-1-degres-de-liberte",
+        "mode": "repris",
+        "source": "S-Kajzar/SchemaCinematique : exercice-1-degres-de-liberte.html",
+        "statut": "relu",
+        "titre": "Degrés de liberté",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "9bd87f09016b5e4f2599fdfefd7f464ab1f3affcc685c1c204e53e650df26766"
+    },
+    "contenus/schemacinematique/exercice-2-eolienne/contenu.json": {
+      "champs": {
+        "description": "Exercice interactif : toutes les liaisons — l'éolienne.",
+        "id": "exercice-2-eolienne",
+        "mode": "repris",
+        "notions": [
+          "liaisons"
+        ],
+        "source": "S-Kajzar/SchemaCinematique : exercice-2-eolienne.html",
+        "statut": "relu",
+        "titre": "L'éolienne : étude de toutes ses liaisons",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "f14ab3cc7d19a4903a8831905525913bf50e35b65fc6f1cd294d1265eea5b649"
+    },
+    "contenus/schemacinematique/exercice-2-grue-camera/contenu.json": {
+      "champs": {
+        "description": "Exercice interactif : toutes les liaisons — la grue de tournage.",
+        "id": "exercice-2-grue-camera",
+        "mode": "repris",
+        "notions": [
+          "liaisons"
+        ],
+        "source": "S-Kajzar/SchemaCinematique : exercice-2-grue-camera.html",
+        "statut": "relu",
+        "titre": "La grue de tournage : étude de toutes ses liaisons",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "5c92bb489ccac8cc32aa250f71570ec2e326d20a64790fd79b9b4f289dab5323"
+    },
+    "contenus/schemacinematique/exercice-2-imprimante-3d/contenu.json": {
+      "champs": {
+        "description": "Exercice interactif : toutes les liaisons — l'imprimante 3d.",
+        "id": "exercice-2-imprimante-3d",
+        "mode": "repris",
+        "notions": [
+          "liaisons"
+        ],
+        "source": "S-Kajzar/SchemaCinematique : exercice-2-imprimante-3d.html",
+        "statut": "relu",
+        "titre": "L'imprimante 3D : étude de toutes ses liaisons",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "1bed3cb4d4a395632498648cc2a2cc24bd2c274d57364d864102f8162ea47365"
+    },
+    "contenus/schemacinematique/exercice-2-support-smartphone/contenu.json": {
+      "champs": {
+        "description": "Exercice interactif : toutes les liaisons — le support de smartphone.",
+        "id": "exercice-2-support-smartphone",
+        "mode": "repris",
+        "notions": [
+          "liaisons"
+        ],
+        "source": "S-Kajzar/SchemaCinematique : exercice-2-support-smartphone.html",
+        "statut": "relu",
+        "titre": "Le support de smartphone : étude de toutes ses liaisons",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "72eaf7f7a63e376f0ac1c69a4414420c864ff39d3f8b8d436ba7923cdfe1a0f6"
+    },
+    "contenus/specification-geometrique/collection.json": {
+      "champs": {
+        "description": "Cotation GPS : cours et exercices : cours et exercices interactifs repris de l'ancien dépôt Specification-geometrique.",
+        "ordre": [
+          "specification-geometrique"
+        ],
+        "pages_d_origine": {
+          "index.html": "specification-geometrique"
+        },
+        "publics": [
+          "si",
+          "sti2d",
+          "bts-ms",
+          "bac-pro-mspc"
+        ],
+        "theme": "mecanique",
+        "titre": "Cotation GPS : cours et exercices"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/specification-geometrique/specification-geometrique/contenu.json": {
+      "champs": {
+        "description": "Un cours interactif sur la cotation GPS et quatre exercices de spécification géométrique, chacun en mode entraînement ou en mode examen, réunis dans un seul fichier.",
+        "id": "specification-geometrique",
+        "mode": "repris",
+        "source": "S-Kajzar/Specification-geometrique : index.html",
+        "statut": "relu",
+        "titre": "Cotation GPS : cours et exercices",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "091c4b9962d79995bae971c6309791870a8464e445476a8b506bc41d88203089"
+    },
+    "contenus/statique/cadre-velo/contenu.json": {
+      "champs": {
+        "statut": "relu"
+      },
+      "cree_par_reprise": false,
+      "index": "cd70958efc1b2756a8713b931558d1d4c08c965b295157b3c348858db6bd9d4d"
+    },
+    "contenus/statique/coffre-fort/contenu.json": {
+      "champs": {
+        "description": "Statique analytique : graphe des liaisons, torseurs transmissibles dans le plan, application du PFS à une porte de coffre-fort articulée sur deux gonds.",
+        "id": "coffre-fort",
+        "mode": "repris",
+        "source": "S-Kajzar/STATIQUE : coffre-fort.html",
+        "statut": "relu",
+        "titre": "Porte de coffre-fort",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "f1c4ff665e4865d2f481b7c1dbfb99ba9b2852897605510db1cec6bfd3822462"
+    },
+    "contenus/statique/collection.json": {
+      "champs": {
+        "pages_d_origine": {
+          "cadre-velo.html": "cadre-velo",
+          "coffre-fort.html": "coffre-fort",
+          "cours-statique-analytique.html": "cours-statique-analytique",
+          "echelle-pompier.html": "echelle-pompier",
+          "index.html": "",
+          "potence.html": "potence"
+        }
+      },
+      "cree_par_reprise": false
+    },
+    "contenus/statique/cours-statique-analytique/contenu.json": {
+      "champs": {
+        "description": "Cours interactif de statique analytique (niveau 3) : PFS, solide soumis à deux forces, torseurs des liaisons, problème plan, moment d'une force, méthode de résolution, quiz.",
+        "id": "cours-statique-analytique",
+        "mode": "repris",
+        "notions": [
+          "statique"
+        ],
+        "source": "S-Kajzar/STATIQUE : cours-statique-analytique.html",
+        "statut": "relu",
+        "titre": "Statique analytique",
+        "type": "cours"
+      },
+      "cree_par_reprise": true,
+      "index": "6442269e7ceadee225a88e66a67e6f591e77251bc59a8354a3b2bddfeafd15c0"
+    },
+    "contenus/statique/echelle-pompier/contenu.json": {
+      "champs": {
+        "description": "Statique analytique : solide soumis à deux forces, PFS dans le plan appliqué à une échelle de pompier, pression d'alimentation d'un vérin.",
+        "id": "echelle-pompier",
+        "mode": "repris",
+        "source": "S-Kajzar/STATIQUE : echelle-pompier.html",
+        "statut": "relu",
+        "titre": "Échelle de pompier",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "e4b10a778dbc6a24a14917980f0e39fa2c287df1d510ce606b49e714cb5eb0e1"
+    },
+    "contenus/statique/potence/contenu.json": {
+      "champs": {
+        "description": "Statique du solide : principe fondamental de la statique appliqué à trois isolements successifs (flèche, tirant, colonne), solide soumis à deux et à trois forces, moments, vérification par un isolement global.",
+        "id": "potence",
+        "mode": "repris",
+        "source": "S-Kajzar/STATIQUE : potence.html",
+        "statut": "relu",
+        "titre": "Potence à tirant sur mur",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "480ab5f82dab3f38180186a12917c67abff66adbab6748687de5f758f8cd9db8"
+    },
+    "contenus/transformationdemouvement/collection.json": {
+      "champs": {
+        "description": "Transformation de mouvement : portail, convoyeur, ascenseur : cours et exercices interactifs repris de l'ancien dépôt transformationdemouvement.",
+        "ordre": [
+          "transformationdemouvement"
+        ],
+        "pages_d_origine": {
+          "index.html": "transformationdemouvement"
+        },
+        "publics": [
+          "si",
+          "sti2d"
+        ],
+        "theme": "mecanique",
+        "titre": "Transformation de mouvement : portail, convoyeur, ascenseur"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/transformationdemouvement/transformationdemouvement/contenu.json": {
+      "champs": {
+        "description": "Rapport de réduction, fréquence de rotation, vitesse angulaire et vitesse linéaire sur trois systèmes : portail à crémaillère, convoyeur à chaîne, ascenseur à treuil et réducteur roue et vis sans fin.",
+        "id": "transformationdemouvement",
+        "mode": "repris",
+        "source": "S-Kajzar/transformationdemouvement : index.html",
+        "statut": "relu",
+        "titre": "Transformation de mouvement : portail, convoyeur, ascenseur",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "793654c04e20c52aa37bc3bb247d2115f9e86594447848b62a15468201fb7043"
+    },
+    "contenus/transmissiondemouvement/collection.json": {
+      "champs": {
+        "description": "Transmission de mouvement : engrenages, chaînes et courroies : cours et exercices interactifs repris de l'ancien dépôt transmissiondemouvement.",
+        "ordre": [
+          "transmissiondemouvement"
+        ],
+        "pages_d_origine": {
+          "index.html": "transmissiondemouvement"
+        },
+        "publics": [
+          "si",
+          "sti2d",
+          "bts-ms",
+          "bac-pro-mspc"
+        ],
+        "theme": "mecanique",
+        "titre": "Transmission de mouvement : engrenages, chaînes et courroies"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/transmissiondemouvement/transmissiondemouvement/contenu.json": {
+      "champs": {
+        "description": "Rapport de transmission, nombre de tours et sens de rotation, fréquences de rotation d'un réducteur à deux étages, d'une boîte de vitesses à baladeur et d'une courroie d'accessoires.",
+        "id": "transmissiondemouvement",
+        "mode": "repris",
+        "source": "S-Kajzar/transmissiondemouvement : index.html",
+        "statut": "relu",
+        "titre": "Transmission de mouvement : engrenages, chaînes et courroies",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "28380c8c63c6ab324ab8d13eb93fdc79a8f5a2ac9092ddbf804fc008f3c34e8c"
+    }
+  },
+  "format": 1
+}

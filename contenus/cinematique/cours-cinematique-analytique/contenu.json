@@ -1,0 +1,20 @@
+{
+  "id": "cours-cinematique-analytique",
+  "titre": "Cinématique analytique",
+  "type": "cours",
+  "description": "Cours interactif : Cinématique analytique.",
+  "mots_cles": [
+    "Référentiel",
+    "Trajectoire",
+    "Vitesse",
+    "Accélération",
+    "MRUV"
+  ],
+  "notions": [
+    "cinematique-graphique"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/CINEMATIQUE : index.html?ex=cours-cinematique-analytique",
+  "ex": "cours-cinematique-analytique"
+}

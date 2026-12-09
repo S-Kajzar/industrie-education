@@ -1,0 +1,19 @@
+{
+  "id": "arbre-transmission",
+  "titre": "Arbre de transmission",
+  "type": "activite",
+  "description": "Activité corrigée et interactive : Arbre de transmission.",
+  "mots_cles": [
+    "Rotation",
+    "V = R·ω",
+    "Projection",
+    "Équiprojectivité"
+  ],
+  "notions": [
+    "cinematique-graphique"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/CINEMATIQUE : index.html?ex=arbre-transmission",
+  "ex": "arbre-transmission"
+}

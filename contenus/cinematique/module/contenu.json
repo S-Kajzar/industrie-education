@@ -1,0 +1,10 @@
+{
+  "id": "module",
+  "titre": "Cinématique",
+  "type": "activite",
+  "description": "Cinématique : cours, exercices et activités interactifs, en une seule page (ancien dépôt CINEMATIQUE).",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/CINEMATIQUE : index.html",
+  "module": true
+}

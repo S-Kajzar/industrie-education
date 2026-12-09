@@ -1,0 +1,17 @@
+{
+  "id": "traction",
+  "titre": "Traction et compression",
+  "type": "exercice",
+  "niveau": 2,
+  "description": "Exercice corrigé et interactif : Traction et compression.",
+  "mots_cles": [
+    "Effort normal",
+    "Loi de Hooke",
+    "Allongement",
+    "Dimensionnement"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/RDM : index.html?ex=traction",
+  "ex": "traction"
+}

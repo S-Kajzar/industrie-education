@@ -1,0 +1,17 @@
+{
+  "titre": "Pied à coulisse et micromètre",
+  "theme": "mecanique",
+  "publics": [
+    "si",
+    "sti2d",
+    "bts-ms",
+    "bac-pro-mspc"
+  ],
+  "description": "Pied à coulisse et micromètre : cours et exercices interactifs repris de l'ancien dépôt pied-a-coulisse-lecture-vernier.",
+  "ordre": [
+    "pied-a-coulisse-lecture-vernier"
+  ],
+  "pages_d_origine": {
+    "index.html": "pied-a-coulisse-lecture-vernier"
+  }
+}

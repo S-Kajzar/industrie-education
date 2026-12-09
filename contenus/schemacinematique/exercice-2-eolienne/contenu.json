@@ -1,0 +1,12 @@
+{
+  "id": "exercice-2-eolienne",
+  "titre": "L'éolienne : étude de toutes ses liaisons",
+  "type": "exercice",
+  "description": "Exercice interactif : toutes les liaisons — l'éolienne.",
+  "notions": [
+    "liaisons"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/SchemaCinematique : exercice-2-eolienne.html"
+}

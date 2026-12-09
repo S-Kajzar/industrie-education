@@ -1,0 +1,9 @@
+{
+  "id": "coffre-fort",
+  "titre": "Porte de coffre-fort",
+  "type": "exercice",
+  "description": "Statique analytique : graphe des liaisons, torseurs transmissibles dans le plan, application du PFS à une porte de coffre-fort articulée sur deux gonds.",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/STATIQUE : coffre-fort.html"
+}

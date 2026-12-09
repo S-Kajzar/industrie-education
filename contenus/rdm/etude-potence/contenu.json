@@ -1,0 +1,19 @@
+{
+  "id": "etude-potence",
+  "titre": "Potence de trottinette",
+  "type": "etude",
+  "niveau": 2,
+  "description": "Étude de cas corrigée et interactive : Potence de trottinette.",
+  "mots_cles": [
+    "Statique graphique",
+    "Simulation",
+    "Axe de pliage"
+  ],
+  "notions": [
+    "statique"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/RDM : index.html?ex=etude-potence",
+  "ex": "etude-potence"
+}

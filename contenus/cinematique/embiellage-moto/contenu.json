@@ -1,0 +1,18 @@
+{
+  "id": "embiellage-moto",
+  "titre": "Embiellage de moto",
+  "type": "activite",
+  "description": "Activité corrigée et interactive : Embiellage de moto.",
+  "mots_cles": [
+    "Bielle-manivelle",
+    "Équiprojectivité",
+    "Moteur en V"
+  ],
+  "notions": [
+    "cinematique-graphique"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/CINEMATIQUE : index.html?ex=embiellage-moto",
+  "ex": "embiellage-moto"
+}

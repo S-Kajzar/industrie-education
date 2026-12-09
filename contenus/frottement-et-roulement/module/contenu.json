@@ -1,0 +1,10 @@
+{
+  "id": "module",
+  "titre": "Frottement et roulement",
+  "type": "activite",
+  "description": "Frottement et roulement : cours, exercices et activités interactifs, en une seule page (ancien dépôt Frottement-et-roulement).",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Frottement-et-roulement : index.html",
+  "module": true
+}

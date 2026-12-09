@@ -1,0 +1,15 @@
+{
+  "titre": "Transformation de mouvement : portail, convoyeur, ascenseur",
+  "theme": "mecanique",
+  "publics": [
+    "si",
+    "sti2d"
+  ],
+  "description": "Transformation de mouvement : portail, convoyeur, ascenseur : cours et exercices interactifs repris de l'ancien dépôt transformationdemouvement.",
+  "ordre": [
+    "transformationdemouvement"
+  ],
+  "pages_d_origine": {
+    "index.html": "transformationdemouvement"
+  }
+}

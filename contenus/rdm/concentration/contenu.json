@@ -1,0 +1,17 @@
+{
+  "id": "concentration",
+  "titre": "Concentration de contraintes",
+  "type": "exercice",
+  "niveau": 2,
+  "description": "Exercice corrigé et interactif : Concentration de contraintes.",
+  "mots_cles": [
+    "Abaques",
+    "Kt",
+    "Contrainte maximale",
+    "Sécurité"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/RDM : index.html?ex=concentration",
+  "ex": "concentration"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "exercice-2-grue-camera",
+  "titre": "La grue de tournage : étude de toutes ses liaisons",
+  "type": "exercice",
+  "description": "Exercice interactif : toutes les liaisons — la grue de tournage.",
+  "notions": [
+    "liaisons"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/SchemaCinematique : exercice-2-grue-camera.html"
+}

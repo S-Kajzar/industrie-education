@@ -1,0 +1,19 @@
+{
+  "id": "suspension-vtt",
+  "titre": "Suspension du VTT Vario Bomba",
+  "type": "activite",
+  "description": "Activité corrigée et interactive : Suspension du VTT Vario Bomba.",
+  "mots_cles": [
+    "CIR",
+    "Équiprojectivité",
+    "Composition",
+    "Amortisseur"
+  ],
+  "notions": [
+    "cinematique-graphique"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/CINEMATIQUE : index.html?ex=suspension-vtt",
+  "ex": "suspension-vtt"
+}

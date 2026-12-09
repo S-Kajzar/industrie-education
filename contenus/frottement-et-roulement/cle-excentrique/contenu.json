@@ -1,0 +1,18 @@
+{
+  "id": "cle-excentrique",
+  "titre": "Clé à excentrique",
+  "type": "activite",
+  "description": "Activité corrigée et interactive : Clé à excentrique.",
+  "mots_cles": [
+    "Glissement en A",
+    "Équilibre du manche",
+    "Couple de serrage"
+  ],
+  "notions": [
+    "statique"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Frottement-et-roulement : index.html?ex=cle-excentrique",
+  "ex": "cle-excentrique"
+}

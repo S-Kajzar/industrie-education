@@ -1,0 +1,19 @@
+{
+  "id": "resistance-roulement",
+  "titre": "Résistance au roulement",
+  "type": "activite",
+  "description": "Activité corrigée et interactive : Résistance au roulement.",
+  "mots_cles": [
+    "Facteur f_R",
+    "Effort moteur",
+    "Puissance",
+    "Patinage"
+  ],
+  "notions": [
+    "roulements"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Frottement-et-roulement : index.html?ex=resistance-roulement",
+  "ex": "resistance-roulement"
+}

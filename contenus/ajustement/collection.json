@@ -1,0 +1,17 @@
+{
+  "titre": "Ajustements",
+  "theme": "mecanique",
+  "publics": [
+    "si",
+    "sti2d",
+    "bts-ms",
+    "bac-pro-mspc"
+  ],
+  "description": "Ajustements : cours et exercices interactifs repris de l'ancien dépôt Ajustement.",
+  "ordre": [
+    "ajustement"
+  ],
+  "pages_d_origine": {
+    "index.html": "ajustement"
+  }
+}

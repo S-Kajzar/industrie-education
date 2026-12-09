@@ -1,0 +1,17 @@
+{
+  "titre": "Transmission de mouvement : engrenages, chaînes et courroies",
+  "theme": "mecanique",
+  "publics": [
+    "si",
+    "sti2d",
+    "bts-ms",
+    "bac-pro-mspc"
+  ],
+  "description": "Transmission de mouvement : engrenages, chaînes et courroies : cours et exercices interactifs repris de l'ancien dépôt transmissiondemouvement.",
+  "ordre": [
+    "transmissiondemouvement"
+  ],
+  "pages_d_origine": {
+    "index.html": "transmissiondemouvement"
+  }
+}

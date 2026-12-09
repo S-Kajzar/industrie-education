@@ -1,0 +1,15 @@
+{
+  "titre": "Système de levage et de déchargement des sacs de linge",
+  "theme": "mecanique",
+  "publics": [
+    "si",
+    "sti2d"
+  ],
+  "description": "Système de levage et de déchargement des sacs de linge : cours et exercices interactifs repris de l'ancien dépôt etude-systeme-dechargement-et-levage-de-linge.",
+  "ordre": [
+    "etude-systeme-dechargement-et-levage-de-linge"
+  ],
+  "pages_d_origine": {
+    "index.html": "etude-systeme-dechargement-et-levage-de-linge"
+  }
+}

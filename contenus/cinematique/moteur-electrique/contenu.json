@@ -1,0 +1,16 @@
+{
+  "id": "moteur-electrique",
+  "titre": "Moteur électrique",
+  "type": "activite",
+  "description": "Activité corrigée et interactive : Moteur électrique.",
+  "mots_cles": [
+    "MCU",
+    "Abscisse angulaire",
+    "Vitesse angulaire",
+    "Repère absolu"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/CINEMATIQUE : index.html?ex=moteur-electrique",
+  "ex": "moteur-electrique"
+}

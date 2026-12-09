@@ -1,0 +1,12 @@
+{
+  "id": "exercice-2-support-smartphone",
+  "titre": "Le support de smartphone : étude de toutes ses liaisons",
+  "type": "exercice",
+  "description": "Exercice interactif : toutes les liaisons — le support de smartphone.",
+  "notions": [
+    "liaisons"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/SchemaCinematique : exercice-2-support-smartphone.html"
+}

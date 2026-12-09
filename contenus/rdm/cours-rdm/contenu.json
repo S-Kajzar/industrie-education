@@ -1,0 +1,17 @@
+{
+  "id": "cours-rdm",
+  "titre": "Résistance des matériaux",
+  "type": "cours",
+  "niveau": 2,
+  "description": "Cours interactif : Résistance des matériaux.",
+  "mots_cles": [
+    "Torseur de cohésion",
+    "Sollicitations",
+    "Contraintes",
+    "Concentration"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/RDM : index.html?ex=cours-rdm",
+  "ex": "cours-rdm"
+}

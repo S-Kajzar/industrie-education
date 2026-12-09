@@ -1,0 +1,12 @@
+{
+  "id": "cours-1-2-liaisons-mecaniques",
+  "titre": "Les liaisons mécaniques",
+  "type": "cours",
+  "description": "Liaisons et surfaces de contact, orientation des liaisons, liaisons en série et en parallèle.",
+  "notions": [
+    "liaisons"
+  ],
+  "statut": "brouillon",
+  "mode": "repris",
+  "source": "S-Kajzar/SchemaCinematique : cours-1-2-liaisons-mecaniques.html"
+}

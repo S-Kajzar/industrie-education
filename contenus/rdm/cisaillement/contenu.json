@@ -1,0 +1,17 @@
+{
+  "id": "cisaillement",
+  "titre": "Cisaillement (exercice 2.2)",
+  "type": "exercice",
+  "niveau": 2,
+  "description": "Exercice corrigé et interactif : Cisaillement (exercice 2.2).",
+  "mots_cles": [
+    "Goupilles",
+    "Boulons",
+    "Sections cisaillées",
+    "Diamètre"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/RDM : index.html?ex=cisaillement",
+  "ex": "cisaillement"
+}

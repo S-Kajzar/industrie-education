@@ -1,0 +1,18 @@
+{
+  "id": "pompe-petrole",
+  "titre": "Pompe à pétrole brut",
+  "type": "activite",
+  "description": "Activité corrigée et interactive : Pompe à pétrole brut.",
+  "mots_cles": [
+    "Rotation",
+    "Équiprojectivité",
+    "Débit"
+  ],
+  "notions": [
+    "cinematique-graphique"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/CINEMATIQUE : index.html?ex=pompe-petrole",
+  "ex": "pompe-petrole"
+}

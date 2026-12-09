@@ -1,0 +1,17 @@
+{
+  "id": "cisaillement-n1",
+  "titre": "Cisaillement (exercice 1.2)",
+  "type": "exercice",
+  "niveau": 1,
+  "description": "Exercice corrigé et interactif : Cisaillement (exercice 1.2).",
+  "mots_cles": [
+    "Articulation",
+    "Clavette",
+    "Effort tranchant",
+    "Glissement"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/RDM : index.html?ex=cisaillement-n1",
+  "ex": "cisaillement-n1"
+}

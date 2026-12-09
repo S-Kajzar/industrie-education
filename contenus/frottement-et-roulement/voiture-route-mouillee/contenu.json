@@ -1,0 +1,15 @@
+{
+  "id": "voiture-route-mouillee",
+  "titre": "Voiture sur route mouillée",
+  "type": "activite",
+  "description": "Activité corrigée et interactive : Voiture sur route mouillée.",
+  "mots_cles": [
+    "Adhérence",
+    "Traction ou propulsion",
+    "Résistance de l'air"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Frottement-et-roulement : index.html?ex=voiture-route-mouillee",
+  "ex": "voiture-route-mouillee"
+}

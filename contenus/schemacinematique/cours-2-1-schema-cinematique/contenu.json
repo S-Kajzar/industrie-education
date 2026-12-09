@@ -1,0 +1,12 @@
+{
+  "id": "cours-2-1-schema-cinematique",
+  "titre": "Le schéma cinématique",
+  "type": "cours",
+  "description": "Classes d'équivalence, graphe des liaisons et premier schéma cinématique.",
+  "notions": [
+    "cinematique-graphique"
+  ],
+  "statut": "brouillon",
+  "mode": "repris",
+  "source": "S-Kajzar/SchemaCinematique : cours-2-1-schema-cinematique.html"
+}

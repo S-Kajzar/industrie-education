@@ -1,0 +1,20 @@
+{
+  "id": "etude-futuroscope",
+  "titre": "Futuroscope : sièges basculants",
+  "type": "etude",
+  "niveau": 2,
+  "description": "Étude de cas corrigée et interactive : Futuroscope : sièges basculants.",
+  "mots_cles": [
+    "Statique graphique",
+    "Compression",
+    "Simulation",
+    "Norme ERP"
+  ],
+  "notions": [
+    "statique"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/RDM : index.html?ex=etude-futuroscope",
+  "ex": "etude-futuroscope"
+}

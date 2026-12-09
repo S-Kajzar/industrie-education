@@ -1,0 +1,16 @@
+{
+  "id": "cisaillement-poinconnage",
+  "titre": "Cisaillement (exercice 2.4)",
+  "type": "exercice",
+  "niveau": 2,
+  "description": "Exercice corrigé et interactif : Cisaillement (exercice 2.4).",
+  "mots_cles": [
+    "Axe de chape",
+    "Poinçonnage",
+    "Effort de découpe"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/RDM : index.html?ex=cisaillement-poinconnage",
+  "ex": "cisaillement-poinconnage"
+}

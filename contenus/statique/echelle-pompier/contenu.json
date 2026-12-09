@@ -1,0 +1,9 @@
+{
+  "id": "echelle-pompier",
+  "titre": "Échelle de pompier",
+  "type": "exercice",
+  "description": "Statique analytique : solide soumis à deux forces, PFS dans le plan appliqué à une échelle de pompier, pression d'alimentation d'un vérin.",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/STATIQUE : echelle-pompier.html"
+}

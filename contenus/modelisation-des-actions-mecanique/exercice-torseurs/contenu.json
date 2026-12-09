@@ -1,0 +1,9 @@
+{
+  "id": "exercice-torseurs",
+  "titre": "Torseurs : les bases",
+  "type": "exercice",
+  "description": "Écrire le torseur d'une action mécanique en un point et le transporter : agrafeuse, roue hélicoïdale, transmission par courroies, barre coudée et clé à cliquet.",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Modelisation-des-actions-mecanique : exercice-torseurs.html"
+}

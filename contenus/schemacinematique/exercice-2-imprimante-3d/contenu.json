@@ -1,0 +1,12 @@
+{
+  "id": "exercice-2-imprimante-3d",
+  "titre": "L'imprimante 3D : étude de toutes ses liaisons",
+  "type": "exercice",
+  "description": "Exercice interactif : toutes les liaisons — l'imprimante 3d.",
+  "notions": [
+    "liaisons"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/SchemaCinematique : exercice-2-imprimante-3d.html"
+}
