@@ -1,0 +1,15 @@
+{
+  "titre": "Laboratoire virtuel CAN · CNA",
+  "theme": "numerique",
+  "publics": [
+    "si",
+    "sti2d"
+  ],
+  "description": "Laboratoire virtuel hors ligne : CAN, CNA, roue codeuse, échantillonnage sonore, entête WAV, maquette R/2R et DAC08.",
+  "ordre": [
+    "labo-tp-chaine-information"
+  ],
+  "pages_d_origine": {
+    "index.html": "labo-tp-chaine-information"
+  }
+}

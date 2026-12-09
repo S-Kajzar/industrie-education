@@ -1,0 +1,15 @@
+{
+  "titre": "Binaire, hexadécimal, IPv4 et IPv6",
+  "theme": "numerique",
+  "publics": [
+    "si",
+    "sti2d"
+  ],
+  "description": "Conversions entre binaire, décimal et hexadécimal à partir des adresses IPv4 et IPv6, puis décodage de nombres flottants sur 32 bits.",
+  "ordre": [
+    "binaire-hexa-ipv4-ipv6"
+  ],
+  "pages_d_origine": {
+    "index.html": "binaire-hexa-ipv4-ipv6"
+  }
+}

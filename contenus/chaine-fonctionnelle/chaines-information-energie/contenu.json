@@ -1,0 +1,18 @@
+{
+  "id": "chaines-information-energie",
+  "titre": "Chaînes d'information et d'énergie",
+  "type": "exercice",
+  "niveau": 1,
+  "description": "Exercice corrigé et interactif : Chaînes d'information et d'énergie.",
+  "mots_cles": [
+    "Ascenseur",
+    "RAV4 hybride",
+    "Géothermie",
+    "Portail",
+    "Étiquettes"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Chaine-Fonctionnelle : index.html?ex=chaines-information-energie",
+  "ex": "chaines-information-energie"
+}

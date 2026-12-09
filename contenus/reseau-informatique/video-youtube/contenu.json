@@ -1,0 +1,18 @@
+{
+  "id": "video-youtube",
+  "titre": "Le voyage d'une vidéo YouTube",
+  "type": "exercice",
+  "niveau": 1,
+  "description": "Exercice corrigé et interactif : Le voyage d'une vidéo YouTube.",
+  "mots_cles": [
+    "Streaming",
+    "Câble sous-marin",
+    "Satellite",
+    "4G et 5G",
+    "Débit"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Reseau-informatique : index.html?ex=video-youtube",
+  "ex": "video-youtube"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "cours-chaine-fonctionnelle",
+  "titre": "La chaîne fonctionnelle",
+  "type": "cours",
+  "niveau": 1,
+  "description": "Cours interactif : La chaîne fonctionnelle.",
+  "mots_cles": [
+    "Portail animé",
+    "Information",
+    "Énergie",
+    "Jeux",
+    "Quiz"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Chaine-Fonctionnelle : index.html?ex=cours-chaine-fonctionnelle",
+  "ex": "cours-chaine-fonctionnelle"
+}

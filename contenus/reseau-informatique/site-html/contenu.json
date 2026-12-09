@@ -1,0 +1,18 @@
+{
+  "id": "site-html",
+  "titre": "Mon premier site",
+  "type": "exercice",
+  "niveau": 1,
+  "description": "Exercice corrigé et interactif : Mon premier site.",
+  "mots_cles": [
+    "HTML",
+    "Liens",
+    "Tableau",
+    "CSS",
+    "Éditeur"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Reseau-informatique : index.html?ex=site-html",
+  "ex": "site-html"
+}

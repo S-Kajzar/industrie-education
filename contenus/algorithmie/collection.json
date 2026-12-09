@@ -1,0 +1,15 @@
+{
+  "titre": "Décrire le fonctionnement d'un système automatique",
+  "theme": "numerique",
+  "publics": [
+    "si",
+    "sti2d"
+  ],
+  "description": "Trois exercices progressifs sur les algorigrammes : tableau événements/actions, boucles d'attente, variables et compteurs, avec éditeur d'algorigramme intégré.",
+  "ordre": [
+    "algorithmie"
+  ],
+  "pages_d_origine": {
+    "index.html": "algorithmie"
+  }
+}

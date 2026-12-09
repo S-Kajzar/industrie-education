@@ -1,0 +1,9 @@
+{
+  "id": "can",
+  "titre": "Numériser un signal : le convertisseur analogique/numérique",
+  "type": "exercice",
+  "description": "Échantillonnage, quantification, résolution d'un convertisseur analogique/numérique et taille mémoire d'un signal numérisé.",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/CAN : index.html"
+}

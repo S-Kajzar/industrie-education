@@ -1,0 +1,18 @@
+{
+  "id": "requete-http",
+  "titre": "Suivre une requête à travers le réseau",
+  "type": "exercice",
+  "niveau": 2,
+  "description": "Exercice corrigé et interactif : Suivre une requête à travers le réseau.",
+  "mots_cles": [
+    "HTTP",
+    "Encapsulation",
+    "MAC et IP",
+    "NAT",
+    "TCP"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Reseau-informatique : index.html?ex=requete-http",
+  "ex": "requete-http"
+}

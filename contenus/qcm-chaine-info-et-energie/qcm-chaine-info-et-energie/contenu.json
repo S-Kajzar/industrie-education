@@ -1,0 +1,9 @@
+{
+  "id": "qcm-chaine-info-et-energie",
+  "titre": "Chaînes d'information et d'énergie",
+  "type": "qcm",
+  "description": "QCM corrigé et interactif : Chaînes d'information et d'énergie.",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/qcm-chaine-info-et-energie : index.html"
+}

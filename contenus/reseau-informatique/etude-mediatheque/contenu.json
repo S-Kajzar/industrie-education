@@ -1,0 +1,17 @@
+{
+  "id": "etude-mediatheque",
+  "titre": "Le réseau d'une médiathèque",
+  "type": "etude",
+  "niveau": 2,
+  "description": "Étude de cas corrigée et interactive : Le réseau d'une médiathèque.",
+  "mots_cles": [
+    "Deux réseaux",
+    "Plan d'adressage",
+    "Choix des matériels",
+    "Débits"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Reseau-informatique : index.html?ex=etude-mediatheque",
+  "ex": "etude-mediatheque"
+}

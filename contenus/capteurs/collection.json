@@ -1,0 +1,15 @@
+{
+  "titre": "Capteurs",
+  "theme": "numerique",
+  "publics": [
+    "si",
+    "sti2d"
+  ],
+  "description": "Identifier la nature du signal délivré par six capteurs industriels (analogique, logique TOR ou numérique) et exploiter leurs documentations.",
+  "ordre": [
+    "capteurs"
+  ],
+  "pages_d_origine": {
+    "index.html": "capteurs"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "titre": "Chaîne d'information et chaîne d'énergie",
+  "theme": "systemes",
+  "publics": [
+    "si",
+    "sti2d"
+  ],
+  "description": "Analyse fonctionnelle de quatre systèmes techniques : ascenseur, Toyota Prius, chauffage géothermique, portail automatisé. 14 questions, une seule note sur 20 en fin de page.",
+  "ordre": [
+    "chaine-energie-information-diagramme"
+  ],
+  "pages_d_origine": {
+    "index.html": "chaine-energie-information-diagramme"
+  }
+}

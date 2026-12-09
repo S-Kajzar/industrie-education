@@ -2,7 +2,7 @@
 
 Régénéré par `python3 outils/reprendre.py` à chaque reprise ; ne pas modifier à la main.
 
-22 dépôt(s) repris, 101 fiche(s), 31.5 Mo de fichiers repris.
+33 dépôt(s) repris, 125 fiche(s), 41.8 Mo de fichiers repris.
 
 ## Dépôts écartés
 
@@ -22,13 +22,42 @@ Régénéré par `python3 outils/reprendre.py` à chaque reprise ; ne pas modifi
 - `test-depot-claude` : vide (décision du 8/12)
 - `test-groupir` : ancienne vitrine (décision du 8/12)
 
+## ACV-agroalimentaire → `contenus/acv-agroalimentaire/`
+
+- Fiches créées : 0 ; mises à jour : 1 ; poids : 252 Ko.
+
 ## Ajustement → `contenus/ajustement/`
 
 - Fiches créées : 0 ; mises à jour : 1 ; poids : 1117 Ko.
 
+## algorithmie → `contenus/algorithmie/`
+
+- Fiches créées : 0 ; mises à jour : 1 ; poids : 1762 Ko.
+
+## binaire-hexa-IPv4-IPv6 → `contenus/binaire-hexa-ipv4-ipv6/`
+
+- Fiches créées : 0 ; mises à jour : 1 ; poids : 135 Ko.
+
+## CAN → `contenus/can/`
+
+- Fiches créées : 0 ; mises à jour : 1 ; poids : 594 Ko.
+
+## capteurs → `contenus/capteurs/`
+
+- Fiches créées : 0 ; mises à jour : 1 ; poids : 597 Ko.
+
 ## chaine-energie-electricite → `contenus/chaine-energie-electricite/`
 
 - Fiches créées : 0 ; mises à jour : 1 ; poids : 261 Ko.
+
+## chaine-energie-information-diagramme → `contenus/chaine-energie-information-diagramme/`
+
+- Fiches créées : 0 ; mises à jour : 1 ; poids : 480 Ko.
+
+## Chaine-Fonctionnelle → `contenus/chaine-fonctionnelle/`
+
+- Fiches créées : 0 ; mises à jour : 7 ; poids : 2882 Ko.
+- Mots-clés sans notion du catalogue (rien n'est créé) : Acquérir, Alimenter, Ascenseur, Binaire, Capteurs, Communiquer, Conversions, Convertir, Distribuer, Géothermie, Information, Jeux, Photovoltaïque, Portail, Portail animé, Quiz, RAV4 hybride, Rendements, Signaux, Thermique, Traiter, Transmettre, Énergie, Étiquettes.
 
 ## CINEMATIQUE → `contenus/cinematique/`
 
@@ -43,6 +72,7 @@ Régénéré par `python3 outils/reprendre.py` à chaque reprise ; ne pas modifi
 
 - Fiches créées : 0 ; mises à jour : 17 ; poids : 1216 Ko.
 - Mots-clés sans notion du catalogue (rien n'est créé) : Conservation, Couple, Couple de freinage, Course, Deux sabots, Distance d'arrêt, Décélération, Dénivellation, Effort, Force, Formules, Huygens, Levier, Mise en vitesse, Moment d'inertie, Moments d'inertie, Pantographe, Pente, Pression, Produit scalaire, Puissance, Puissance de freinage, Puissance du poids, Puissance moyenne, Rapport des efforts, Rendement, Ressort, Rotation, Résistance, Théorème.
+- Notions non rapprochées (elles servent dans un autre thème) : roues-dentees : roulements.
 
 ## etude-systeme-dechargement-et-levage-de-linge → `contenus/etude-systeme-dechargement-et-levage-de-linge/`
 
@@ -58,6 +88,14 @@ Régénéré par `python3 outils/reprendre.py` à chaque reprise ; ne pas modifi
 - Fiches créées : 0 ; mises à jour : 7 ; poids : 3098 Ko.
 - Mots-clés sans notion du catalogue (rien n'est créé) : Bioclimatique, Climats, Coefficient U, Compacité, Conductivité λ, Cotes, Coupe, Déperdition, Déphasage, Escalier, Façades, Inertie, Isolation, ITI / ITE, Photovoltaïque, Plans, Pompe à chaleur, Ponts thermiques, RE2020, Résistance R, Révision, Ventilation, Vitrages, Énergies renouvelables.
 
+## LABO-TP-chaine-information → `contenus/labo-tp-chaine-information/`
+
+- Fiches créées : 0 ; mises à jour : 1 ; poids : 771 Ko.
+
+## logique-combinatoire → `contenus/logique-combinatoire/`
+
+- Fiches créées : 0 ; mises à jour : 1 ; poids : 936 Ko.
+
 ## math-conversion-puissancede10-pourcentage → `contenus/math-conversion-puissancede10-pourcentage/`
 
 - Fiches créées : 0 ; mises à jour : 1 ; poids : 37 Ko.
@@ -69,6 +107,10 @@ Régénéré par `python3 outils/reprendre.py` à chaque reprise ; ne pas modifi
 ## pied-a-coulisse-lecture-vernier → `contenus/pied-a-coulisse-lecture-vernier/`
 
 - Fiches créées : 0 ; mises à jour : 1 ; poids : 786 Ko.
+
+## qcm-chaine-info-et-energie → `contenus/qcm-chaine-info-et-energie/`
+
+- Fiches créées : 0 ; mises à jour : 1 ; poids : 974 Ko.
 
 ## RDM → `contenus/rdm/`
 
@@ -82,6 +124,12 @@ Régénéré par `python3 outils/reprendre.py` à chaque reprise ; ne pas modifi
 ## rendement-voiture → `contenus/rendement-voiture/`
 
 - Fiches créées : 0 ; mises à jour : 1 ; poids : 226 Ko.
+
+## Reseau-informatique → `contenus/reseau-informatique/`
+
+- Fiches créées : 0 ; mises à jour : 8 ; poids : 1159 Ko.
+- Mots-clés sans notion du catalogue (rien n'est créé) : 4G et 5G, Adresses IP, Box, Choix des matériels, Client-serveur, CSS, Câble sous-marin, Deux réseaux, Débit, Débits, Encapsulation, HTML, HTTP, Liens, MAC et IP, Masque, Modèle OSI, NAT, Plan d'adressage, Routage, Satellite, Streaming, Tableau, TCP, Éditeur.
+- Notions non rapprochées (elles servent dans un autre thème) : cours-reseaux : liaisons, qcm-reseaux : liaisons.
 
 ## resitance-thermique-mur → `contenus/resitance-thermique-mur/`
 

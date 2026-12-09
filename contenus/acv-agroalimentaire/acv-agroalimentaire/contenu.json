@@ -1,0 +1,9 @@
+{
+  "id": "acv-agroalimentaire",
+  "titre": "ACV de l'alimentation (agroalimentaire)",
+  "type": "exercice",
+  "description": "Analyse du cycle de vie : empreinte carbone par poste de consommation, France, 2019. Exercice en 4 parties, 10 questions, une seule note sur 20 en fin de page.",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/ACV-agroalimentaire : index.html"
+}

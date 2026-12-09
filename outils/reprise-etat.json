@@ -1,5 +1,23 @@
 {
   "depots": {
+    "ACV-agroalimentaire": {
+      "brouillons": [],
+      "collection": "acv-agroalimentaire",
+      "crees": [],
+      "depot": "ACV-agroalimentaire",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [
+        "acv-agroalimentaire"
+      ],
+      "notions": [],
+      "notions_ecartees": [],
+      "octets": 258285,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
     "Ajustement": {
       "brouillons": [],
       "collection": "ajustement",
@@ -12,7 +30,26 @@
         "ajustement"
       ],
       "notions": [],
+      "notions_ecartees": [],
       "octets": 1143905,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "CAN": {
+      "brouillons": [],
+      "collection": "can",
+      "crees": [],
+      "depot": "CAN",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [
+        "can"
+      ],
+      "notions": [],
+      "notions_ecartees": [],
+      "octets": 608387,
       "retenus": [],
       "supprimes": [],
       "tiers": []
@@ -82,7 +119,57 @@
         "Équation horaire",
         "Équerre"
       ],
+      "notions_ecartees": [],
       "octets": 3206524,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "Chaine-Fonctionnelle": {
+      "brouillons": [],
+      "collection": "chaine-fonctionnelle",
+      "crees": [],
+      "depot": "Chaine-Fonctionnelle",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [
+        "cours-chaine-fonctionnelle",
+        "cours-chaine-energie",
+        "cours-chaine-information",
+        "chaines-information-energie",
+        "qcm-energie",
+        "formulaire",
+        "module"
+      ],
+      "notions": [
+        "Acquérir",
+        "Alimenter",
+        "Ascenseur",
+        "Binaire",
+        "Capteurs",
+        "Communiquer",
+        "Conversions",
+        "Convertir",
+        "Distribuer",
+        "Géothermie",
+        "Information",
+        "Jeux",
+        "Photovoltaïque",
+        "Portail",
+        "Portail animé",
+        "Quiz",
+        "RAV4 hybride",
+        "Rendements",
+        "Signaux",
+        "Thermique",
+        "Traiter",
+        "Transmettre",
+        "Énergie",
+        "Étiquettes"
+      ],
+      "notions_ecartees": [],
+      "octets": 2950893,
       "retenus": [],
       "supprimes": [],
       "tiers": []
@@ -99,6 +186,7 @@
         "descente-de-charges"
       ],
       "notions": [],
+      "notions_ecartees": [],
       "octets": 265274,
       "retenus": [],
       "supprimes": [],
@@ -171,6 +259,9 @@
         "Énergie dissipée",
         "Énergies"
       ],
+      "notions_ecartees": [
+        "roues-dentees : roulements"
+      ],
       "octets": 1245118,
       "retenus": [],
       "supprimes": [],
@@ -216,6 +307,7 @@
         "Résistance de l'air",
         "Traction ou propulsion"
       ],
+      "notions_ecartees": [],
       "octets": 454781,
       "retenus": [],
       "supprimes": [],
@@ -264,7 +356,26 @@
         "Vitrages",
         "Énergies renouvelables"
       ],
+      "notions_ecartees": [],
       "octets": 3172021,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "LABO-TP-chaine-information": {
+      "brouillons": [],
+      "collection": "labo-tp-chaine-information",
+      "crees": [],
+      "depot": "LABO-TP-chaine-information",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [
+        "labo-tp-chaine-information"
+      ],
+      "notions": [],
+      "notions_ecartees": [],
+      "octets": 789576,
       "retenus": [],
       "supprimes": [],
       "tiers": []
@@ -289,6 +400,7 @@
         "force-moment"
       ],
       "notions": [],
+      "notions_ecartees": [],
       "octets": 2526346,
       "retenus": [],
       "supprimes": [],
@@ -361,7 +473,62 @@
         "Sécurité",
         "Torseur de cohésion"
       ],
+      "notions_ecartees": [],
       "octets": 4890735,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "Reseau-informatique": {
+      "brouillons": [],
+      "collection": "reseau-informatique",
+      "crees": [],
+      "depot": "Reseau-informatique",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [
+        "cours-reseaux",
+        "qcm-reseaux",
+        "site-html",
+        "adressage-maison",
+        "video-youtube",
+        "requete-http",
+        "etude-mediatheque",
+        "module"
+      ],
+      "notions": [
+        "4G et 5G",
+        "Adresses IP",
+        "Box",
+        "Choix des matériels",
+        "Client-serveur",
+        "CSS",
+        "Câble sous-marin",
+        "Deux réseaux",
+        "Débit",
+        "Débits",
+        "Encapsulation",
+        "HTML",
+        "HTTP",
+        "Liens",
+        "MAC et IP",
+        "Masque",
+        "Modèle OSI",
+        "NAT",
+        "Plan d'adressage",
+        "Routage",
+        "Satellite",
+        "Streaming",
+        "Tableau",
+        "TCP",
+        "Éditeur"
+      ],
+      "notions_ecartees": [
+        "cours-reseaux : liaisons",
+        "qcm-reseaux : liaisons"
+      ],
+      "octets": 1186971,
       "retenus": [],
       "supprimes": [],
       "tiers": []
@@ -393,6 +560,7 @@
         "potence"
       ],
       "notions": [],
+      "notions_ecartees": [],
       "octets": 2711110,
       "retenus": [],
       "supprimes": [],
@@ -425,6 +593,7 @@
         "exercice-2-support-smartphone"
       ],
       "notions": [],
+      "notions_ecartees": [],
       "octets": 3033118,
       "retenus": [],
       "supprimes": [],
@@ -442,7 +611,62 @@
         "specification-geometrique"
       ],
       "notions": [],
+      "notions_ecartees": [],
       "octets": 3490147,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "algorithmie": {
+      "brouillons": [],
+      "collection": "algorithmie",
+      "crees": [],
+      "depot": "algorithmie",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [
+        "algorithmie"
+      ],
+      "notions": [],
+      "notions_ecartees": [],
+      "octets": 1804757,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "binaire-hexa-IPv4-IPv6": {
+      "brouillons": [],
+      "collection": "binaire-hexa-ipv4-ipv6",
+      "crees": [],
+      "depot": "binaire-hexa-IPv4-IPv6",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [
+        "binaire-hexa-ipv4-ipv6"
+      ],
+      "notions": [],
+      "notions_ecartees": [],
+      "octets": 138685,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "capteurs": {
+      "brouillons": [],
+      "collection": "capteurs",
+      "crees": [],
+      "depot": "capteurs",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [
+        "capteurs"
+      ],
+      "notions": [],
+      "notions_ecartees": [],
+      "octets": 611214,
       "retenus": [],
       "supprimes": [],
       "tiers": []
@@ -459,7 +683,26 @@
         "chaine-energie-electricite"
       ],
       "notions": [],
+      "notions_ecartees": [],
       "octets": 267089,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "chaine-energie-information-diagramme": {
+      "brouillons": [],
+      "collection": "chaine-energie-information-diagramme",
+      "crees": [],
+      "depot": "chaine-energie-information-diagramme",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [
+        "chaine-energie-information-diagramme"
+      ],
+      "notions": [],
+      "notions_ecartees": [],
+      "octets": 491752,
       "retenus": [],
       "supprimes": [],
       "tiers": []
@@ -476,7 +719,26 @@
         "etude-systeme-dechargement-et-levage-de-linge"
       ],
       "notions": [],
+      "notions_ecartees": [],
       "octets": 1856440,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "logique-combinatoire": {
+      "brouillons": [],
+      "collection": "logique-combinatoire",
+      "crees": [],
+      "depot": "logique-combinatoire",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [
+        "logique-combinatoire"
+      ],
+      "notions": [],
+      "notions_ecartees": [],
+      "octets": 958398,
       "retenus": [],
       "supprimes": [],
       "tiers": []
@@ -493,6 +755,7 @@
         "math-conversion-puissancede10-pourcentage"
       ],
       "notions": [],
+      "notions_ecartees": [],
       "octets": 37549,
       "retenus": [],
       "supprimes": [],
@@ -510,7 +773,26 @@
         "pied-a-coulisse-lecture-vernier"
       ],
       "notions": [],
+      "notions_ecartees": [],
       "octets": 804462,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "qcm-chaine-info-et-energie": {
+      "brouillons": [],
+      "collection": "qcm-chaine-info-et-energie",
+      "crees": [],
+      "depot": "qcm-chaine-info-et-energie",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [
+        "qcm-chaine-info-et-energie"
+      ],
+      "notions": [],
+      "notions_ecartees": [],
+      "octets": 997125,
       "retenus": [],
       "supprimes": [],
       "tiers": []
@@ -527,6 +809,7 @@
         "refrigirateur-efficacite-energetique"
       ],
       "notions": [],
+      "notions_ecartees": [],
       "octets": 998496,
       "retenus": [],
       "supprimes": [],
@@ -544,6 +827,7 @@
         "rendement-voiture"
       ],
       "notions": [],
+      "notions_ecartees": [],
       "octets": 231586,
       "retenus": [],
       "supprimes": [],
@@ -561,6 +845,7 @@
         "resitance-thermique-mur"
       ],
       "notions": [],
+      "notions_ecartees": [],
       "octets": 218024,
       "retenus": [],
       "supprimes": [],
@@ -578,6 +863,7 @@
         "ressources-energetique"
       ],
       "notions": [],
+      "notions_ecartees": [],
       "octets": 568930,
       "retenus": [],
       "supprimes": [],
@@ -595,6 +881,7 @@
         "solaire-pv"
       ],
       "notions": [],
+      "notions_ecartees": [],
       "octets": 290343,
       "retenus": [],
       "supprimes": [],
@@ -612,6 +899,7 @@
         "transformationdemouvement"
       ],
       "notions": [],
+      "notions_ecartees": [],
       "octets": 488651,
       "retenus": [],
       "supprimes": [],
@@ -629,6 +917,7 @@
         "transmissiondemouvement"
       ],
       "notions": [],
+      "notions_ecartees": [],
       "octets": 1177337,
       "retenus": [],
       "supprimes": [],
@@ -636,6 +925,37 @@
     }
   },
   "fiches": {
+    "contenus/acv-agroalimentaire/acv-agroalimentaire/contenu.json": {
+      "champs": {
+        "description": "Analyse du cycle de vie : empreinte carbone par poste de consommation, France, 2019. Exercice en 4 parties, 10 questions, une seule note sur 20 en fin de page.",
+        "id": "acv-agroalimentaire",
+        "mode": "repris",
+        "source": "S-Kajzar/ACV-agroalimentaire : index.html",
+        "statut": "relu",
+        "titre": "ACV de l'alimentation (agroalimentaire)",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "8b572cc6e72e6494a4d4a7eeaf34ef2b512a837d7bc59d31b9f30ea4815f6954"
+    },
+    "contenus/acv-agroalimentaire/collection.json": {
+      "champs": {
+        "description": "Analyse du cycle de vie : empreinte carbone par poste de consommation, France, 2019. Exercice en 4 parties, 10 questions, une seule note sur 20 en fin de page.",
+        "ordre": [
+          "acv-agroalimentaire"
+        ],
+        "pages_d_origine": {
+          "index.html": "acv-agroalimentaire"
+        },
+        "publics": [
+          "si",
+          "sti2d"
+        ],
+        "theme": "systemes",
+        "titre": "ACV de l'alimentation (agroalimentaire)"
+      },
+      "cree_par_reprise": true
+    },
     "contenus/ajustement/ajustement/contenu.json": {
       "champs": {
         "description": "Cours et exercices interactifs sur les ajustements : lecture du tableau des principaux écarts (ISO 286), cotes limites, intervalle de tolérance, jeux, serrages et ajustements usuels.",
@@ -669,6 +989,130 @@
       },
       "cree_par_reprise": true
     },
+    "contenus/algorithmie/algorithmie/contenu.json": {
+      "champs": {
+        "description": "Trois exercices progressifs sur les algorigrammes : tableau événements/actions, boucles d'attente, variables et compteurs, avec éditeur d'algorigramme intégré.",
+        "id": "algorithmie",
+        "mode": "repris",
+        "source": "S-Kajzar/algorithmie : index.html",
+        "statut": "relu",
+        "titre": "Décrire le fonctionnement d'un système automatique",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "822754c8a41b95b56546cbfb6cbf8c85bfc401d7ffa6a9fd4748ef00e0fff6e5"
+    },
+    "contenus/algorithmie/collection.json": {
+      "champs": {
+        "description": "Trois exercices progressifs sur les algorigrammes : tableau événements/actions, boucles d'attente, variables et compteurs, avec éditeur d'algorigramme intégré.",
+        "ordre": [
+          "algorithmie"
+        ],
+        "pages_d_origine": {
+          "index.html": "algorithmie"
+        },
+        "publics": [
+          "si",
+          "sti2d"
+        ],
+        "theme": "numerique",
+        "titre": "Décrire le fonctionnement d'un système automatique"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/binaire-hexa-ipv4-ipv6/binaire-hexa-ipv4-ipv6/contenu.json": {
+      "champs": {
+        "description": "Conversions entre binaire, décimal et hexadécimal à partir des adresses IPv4 et IPv6, puis décodage de nombres flottants sur 32 bits.",
+        "id": "binaire-hexa-ipv4-ipv6",
+        "mode": "repris",
+        "source": "S-Kajzar/binaire-hexa-IPv4-IPv6 : index.html",
+        "statut": "relu",
+        "titre": "Binaire, hexadécimal, IPv4 et IPv6",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "dc31cc166b45075b8f0f2506d03531707beb4b6bbf71a799b3ba870b7dd8a7ae"
+    },
+    "contenus/binaire-hexa-ipv4-ipv6/collection.json": {
+      "champs": {
+        "description": "Conversions entre binaire, décimal et hexadécimal à partir des adresses IPv4 et IPv6, puis décodage de nombres flottants sur 32 bits.",
+        "ordre": [
+          "binaire-hexa-ipv4-ipv6"
+        ],
+        "pages_d_origine": {
+          "index.html": "binaire-hexa-ipv4-ipv6"
+        },
+        "publics": [
+          "si",
+          "sti2d"
+        ],
+        "theme": "numerique",
+        "titre": "Binaire, hexadécimal, IPv4 et IPv6"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/can/can/contenu.json": {
+      "champs": {
+        "description": "Échantillonnage, quantification, résolution d'un convertisseur analogique/numérique et taille mémoire d'un signal numérisé.",
+        "id": "can",
+        "mode": "repris",
+        "source": "S-Kajzar/CAN : index.html",
+        "statut": "relu",
+        "titre": "Numériser un signal : le convertisseur analogique/numérique",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "70796e7a9e7e3a56e5dfcfb2073541ed5d4a9dfb55d4a7180713db3a40639053"
+    },
+    "contenus/can/collection.json": {
+      "champs": {
+        "description": "Échantillonnage, quantification, résolution d'un convertisseur analogique/numérique et taille mémoire d'un signal numérisé.",
+        "ordre": [
+          "can"
+        ],
+        "pages_d_origine": {
+          "index.html": "can"
+        },
+        "publics": [
+          "si",
+          "sti2d"
+        ],
+        "theme": "numerique",
+        "titre": "Numériser un signal : le convertisseur analogique/numérique"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/capteurs/capteurs/contenu.json": {
+      "champs": {
+        "description": "Identifier la nature du signal délivré par six capteurs industriels (analogique, logique TOR ou numérique) et exploiter leurs documentations.",
+        "id": "capteurs",
+        "mode": "repris",
+        "source": "S-Kajzar/capteurs : index.html",
+        "statut": "relu",
+        "titre": "Capteurs — nature du signal de sortie",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "03e4421a07354f12433993a93abb6a1b9ee37fac33bbd6c800f66e9f786ab4ed"
+    },
+    "contenus/capteurs/collection.json": {
+      "champs": {
+        "description": "Identifier la nature du signal délivré par six capteurs industriels (analogique, logique TOR ou numérique) et exploiter leurs documentations.",
+        "ordre": [
+          "capteurs"
+        ],
+        "pages_d_origine": {
+          "index.html": "capteurs"
+        },
+        "publics": [
+          "si",
+          "sti2d"
+        ],
+        "theme": "numerique",
+        "titre": "Capteurs"
+      },
+      "cree_par_reprise": true
+    },
     "contenus/chaine-energie-electricite/chaine-energie-electricite/contenu.json": {
       "champs": {
         "description": "Chaîne d'énergie, puissance et rendement, moteur à courant continu, hacheur et rapport cyclique, onduleur, valeurs maximale et efficace, période et fréquence.",
@@ -697,6 +1141,193 @@
         ],
         "theme": "energie",
         "titre": "Chaîne d'énergie électrique : du kart à l'onduleur"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/chaine-energie-information-diagramme/chaine-energie-information-diagramme/contenu.json": {
+      "champs": {
+        "description": "Analyse fonctionnelle de quatre systèmes techniques : ascenseur, Toyota Prius, chauffage géothermique, portail automatisé. 14 questions, une seule note sur 20 en fin de page.",
+        "id": "chaine-energie-information-diagramme",
+        "mode": "repris",
+        "source": "S-Kajzar/chaine-energie-information-diagramme : index.html",
+        "statut": "relu",
+        "titre": "Chaîne d'information et chaîne d'énergie",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "224b3526061761930cdef80bda00363e103e135d9776bfe4078078b929a124e6"
+    },
+    "contenus/chaine-energie-information-diagramme/collection.json": {
+      "champs": {
+        "description": "Analyse fonctionnelle de quatre systèmes techniques : ascenseur, Toyota Prius, chauffage géothermique, portail automatisé. 14 questions, une seule note sur 20 en fin de page.",
+        "ordre": [
+          "chaine-energie-information-diagramme"
+        ],
+        "pages_d_origine": {
+          "index.html": "chaine-energie-information-diagramme"
+        },
+        "publics": [
+          "si",
+          "sti2d"
+        ],
+        "theme": "systemes",
+        "titre": "Chaîne d'information et chaîne d'énergie"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/chaine-fonctionnelle/chaines-information-energie/contenu.json": {
+      "champs": {
+        "description": "Exercice corrigé et interactif : Chaînes d'information et d'énergie.",
+        "ex": "chaines-information-energie",
+        "id": "chaines-information-energie",
+        "mode": "repris",
+        "mots_cles": [
+          "Ascenseur",
+          "RAV4 hybride",
+          "Géothermie",
+          "Portail",
+          "Étiquettes"
+        ],
+        "niveau": 1,
+        "source": "S-Kajzar/Chaine-Fonctionnelle : index.html?ex=chaines-information-energie",
+        "statut": "relu",
+        "titre": "Chaînes d'information et d'énergie",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/chaine-fonctionnelle/collection.json": {
+      "champs": {
+        "description": "Chaîne fonctionnelle, cours et exercices interactifs de deux niveaux : chaîne d'information, chaîne d'énergie, composants et symboles, puissances et rendements ; formulaire de la chaîne de puissance.",
+        "ordre": [
+          "cours-chaine-fonctionnelle",
+          "cours-chaine-energie",
+          "cours-chaine-information",
+          "chaines-information-energie",
+          "qcm-energie",
+          "formulaire"
+        ],
+        "pages_d_origine": {
+          "formulaire.html": "formulaire",
+          "index.html": "module"
+        },
+        "publics": [
+          "si",
+          "sti2d"
+        ],
+        "theme": "systemes",
+        "titre": "Chaîne fonctionnelle"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/chaine-fonctionnelle/cours-chaine-energie/contenu.json": {
+      "champs": {
+        "description": "Cours interactif : Chaîne d'énergie des produits.",
+        "ex": "cours-chaine-energie",
+        "id": "cours-chaine-energie",
+        "mode": "repris",
+        "mots_cles": [
+          "Alimenter",
+          "Distribuer",
+          "Convertir",
+          "Transmettre",
+          "Rendements"
+        ],
+        "niveau": 2,
+        "source": "S-Kajzar/Chaine-Fonctionnelle : index.html?ex=cours-chaine-energie",
+        "statut": "relu",
+        "titre": "Chaîne d'énergie des produits",
+        "type": "cours"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/chaine-fonctionnelle/cours-chaine-fonctionnelle/contenu.json": {
+      "champs": {
+        "description": "Cours interactif : La chaîne fonctionnelle.",
+        "ex": "cours-chaine-fonctionnelle",
+        "id": "cours-chaine-fonctionnelle",
+        "mode": "repris",
+        "mots_cles": [
+          "Portail animé",
+          "Information",
+          "Énergie",
+          "Jeux",
+          "Quiz"
+        ],
+        "niveau": 1,
+        "source": "S-Kajzar/Chaine-Fonctionnelle : index.html?ex=cours-chaine-fonctionnelle",
+        "statut": "relu",
+        "titre": "La chaîne fonctionnelle",
+        "type": "cours"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/chaine-fonctionnelle/cours-chaine-information/contenu.json": {
+      "champs": {
+        "description": "Cours interactif : Chaîne d'information des produits.",
+        "ex": "cours-chaine-information",
+        "id": "cours-chaine-information",
+        "mode": "repris",
+        "mots_cles": [
+          "Acquérir",
+          "Traiter",
+          "Communiquer",
+          "Capteurs",
+          "Binaire"
+        ],
+        "niveau": 2,
+        "source": "S-Kajzar/Chaine-Fonctionnelle : index.html?ex=cours-chaine-information",
+        "statut": "relu",
+        "titre": "Chaîne d'information des produits",
+        "type": "cours"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/chaine-fonctionnelle/formulaire/contenu.json": {
+      "champs": {
+        "description": "Formulaire de la chaîne de puissance en carte mentale interactive, et exercices à valeurs aléatoires pour s’entraîner à appliquer les formules.",
+        "id": "formulaire",
+        "mode": "repris",
+        "source": "S-Kajzar/Chaine-Fonctionnelle : formulaire.html",
+        "statut": "relu",
+        "titre": "Exercices : appliquer les formules",
+        "type": "formulaire"
+      },
+      "cree_par_reprise": true,
+      "index": "ff2eac2a8a96cf1686510cdbae53267142ef38c0a95790364ff7c3c0f1df8b58"
+    },
+    "contenus/chaine-fonctionnelle/module/contenu.json": {
+      "champs": {
+        "description": "Chaîne fonctionnelle : tout le module en une seule page (3 cours, 1 exercice, 1 QCM et 1 formulaire).",
+        "id": "module",
+        "mode": "repris",
+        "module": true,
+        "source": "S-Kajzar/Chaine-Fonctionnelle : index.html",
+        "statut": "relu",
+        "titre": "Chaîne fonctionnelle",
+        "type": "activite"
+      },
+      "cree_par_reprise": true,
+      "index": "9b41108d57aed67ce4ff2b19486406ed58e3b6d574838175accfc69c289bde6e"
+    },
+    "contenus/chaine-fonctionnelle/qcm-energie/contenu.json": {
+      "champs": {
+        "description": "QCM corrigé et interactif : énergie et chaîne d'énergie.",
+        "ex": "qcm-energie",
+        "id": "qcm-energie",
+        "mode": "repris",
+        "mots_cles": [
+          "Conversions",
+          "Rendements",
+          "Signaux",
+          "Thermique",
+          "Photovoltaïque"
+        ],
+        "niveau": 2,
+        "source": "S-Kajzar/Chaine-Fonctionnelle : index.html?ex=qcm-energie",
+        "statut": "relu",
+        "titre": "QCM : énergie et chaîne d'énergie",
+        "type": "qcm"
       },
       "cree_par_reprise": true
     },
@@ -1330,9 +1961,6 @@
           "Mise en vitesse"
         ],
         "niveau": 2,
-        "notions": [
-          "roulements"
-        ],
         "source": "S-Kajzar/Energetique : index.html?ex=roues-dentees",
         "statut": "relu",
         "titre": "Roues dentées",
@@ -1786,6 +2414,68 @@
       },
       "cree_par_reprise": true
     },
+    "contenus/labo-tp-chaine-information/collection.json": {
+      "champs": {
+        "description": "Laboratoire virtuel hors ligne : CAN, CNA, roue codeuse, échantillonnage sonore, entête WAV, maquette R/2R et DAC08.",
+        "ordre": [
+          "labo-tp-chaine-information"
+        ],
+        "pages_d_origine": {
+          "index.html": "labo-tp-chaine-information"
+        },
+        "publics": [
+          "si",
+          "sti2d"
+        ],
+        "theme": "numerique",
+        "titre": "Laboratoire virtuel CAN · CNA"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/labo-tp-chaine-information/labo-tp-chaine-information/contenu.json": {
+      "champs": {
+        "description": "Laboratoire virtuel hors ligne : CAN, CNA, roue codeuse, échantillonnage sonore, entête WAV, maquette R/2R et DAC08.",
+        "id": "labo-tp-chaine-information",
+        "mode": "repris",
+        "source": "S-Kajzar/LABO-TP-chaine-information : index.html",
+        "statut": "relu",
+        "titre": "Laboratoire virtuel CAN · CNA",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "46c590b71a890fb0e1a21690068b06e57cfe03cea89cde7277eab228c4e7004f"
+    },
+    "contenus/logique-combinatoire/collection.json": {
+      "champs": {
+        "description": "Portes logiques OU, NON-OU, OU exclusif et ET ; tables de vérité, équations, logigrammes et chronogrammes ; analyse de deux circuits combinatoires dont un additionneur.",
+        "ordre": [
+          "logique-combinatoire"
+        ],
+        "pages_d_origine": {
+          "index.html": "logique-combinatoire"
+        },
+        "publics": [
+          "si",
+          "sti2d"
+        ],
+        "theme": "numerique",
+        "titre": "Logique combinatoire : portes de base et circuits"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/logique-combinatoire/logique-combinatoire/contenu.json": {
+      "champs": {
+        "description": "Portes logiques OU, NON-OU, OU exclusif et ET ; tables de vérité, équations, logigrammes et chronogrammes ; analyse de deux circuits combinatoires dont un additionneur.",
+        "id": "logique-combinatoire",
+        "mode": "repris",
+        "source": "S-Kajzar/logique-combinatoire : index.html",
+        "statut": "relu",
+        "titre": "Logique combinatoire : portes de base et circuits",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "87a76b91448062e363d715302aec394c12a07a3bd808d56f2927bcffee568695"
+    },
     "contenus/math-conversion-puissancede10-pourcentage/collection.json": {
       "champs": {
         "description": "Questions dynamiques : conversion d'unités, puissances de 10, préfixes, pourcentages. Deux modes (entraînement, examen), unité et arrondi notés, note sur 20.",
@@ -2001,6 +2691,37 @@
       },
       "cree_par_reprise": true,
       "index": "787d4a0620342ca28e04578ed4be037653d7bac4afb43d16e04b5240e1e2ff2a"
+    },
+    "contenus/qcm-chaine-info-et-energie/collection.json": {
+      "champs": {
+        "description": "QCM corrigé et interactif : Chaînes d'information et d'énergie.",
+        "ordre": [
+          "qcm-chaine-info-et-energie"
+        ],
+        "pages_d_origine": {
+          "index.html": "qcm-chaine-info-et-energie"
+        },
+        "publics": [
+          "si",
+          "sti2d"
+        ],
+        "theme": "systemes",
+        "titre": "Chaînes d'information et d'énergie"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/qcm-chaine-info-et-energie/qcm-chaine-info-et-energie/contenu.json": {
+      "champs": {
+        "description": "QCM corrigé et interactif : Chaînes d'information et d'énergie.",
+        "id": "qcm-chaine-info-et-energie",
+        "mode": "repris",
+        "source": "S-Kajzar/qcm-chaine-info-et-energie : index.html",
+        "statut": "relu",
+        "titre": "Chaînes d'information et d'énergie",
+        "type": "qcm"
+      },
+      "cree_par_reprise": true,
+      "index": "5603065d865c12c3d8054579062e2f965b91075dd47cd03692d1d4a4af2d3c39"
     },
     "contenus/rdm/cisaillement-n1/contenu.json": {
       "champs": {
@@ -2369,6 +3090,188 @@
       },
       "cree_par_reprise": true,
       "index": "3297cb7428745280c45377715c34e0fd065fa41207331d2f1ba9c89212daceaa"
+    },
+    "contenus/reseau-informatique/adressage-maison/contenu.json": {
+      "champs": {
+        "description": "Exercice corrigé et interactif : Le plan d'adressage de la maison.",
+        "ex": "adressage-maison",
+        "id": "adressage-maison",
+        "mode": "repris",
+        "mots_cles": [
+          "Box",
+          "Adresses IP",
+          "Masque",
+          "Débit"
+        ],
+        "niveau": 1,
+        "source": "S-Kajzar/Reseau-informatique : index.html?ex=adressage-maison",
+        "statut": "relu",
+        "titre": "Le plan d'adressage de la maison",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/reseau-informatique/collection.json": {
+      "champs": {
+        "description": "Réseau informatique, cours et exercices interactifs de deux niveaux : matériels d'un réseau, adressage, protocoles et services.",
+        "ordre": [
+          "cours-reseaux",
+          "qcm-reseaux",
+          "site-html",
+          "adressage-maison",
+          "video-youtube",
+          "requete-http",
+          "etude-mediatheque"
+        ],
+        "pages_d_origine": {
+          "index.html": "module"
+        },
+        "publics": [
+          "si",
+          "sti2d"
+        ],
+        "theme": "numerique",
+        "titre": "Réseau informatique"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/reseau-informatique/cours-reseaux/contenu.json": {
+      "champs": {
+        "description": "Cours interactif : Réseaux informatiques.",
+        "ex": "cours-reseaux",
+        "id": "cours-reseaux",
+        "mode": "repris",
+        "mots_cles": [
+          "Liaisons",
+          "MAC et IP",
+          "Routage",
+          "Client-serveur",
+          "Modèle OSI"
+        ],
+        "niveau": 1,
+        "source": "S-Kajzar/Reseau-informatique : index.html?ex=cours-reseaux",
+        "statut": "relu",
+        "titre": "Réseaux informatiques",
+        "type": "cours"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/reseau-informatique/etude-mediatheque/contenu.json": {
+      "champs": {
+        "description": "Étude de cas corrigée et interactive : Le réseau d'une médiathèque.",
+        "ex": "etude-mediatheque",
+        "id": "etude-mediatheque",
+        "mode": "repris",
+        "mots_cles": [
+          "Deux réseaux",
+          "Plan d'adressage",
+          "Choix des matériels",
+          "Débits"
+        ],
+        "niveau": 2,
+        "source": "S-Kajzar/Reseau-informatique : index.html?ex=etude-mediatheque",
+        "statut": "relu",
+        "titre": "Le réseau d'une médiathèque",
+        "type": "etude"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/reseau-informatique/module/contenu.json": {
+      "champs": {
+        "description": "Réseau informatique : tout le module en une seule page (1 cours, 4 exercices, 1 étude de cas et 1 QCM).",
+        "id": "module",
+        "mode": "repris",
+        "module": true,
+        "source": "S-Kajzar/Reseau-informatique : index.html",
+        "statut": "relu",
+        "titre": "Réseau informatique",
+        "type": "activite"
+      },
+      "cree_par_reprise": true,
+      "index": "f218df572bfa0d53222dd557b228e53d8a89598f3088d8ba7f7af53f975c034f"
+    },
+    "contenus/reseau-informatique/qcm-reseaux/contenu.json": {
+      "champs": {
+        "description": "QCM corrigé et interactif : réseaux informatiques.",
+        "ex": "qcm-reseaux",
+        "id": "qcm-reseaux",
+        "mode": "repris",
+        "mots_cles": [
+          "Liaisons",
+          "MAC et IP",
+          "Routage",
+          "Modèle OSI"
+        ],
+        "niveau": 1,
+        "source": "S-Kajzar/Reseau-informatique : index.html?ex=qcm-reseaux",
+        "statut": "relu",
+        "titre": "QCM : réseaux informatiques",
+        "type": "qcm"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/reseau-informatique/requete-http/contenu.json": {
+      "champs": {
+        "description": "Exercice corrigé et interactif : Suivre une requête à travers le réseau.",
+        "ex": "requete-http",
+        "id": "requete-http",
+        "mode": "repris",
+        "mots_cles": [
+          "HTTP",
+          "Encapsulation",
+          "MAC et IP",
+          "NAT",
+          "TCP"
+        ],
+        "niveau": 2,
+        "source": "S-Kajzar/Reseau-informatique : index.html?ex=requete-http",
+        "statut": "relu",
+        "titre": "Suivre une requête à travers le réseau",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/reseau-informatique/site-html/contenu.json": {
+      "champs": {
+        "description": "Exercice corrigé et interactif : Mon premier site.",
+        "ex": "site-html",
+        "id": "site-html",
+        "mode": "repris",
+        "mots_cles": [
+          "HTML",
+          "Liens",
+          "Tableau",
+          "CSS",
+          "Éditeur"
+        ],
+        "niveau": 1,
+        "source": "S-Kajzar/Reseau-informatique : index.html?ex=site-html",
+        "statut": "relu",
+        "titre": "Mon premier site",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/reseau-informatique/video-youtube/contenu.json": {
+      "champs": {
+        "description": "Exercice corrigé et interactif : Le voyage d'une vidéo YouTube.",
+        "ex": "video-youtube",
+        "id": "video-youtube",
+        "mode": "repris",
+        "mots_cles": [
+          "Streaming",
+          "Câble sous-marin",
+          "Satellite",
+          "4G et 5G",
+          "Débit"
+        ],
+        "niveau": 1,
+        "source": "S-Kajzar/Reseau-informatique : index.html?ex=video-youtube",
+        "statut": "relu",
+        "titre": "Le voyage d'une vidéo YouTube",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true
     },
     "contenus/resitance-thermique-mur/collection.json": {
       "champs": {
