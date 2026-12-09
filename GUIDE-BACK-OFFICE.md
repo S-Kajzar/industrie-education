@@ -219,7 +219,7 @@ python3 outils/reprendre.py --tous         # tous les dépôts de outils/reprise
 
 Puis lire `outils/rapport-reprise.md` (contenus créés, champs gardés, fichiers retenus et pourquoi, ressources d'un
 autre site, mots-clés sans notion, liens encore cassés) et committer. Un nouveau dépôt se reprend après l'avoir ajouté
-à `outils/reprise.json` (avec ses filières).
+à `outils/reprise.json` (avec son thème et ses filières).
 
 ---
 

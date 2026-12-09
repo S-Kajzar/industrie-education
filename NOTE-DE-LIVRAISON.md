@@ -1,161 +1,210 @@
-# Note de livraison — lot 1h : image au dépôt rapide, images bien rangées, publication indépendante du contenu
+# Note de livraison — lot 1-A : reprise des anciens dépôts
 
-Branche `claude/gifted-mccarthy-1rs5w8`, repartie de `main` (`0e3f070`, après le lot 2, PR n° 13, et les dépôts du
-30/11). Pull request du lot : n° 14. Prompt : `prompts/LOT-1H.md` (§ 3, licences Pexels et Unsplash : présent dans le
-prompt, donc confirmé par Sébastien). `npm test` (suite complète) : **462 tests, tous verts** (229 « publication »,
-233 « code », 3 min 50 s, sans réseau). Critère d'acceptation (`npm run test:critere`) : **suite « publication » verte
-sur les trois dépôts factices**. **Aucune nouvelle dépendance.**
+Branche `claude/gifted-mccarthy-1rs5w8`, repartie de `main` (`1882dcb`, après le lot 1h, PR n° 14). Pull request du
+lot : n° PR_A_VENIR. Prompt : `prompts/LOT-1A.md` (décisions de Sébastien du 8/12). `npm test` (suite complète) :
+**TESTS_A_VENIR**. Critère d'acceptation (`npm run test:critere`) : **suite « publication » verte sur les trois dépôts
+factices**. **Aucune nouvelle dépendance** : `outils/reprendre.py` n'utilise que la bibliothèque standard de Python,
+`git` (pour cloner un dépôt public) et l'outil Node existant `outils/format-donnees.js`.
 
-Aucune fiche ni aucun contenu réel n'a été supprimé : `contenus/exercices/ajustements-2/` est à supprimer par
-Sébastien, depuis le back-office.
+Les anciens dépôts et l'ancien site ne sont pas touchés (lecture seule, clones dans `.cache/reprise/`, ignoré par git).
+Aucun fichier repris n'est modifié : chacun est copié octet pour octet, avec les ressources qu'il charge.
 
-## Cause établie (§ 2) et correctif retenu
+## En chiffres
 
-**Reproduit** dans `tests/admin.spec.js`, sur le dépôt d'essai figé : une image choisie dans la fiche
-`contenus/essai/exercice-essai` arrive dans `contenus/essai/exercice-essai/photo-….png`, et la fiche ne garde que
-`"fichier": "photo-….png"`. Le même champ, dans une annale, range l'image dans `medias/cartes/`.
-
-**Cause**, lue dans le code de Sveltia 5.0.2 (`src/lib/services/config/folders/assets.js`), deux règles combinées :
-
-1. « When specifying a `path` on an entry collection, `media_folder` defaults to an empty string » : la collection
-   Contenus a `path: "{{slug}}/contenu"`, donc un dossier de médias **relatif à chaque fiche** (son dossier) ;
-2. un dossier de champ identique au dossier global n'est pas enregistré (`addFolderIfNeeded` : « internalPath ===
-   globalMediaFolder ») : le champ « Image » déclare `/medias/cartes`, qui est le `media_folder` global ; il est donc
-   ignoré, et c'est le dossier de la collection (la fiche) qui sert.
-
-Les Annales n'ont pas de `path` : elles retombent sur le dossier global, `medias/cartes`, ce qui fonctionnait par
-coïncidence. Les planches (Thèmes, Réglages, Labo et Maquettes) déclarent `/medias/illustrations`, différent du dossier
-global : leur dossier de champ est enregistré, aucun défaut (vérifié pour un thème).
-
-**Correctif** : `media_folder: /medias/cartes` et `public_folder: /medias/cartes` sur la collection Contenus
-(`admin/config.yml`, commenté). Le test passe avec, échoue sans ; le fichier HTML d'un contenu reste rangé dans
-`medias/depots/` (vérifié dans le même test).
-
-**Et dans tous les cas**, la construction accepte une image rangée dans le dossier de sa fiche (nom seul, `./nom`, ou
-chemin complet à l'intérieur de ce dossier ; JPEG, PNG ou WebP ; jamais hors du dossier) et la traite comme une image
-de carte (mêmes recadrage, budgets, crédit, case de risque), publiée sous `/medias/fiches/<dossier de la fiche>/`. Une
-image d'un dossier de fiche que ni la fiche ni une page du même dossier ne citent est signalée orpheline. Les fiches
-« Ajustements » et « Pied à coulisse » sont reconnues sans retouche : « sans crédit complet (licence manquante) : non
-publiée » ; il ne leur manque que le crédit ou la case.
+- **33 dépôts repris** → **33 collections** (une par dépôt ; STATIQUE complète la collection `statique`, qui avait
+  déjà `cadre-velo`) et **125 fiches** : 47 pages publiées, 7 pages de module (gros dépôts, sans carte), **68
+  exercices de module** (une carte chacun, vers `module/?ex=…`), 3 brouillons. Au total, **115 cartes** de plus au
+  catalogue.
+- **Retenu** : rien. Aucune fiche retenue, aucune ressource chargée depuis un autre site, aucun lien interne cassé.
+- **Brouillons** (3) : `cours-1-2-liaisons-mecaniques`, `cours-2-1-schema-cinematique`, `cours-2-2-schema-cinematique`
+  (SchemaCinematique) : pages « en cours d'édition » dans l'ancien dépôt, non publiées.
+- **Poids ajouté** : 42 Mo de fichiers repris dans `contenus/` (44,0 millions d'octets) ; site construit : 50 Mo, 114
+  pages ; accueil inchangé (123 ko au premier affichage). 11 fichiers dépassent 1 Mo (jusqu'à 4,7 Mo pour
+  `rdm/module/`, images intégrées au fichier).
+- **Dépôts non repris** (15, décisions du 8/12) : `acc-test2` (supprimé), `RDM-traction` et `RDM-Cisaillement`
+  (doublons de RDM), `reseaux-informatiques` (doublon de Reseau-informatique), `QCM-chaine-information` (doublon de
+  qcm-chaine-info-et-energie), `schema_chaine-energie-information` (doublon), `statique-potence` (repris dans
+  STATIQUE), `force-moment` (repris dans Modelisation-des-actions-mecanique), `test-groupir` et `industrie.education`
+  (ancienne vitrine), `carte-vent-arome` (hors sujet), `test-depot-claude` et `efficacit-nerg-tique-r-frig-rateur`
+  (vides), `annales-sources` (privé), `industrie-education` (ce dépôt). Ils sont listés dans `outils/reprise.json`
+  (« ecartes ») : `reprendre.py` refuse de les reprendre et dit pourquoi.
 
 ## Fait
 
-### 1. Image au dépôt rapide (§ 1)
+### 1. Outil de reprise (`outils/reprendre.py`, M1 à M7)
 
-- **Formulaire** (`admin/config.yml`) : le champ `fichiers` devient la liste `ressources`, de 1 à 10 éléments :
-  `fichier` (HTML, seul champ obligatoire du dépôt), `image` (facultative, JPEG, PNG ou WebP, téléversée dans
-  `medias/import/`), puis `alt`, `licence`, `source`, `auteur`, `reference_autorisation`, `risque_accepte` : les ancres
-  `&image-alt` et `&credit-…`, mêmes aides que dans une fiche (définies désormais dans cette première rubrique, reprises
-  par toutes les autres). Résumé de chaque élément : `{{fields.fichier | nom_fichier}}{{fields.image | ternary(' +
-  image', '')}}`, la transformation `nom_fichier` étant enregistrée par `admin/admin.js` (`registerStringTransformation`).
-  Description de la collection et aides mises à jour.
-- **Import** (`outils/importer.py`) : l'image est rangée dans `medias/cartes/<id>.<ext>` (suffixe `-2`… si le nom est
-  pris) ; la fiche reçoit l'objet `image` avec le crédit **tel que saisi** et `risque_accepte` tel que coché. L'avenir
-  de l'image est calculé avec les règles de la construction (`construire.Images.diagnostic`) : « crédit complet,
-  publiée avec la fiche », « publiée, mais à régulariser », ou « non publiée : raison → correction ». Une nouvelle
-  version déposée avec une image remplace celle de la fiche (l'ancienne devient orpheline). Ancien format `fichiers`
-  encore lu. Une image déposée seule reste dans `medias/import/` (« image en attente ; elle s'importe avec son fichier
-  HTML »).
-- **Bandeau de `/admin/`** : rubrique **Dernier import** (compte « Dernier import : N messages », liste avec lien vers
-  la fiche). L'import écrit ses lignes à côté de son rapport (`.cache/import.json`) ; la construction les reprend dans
-  `_site/admin/etat.json` (`dernier_import`).
+- `python3 outils/reprendre.py DEPOT…` ou `--tous` (les 33 dépôts de `outils/reprise.json`) ; `--source DOSSIER` pour
+  reprendre des clones déjà présents (tests, sans réseau), sinon clone dans `.cache/reprise/<dépôt>`.
+- **Rejouable sans écraser** : `outils/reprise-etat.json` garde, pour chaque fiche, les valeurs écrites et l'empreinte
+  du fichier copié. Une relance réécrit seulement les champs encore identiques ; un champ modifié depuis le back-office,
+  un `index.html` remplacé par une nouvelle version, une fiche supprimée (jamais recréée) sont respectés et listés.
+- **Fichiers** : la page est copiée telle quelle dans `contenus/<collection>/<id>/index.html` ; les ressources
+  relatives qu'elle charge (y compris celles d'une feuille CSS, `url()` et `@import`) sont copiées à côté d'elle, avec
+  leur chemin relatif d'origine. Les fichiers inutilisés du dépôt (README, images orphelines) ne sont pas copiés.
+- **Pages de correspondance** : `collection.json → pages_d_origine` associe chaque ancien nom de page au contenu qui la
+  remplace (le menu `index.html` : la page de la collection) ; la construction écrit, dans le dossier de chaque contenu
+  repris, une page noindex hors du sitemap par ancien nom (`gabarits/correspondance.html`). Les liens relatifs d'origine
+  d'un fichier, jamais modifié, mènent ainsi à la bonne page.
+- **Gros dépôts** (7 : RDM, CINEMATIQUE, Frottement-et-roulement, Energetique, Habitat-durable, Reseau-informatique,
+  Chaine-Fonctionnelle) : la page est copiée une fois dans `<collection>/module/` (fiche `"module": true`, publiée,
+  sans carte) ; chaque carte `?ex=` de la page devient une fiche `"ex": "<id>"` sans fichier, avec son titre, son type
+  (étiquette de la carte ou rubrique), son niveau (pastille « Niveau 2 » ou suffixe `-n2`) et ses mots-clés. Deux
+  cartes au même titre sont distinguées par leur étiquette (« Traction (cours 1.1) »).
+- **Métadonnées** : `source` « S-Kajzar/<dépôt> : <fichier> » (`?ex=…` pour un exercice de module), statut `relu`,
+  thème et filières au niveau de la collection (`reprise.json`), titre (h1, sinon `<title>` sans le nom du site,
+  préfixe « Exercice — » retiré), type (nom de fichier, début du titre, carte), description lue dans la page (meta
+  description, présentation, premier paragraphe utile : jamais un fil d'Ariane ni un menu), sinon phrase générée comme
+  au dépôt rapide (« Exercice corrigé et interactif : … »). Description de collection : celle de sa page unique, sinon
+  celle de la page d'accueil du dépôt, sinon ce qu'elle contient (« 1 cours, 3 exercices et 1 étude de cas »).
+- **Notions** : rapprochées par le titre et les mots-clés (`catalogue/notions.json`), seulement dans un thème où la
+  notion sert déjà ; les mots-clés sans notion sont listés dans le rapport, **aucune notion n'est créée**.
+- **Pas de vignettes** : aucune image n'est ajoutée (bandeau typographique).
+- **Contrôles** : chaque fichier repris passe le contrôle des fichiers autonomes (`outils/annale.py`) ; un appel à un
+  autre hôte est listé dans le rapport et le contenu est retenu par la construction ; le reste est publié.
+- **Rapport** (S1) : `outils/rapport-reprise.md`, régénéré à chaque reprise pour tous les dépôts (dépôts écartés,
+  fiches, poids, brouillons, champs gardés, notions, liens cassés, ressources d'autres sites).
+- **Identifiants** : uniques sur tout le site (un identifiant pris ailleurs reçoit le nom de sa collection en
+  préfixe : aucun cas réel) ; les noms réservés du site (`catalogue`, `annales`…) sont évités.
 
-### 2. Licences Pexels et Unsplash (§ 3)
+### 2. Construction (`outils/construire.py`)
 
-`pexels` (« Licence Pexels ») et `unsplash` (« Licence Unsplash ») ajoutées à `LICENCES` et aux listes du back-office.
-Crédit complet seulement avec l'adresse de la page de la photo, sur `pexels.com` ou `unsplash.com` (sous-domaines
-compris, `notpexels.com` ou `pexels.com.exemple.test` refusés) ; sinon crédit incomplet, case de risque comme
-aujourd'hui, et la correction dit où coller l'adresse. Page Crédits : « Photo : <auteur>, Pexels (licence Pexels) »,
-lien sur « Pexels » vers la page de la photo (sans auteur : « Photo : Pexels (licence Pexels) »). Aides de la licence,
-de la source et de l'auteur ; TRAME § 10, DESIGN § 8 et § 9, CLAUDE.md, guide. La recherche intégrée dans les banques
-(`stock_assets`) reste désactivée.
+- Fiches `ex` (pas de page ; carte et adresse `/<collection>/module/?ex=<id>`) et `module` (page publiée, sans carte) ;
+  sans page de module publiée, ses exercices sont retenus (aucune carte vers une page absente). L'identifiant `module`
+  se répète d'une collection à l'autre : il échappe à l'unicité des identifiants.
+- `pages_d_origine` et pages de correspondance (noindex, `meta refresh`, hors du sitemap, jamais un nom déjà pris).
+- `admin/config.yml` : champs cachés `ex` et `module` dans Contenus (le format des données les garde).
 
-### 3. Dépôt en double (§ 4)
+### 3. Reprise réelle, en trois lots
 
-- **Fichier identique** (empreinte SHA-256) au fichier d'une fiche ou à une nouvelle version en attente, ou à un
-  fichier importé plus tôt dans le même dépôt : aucune fiche, fichier retiré de `medias/import/`, « Fichier déjà
-  déposé : <titre> (<fiche>) : rien de créé » (résumé, bandeau, message du commit) ; une image déposée avec lui est
-  posée sur la fiche existante.
-- **Titre déjà utilisé** (sans accents, casse ni ponctuation), sans identifiant explicite : fiche `-2` comme avant,
-  signalée « Titre déjà utilisé par <fiche> : supprimez la fiche en trop, ou déposez le fichier comme nouvelle version
-  (fiche intégrée avec le même identifiant) ».
+1. **Mécanique** (12 dépôts) : STATIQUE, RDM, CINEMATIQUE, Frottement-et-roulement,
+   Modelisation-des-actions-mecanique, SchemaCinematique, transmissiondemouvement, transformationdemouvement,
+   Ajustement, Specification-geometrique, pied-a-coulisse-lecture-vernier, etude-systeme-dechargement-et-levage-de-linge.
+2. **Énergie et habitat** (10) : Energetique, chaine-energie-electricite, solaire-PV,
+   refrigirateur-efficacite-energetique, rendement-voiture, ressources-energetique,
+   math-conversion-puissancede10-pourcentage, Habitat-durable, Descente-de-charges, resitance-thermique-mur.
+3. **Numérique et systèmes** (11) : Reseau-informatique, binaire-hexa-IPv4-IPv6, logique-combinatoire, capteurs, CAN,
+   algorithmie, LABO-TP-chaine-information, Chaine-Fonctionnelle, ACV-agroalimentaire,
+   chaine-energie-information-diagramme, qcm-chaine-info-et-energie.
 
-### 4. Publication indépendante du contenu (§ 5)
+Publics : `si` et `sti2d` ; plus `bts-ms` et `bac-pro-mspc` pour pied-a-coulisse-lecture-vernier, Ajustement,
+Specification-geometrique, Frottement-et-roulement, transmissiondemouvement.
 
-- **Site d'essai « démonstration »** (`tests/site-demo.js`) : copie figée de `demo-leviers`, `demo-binaire`,
-  `demo-rendement` et `statique/cadre-velo` dans `tests/donnees/site-demo/`, avec les réglages et le catalogue du dépôt
-  d'essai figé ; construit et servi une fois par processus (`baseURL` le désigne).
-- **Contrôle des fichiers déposés dans la chaîne** (`outils/controler-fichiers.js`, appelé par `outils/chaine.js` entre
-  le 20/20 et la construction, option `--controles` de la construction) : chaque fichier brut (contenu repris,
-  exercice, annale, nouvelle version) ouvert à 360 px sans réseau, puis en entraînement s'il est bâti sur le gabarit.
-  Requête vers un autre hôte (même lancée par un script) : fiche **retenue**, « Requête vers <hôte> : fichier non
-  publié, public mineur » ; débordement : « à compléter ».
-- **Critère d'acceptation** (`outils/critere-publication.js`, `npm run test:critere`, étape de « Vérifier le code »
-  après `npm test`) : trois dépôts factices (« vide », « hote », « debordement »), chaîne, état attendu (fiche retenue,
-  fiche signalée), puis la suite « publication » (`DEPOT_PUBLICATION`, port à part). Pour cela : `tests/outils.js`
-  distingue `CODE` et `DEPOT` (dépôt vérifié), `playwright.config.js` sert le site de `DEPOT_PUBLICATION`,
-  `outils/chaine.js` accepte `--racine`, et la construction accepte un dépôt sans dossier `contenus/`.
-- Règle ajoutée à la checklist de `CLAUDE.md` : « La suite publication passe sur un dépôt sans contenu ».
+### 4. À la une et démonstrations (S2, S3)
 
-## Tests déplacés, suite par suite
+- `catalogue/a-la-une.json` : six contenus repris, un par thème et une étude : `cours-statique-analytique` et
+  `cours-chaine-fonctionnelle` (cours), `rendement-voiture`, `binaire-hexa-ipv4-ipv6`, `descente-de-charges`
+  (exercices), `etude-transbordeur` (étude, RDM).
+- Démonstrations (`demo-leviers`, `demo-binaire`, `demo-rendement`) : contenus au statut **brouillon**, rien n'est
+  supprimé ; leurs collections ne sont plus publiées. Les tests utilisent leur copie figée (`tests/donnees/site-demo/`).
 
-**De « publication » vers « code »**, sur un site d'essai :
+### 5. Tests
 
-| Fichier | Avant | Maintenant |
-|---|---|---|
-| `contenu.spec.js` (5 tests) | `demo-leviers`, `demo-binaire` réels | site d'essai « démonstration » |
-| `catalogue.spec.js` (9 tests + 1) | cartes réelles (« treuil », « brouette »…) | site d'essai ; plus le test des filtres à 360 px, venu de `mobile.spec.js` |
-| `repris.spec.js` (8 tests + 3) | `statique/cadre-velo` réel | site d'essai ; plus le calque Projeter (venu de `projeter.spec.js`), les requêtes en entraînement (venu de `requetes.spec.js`) et le débordement en entraînement (venu de `mobile.spec.js`) |
-| `annale.spec.js`, `mesure.spec.js` | déjà sur un site d'essai | reclassés « code » |
-
-**Restent en « publication »**, généralisés à n'importe quel contenu :
-
-| Fichier | Changement |
-|---|---|
-| `autonomes.spec.js` (nouveau) | pour chaque fichier autonome publié : l'original plus l'enveloppe, à sa place ; aucun style écrasé (venus de `repris.spec.js`) |
-| `mobile.spec.js` | une page construite : aucun débordement ; un fichier autonome : l'enveloppe n'ajoute rien au débordement du fichier brut |
-| `pages.spec.js` | d'un fichier autonome, seule l'enveloppe (titre et description seulement pour une annale, que l'enveloppe fournit) |
-| `liens.spec.js` | d'un fichier autonome, seuls les liens de l'enveloppe ; `tests/liens-connus.json` supprimé |
-| `requetes.spec.js` | parcours « Projeter et catalogue filtré », sans contenu précis |
-| `projeter.spec.js` | sans le test sur `cadre-velo` |
-
-**Nouveaux tests** (« code ») : `/admin/` (image choisie dans Contenus, Annales et une planche de thème : rangée dans
-`medias/`, chemin complet dans la fiche ; formulaire du dépôt rapide : ressources, image, crédit, résumé) ; bandeau
-(« Dernier import ») ; import (7 : image et crédit complet, sans crédit avec et sans case, ancien format, nouvelle
-version avec image, fichier identique, titre déjà utilisé) ; construction (16 : image du dossier de la fiche, licences
-Pexels et Unsplash) ; chaîne (hôte tiers retenu, débordement signalé) ; workflows (étape du critère).
+- `tests/reprise.spec.js` (suite « code », 9 tests, dépôts factices, sans réseau) : page simple, pages multiples
+  (ressources, correspondances, liens cassés), gros dépôt (module, fiches `ex`, ordre, cartes, second gros dépôt),
+  gros dépôt sans module publié, ressource d'un autre site, relance (champ modifié, fichier remplacé, fiche supprimée),
+  ancien catalogue et noms réservés, cartes étiquetées et descriptions, page seule (type lu dans le titre, notion d'un
+  autre thème).
+- `tests/liens.spec.js` : les pages de correspondance sont noindex, hors du sitemap, et mènent à une page publiée.
+- **Rendus indépendants du contenu repris** (règle du lot 1h : un fichier repris ne fait jamais échouer un test) :
+  `tests/outils.js` amorce `Math.random` à l'identique dans l'original et l'enveloppé (un fichier qui tire ses valeurs
+  au hasard produisait des éléments différents) ; `tests/pages.spec.js` vérifie le focus visible sur le premier lien
+  de l'enveloppe quand le fichier place lui-même le focus dans un champ ; `tests/coherence.spec.js` vérifie les thèmes
+  sans contenu sur un dépôt factice (chaque thème du site réel a désormais des contenus).
 
 ## Testé
 
-- `npm test` : 462 tests verts. `npm run test:critere` : trois dépôts verts (126, 126 et 142 tests « publication »).
-- Dépôt réel : la chaîne signale « déborde de 4 px à 360 px » pour `cadre-velo` et l'exercice « Réseaux » (« à
-  compléter ») ; les images d'« Ajustements » et « Pied à coulisse » sont reconnues, non publiées faute de crédit.
+- `npm test` : TESTS_A_VENIR. `npm run test:critere` : trois dépôts verts.
+- Suite « publication » sur le contenu réel après chaque lot de dépôts : verte (713 tests au dernier lot).
+- La chaîne signale 24 fichiers repris qui débordent à 360 px (« à compléter », rien n'est bloqué) : 21 de 4 px,
+  `ressources-energetique` (356 px), `binaire-hexa-ipv4-ipv6` (65 px), `modelisation-des-actions-mecanique/cours-torseur`
+  (29 px).
 
-## Recette à faire par Sébastien
+## À vérifier en préproduction (10 contenus)
 
-1. **Dépôt rapide d'un fichier HTML avec une image**, licence « Œuvre personnelle » et une source : environ
-   3 minutes plus tard, la carte montre l'image, et la page **Crédits** la cite. Le bandeau, **Dernier import**, dit
-   « crédit complet, publiée avec la fiche ».
-2. **Même dépôt, image sans crédit, case de risque cochée** (un autre fichier) : l'image s'affiche et elle est listée
-   **Images à régulariser**.
-3. **Redéposer le même fichier** : aucune fiche créée ; **Dernier import** : « Fichier déjà déposé : … : rien de
-   créé ».
-4. **Fiches « Ajustements » et « Pied à coulisse »** : le bandeau cite leur image (« sans crédit complet (licence
-   manquante) : non publiée ») ; complétez le crédit (si c'est une photo Pexels, licence « Licence Pexels » et
-   l'adresse de sa page) ou cochez la case : elle s'affiche à la publication suivante.
-5. **Facultatif** : supprimer la collection `demo-rendement` depuis le back-office ; la publication passe.
+Adresses relatives à la préproduction (`https://s-kajzar.github.io/industrie-education/`) ; à ouvrir aussi sur un
+téléphone. Pour chacun : la carte (titre, type, niveau, description), la page, le fil d'Ariane, le bouton Signaler.
+
+1. `rdm/module/?ex=etude-transbordeur` (RDM, gros dépôt ; à la une)
+2. `cinematique/module/?ex=cours-cinematique-graphique` (CINEMATIQUE, gros dépôt)
+3. `frottement-et-roulement/module/?ex=voiture-pente` (gros dépôt ; filières BTS MS et Bac Pro MSPC)
+4. `energetique/module/?ex=wagon-pente` (Energetique, gros dépôt, niveau 2)
+5. `habitat-durable/module/?ex=etude-pavillon` (Habitat-durable, gros dépôt)
+6. `reseau-informatique/module/?ex=adressage-maison` (Reseau-informatique, gros dépôt)
+7. `chaine-fonctionnelle/module/?ex=cours-chaine-fonctionnelle` (Chaine-Fonctionnelle, gros dépôt ; à la une)
+8. `statique/potence/` (pages multiples : ses liens vers les autres pages de STATIQUE passent par les pages de
+   correspondance)
+9. `ressources-energetique/ressources-energetique/` (déborde de 356 px à 360 px)
+10. `modelisation-des-actions-mecanique/cours-torseur/` (pages multiples, déborde de 29 px)
 
 ## À faire par Sébastien
 
-1. **Recette** ci-dessus.
-2. **Supprimer la fiche `ajustements-2`** (brouillon créé par le dépôt en double du 30/11), depuis le back-office.
-3. Les images `calculatrice-scientifique-sur-le-papier-de-cahier-18826194.webp` (nom d'une photo de banque) : ne les
-   garder que si elles viennent de Pexels ou Unsplash, avec l'adresse de leur page ; sinon les retirer des fiches.
-4. Nouveaux signalements « à compléter » : `cadre-velo` et « Réseaux » débordent de 4 px à 360 px (défaut des
-   fichiers, connu pour `cadre-velo`) ; rien n'est bloqué.
-5. **Trancher** les écarts ci-dessous.
+1. **Vérifier les 10 contenus** ci-dessus.
+2. **Thèmes** : l'ancien catalogue n'existant pas, le thème de chaque dépôt est déduit (`outils/reprise.json`, liste
+   dans l'écart n° 1). Un thème se corrige dans le back-office (Contenus, fiche de la collection) ; une relance ne le
+   touche plus.
+3. **Filière Bac Pro MSPC** : inactive (« Bientôt ») alors que 5 collections la visent (11 pages, signalé dans le
+   bandeau) : passer `actif` à `true` dans `catalogue/publics.json`, ou retirer la filière de ces collections.
+4. **Doublons avec les exercices déposés** : `exercices/ajustements` (et le brouillon `ajustements-2`) et la
+   collection `ajustement` ; `exercices/pied-a-coulisse-et-micrometre` et `pied-a-coulisse-lecture-vernier` ;
+   `exercices/reseaux-informatiques-…` (brouillon) et `reseau-informatique`. Garder l'un, passer l'autre en brouillon
+   ou le supprimer.
+5. **Pages « en cours d'édition »** de SchemaCinematique (3 brouillons) : les écrire dans l'ancien dépôt puis relancer
+   la reprise (`python3 outils/reprendre.py SchemaCinematique`), ou supprimer leurs fiches.
+6. **Ordre de la collection Statique** : il ne contient que `cadre-velo` (champ gardé) ; les 4 contenus repris
+   suivent. À compléter dans le back-office (le cours en tête ?).
+7. **Collections à un seul contenu** (23 sur 33) : les regrouper par thème, ou non. C'est possible sans redirection
+   tant que le domaine n'est pas posé (lot 1-B) ; ensuite, une adresse publiée ne change plus.
+8. **Débordements à 360 px** (24 fichiers) et **fichiers lourds** (11 au-dessus de 1 Mo) : à corriger dans les anciens
+   dépôts si vous le souhaitez, puis relancer la reprise ; rien n'est bloqué.
+9. **LABO-TP-chaine-information** : repris comme contenu (thème numérique), il n'est pas rattaché à la page Labo (« à
+   venir »). Le garder ainsi, ou le réserver au Labo.
+10. **Notions** : le rapport liste les mots-clés sans notion ; créer les notions utiles dans `catalogue/notions.json`
+    (quelques-unes, pas en masse).
+11. **Descriptions générées** (« Exercice corrigé et interactif : … », surtout les 68 exercices de module) : à enrichir
+    au fil de l'eau ; une relance ne touche plus un champ modifié.
+12. **Restes du lot 1h** : sa recette (dépôt rapide d'un fichier avec une image) ; les images
+    `calculatrice-scientifique-sur-le-papier-de-cahier-18826194.webp` d'« Ajustements » et « Pied à coulisse » (à garder
+    seulement avec la licence Pexels ou Unsplash et l'adresse de leur page).
+13. **Trancher** les écarts ci-dessous et ceux des annexes.
 
 ## Écarts avec TRAME, DESIGN, CLAUDE.md et le prompt
+
+1. **Ancien catalogue absent** (`S-Kajzar/industrie.education` n'existe pas ou n'est pas accessible ; le domaine n'est
+   pas acheté) : les thèmes sont déduits du sujet de chaque dépôt, d'après les exemples de `catalogue/themes.json` ;
+   titres, types, niveaux, mots-clés et descriptions sont lus dans les dépôts. Thèmes posés : **mécanique**
+   (STATIQUE, RDM, CINEMATIQUE, Frottement-et-roulement, Modelisation-des-actions-mecanique, SchemaCinematique,
+   transmissiondemouvement, transformationdemouvement, Ajustement, Specification-geometrique,
+   pied-a-coulisse-lecture-vernier, etude-systeme-dechargement-et-levage-de-linge) ; **énergie** (Energetique,
+   chaine-energie-electricite, solaire-PV, refrigirateur-efficacite-energetique, rendement-voiture,
+   ressources-energetique, math-conversion-puissancede10-pourcentage) ; **numérique** (Reseau-informatique,
+   binaire-hexa-IPv4-IPv6, logique-combinatoire, capteurs, CAN, algorithmie, LABO-TP-chaine-information) ;
+   **systèmes** (Chaine-Fonctionnelle, ACV-agroalimentaire, chaine-energie-information-diagramme,
+   qcm-chaine-info-et-energie) ; **habitat** (Habitat-durable, Descente-de-charges, resitance-thermique-mur).
+   **À valider.** Une entrée « titre » ou « contenus » ajoutée à un dépôt dans `reprise.json` ferait foi (testé).
+2. **Pages de correspondance dans le dossier de chaque contenu**, pas aux anciennes adresses (les pages relais des
+   anciens dépôts sont au lot 1-B). Un lien « index.html » d'un fichier repris mène au fichier lui-même (nom déjà
+   pris), pas au menu de l'ancien dépôt.
+3. **Montage des gros dépôts** : la page du module a le type « activité » (aucun type ne la décrit) et l'adresse
+   `/<collection>/module/` ; les champs `ex` et `module` sont cachés dans le back-office. Passer la fiche « module » en
+   brouillon retire aussi tous ses exercices. Un dépôt est aussi reconnu « gros » s'il a au moins deux cartes `?ex=`
+   (aucun autre que les 7 décidés).
+4. **Statut `relu` posé par l'outil** sur les contenus repris (demandé par le lot ; jamais sur une annale ni un
+   article). `cadre-velo`, repris au lot 0, a reçu `"statut": "relu"` explicite (même effet qu'avant).
+5. **Notion rapprochée seulement dans un thème où elle sert déjà** : trois rapprochements écartés et listés (« liaisons »
+   pour deux contenus de réseau, « roulements » pour `roues-dentees`).
+6. **Types** : ceux de l'étiquette de chaque carte de l'ancienne page (par exemple, deux QCM d'Energetique sont des
+   « activités » parce que leur carte le dit).
+7. **Démonstrations en brouillon** : leurs collections disparaissent du site ; la une est remplacée.
+8. **Tests rendus indépendants du contenu** (§ 5 de « Fait ») : `autonomes`, `pages` et `coherence`. À valider.
+9. **Rapport** : « mises à jour » compte les fiches rejouées, même sans changement.
+10. **Poids** : 42 Mo de plus dans le dépôt (50 Mo de site, sous la limite de 1 Go de GitHub Pages). Les fichiers les
+    plus lourds se chargent tels quels sur téléphone.
+
+---
+
+# Annexe A : écarts du lot 1h encore ouverts
+
+Ceux du lot 1h (NOTE de la PR n° 14), toujours ouverts.
 
 1. **Tests de site d'essai classés « code »** : `contenu`, `catalogue`, `repris`, et aussi `annale` et `mesure` (déjà
    sur un site d'essai, restés en « publication » au correctif du lot 1g). Ils ne dépendent plus du contenu : un
@@ -164,7 +213,7 @@ Pexels et Unsplash) ; chaîne (hôte tiers retenu, débordement signalé) ; work
    nom réservé) ; celles de `medias/cartes/` gardent la leur.
 3. **Liens du corps d'un fichier autonome plus vérifiés par les tests** : seule l'enveloppe l'est ; un fichier déposé
    est contrôlé au dépôt (`outils/annale.py`), un contenu repris ne l'est plus. Le lien cassé connu de `cadre-velo`
-   (annexe I, n° 2 du lot 0) reste, sans exception à tenir à jour (`tests/liens-connus.json` supprimé).
+   (annexe J, n° 2 du lot 0) reste, sans exception à tenir à jour (`tests/liens-connus.json` supprimé).
 4. **Titre, description, langue et `h1` d'un fichier autonome** (hors annale) plus vérifiés par `pages.spec.js` : ce
    sont ceux du fichier. Un exercice déposé n'a pas de titre ni de description fournis par l'enveloppe, contrairement
    à une annale (à voir avec le référencement, lot 3 ou 4).
@@ -183,11 +232,11 @@ Pexels et Unsplash) ; chaîne (hôte tiers retenu, débordement signalé) ; work
     `npm run test:critere`.
 11. **Résumé des éléments du dépôt rapide** : sans la transformation `nom_fichier` (script `admin/admin.js` absent),
     Sveltia afficherait le chemin complet ; rien d'autre ne change.
-12. **Écart n° 2 du correctif du lot 1g** : résolu par ce lot (annexe B mise à jour).
+12. **Écart n° 2 du correctif du lot 1g** : résolu par le lot 1h (annexe C mise à jour).
 
 ---
 
-# Annexe A : écarts du lot 2 encore ouverts
+# Annexe B : écarts du lot 2 encore ouverts
 
 Ceux de la note du lot 2 (PR n° 13), tous encore ouverts.
 
@@ -235,7 +284,7 @@ Ceux de la note du lot 2 (PR n° 13), tous encore ouverts.
 
 ---
 
-# Annexe B : écarts du correctif du lot 1g encore ouverts
+# Annexe C : écarts du correctif du lot 1g encore ouverts
 
 Ceux de la note du correctif (PR n° 12).
 
@@ -248,7 +297,7 @@ Ceux de la note du correctif (PR n° 12).
 
 ---
 
-# Annexe C : écarts du lot 1g encore ouverts
+# Annexe D : écarts du lot 1g encore ouverts
 
 Ceux de la note du lot 1g (PR n° 11), toujours ouverts.
 
@@ -282,7 +331,7 @@ Ceux de la note du lot 1g (PR n° 11), toujours ouverts.
 
 ---
 
-# Annexe D : écarts du lot 1f encore ouverts
+# Annexe E : écarts du lot 1f encore ouverts
 
 Ceux du lot 1f (NOTE de la PR n° 10), tous encore ouverts.
 
@@ -309,10 +358,10 @@ Ceux du lot 1f (NOTE de la PR n° 10), tous encore ouverts.
    tourné ; un échec plus tôt (construction) garde son propre message.
 10. **`retries: 1` aussi pour la suite complète et pour « Vérifier le code »** (`CI` y est défini) : un test instable de
     code ne bloque pas non plus une publication de code ; il est signalé de la même manière.
-11. **Avertissement de l'Action** sur `actions/cache@v4` (Node.js 20) : toujours là (annexe F, n° 13), repris dans
+11. **Avertissement de l'Action** sur `actions/cache@v4` (Node.js 20) : toujours là (annexe G, n° 13), repris dans
     « Vérifier le code ».
 
-# Annexe E : écarts du lot 1e encore ouverts
+# Annexe F : écarts du lot 1e encore ouverts
 
 Ceux du lot 1e (NOTE de la PR n° 9). Le lot 1g en règle deux : le **n° 2** (présentation ou description de 20 à 300
 caractères) n'est plus qu'un avertissement, et le **n° 1** (champ `collection`) a une valeur par défaut (la collection
@@ -351,9 +400,9 @@ page (lot 1g), et un test en échec est expliqué (lot 1f).
 13. **Requêtes d'élèves** (`requetes`) : stockées dans les fiches et ajoutées au texte de recherche du catalogue ;
     `pistes_image` est seulement affiché dans /admin/.
 
-# Annexe F : écarts du lot 1d encore ouverts
+# Annexe G : écarts du lot 1d encore ouverts
 
-Ceux du lot 1d (NOTE de la PR n° 6), toujours ouverts. Le n° 15 de l'annexe G (double construction dans l'Action) est résolu par le lot 1e.
+Ceux du lot 1d (NOTE de la PR n° 6), toujours ouverts. Le n° 15 de l'annexe H (double construction dans l'Action) est résolu par le lot 1e.
 
 1. **Titres et planche de l'accueil déplacés de la rubrique « Accueil » vers « Réglages du site »**.
    - Ils sont dans `site.json`, comme les réglages. Avec deux rubriques sur ce même fichier, Sveltia réécrivait, en
@@ -392,7 +441,7 @@ Ceux du lot 1d (NOTE de la PR n° 6), toujours ouverts. Le n° 15 de l'annexe G 
 12. **« À la une »** : reste une liste d'identifiants (l'ordre d'affichage compte), et non une relation.
 13. **Avertissement de l'Action** sur `actions/cache@v4` (Node.js 20, voir le correctif du lot 1c) : inchangé.
 
-# Annexe G : écarts du lot 1c encore ouverts
+# Annexe H : écarts du lot 1c encore ouverts
 
 À trancher : **n° 1** annales sur les pages de filière et de thème ; **n° 2** bandeau des cartes tramé ; **n° 9**
 `catalogue/a-venir.json` en objet `{labo, maquettes}` sans date ; **n° 11** titre « Crédits ».
@@ -422,7 +471,7 @@ Pour information :
 - dans le projet Claude, `id` ou `name` des champs du gabarit et ligne de crédit dans le fichier ;
 - autorisation de la DGESCO (TRAME § 13).
 
-# Annexe H : écarts du lot 1b encore ouverts
+# Annexe I : écarts du lot 1b encore ouverts
 
 - **n° 2 `catalogue/a-la-une.json`** en `{"contenus": […]}` (l'ancien format reste accepté). **À valider.**
 - **n° 3 Bandeau des cartes en 16/9** au lieu de 16/7. **À trancher.**
@@ -442,7 +491,7 @@ Pour information :
 
 Les limites de Pages CMS de l'annexe A du lot 1c sont traitées au point 3 de « Fait » ci-dessus.
 
-# Annexe I : écarts du lot 0 encore ouverts (TRAME § 13)
+# Annexe J : écarts du lot 0 encore ouverts (TRAME § 13)
 
 - **n° 2 Liens d'origine des contenus repris** : `cadre-velo.html` cite `cours-statique-analytique.html`, cassé
   tant que le cours n'est pas repris. Depuis le lot 1h, les tests ne vérifient plus les liens du corps d'un fichier
