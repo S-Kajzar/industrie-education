@@ -102,7 +102,7 @@ function pagesAttendues() {
 // Lot 1-A : sans les pages de correspondance des anciens noms de pages des dépôts repris (redirections noindex,
 // <html data-correspondance>) : pagesDeCorrespondance() les liste, tests/liens.spec.js vérifie leur cible.
 const estCorrespondance = (fichier) => /<html[^>]*\sdata-correspondance[\s>]/.test(fs.readFileSync(fichier, 'utf8').slice(0, 400));
-function fichiersHtml() {
+function fichiersHtml(racineSite = SITE) {
   const pages = [];
   (function parcourir(dossier, prefixe) {
     for (const e of fs.readdirSync(dossier, { withFileTypes: true })) {
@@ -112,7 +112,7 @@ function fichiersHtml() {
         pages.push(e.name === 'index.html' ? prefixe : prefixe + e.name);
       }
     }
-  }(SITE, ''));
+  }(racineSite, ''));
   return pages.sort();
 }
 const pagesConstruites = () => fichiersHtml().filter((c) => !estCorrespondance(fichierDePage(c)));
@@ -207,6 +207,6 @@ function construire(racine, env = {}) {
 
 module.exports = {
   CODE, DEPOT, SITE, ANNALE_REFERENCE, site, themes, publics, collections, contenus, annales, etat, cartesCatalogue, themeActif, themesActifs, pagesAttendues,
-  pagesConstruites, pagesDeCorrespondance, fichierDePage, estRepris, estAutonome, depotFactice, construire, servirSite, stylesDuCorps, lireJSON,
+  pagesConstruites, pagesDeCorrespondance, fichiersHtml, fichierDePage, estRepris, estAutonome, depotFactice, construire, servirSite, stylesDuCorps, lireJSON,
   DONNEES_ESSAI, lireEssai,
 };
