@@ -884,15 +884,18 @@ def charger_contenus(lecteur, themes, publics, reserves, notions, verifications=
                 resultat["nouvelles_versions"].append({**signal["nouvelle_version"], "fiche": signal["fiche"],
                                                        "titre": signal["titre"], "rubrique": signal["rubrique"]})
             connus.add(signal["id"])
-            if signal["id"] in vus:
+            # Lot 1-A : la page du module d'un gros dépôt s'appelle « module » dans chaque collection (son adresse est
+            # /<collection>/module/) : elle échappe à l'unicité des identifiants sur tout le site.
+            cle_unique = f"{nom}/{DOSSIER_MODULE}" if signal["id"] == DOSSIER_MODULE else signal["id"]
+            if cle_unique in vus:
                 signal["erreurs"].append({
                     "champ": CHAMPS_CONTENU["id"][0],
-                    "message": f"Identifiant en double : « {signal['id']} » est déjà celui de {vus[signal['id']]}.",
+                    "message": f"Identifiant en double : « {signal['id']} » est déjà celui de {vus[cle_unique]}.",
                     "correction": "Chaque contenu doit avoir un identifiant unique sur tout le site : créez la fiche "
                                   "sous un autre identifiant.",
                 })
             else:
-                vus[signal["id"]] = signal["fiche"]
+                vus[cle_unique] = signal["fiche"]
             if signal["statut"] == "illisible":
                 resultat["retenues"].append(signal)  # fiche ignorée : statut inconnu, rien n'est publié
             elif signal["statut"] != "relu":

@@ -101,9 +101,23 @@ class Page(HTMLParser):
         self._carte = None
         self._dans = None  # « style » ou « script »
         self._n = 0  # numéro de la balise ouverte (clé de son texte)
+        self.meta_description = ""
+        self._spans = 0  # profondeur des <span>
+        self._etiquette = None  # (profondeur, textes) de l'étiquette d'une carte (span.mc-tag : « Exercice 2.3 »)
+        self._pastille = None  # (profondeur, textes) de sa pastille (« Niveau 2 », ou un style : « Graphique »)
 
     def handle_starttag(self, balise, attributs):
         attributs = {n.lower(): (v or "") for n, v in attributs}
+        if balise == "meta" and attributs.get("name", "").lower() == "description" and not self.meta_description:
+            self.meta_description = espaces(attributs.get("content", ""))
+        if balise == "span":
+            self._spans += 1
+            classes = attributs.get("class", "").split()
+            if self._carte is not None:
+                if self._etiquette is None and "etiquette" not in self._carte and any("tag" in c for c in classes):
+                    self._etiquette = (self._spans, [])
+                if "pastille" in classes and self._pastille is None:
+                    self._pastille = (self._spans, [])
         for nom, valeur in attributs.items():
             if nom == "style":
                 self._css(valeur)
@@ -143,6 +157,14 @@ class Page(HTMLParser):
     def handle_endtag(self, balise):
         if balise in ("style", "script"):
             self._dans = None
+        if balise == "span":
+            if self._pastille is not None and self._pastille[0] == self._spans and self._carte is not None:
+                self._carte["_pastille"] = espaces("".join(self._pastille[1]))
+                self._pastille = None
+            if self._etiquette is not None and self._etiquette[0] == self._spans and self._carte is not None:
+                self._carte["etiquette"] = espaces("".join(self._etiquette[1]))
+                self._etiquette = None
+            self._spans = max(0, self._spans - 1)
         if balise == "a" and self._pile and self._pile[-1][0] == "a-ex":
             cle = self._pile.pop()
             self.cartes[cle[1]]["titre"] = self.cartes[cle[1]]["titre"] or espaces("".join(self._textes.pop(cle)))
@@ -156,6 +178,11 @@ class Page(HTMLParser):
                     break
         if balise == "article" and self._carte is not None:
             if self._carte.get("ex"):
+                # Niveau : la pastille « Niveau 2 » (class n2) ; une pastille d'un autre texte (« Graphique ») n'en est
+                # pas un.
+                m = re.search(r"Niveau\s*([123])", self._carte.get("_pastille", ""))
+                self._carte["niveau"] = int(m.group(1)) if m else None
+                self._carte["etiquette"] = espaces(self._carte.get("etiquette", ""))
                 self.cartes.append(self._carte)
             self._carte = None
 
@@ -179,6 +206,10 @@ class Page(HTMLParser):
             return
         if self._dans == "script":
             return
+        if self._pastille is not None:
+            self._pastille[1].append(texte)
+        elif self._etiquette is not None:
+            self._etiquette[1].append(texte)
         for cle in self._pile:
             self._textes.setdefault(cle, []).append(texte)
 
@@ -208,10 +239,40 @@ def titre_de_page(page, defaut):
     return espaces(titre) or defaut
 
 
+# Paragraphe qui n'est pas une description : fil d'Ariane, menu, consigne d'interface, page d'attente.
+PARAGRAPHE_NAVIGATION = re.compile(r"^(accueil|retour|menu|les séries|pour apprendre en avançant|test de connaissances)"
+                                   r"|·|en cours d.édition", re.IGNORECASE)
+EN_EDITION = re.compile(r"en cours d.édition", re.IGNORECASE)
+
+
+def description_de_page(page):
+    """Description lue dans la page : sa balise meta description, sinon son premier paragraphe utile ; "" sinon."""
+    for texte in (page.meta_description, page.lecture.presentation, page.paragraphe):
+        texte = espaces(texte or "")
+        if len(texte) >= TEXTE_MIN and not PARAGRAPHE_NAVIGATION.search(texte):
+            return texte
+    return ""
+
+
+def en_edition(page):
+    """Page d'attente de l'ancien dépôt (« Ce cours est en cours d'édition ») : reprise en brouillon."""
+    return any(EN_EDITION.search(t or "") for t in (page.meta_description, page.lecture.presentation, page.paragraphe))
+
+
+def nettoyer_titre(titre):
+    """« Exercice — ACV de l'alimentation » → « ACV de l'alimentation » ; « Statique — cours et exercices
+    interactifs » → « Statique »."""
+    titre = espaces(titre)
+    titre = re.sub(r"^(exercice|qcm|cours)\s*[—–-]\s*", "", titre, flags=re.IGNORECASE)
+    titre = re.split(r"\s+[—–|]\s+", titre)[0]
+    titre = re.sub(r"\s*:\s*exercices? interactifs?$", "", titre, flags=re.IGNORECASE)
+    return titre.strip()
+
+
 def type_de_rubrique(texte, defaut="exercice"):
     t = sans_accents(texte)
     for mot, type_ in (("cours", "cours"), ("qcm", "qcm"), ("formulaire", "formulaire"), ("etude", "etude"),
-                       ("activit", "activite"), ("exercice", "exercice")):
+                       ("activit", "activite"), ("atelier", "activite"), ("exercice", "exercice")):
         if mot in t:
             return type_
     return defaut
@@ -290,14 +351,26 @@ def plan_du_depot(nom, dossier, reglages, reserves):
         if gros:
             vues = set()
             # Cartes de la page d'accueil (article : titre h3, mots-clés) d'abord, puis simples liens ?ex=.
+            retenues = []
             for carte in sorted(cartes, key=lambda c: bool(c.get("_lien"))):
                 if carte["ex"] in vues:
                     continue
                 vues.add(carte["ex"])
-                niveau = re.search(r"-n([123])$", carte["ex"])
-                contenus.append({"fichier": accueil, "ex": carte["ex"], "titre": carte["titre"] or carte["ex"],
-                                 "type": type_de_rubrique(carte.get("rubrique", "")), "mots_cles": carte["mots_cles"],
-                                 "niveau": int(niveau.group(1)) if niveau else None})
+                retenues.append(carte)
+            titres = [c["titre"] for c in retenues]
+            for carte in retenues:
+                etiquette = carte.get("etiquette") or ""
+                # Étiquette de la carte (« Exercice 2.3 », « QCM 1.1 », « Atelier ») : type, et titre distinct quand
+                # plusieurs cartes ont le même (« Traction (exercice 2.3) »).
+                titre = carte["titre"] or carte["ex"]
+                if etiquette and titres.count(carte["titre"]) > 1:
+                    titre = f"{titre} ({etiquette[0].lower()}{etiquette[1:]})"
+                type_ = type_de_rubrique(etiquette, "") or type_de_rubrique(carte.get("rubrique", ""))
+                # Niveau : pastille « Niveau 2 » de la carte, sinon le suffixe -n1, -n2, -n3 de l'identifiant ?ex=.
+                suffixe = re.search(r"-n([123])$", carte["ex"])
+                niveau = carte.get("niveau") or (int(suffixe.group(1)) if suffixe else None)
+                contenus.append({"fichier": accueil, "ex": carte["ex"], "titre": titre, "type": type_,
+                                 "mots_cles": carte["mots_cles"], "niveau": niveau})
             autres = [p for p in pages if p != accueil]
         elif len(pages) == 1:
             autres = pages
@@ -436,14 +509,20 @@ class Reprise:
         col = plan["collection"]
         base = self.racine / "contenus" / col
         rapport = {"depot": nom, "collection": col, "crees": [], "mis_a_jour": [], "supprimes": [], "gardes": {},
+                   "brouillons": [],
                    "retenus": [], "tiers": [], "notions": [], "liens_casses": [], "fichiers_gardes": [], "octets": 0}
         pris = self.identifiants_pris(col)
 
         # Titre et thème de la collection : reprise.json (ancien catalogue), sinon la page d'accueil du dépôt.
         accueil = plan["lues"].get(plan["accueil"]) if plan["accueil"] else None
-        titre_collection = reglages.get("titre") or (
-            (re.split(r"\s+[—|–-]\s+", accueil.title[0])[0].strip() if plan["module"] and accueil.title else "")
-            or (titre_de_page(accueil, nom) if accueil else nom))
+        # Plusieurs pages ou gros dépôt : le <title> de la page d'accueil ; une seule page : son titre.
+        if (plan["module"] or len(plan["pages"]) > 1) and accueil and accueil.title:
+            titre_collection = nettoyer_titre(accueil.title[0])
+        elif plan["contenus"]:
+            titre_collection = nettoyer_titre(plan["contenus"][0].get("titre") or titre_de_page(plan["lues"][plan["contenus"][0]["fichier"]], nom))
+        else:
+            titre_collection = nom
+        titre_collection = reglages.get("titre") or titre_collection or nom
         theme = reglages.get("theme")
         if not theme:
             textes = " ".join(c.get("titre") or "" for c in plan["contenus"])
@@ -468,7 +547,7 @@ class Reprise:
             type_ = c.get("type") if c.get("type") in TYPES else "exercice"
             description = espaces(c.get("description") or "")
             if not description and not c["ex"]:
-                description = page.lecture.presentation or page.paragraphe or ""
+                description = description_de_page(page)
             if len(description) < TEXTE_MIN:
                 description = f"{PHRASES[type_]} : {titre.rstrip('.')}."
             mots_cles = [espaces(m) for m in c.get("mots_cles") or [] if espaces(m)]
@@ -478,9 +557,14 @@ class Reprise:
                     rapport["notions"].append(m)
             niveau = c.get("niveau") if c.get("niveau") in (1, 2, 3) else None
             source = f"{self.proprietaire}/{nom} : {c['fichier']}" + (f"?ex={c['ex']}" if c["ex"] else "")
+            # Statut « relu » : contenus testés en classe ; une page d'attente de l'ancien dépôt reste en brouillon.
+            statut = "relu"
+            if not c["ex"] and en_edition(page):
+                statut = "brouillon"
+                rapport["brouillons"].append(f"{ident} : page « en cours d'édition » dans l'ancien dépôt")
             valeurs = {"id": ident, "titre": titre, "type": type_, "niveau": niveau, "description": description,
                        "mots_cles": mots_cles, "notions": notions, "mode": "repris", "source": source,
-                       "statut": "relu", "ex": c["ex"]}
+                       "statut": statut, "ex": c["ex"]}
             if not c["ex"]:
                 self.copier_page(dossier / c["fichier"], fiche.parent / "index.html", rapport)
                 rapport["octets"] += self.copier_ressources(dossier, page, fiche.parent)
@@ -604,6 +688,8 @@ def rapport_markdown(etat, config):
                       f"poids : {r['octets'] / 1024:.0f} Ko.")
         if r.get("theme_deduit"):
             lignes.append(f"- Thème déduit des mots-clés (absent de l'ancien catalogue) : `{r['theme_deduit']}`, à vérifier.")
+        if r.get("brouillons"):
+            lignes.append("- En brouillon : " + " ; ".join(r["brouillons"]) + ".")
         if r["supprimes"]:
             lignes.append("- Supprimées depuis le back-office, non recréées : " + ", ".join(f"`{x}`" for x in r["supprimes"]) + ".")
         for ident, champs in sorted(r["gardes"].items()):

@@ -1,5 +1,5 @@
 {
-  "explication": "Dépôts repris par outils/reprendre.py (lot 1-A) et décisions de Sébastien du 8/12/2026 : filières par collection (si et sti2d par défaut), gros dépôts à une page avec ?ex= (« gros »), dépôts écartés. Thème, titre et contenus (titre, type, niveau, mots-clés, description, ?ex=) : ceux de l'ancien catalogue (S-Kajzar/industrie.education, catalogue/depots.json et contenus.json) ; à défaut, lus dans le dépôt.",
+  "explication": "Dépôts repris par outils/reprendre.py (lot 1-A) et décisions de Sébastien du 8/12/2026 : filières par collection (si et sti2d par défaut), gros dépôts à une page avec ?ex= (« gros »), dépôts écartés. L'ancien catalogue (S-Kajzar/industrie.education) n'existe pas ou n'est pas accessible : les thèmes suivent les exemples des thèmes du site (catalogue/themes.json, à vérifier), et les contenus (titre, type, niveau, mots-clés, description, ?ex=) sont lus dans chaque dépôt. Une entrée « contenus » ou « titre » ajoutée ici à un dépôt ferait foi.",
   "format": 1,
   "proprietaire": "S-Kajzar",
   "publics_par_defaut": [
@@ -7,8 +7,11 @@
     "sti2d"
   ],
   "depots": {
-    "ACV-agroalimentaire": {},
+    "ACV-agroalimentaire": {
+      "theme": "systemes"
+    },
     "Ajustement": {
+      "theme": "mecanique",
       "publics": [
         "si",
         "sti2d",
@@ -16,24 +19,44 @@
         "bac-pro-mspc"
       ]
     },
-    "algorithmie": {},
-    "binaire-hexa-IPv4-IPv6": {},
-    "CAN": {},
-    "capteurs": {},
-    "chaine-energie-electricite": {},
-    "chaine-energie-information-diagramme": {},
+    "algorithmie": {
+      "theme": "numerique"
+    },
+    "binaire-hexa-IPv4-IPv6": {
+      "theme": "numerique"
+    },
+    "CAN": {
+      "theme": "numerique"
+    },
+    "capteurs": {
+      "theme": "numerique"
+    },
+    "chaine-energie-electricite": {
+      "theme": "energie"
+    },
+    "chaine-energie-information-diagramme": {
+      "theme": "systemes"
+    },
     "Chaine-Fonctionnelle": {
+      "theme": "systemes",
       "gros": true
     },
     "CINEMATIQUE": {
+      "theme": "mecanique",
       "gros": true
     },
-    "Descente-de-charges": {},
+    "Descente-de-charges": {
+      "theme": "habitat"
+    },
     "Energetique": {
+      "theme": "energie",
       "gros": true
     },
-    "etude-systeme-dechargement-et-levage-de-linge": {},
+    "etude-systeme-dechargement-et-levage-de-linge": {
+      "theme": "mecanique"
+    },
     "Frottement-et-roulement": {
+      "theme": "mecanique",
       "gros": true,
       "publics": [
         "si",
@@ -43,13 +66,23 @@
       ]
     },
     "Habitat-durable": {
+      "theme": "habitat",
       "gros": true
     },
-    "LABO-TP-chaine-information": {},
-    "logique-combinatoire": {},
-    "math-conversion-puissancede10-pourcentage": {},
-    "Modelisation-des-actions-mecanique": {},
+    "LABO-TP-chaine-information": {
+      "theme": "numerique"
+    },
+    "logique-combinatoire": {
+      "theme": "numerique"
+    },
+    "math-conversion-puissancede10-pourcentage": {
+      "theme": "energie"
+    },
+    "Modelisation-des-actions-mecanique": {
+      "theme": "mecanique"
+    },
     "pied-a-coulisse-lecture-vernier": {
+      "theme": "mecanique",
       "publics": [
         "si",
         "sti2d",
@@ -57,20 +90,37 @@
         "bac-pro-mspc"
       ]
     },
-    "qcm-chaine-info-et-energie": {},
+    "qcm-chaine-info-et-energie": {
+      "theme": "systemes"
+    },
     "RDM": {
+      "theme": "mecanique",
       "gros": true
     },
-    "refrigirateur-efficacite-energetique": {},
-    "rendement-voiture": {},
+    "refrigirateur-efficacite-energetique": {
+      "theme": "energie"
+    },
+    "rendement-voiture": {
+      "theme": "energie"
+    },
     "Reseau-informatique": {
+      "theme": "numerique",
       "gros": true
     },
-    "resitance-thermique-mur": {},
-    "ressources-energetique": {},
-    "SchemaCinematique": {},
-    "solaire-PV": {},
+    "resitance-thermique-mur": {
+      "theme": "habitat"
+    },
+    "ressources-energetique": {
+      "theme": "energie"
+    },
+    "SchemaCinematique": {
+      "theme": "mecanique"
+    },
+    "solaire-PV": {
+      "theme": "energie"
+    },
     "Specification-geometrique": {
+      "theme": "mecanique",
       "publics": [
         "si",
         "sti2d",
@@ -78,9 +128,14 @@
         "bac-pro-mspc"
       ]
     },
-    "STATIQUE": {},
-    "transformationdemouvement": {},
+    "STATIQUE": {
+      "theme": "mecanique"
+    },
+    "transformationdemouvement": {
+      "theme": "mecanique"
+    },
     "transmissiondemouvement": {
+      "theme": "mecanique",
       "publics": [
         "si",
         "sti2d",
