@@ -1,0 +1,15 @@
+{
+  "id": "formulaire-energetique",
+  "titre": "Formulaire d'énergétique",
+  "type": "formulaire",
+  "description": "Formulaire interactif : Formulaire d'énergétique.",
+  "mots_cles": [
+    "Formules",
+    "Unités",
+    "Moments d'inertie"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Energetique : index.html?ex=formulaire-energetique",
+  "ex": "formulaire-energetique"
+}

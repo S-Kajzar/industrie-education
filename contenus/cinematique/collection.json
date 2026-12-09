@@ -5,7 +5,7 @@
     "si",
     "sti2d"
   ],
-  "description": "Cinématique : cours et exercices interactifs repris de l'ancien dépôt CINEMATIQUE.",
+  "description": "Cinématique : cours interactifs (cinématique analytique, cinématique graphique), atelier de construction, activités de cinématique analytique (MRU, MRUV, mouvement circulaire) et de résolution graphique (équiprojectivité, centre instantané de rotation, composition des vitesses).",
   "ordre": [
     "cours-cinematique-analytique",
     "cours-cinematique-graphique",

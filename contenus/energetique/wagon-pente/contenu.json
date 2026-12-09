@@ -1,0 +1,16 @@
+{
+  "id": "wagon-pente",
+  "titre": "Wagon sur une pente de 2 %",
+  "type": "activite",
+  "niveau": 2,
+  "description": "Activité corrigée et interactive : Wagon sur une pente de 2 %.",
+  "mots_cles": [
+    "Conservation",
+    "Ressort",
+    "Course"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Energetique : index.html?ex=wagon-pente",
+  "ex": "wagon-pente"
+}

@@ -1,0 +1,15 @@
+{
+  "titre": "Rendements : voiture thermique ou voiture électrique ?",
+  "theme": "energie",
+  "publics": [
+    "si",
+    "sti2d"
+  ],
+  "description": "Notion de rendement : chaînes énergétiques, rendement d'un bloc, rendement global par la méthode directe et par le produit des rendements.",
+  "ordre": [
+    "rendement-voiture"
+  ],
+  "pages_d_origine": {
+    "index.html": "rendement-voiture"
+  }
+}

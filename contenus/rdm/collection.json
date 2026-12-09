@@ -5,7 +5,7 @@
     "si",
     "sti2d"
   ],
-  "description": "Résistance des matériaux : cours et exercices interactifs repris de l'ancien dépôt RDM.",
+  "description": "Résistance des matériaux, cours et exercices interactifs de deux niveaux : traction, compression, cisaillement, concentration de contraintes, loi de Hooke ; études de cas.",
   "ordre": [
     "cours-traction-n1",
     "cours-cisaillement-n1",

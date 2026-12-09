@@ -1,0 +1,9 @@
+{
+  "id": "resitance-thermique-mur",
+  "titre": "Résistance thermique et flux thermique d'un mur",
+  "type": "exercice",
+  "description": "Lecture d'un régime permanent, résistance thermique, flux thermique à travers une paroi, association de couches isolantes.",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/resitance-thermique-mur : index.html"
+}

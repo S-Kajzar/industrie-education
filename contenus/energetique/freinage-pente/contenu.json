@@ -1,0 +1,16 @@
+{
+  "id": "freinage-pente",
+  "titre": "Freinage dans une pente",
+  "type": "activite",
+  "niveau": 2,
+  "description": "Activité corrigée et interactive : Freinage dans une pente.",
+  "mots_cles": [
+    "Distance d'arrêt",
+    "Pente",
+    "Énergie dissipée"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Energetique : index.html?ex=freinage-pente",
+  "ex": "freinage-pente"
+}

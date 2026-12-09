@@ -1,0 +1,16 @@
+{
+  "id": "skip-chargement",
+  "titre": "Skip de chargement",
+  "type": "activite",
+  "niveau": 1,
+  "description": "Activité corrigée et interactive : Skip de chargement.",
+  "mots_cles": [
+    "Dénivellation",
+    "Puissance du poids",
+    "Rendement"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Energetique : index.html?ex=skip-chargement",
+  "ex": "skip-chargement"
+}

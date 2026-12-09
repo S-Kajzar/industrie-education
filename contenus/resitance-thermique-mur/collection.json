@@ -1,0 +1,15 @@
+{
+  "titre": "Résistance thermique et flux thermique d'un mur",
+  "theme": "habitat",
+  "publics": [
+    "si",
+    "sti2d"
+  ],
+  "description": "Lecture d'un régime permanent, résistance thermique, flux thermique à travers une paroi, association de couches isolantes.",
+  "ordre": [
+    "resitance-thermique-mur"
+  ],
+  "pages_d_origine": {
+    "index.html": "resitance-thermique-mur"
+  }
+}

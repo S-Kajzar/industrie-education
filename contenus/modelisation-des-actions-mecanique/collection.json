@@ -5,7 +5,7 @@
     "si",
     "sti2d"
   ],
-  "description": "Modélisation des actions mécaniques : cours et exercices interactifs repris de l'ancien dépôt Modelisation-des-actions-mecanique.",
+  "description": "Modéliser les actions mécaniques : forces, moments et couples, torseurs, liaisons et leurs actions transmissibles. Des cours, des exercices et des études de cas interactifs de deux niveaux, à faire en mode entraînement ou en mode examen.",
   "ordre": [
     "cours-couple-moment",
     "cours-modelisation",

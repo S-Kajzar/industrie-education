@@ -1,0 +1,16 @@
+{
+  "id": "amortisseur",
+  "titre": "Amortisseur de fin de course",
+  "type": "activite",
+  "niveau": 2,
+  "description": "Activité corrigée et interactive : Amortisseur de fin de course.",
+  "mots_cles": [
+    "Énergie cinétique",
+    "Ressort",
+    "Théorème"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Energetique : index.html?ex=amortisseur",
+  "ex": "amortisseur"
+}

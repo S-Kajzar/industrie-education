@@ -1,0 +1,17 @@
+{
+  "id": "cours-energetique",
+  "titre": "Énergétique : travail, énergies, puissance",
+  "type": "cours",
+  "description": "Cours interactif : Énergétique : travail, énergies, puissance.",
+  "mots_cles": [
+    "Travail",
+    "Énergies",
+    "Puissance",
+    "Rendement",
+    "Théorèmes"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Energetique : index.html?ex=cours-energetique",
+  "ex": "cours-energetique"
+}

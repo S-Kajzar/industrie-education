@@ -1,0 +1,16 @@
+{
+  "id": "frein-deux-sabots",
+  "titre": "Frein à deux sabots",
+  "type": "activite",
+  "niveau": 2,
+  "description": "Activité corrigée et interactive : Frein à deux sabots.",
+  "mots_cles": [
+    "Deux sabots",
+    "Effort",
+    "Puissance de freinage"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Energetique : index.html?ex=frein-deux-sabots",
+  "ex": "frein-deux-sabots"
+}

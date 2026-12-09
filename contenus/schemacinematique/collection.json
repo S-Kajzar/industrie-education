@@ -5,7 +5,7 @@
     "si",
     "sti2d"
   ],
-  "description": "Liaisons mécaniques et schéma cinématique : cours et exercices interactifs repris de l'ancien dépôt SchemaCinematique.",
+  "description": "Cours et exercices interactifs sur les liaisons mécaniques : degrés de liberté, nom des liaisons, schéma cinématique.",
   "ordre": [
     "cours-1-1-liaisons-mecaniques",
     "cours-1-2-liaisons-mecaniques",

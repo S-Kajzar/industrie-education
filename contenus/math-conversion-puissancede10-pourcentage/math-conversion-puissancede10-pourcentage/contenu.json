@@ -1,0 +1,9 @@
+{
+  "id": "math-conversion-puissancede10-pourcentage",
+  "titre": "Unités, puissances de 10, préfixes et pourcentages",
+  "type": "exercice",
+  "description": "Questions dynamiques : conversion d'unités, puissances de 10, préfixes, pourcentages. Deux modes (entraînement, examen), unité et arrondi notés, note sur 20.",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/math-conversion-puissancede10-pourcentage : index.html"
+}

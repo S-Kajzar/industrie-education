@@ -1,0 +1,19 @@
+{
+  "id": "roues-dentees",
+  "titre": "Roues dentées",
+  "type": "activite",
+  "niveau": 2,
+  "description": "Activité corrigée et interactive : Roues dentées.",
+  "mots_cles": [
+    "Roulement",
+    "Moment d'inertie",
+    "Mise en vitesse"
+  ],
+  "notions": [
+    "roulements"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Energetique : index.html?ex=roues-dentees",
+  "ex": "roues-dentees"
+}

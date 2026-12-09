@@ -1,0 +1,18 @@
+{
+  "id": "lecture-plan",
+  "titre": "Lecture de plan : initiation",
+  "type": "exercice",
+  "niveau": 1,
+  "description": "Exercice corrigé et interactif : Lecture de plan : initiation.",
+  "mots_cles": [
+    "Plans",
+    "Cotes",
+    "Coupe",
+    "Façades",
+    "Escalier"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Habitat-durable : index.html?ex=lecture-plan",
+  "ex": "lecture-plan"
+}

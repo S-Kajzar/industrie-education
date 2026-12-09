@@ -1,0 +1,16 @@
+{
+  "id": "frein-sabot",
+  "titre": "Frein à sabot",
+  "type": "activite",
+  "niveau": 2,
+  "description": "Activité corrigée et interactive : Frein à sabot.",
+  "mots_cles": [
+    "Moment d'inertie",
+    "Couple de freinage",
+    "Levier"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Energetique : index.html?ex=frein-sabot",
+  "ex": "frein-sabot"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "qcm-puissance",
+  "titre": "QCM : puissance d'une force, d'un couple",
+  "type": "activite",
+  "niveau": 1,
+  "description": "Activité corrigée et interactive : QCM : puissance d'une force, d'un couple.",
+  "mots_cles": [
+    "Produit scalaire",
+    "Force",
+    "Couple"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Energetique : index.html?ex=qcm-puissance",
+  "ex": "qcm-puissance"
+}

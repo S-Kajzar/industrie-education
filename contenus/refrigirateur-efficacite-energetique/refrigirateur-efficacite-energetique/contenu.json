@@ -1,0 +1,9 @@
+{
+  "id": "refrigirateur-efficacite-energetique",
+  "titre": "Consommation électrique d'un réfrigérateur-congélateur : faut-il le remplacer ?",
+  "type": "exercice",
+  "description": "Puissance, énergie, lecture de courbes mesurées, écart relatif, coût de l'électricité, retour sur investissement.",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/refrigirateur-efficacite-energetique : index.html"
+}

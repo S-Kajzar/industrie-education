@@ -7,7 +7,7 @@
     "bts-ms",
     "bac-pro-mspc"
   ],
-  "description": "Ajustements : cours et exercices interactifs repris de l'ancien dépôt Ajustement.",
+  "description": "Cours et exercices interactifs sur les ajustements : lecture du tableau des principaux écarts (ISO 286), cotes limites, intervalle de tolérance, jeux, serrages et ajustements usuels.",
   "ordre": [
     "ajustement"
   ],

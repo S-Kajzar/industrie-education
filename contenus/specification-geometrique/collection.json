@@ -1,5 +1,5 @@
 {
-  "titre": "Cotation GPS : cours et exercices",
+  "titre": "Cotation GPS",
   "theme": "mecanique",
   "publics": [
     "si",
@@ -7,7 +7,7 @@
     "bts-ms",
     "bac-pro-mspc"
   ],
-  "description": "Cotation GPS : cours et exercices : cours et exercices interactifs repris de l'ancien dépôt Specification-geometrique.",
+  "description": "Un cours interactif sur la cotation GPS et quatre exercices de spécification géométrique, chacun en mode entraînement ou en mode examen, réunis dans un seul fichier.",
   "ordre": [
     "specification-geometrique"
   ],

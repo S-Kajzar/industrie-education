@@ -2,7 +2,7 @@
 
 Régénéré par `python3 outils/reprendre.py` à chaque reprise ; ne pas modifier à la main.
 
-12 dépôt(s) repris, 69 fiche(s), 24.6 Mo de fichiers repris.
+22 dépôt(s) repris, 101 fiche(s), 31.5 Mo de fichiers repris.
 
 ## Dépôts écartés
 
@@ -24,54 +24,96 @@ Régénéré par `python3 outils/reprendre.py` à chaque reprise ; ne pas modifi
 
 ## Ajustement → `contenus/ajustement/`
 
-- Fiches créées : 1 ; mises à jour : 0 ; poids : 1117 Ko.
+- Fiches créées : 0 ; mises à jour : 1 ; poids : 1117 Ko.
+
+## chaine-energie-electricite → `contenus/chaine-energie-electricite/`
+
+- Fiches créées : 0 ; mises à jour : 1 ; poids : 261 Ko.
 
 ## CINEMATIQUE → `contenus/cinematique/`
 
-- Fiches créées : 15 ; mises à jour : 0 ; poids : 3131 Ko.
+- Fiches créées : 0 ; mises à jour : 15 ; poids : 3131 Ko.
 - Mots-clés sans notion du catalogue (rien n'est créé) : Abscisse angulaire, Accélération, Amortisseur, Bielle-manivelle, CIR, Compas, Composition, Continuité, Diagramme des vitesses, Distance parcourue, Débit, Décélération, Engrenages, Feuille vierge, Glissière hélicoïdale, Graphes x, v, γ, MCU, Moteur en V, Mouvement plan, MRU, MRUV, Position fermée, Projection, Repère absolu, Rotation, Règle, Référentiel, Sécurité, Trajectoire, Translation.
+
+## Descente-de-charges → `contenus/descente-de-charges/`
+
+- Fiches créées : 0 ; mises à jour : 1 ; poids : 259 Ko.
+
+## Energetique → `contenus/energetique/`
+
+- Fiches créées : 0 ; mises à jour : 17 ; poids : 1216 Ko.
+- Mots-clés sans notion du catalogue (rien n'est créé) : Conservation, Couple, Couple de freinage, Course, Deux sabots, Distance d'arrêt, Décélération, Dénivellation, Effort, Force, Formules, Huygens, Levier, Mise en vitesse, Moment d'inertie, Moments d'inertie, Pantographe, Pente, Pression, Produit scalaire, Puissance, Puissance de freinage, Puissance du poids, Puissance moyenne, Rapport des efforts, Rendement, Ressort, Rotation, Résistance, Théorème.
 
 ## etude-systeme-dechargement-et-levage-de-linge → `contenus/etude-systeme-dechargement-et-levage-de-linge/`
 
-- Fiches créées : 1 ; mises à jour : 0 ; poids : 1813 Ko.
+- Fiches créées : 0 ; mises à jour : 1 ; poids : 1813 Ko.
 
 ## Frottement-et-roulement → `contenus/frottement-et-roulement/`
 
-- Fiches créées : 8 ; mises à jour : 0 ; poids : 444 Ko.
+- Fiches créées : 0 ; mises à jour : 8 ; poids : 444 Ko.
 - Mots-clés sans notion du catalogue (rien n'est créé) : Adhérence, Adhérence en A et B, Arc-boutement, Couple de serrage, Distance minimale, Effort moteur, Facteur f_R, Forces parallèles, Frein arrière, Frein à main, Frottement, Glissement en A, Lois de Coulomb, Patinage, Pente limite, Position limite, Puissance, Quatre roues, Résistance de l'air, Traction ou propulsion.
+
+## Habitat-durable → `contenus/habitat-durable/`
+
+- Fiches créées : 0 ; mises à jour : 7 ; poids : 3098 Ko.
+- Mots-clés sans notion du catalogue (rien n'est créé) : Bioclimatique, Climats, Coefficient U, Compacité, Conductivité λ, Cotes, Coupe, Déperdition, Déphasage, Escalier, Façades, Inertie, Isolation, ITI / ITE, Photovoltaïque, Plans, Pompe à chaleur, Ponts thermiques, RE2020, Résistance R, Révision, Ventilation, Vitrages, Énergies renouvelables.
+
+## math-conversion-puissancede10-pourcentage → `contenus/math-conversion-puissancede10-pourcentage/`
+
+- Fiches créées : 0 ; mises à jour : 1 ; poids : 37 Ko.
 
 ## Modelisation-des-actions-mecanique → `contenus/modelisation-des-actions-mecanique/`
 
-- Fiches créées : 9 ; mises à jour : 0 ; poids : 2467 Ko.
+- Fiches créées : 0 ; mises à jour : 9 ; poids : 2467 Ko.
 
 ## pied-a-coulisse-lecture-vernier → `contenus/pied-a-coulisse-lecture-vernier/`
 
-- Fiches créées : 1 ; mises à jour : 0 ; poids : 786 Ko.
+- Fiches créées : 0 ; mises à jour : 1 ; poids : 786 Ko.
 
 ## RDM → `contenus/rdm/`
 
-- Fiches créées : 14 ; mises à jour : 0 ; poids : 4776 Ko.
+- Fiches créées : 0 ; mises à jour : 14 ; poids : 4776 Ko.
 - Mots-clés sans notion du catalogue (rien n'est créé) : Abaques, Accessibilité, Allongement, Articulation, Axe de chape, Axe de pliage, Boulons, Chaîne, Clavette, Coefficient de sécurité, Compression, Concentration, Condition de résistance, Contrainte, Contrainte maximale, Contrainte tangentielle, Contraintes, Câble, Câble d'ascenseur, Câbles, Diamètre, Dilatation, Dimensionnement, Effort de découpe, Effort normal, Effort tranchant, Essai de traction, Glissement, Goupilles, Jauge.
+
+## refrigirateur-efficacite-energetique → `contenus/refrigirateur-efficacite-energetique/`
+
+- Fiches créées : 0 ; mises à jour : 1 ; poids : 975 Ko.
+
+## rendement-voiture → `contenus/rendement-voiture/`
+
+- Fiches créées : 0 ; mises à jour : 1 ; poids : 226 Ko.
+
+## resitance-thermique-mur → `contenus/resitance-thermique-mur/`
+
+- Fiches créées : 0 ; mises à jour : 1 ; poids : 213 Ko.
+
+## ressources-energetique → `contenus/ressources-energetique/`
+
+- Fiches créées : 0 ; mises à jour : 1 ; poids : 556 Ko.
 
 ## SchemaCinematique → `contenus/schemacinematique/`
 
-- Fiches créées : 12 ; mises à jour : 0 ; poids : 2962 Ko.
+- Fiches créées : 0 ; mises à jour : 12 ; poids : 2962 Ko.
 - En brouillon : cours-1-2-liaisons-mecaniques : page « en cours d'édition » dans l'ancien dépôt ; cours-2-1-schema-cinematique : page « en cours d'édition » dans l'ancien dépôt ; cours-2-2-schema-cinematique : page « en cours d'édition » dans l'ancien dépôt.
+
+## solaire-PV → `contenus/solaire-pv/`
+
+- Fiches créées : 0 ; mises à jour : 1 ; poids : 284 Ko.
 
 ## Specification-geometrique → `contenus/specification-geometrique/`
 
-- Fiches créées : 1 ; mises à jour : 0 ; poids : 3408 Ko.
+- Fiches créées : 0 ; mises à jour : 1 ; poids : 3408 Ko.
 
 ## STATIQUE → `contenus/statique/`
 
-- Fiches créées : 4 ; mises à jour : 1 ; poids : 2648 Ko.
+- Fiches créées : 0 ; mises à jour : 5 ; poids : 2648 Ko.
 - `cadre-velo` : champs modifiés depuis la reprise, gardés : niveau, description, mots_cles, notions.
 - `collection.json` : champs modifiés depuis la reprise, gardés : description, ordre.
 
 ## transformationdemouvement → `contenus/transformationdemouvement/`
 
-- Fiches créées : 1 ; mises à jour : 0 ; poids : 477 Ko.
+- Fiches créées : 0 ; mises à jour : 1 ; poids : 477 Ko.
 
 ## transmissiondemouvement → `contenus/transmissiondemouvement/`
 
-- Fiches créées : 1 ; mises à jour : 0 ; poids : 1150 Ko.
+- Fiches créées : 0 ; mises à jour : 1 ; poids : 1150 Ko.

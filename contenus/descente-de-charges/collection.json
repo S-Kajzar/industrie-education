@@ -1,0 +1,15 @@
+{
+  "titre": "Descente de charges sur le poteau d'un local de piscine",
+  "theme": "habitat",
+  "publics": [
+    "si",
+    "sti2d"
+  ],
+  "description": "Descente de charges : surface réelle et projetée, poids propres de couverture et de charpente, charge de neige Eurocode 1, combinaisons ELU et ELS.",
+  "ordre": [
+    "descente-de-charges"
+  ],
+  "pages_d_origine": {
+    "index.html": "descente-de-charges"
+  }
+}

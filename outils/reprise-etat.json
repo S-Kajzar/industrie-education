@@ -3,14 +3,14 @@
     "Ajustement": {
       "brouillons": [],
       "collection": "ajustement",
-      "crees": [
-        "ajustement"
-      ],
+      "crees": [],
       "depot": "Ajustement",
       "fichiers_gardes": [],
       "gardes": {},
       "liens_casses": [],
-      "mis_a_jour": [],
+      "mis_a_jour": [
+        "ajustement"
+      ],
       "notions": [],
       "octets": 1143905,
       "retenus": [],
@@ -20,7 +20,12 @@
     "CINEMATIQUE": {
       "brouillons": [],
       "collection": "cinematique",
-      "crees": [
+      "crees": [],
+      "depot": "CINEMATIQUE",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [
         "cours-cinematique-analytique",
         "cours-cinematique-graphique",
         "atelier-libre",
@@ -37,11 +42,6 @@
         "suspension-vtt",
         "module"
       ],
-      "depot": "CINEMATIQUE",
-      "fichiers_gardes": [],
-      "gardes": {},
-      "liens_casses": [],
-      "mis_a_jour": [],
       "notions": [
         "Abscisse angulaire",
         "Accélération",
@@ -87,10 +87,104 @@
       "supprimes": [],
       "tiers": []
     },
+    "Descente-de-charges": {
+      "brouillons": [],
+      "collection": "descente-de-charges",
+      "crees": [],
+      "depot": "Descente-de-charges",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [
+        "descente-de-charges"
+      ],
+      "notions": [],
+      "octets": 265274,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "Energetique": {
+      "brouillons": [],
+      "collection": "energetique",
+      "crees": [],
+      "depot": "Energetique",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [
+        "cours-energetique",
+        "formulaire-energetique",
+        "qcm-travail-energie",
+        "qcm-puissance",
+        "ascenseur-escalier",
+        "remonte-pente-bateau",
+        "skip-chargement",
+        "tire-bouchon",
+        "amortisseur",
+        "wagon-pente",
+        "freinage-pente",
+        "verin-levage",
+        "balancier",
+        "frein-sabot",
+        "frein-deux-sabots",
+        "roues-dentees",
+        "module"
+      ],
+      "notions": [
+        "Conservation",
+        "Couple",
+        "Couple de freinage",
+        "Course",
+        "Deux sabots",
+        "Distance d'arrêt",
+        "Décélération",
+        "Dénivellation",
+        "Effort",
+        "Force",
+        "Formules",
+        "Huygens",
+        "Levier",
+        "Mise en vitesse",
+        "Moment d'inertie",
+        "Moments d'inertie",
+        "Pantographe",
+        "Pente",
+        "Pression",
+        "Produit scalaire",
+        "Puissance",
+        "Puissance de freinage",
+        "Puissance du poids",
+        "Puissance moyenne",
+        "Rapport des efforts",
+        "Rendement",
+        "Ressort",
+        "Rotation",
+        "Résistance",
+        "Théorème",
+        "Théorèmes",
+        "Translation",
+        "Travail",
+        "Travail virtuel",
+        "Unités",
+        "Énergie cinétique",
+        "Énergie dissipée",
+        "Énergies"
+      ],
+      "octets": 1245118,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
     "Frottement-et-roulement": {
       "brouillons": [],
       "collection": "frottement-et-roulement",
-      "crees": [
+      "crees": [],
+      "depot": "Frottement-et-roulement",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [
         "cours-frottement-roulement",
         "cle-excentrique",
         "voiture-pente",
@@ -100,11 +194,6 @@
         "barbecue-arc-boutement",
         "module"
       ],
-      "depot": "Frottement-et-roulement",
-      "fichiers_gardes": [],
-      "gardes": {},
-      "liens_casses": [],
-      "mis_a_jour": [],
       "notions": [
         "Adhérence",
         "Adhérence en A et B",
@@ -132,10 +221,63 @@
       "supprimes": [],
       "tiers": []
     },
+    "Habitat-durable": {
+      "brouillons": [],
+      "collection": "habitat-durable",
+      "crees": [],
+      "depot": "Habitat-durable",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [
+        "cours-habitat-durable",
+        "lecture-plan",
+        "isoler-paroi",
+        "qcm-re2020",
+        "iti-ite",
+        "etude-pavillon",
+        "module"
+      ],
+      "notions": [
+        "Bioclimatique",
+        "Climats",
+        "Coefficient U",
+        "Compacité",
+        "Conductivité λ",
+        "Cotes",
+        "Coupe",
+        "Déperdition",
+        "Déphasage",
+        "Escalier",
+        "Façades",
+        "Inertie",
+        "Isolation",
+        "ITI / ITE",
+        "Photovoltaïque",
+        "Plans",
+        "Pompe à chaleur",
+        "Ponts thermiques",
+        "RE2020",
+        "Résistance R",
+        "Révision",
+        "Ventilation",
+        "Vitrages",
+        "Énergies renouvelables"
+      ],
+      "octets": 3172021,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
     "Modelisation-des-actions-mecanique": {
       "brouillons": [],
       "collection": "modelisation-des-actions-mecanique",
-      "crees": [
+      "crees": [],
+      "depot": "Modelisation-des-actions-mecanique",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [
         "cours-couple-moment",
         "cours-modelisation",
         "cours-projection",
@@ -146,11 +288,6 @@
         "exercice-torseurs",
         "force-moment"
       ],
-      "depot": "Modelisation-des-actions-mecanique",
-      "fichiers_gardes": [],
-      "gardes": {},
-      "liens_casses": [],
-      "mis_a_jour": [],
       "notions": [],
       "octets": 2526346,
       "retenus": [],
@@ -160,7 +297,12 @@
     "RDM": {
       "brouillons": [],
       "collection": "rdm",
-      "crees": [
+      "crees": [],
+      "depot": "RDM",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [
         "cours-traction-n1",
         "cours-cisaillement-n1",
         "cours-rdm",
@@ -176,11 +318,6 @@
         "etude-futuroscope",
         "module"
       ],
-      "depot": "RDM",
-      "fichiers_gardes": [],
-      "gardes": {},
-      "liens_casses": [],
-      "mis_a_jour": [],
       "notions": [
         "Abaques",
         "Accessibilité",
@@ -232,12 +369,7 @@
     "STATIQUE": {
       "brouillons": [],
       "collection": "statique",
-      "crees": [
-        "coffre-fort",
-        "cours-statique-analytique",
-        "echelle-pompier",
-        "potence"
-      ],
+      "crees": [],
       "depot": "STATIQUE",
       "fichiers_gardes": [],
       "gardes": {
@@ -254,7 +386,11 @@
       },
       "liens_casses": [],
       "mis_a_jour": [
-        "cadre-velo"
+        "cadre-velo",
+        "coffre-fort",
+        "cours-statique-analytique",
+        "echelle-pompier",
+        "potence"
       ],
       "notions": [],
       "octets": 2711110,
@@ -269,7 +405,12 @@
         "cours-2-2-schema-cinematique : page « en cours d'édition » dans l'ancien dépôt"
       ],
       "collection": "schemacinematique",
-      "crees": [
+      "crees": [],
+      "depot": "SchemaCinematique",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [
         "cours-1-1-liaisons-mecaniques",
         "cours-1-2-liaisons-mecaniques",
         "cours-2-1-schema-cinematique",
@@ -283,11 +424,6 @@
         "exercice-2-imprimante-3d",
         "exercice-2-support-smartphone"
       ],
-      "depot": "SchemaCinematique",
-      "fichiers_gardes": [],
-      "gardes": {},
-      "liens_casses": [],
-      "mis_a_jour": [],
       "notions": [],
       "octets": 3033118,
       "retenus": [],
@@ -297,16 +433,33 @@
     "Specification-geometrique": {
       "brouillons": [],
       "collection": "specification-geometrique",
-      "crees": [
-        "specification-geometrique"
-      ],
+      "crees": [],
       "depot": "Specification-geometrique",
       "fichiers_gardes": [],
       "gardes": {},
       "liens_casses": [],
-      "mis_a_jour": [],
+      "mis_a_jour": [
+        "specification-geometrique"
+      ],
       "notions": [],
       "octets": 3490147,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "chaine-energie-electricite": {
+      "brouillons": [],
+      "collection": "chaine-energie-electricite",
+      "crees": [],
+      "depot": "chaine-energie-electricite",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [
+        "chaine-energie-electricite"
+      ],
+      "notions": [],
+      "octets": 267089,
       "retenus": [],
       "supprimes": [],
       "tiers": []
@@ -314,16 +467,33 @@
     "etude-systeme-dechargement-et-levage-de-linge": {
       "brouillons": [],
       "collection": "etude-systeme-dechargement-et-levage-de-linge",
-      "crees": [
-        "etude-systeme-dechargement-et-levage-de-linge"
-      ],
+      "crees": [],
       "depot": "etude-systeme-dechargement-et-levage-de-linge",
       "fichiers_gardes": [],
       "gardes": {},
       "liens_casses": [],
-      "mis_a_jour": [],
+      "mis_a_jour": [
+        "etude-systeme-dechargement-et-levage-de-linge"
+      ],
       "notions": [],
       "octets": 1856440,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "math-conversion-puissancede10-pourcentage": {
+      "brouillons": [],
+      "collection": "math-conversion-puissancede10-pourcentage",
+      "crees": [],
+      "depot": "math-conversion-puissancede10-pourcentage",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [
+        "math-conversion-puissancede10-pourcentage"
+      ],
+      "notions": [],
+      "octets": 37549,
       "retenus": [],
       "supprimes": [],
       "tiers": []
@@ -331,16 +501,101 @@
     "pied-a-coulisse-lecture-vernier": {
       "brouillons": [],
       "collection": "pied-a-coulisse-lecture-vernier",
-      "crees": [
-        "pied-a-coulisse-lecture-vernier"
-      ],
+      "crees": [],
       "depot": "pied-a-coulisse-lecture-vernier",
       "fichiers_gardes": [],
       "gardes": {},
       "liens_casses": [],
-      "mis_a_jour": [],
+      "mis_a_jour": [
+        "pied-a-coulisse-lecture-vernier"
+      ],
       "notions": [],
       "octets": 804462,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "refrigirateur-efficacite-energetique": {
+      "brouillons": [],
+      "collection": "refrigirateur-efficacite-energetique",
+      "crees": [],
+      "depot": "refrigirateur-efficacite-energetique",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [
+        "refrigirateur-efficacite-energetique"
+      ],
+      "notions": [],
+      "octets": 998496,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "rendement-voiture": {
+      "brouillons": [],
+      "collection": "rendement-voiture",
+      "crees": [],
+      "depot": "rendement-voiture",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [
+        "rendement-voiture"
+      ],
+      "notions": [],
+      "octets": 231586,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "resitance-thermique-mur": {
+      "brouillons": [],
+      "collection": "resitance-thermique-mur",
+      "crees": [],
+      "depot": "resitance-thermique-mur",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [
+        "resitance-thermique-mur"
+      ],
+      "notions": [],
+      "octets": 218024,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "ressources-energetique": {
+      "brouillons": [],
+      "collection": "ressources-energetique",
+      "crees": [],
+      "depot": "ressources-energetique",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [
+        "ressources-energetique"
+      ],
+      "notions": [],
+      "octets": 568930,
+      "retenus": [],
+      "supprimes": [],
+      "tiers": []
+    },
+    "solaire-PV": {
+      "brouillons": [],
+      "collection": "solaire-pv",
+      "crees": [],
+      "depot": "solaire-PV",
+      "fichiers_gardes": [],
+      "gardes": {},
+      "liens_casses": [],
+      "mis_a_jour": [
+        "solaire-pv"
+      ],
+      "notions": [],
+      "octets": 290343,
       "retenus": [],
       "supprimes": [],
       "tiers": []
@@ -348,14 +603,14 @@
     "transformationdemouvement": {
       "brouillons": [],
       "collection": "transformationdemouvement",
-      "crees": [
-        "transformationdemouvement"
-      ],
+      "crees": [],
       "depot": "transformationdemouvement",
       "fichiers_gardes": [],
       "gardes": {},
       "liens_casses": [],
-      "mis_a_jour": [],
+      "mis_a_jour": [
+        "transformationdemouvement"
+      ],
       "notions": [],
       "octets": 488651,
       "retenus": [],
@@ -365,14 +620,14 @@
     "transmissiondemouvement": {
       "brouillons": [],
       "collection": "transmissiondemouvement",
-      "crees": [
-        "transmissiondemouvement"
-      ],
+      "crees": [],
       "depot": "transmissiondemouvement",
       "fichiers_gardes": [],
       "gardes": {},
       "liens_casses": [],
-      "mis_a_jour": [],
+      "mis_a_jour": [
+        "transmissiondemouvement"
+      ],
       "notions": [],
       "octets": 1177337,
       "retenus": [],
@@ -396,7 +651,7 @@
     },
     "contenus/ajustement/collection.json": {
       "champs": {
-        "description": "Ajustements : cours et exercices interactifs repris de l'ancien dépôt Ajustement.",
+        "description": "Cours et exercices interactifs sur les ajustements : lecture du tableau des principaux écarts (ISO 286), cotes limites, intervalle de tolérance, jeux, serrages et ajustements usuels.",
         "ordre": [
           "ajustement"
         ],
@@ -411,6 +666,37 @@
         ],
         "theme": "mecanique",
         "titre": "Ajustements"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/chaine-energie-electricite/chaine-energie-electricite/contenu.json": {
+      "champs": {
+        "description": "Chaîne d'énergie, puissance et rendement, moteur à courant continu, hacheur et rapport cyclique, onduleur, valeurs maximale et efficace, période et fréquence.",
+        "id": "chaine-energie-electricite",
+        "mode": "repris",
+        "source": "S-Kajzar/chaine-energie-electricite : index.html",
+        "statut": "relu",
+        "titre": "Chaîne d'énergie électrique : du kart à l'onduleur",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "bbfe3706f551d5d9b6ecbda895a18c58b0f21a9597929f39a1cfca5cbc0ed6a8"
+    },
+    "contenus/chaine-energie-electricite/collection.json": {
+      "champs": {
+        "description": "Chaîne d'énergie, puissance et rendement, moteur à courant continu, hacheur et rapport cyclique, onduleur, valeurs maximale et efficace, période et fréquence.",
+        "ordre": [
+          "chaine-energie-electricite"
+        ],
+        "pages_d_origine": {
+          "index.html": "chaine-energie-electricite"
+        },
+        "publics": [
+          "si",
+          "sti2d"
+        ],
+        "theme": "energie",
+        "titre": "Chaîne d'énergie électrique : du kart à l'onduleur"
       },
       "cree_par_reprise": true
     },
@@ -499,7 +785,7 @@
     },
     "contenus/cinematique/collection.json": {
       "champs": {
-        "description": "Cinématique : cours et exercices interactifs repris de l'ancien dépôt CINEMATIQUE.",
+        "description": "Cinématique : cours interactifs (cinématique analytique, cinématique graphique), atelier de construction, activités de cinématique analytique (MRU, MRUV, mouvement circulaire) et de résolution graphique (équiprojectivité, centre instantané de rotation, composition des vitesses).",
         "ordre": [
           "cours-cinematique-analytique",
           "cours-cinematique-graphique",
@@ -633,7 +919,7 @@
     },
     "contenus/cinematique/module/contenu.json": {
       "champs": {
-        "description": "Cinématique : cours, exercices et activités interactifs, en une seule page (ancien dépôt CINEMATIQUE).",
+        "description": "Cinématique : tout le module en une seule page (2 cours et 12 activités).",
         "id": "module",
         "mode": "repris",
         "module": true,
@@ -745,9 +1031,394 @@
       },
       "cree_par_reprise": true
     },
+    "contenus/descente-de-charges/collection.json": {
+      "champs": {
+        "description": "Descente de charges : surface réelle et projetée, poids propres de couverture et de charpente, charge de neige Eurocode 1, combinaisons ELU et ELS.",
+        "ordre": [
+          "descente-de-charges"
+        ],
+        "pages_d_origine": {
+          "index.html": "descente-de-charges"
+        },
+        "publics": [
+          "si",
+          "sti2d"
+        ],
+        "theme": "habitat",
+        "titre": "Descente de charges sur le poteau d'un local de piscine"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/descente-de-charges/descente-de-charges/contenu.json": {
+      "champs": {
+        "description": "Descente de charges : surface réelle et projetée, poids propres de couverture et de charpente, charge de neige Eurocode 1, combinaisons ELU et ELS.",
+        "id": "descente-de-charges",
+        "mode": "repris",
+        "source": "S-Kajzar/Descente-de-charges : index.html",
+        "statut": "relu",
+        "titre": "Descente de charges sur le poteau d'un local de piscine",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "1f01276491d7f03554e5fbd77ea7e5951ac7916db59fe9dccb1787804241fc04"
+    },
+    "contenus/energetique/amortisseur/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Amortisseur de fin de course.",
+        "ex": "amortisseur",
+        "id": "amortisseur",
+        "mode": "repris",
+        "mots_cles": [
+          "Énergie cinétique",
+          "Ressort",
+          "Théorème"
+        ],
+        "niveau": 2,
+        "source": "S-Kajzar/Energetique : index.html?ex=amortisseur",
+        "statut": "relu",
+        "titre": "Amortisseur de fin de course",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/energetique/ascenseur-escalier/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Ascenseur et escalier roulant.",
+        "ex": "ascenseur-escalier",
+        "id": "ascenseur-escalier",
+        "mode": "repris",
+        "mots_cles": [
+          "Travail",
+          "Puissance",
+          "Rendement"
+        ],
+        "niveau": 1,
+        "source": "S-Kajzar/Energetique : index.html?ex=ascenseur-escalier",
+        "statut": "relu",
+        "titre": "Ascenseur et escalier roulant",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/energetique/balancier/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Levage de balancier.",
+        "ex": "balancier",
+        "id": "balancier",
+        "mode": "repris",
+        "mots_cles": [
+          "Rotation",
+          "Huygens",
+          "Pression"
+        ],
+        "niveau": 2,
+        "source": "S-Kajzar/Energetique : index.html?ex=balancier",
+        "statut": "relu",
+        "titre": "Levage de balancier",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/energetique/collection.json": {
+      "champs": {
+        "description": "Énergétique, cours et activités interactives de deux niveaux : travail d'une force et d'un couple, énergies potentielle et cinétique, puissance, rendement, théorème de l'énergie cinétique, conservation de l'énergie, travail virtuel.",
+        "ordre": [
+          "cours-energetique",
+          "formulaire-energetique",
+          "qcm-travail-energie",
+          "qcm-puissance",
+          "ascenseur-escalier",
+          "remonte-pente-bateau",
+          "skip-chargement",
+          "tire-bouchon",
+          "amortisseur",
+          "wagon-pente",
+          "freinage-pente",
+          "verin-levage",
+          "balancier",
+          "frein-sabot",
+          "frein-deux-sabots",
+          "roues-dentees"
+        ],
+        "pages_d_origine": {
+          "index.html": "module"
+        },
+        "publics": [
+          "si",
+          "sti2d"
+        ],
+        "theme": "energie",
+        "titre": "Énergétique"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/energetique/cours-energetique/contenu.json": {
+      "champs": {
+        "description": "Cours interactif : Énergétique : travail, énergies, puissance.",
+        "ex": "cours-energetique",
+        "id": "cours-energetique",
+        "mode": "repris",
+        "mots_cles": [
+          "Travail",
+          "Énergies",
+          "Puissance",
+          "Rendement",
+          "Théorèmes"
+        ],
+        "source": "S-Kajzar/Energetique : index.html?ex=cours-energetique",
+        "statut": "relu",
+        "titre": "Énergétique : travail, énergies, puissance",
+        "type": "cours"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/energetique/formulaire-energetique/contenu.json": {
+      "champs": {
+        "description": "Formulaire interactif : Formulaire d'énergétique.",
+        "ex": "formulaire-energetique",
+        "id": "formulaire-energetique",
+        "mode": "repris",
+        "mots_cles": [
+          "Formules",
+          "Unités",
+          "Moments d'inertie"
+        ],
+        "source": "S-Kajzar/Energetique : index.html?ex=formulaire-energetique",
+        "statut": "relu",
+        "titre": "Formulaire d'énergétique",
+        "type": "formulaire"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/energetique/frein-deux-sabots/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Frein à deux sabots.",
+        "ex": "frein-deux-sabots",
+        "id": "frein-deux-sabots",
+        "mode": "repris",
+        "mots_cles": [
+          "Deux sabots",
+          "Effort",
+          "Puissance de freinage"
+        ],
+        "niveau": 2,
+        "source": "S-Kajzar/Energetique : index.html?ex=frein-deux-sabots",
+        "statut": "relu",
+        "titre": "Frein à deux sabots",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/energetique/frein-sabot/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Frein à sabot.",
+        "ex": "frein-sabot",
+        "id": "frein-sabot",
+        "mode": "repris",
+        "mots_cles": [
+          "Moment d'inertie",
+          "Couple de freinage",
+          "Levier"
+        ],
+        "niveau": 2,
+        "source": "S-Kajzar/Energetique : index.html?ex=frein-sabot",
+        "statut": "relu",
+        "titre": "Frein à sabot",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/energetique/freinage-pente/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Freinage dans une pente.",
+        "ex": "freinage-pente",
+        "id": "freinage-pente",
+        "mode": "repris",
+        "mots_cles": [
+          "Distance d'arrêt",
+          "Pente",
+          "Énergie dissipée"
+        ],
+        "niveau": 2,
+        "source": "S-Kajzar/Energetique : index.html?ex=freinage-pente",
+        "statut": "relu",
+        "titre": "Freinage dans une pente",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/energetique/module/contenu.json": {
+      "champs": {
+        "description": "Énergétique : tout le module en une seule page (1 cours, 14 activités et 1 formulaire).",
+        "id": "module",
+        "mode": "repris",
+        "module": true,
+        "source": "S-Kajzar/Energetique : index.html",
+        "statut": "relu",
+        "titre": "Énergétique",
+        "type": "activite"
+      },
+      "cree_par_reprise": true,
+      "index": "4d7aaa1187b61179d35667cdfc0bc182aa22119e3a7d4cde81f56662e2181b48"
+    },
+    "contenus/energetique/qcm-puissance/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : QCM : puissance d'une force, d'un couple.",
+        "ex": "qcm-puissance",
+        "id": "qcm-puissance",
+        "mode": "repris",
+        "mots_cles": [
+          "Produit scalaire",
+          "Force",
+          "Couple"
+        ],
+        "niveau": 1,
+        "source": "S-Kajzar/Energetique : index.html?ex=qcm-puissance",
+        "statut": "relu",
+        "titre": "QCM : puissance d'une force, d'un couple",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/energetique/qcm-travail-energie/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : QCM : travail et énergie cinétique.",
+        "ex": "qcm-travail-energie",
+        "id": "qcm-travail-energie",
+        "mode": "repris",
+        "mots_cles": [
+          "Couple",
+          "Translation",
+          "Rotation"
+        ],
+        "niveau": 1,
+        "source": "S-Kajzar/Energetique : index.html?ex=qcm-travail-energie",
+        "statut": "relu",
+        "titre": "QCM : travail et énergie cinétique",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/energetique/remonte-pente-bateau/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Remonte-pente et bateau.",
+        "ex": "remonte-pente-bateau",
+        "id": "remonte-pente-bateau",
+        "mode": "repris",
+        "mots_cles": [
+          "Puissance moyenne",
+          "Rendement",
+          "Résistance"
+        ],
+        "niveau": 1,
+        "source": "S-Kajzar/Energetique : index.html?ex=remonte-pente-bateau",
+        "statut": "relu",
+        "titre": "Remonte-pente et bateau",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/energetique/roues-dentees/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Roues dentées.",
+        "ex": "roues-dentees",
+        "id": "roues-dentees",
+        "mode": "repris",
+        "mots_cles": [
+          "Roulement",
+          "Moment d'inertie",
+          "Mise en vitesse"
+        ],
+        "niveau": 2,
+        "notions": [
+          "roulements"
+        ],
+        "source": "S-Kajzar/Energetique : index.html?ex=roues-dentees",
+        "statut": "relu",
+        "titre": "Roues dentées",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/energetique/skip-chargement/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Skip de chargement.",
+        "ex": "skip-chargement",
+        "id": "skip-chargement",
+        "mode": "repris",
+        "mots_cles": [
+          "Dénivellation",
+          "Puissance du poids",
+          "Rendement"
+        ],
+        "niveau": 1,
+        "source": "S-Kajzar/Energetique : index.html?ex=skip-chargement",
+        "statut": "relu",
+        "titre": "Skip de chargement",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/energetique/tire-bouchon/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Tire-bouchon.",
+        "ex": "tire-bouchon",
+        "id": "tire-bouchon",
+        "mode": "repris",
+        "mots_cles": [
+          "Travail virtuel",
+          "Pantographe",
+          "Rapport des efforts"
+        ],
+        "niveau": 2,
+        "source": "S-Kajzar/Energetique : index.html?ex=tire-bouchon",
+        "statut": "relu",
+        "titre": "Tire-bouchon",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/energetique/verin-levage/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Vérin de levage.",
+        "ex": "verin-levage",
+        "id": "verin-levage",
+        "mode": "repris",
+        "mots_cles": [
+          "Décélération",
+          "Effort",
+          "Pression"
+        ],
+        "niveau": 2,
+        "source": "S-Kajzar/Energetique : index.html?ex=verin-levage",
+        "statut": "relu",
+        "titre": "Vérin de levage",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/energetique/wagon-pente/contenu.json": {
+      "champs": {
+        "description": "Activité corrigée et interactive : Wagon sur une pente de 2 %.",
+        "ex": "wagon-pente",
+        "id": "wagon-pente",
+        "mode": "repris",
+        "mots_cles": [
+          "Conservation",
+          "Ressort",
+          "Course"
+        ],
+        "niveau": 2,
+        "source": "S-Kajzar/Energetique : index.html?ex=wagon-pente",
+        "statut": "relu",
+        "titre": "Wagon sur une pente de 2 %",
+        "type": "activite"
+      },
+      "cree_par_reprise": true
+    },
     "contenus/etude-systeme-dechargement-et-levage-de-linge/collection.json": {
       "champs": {
-        "description": "Système de levage et de déchargement des sacs de linge : cours et exercices interactifs repris de l'ancien dépôt etude-systeme-dechargement-et-levage-de-linge.",
+        "description": "Exercice interactif d'analyse fonctionnelle et structurelle : statique, dynamique, cinématique graphique, durée de vie de roulements et conception de liaisons, avec correction autonome et dossier technique intégré.",
         "ordre": [
           "etude-systeme-dechargement-et-levage-de-linge"
         ],
@@ -817,7 +1488,7 @@
     },
     "contenus/frottement-et-roulement/collection.json": {
       "champs": {
-        "description": "Frottement et roulement : cours et exercices interactifs repris de l'ancien dépôt Frottement-et-roulement.",
+        "description": "Frottement et roulement, cours et activités interactifs : adhérence, frottement, lois de Coulomb, arc-boutement, résistance au roulement.",
         "ordre": [
           "cours-frottement-roulement",
           "cle-excentrique",
@@ -865,7 +1536,7 @@
     },
     "contenus/frottement-et-roulement/module/contenu.json": {
       "champs": {
-        "description": "Frottement et roulement : cours, exercices et activités interactifs, en une seule page (ancien dépôt Frottement-et-roulement).",
+        "description": "Frottement et roulement : tout le module en une seule page (1 cours et 6 activités).",
         "id": "module",
         "mode": "repris",
         "module": true,
@@ -954,9 +1625,201 @@
       },
       "cree_par_reprise": true
     },
+    "contenus/habitat-durable/collection.json": {
+      "champs": {
+        "description": "Habitat durable, cours et exercices interactifs : concevoir, rénover et habiter un logement économe en énergie et en eau, aux matériaux bien choisis.",
+        "ordre": [
+          "cours-habitat-durable",
+          "lecture-plan",
+          "isoler-paroi",
+          "qcm-re2020",
+          "iti-ite",
+          "etude-pavillon"
+        ],
+        "pages_d_origine": {
+          "index.html": "module"
+        },
+        "publics": [
+          "si",
+          "sti2d"
+        ],
+        "theme": "habitat",
+        "titre": "Habitat durable"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/habitat-durable/cours-habitat-durable/contenu.json": {
+      "champs": {
+        "description": "Cours interactif : Habitat durable : maison performante.",
+        "ex": "cours-habitat-durable",
+        "id": "cours-habitat-durable",
+        "mode": "repris",
+        "mots_cles": [
+          "Bioclimatique",
+          "Isolation",
+          "Ventilation",
+          "Énergies renouvelables",
+          "RE2020"
+        ],
+        "niveau": 1,
+        "source": "S-Kajzar/Habitat-durable : index.html?ex=cours-habitat-durable",
+        "statut": "relu",
+        "titre": "Habitat durable : maison performante",
+        "type": "cours"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/habitat-durable/etude-pavillon/contenu.json": {
+      "champs": {
+        "description": "Étude de cas corrigée et interactive : Le pavillon face à la RE2020.",
+        "ex": "etude-pavillon",
+        "id": "etude-pavillon",
+        "mode": "repris",
+        "mots_cles": [
+          "Bioclimatique",
+          "Compacité",
+          "Vitrages",
+          "Pompe à chaleur",
+          "Photovoltaïque"
+        ],
+        "niveau": 2,
+        "source": "S-Kajzar/Habitat-durable : index.html?ex=etude-pavillon",
+        "statut": "relu",
+        "titre": "Le pavillon face à la RE2020",
+        "type": "etude"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/habitat-durable/isoler-paroi/contenu.json": {
+      "champs": {
+        "description": "Exercice corrigé et interactif : Isoler une paroi.",
+        "ex": "isoler-paroi",
+        "id": "isoler-paroi",
+        "mode": "repris",
+        "mots_cles": [
+          "Conductivité λ",
+          "Résistance R",
+          "Coefficient U",
+          "Déperdition"
+        ],
+        "niveau": 1,
+        "source": "S-Kajzar/Habitat-durable : index.html?ex=isoler-paroi",
+        "statut": "relu",
+        "titre": "Isoler une paroi",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/habitat-durable/iti-ite/contenu.json": {
+      "champs": {
+        "description": "Exercice corrigé et interactif : ITI ou ITE : choisir son isolation.",
+        "ex": "iti-ite",
+        "id": "iti-ite",
+        "mode": "repris",
+        "mots_cles": [
+          "ITI / ITE",
+          "Ponts thermiques",
+          "Déphasage",
+          "Inertie",
+          "Climats"
+        ],
+        "niveau": 2,
+        "source": "S-Kajzar/Habitat-durable : index.html?ex=iti-ite",
+        "statut": "relu",
+        "titre": "ITI ou ITE : choisir son isolation",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/habitat-durable/lecture-plan/contenu.json": {
+      "champs": {
+        "description": "Exercice corrigé et interactif : Lecture de plan : initiation.",
+        "ex": "lecture-plan",
+        "id": "lecture-plan",
+        "mode": "repris",
+        "mots_cles": [
+          "Plans",
+          "Cotes",
+          "Coupe",
+          "Façades",
+          "Escalier"
+        ],
+        "niveau": 1,
+        "source": "S-Kajzar/Habitat-durable : index.html?ex=lecture-plan",
+        "statut": "relu",
+        "titre": "Lecture de plan : initiation",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/habitat-durable/module/contenu.json": {
+      "champs": {
+        "description": "Habitat durable : tout le module en une seule page (1 cours, 3 exercices, 1 étude de cas et 1 QCM).",
+        "id": "module",
+        "mode": "repris",
+        "module": true,
+        "source": "S-Kajzar/Habitat-durable : index.html",
+        "statut": "relu",
+        "titre": "Habitat durable",
+        "type": "activite"
+      },
+      "cree_par_reprise": true,
+      "index": "49987cbc997ea8205ab3a6c887fce8b670a25d6d4b1fcaff896df612cc7ce9ef"
+    },
+    "contenus/habitat-durable/qcm-re2020/contenu.json": {
+      "champs": {
+        "description": "QCM corrigé et interactif : La maison RE2020.",
+        "ex": "qcm-re2020",
+        "id": "qcm-re2020",
+        "mode": "repris",
+        "mots_cles": [
+          "Révision",
+          "Bioclimatique",
+          "Isolation",
+          "Énergies renouvelables"
+        ],
+        "niveau": 1,
+        "source": "S-Kajzar/Habitat-durable : index.html?ex=qcm-re2020",
+        "statut": "relu",
+        "titre": "La maison RE2020",
+        "type": "qcm"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/math-conversion-puissancede10-pourcentage/collection.json": {
+      "champs": {
+        "description": "Questions dynamiques : conversion d'unités, puissances de 10, préfixes, pourcentages. Deux modes (entraînement, examen), unité et arrondi notés, note sur 20.",
+        "ordre": [
+          "math-conversion-puissancede10-pourcentage"
+        ],
+        "pages_d_origine": {
+          "index.html": "math-conversion-puissancede10-pourcentage"
+        },
+        "publics": [
+          "si",
+          "sti2d"
+        ],
+        "theme": "energie",
+        "titre": "Unités, puissances de 10, préfixes et pourcentages"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/math-conversion-puissancede10-pourcentage/math-conversion-puissancede10-pourcentage/contenu.json": {
+      "champs": {
+        "description": "Questions dynamiques : conversion d'unités, puissances de 10, préfixes, pourcentages. Deux modes (entraînement, examen), unité et arrondi notés, note sur 20.",
+        "id": "math-conversion-puissancede10-pourcentage",
+        "mode": "repris",
+        "source": "S-Kajzar/math-conversion-puissancede10-pourcentage : index.html",
+        "statut": "relu",
+        "titre": "Unités, puissances de 10, préfixes et pourcentages",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "4dc8cc503019feeca0581dfdc82e49019343d037f0c663887763afa5cd9f25d7"
+    },
     "contenus/modelisation-des-actions-mecanique/collection.json": {
       "champs": {
-        "description": "Modélisation des actions mécaniques : cours et exercices interactifs repris de l'ancien dépôt Modelisation-des-actions-mecanique.",
+        "description": "Modéliser les actions mécaniques : forces, moments et couples, torseurs, liaisons et leurs actions transmissibles. Des cours, des exercices et des études de cas interactifs de deux niveaux, à faire en mode entraînement ou en mode examen.",
         "ordre": [
           "cours-couple-moment",
           "cours-modelisation",
@@ -1108,7 +1971,7 @@
     },
     "contenus/pied-a-coulisse-lecture-vernier/collection.json": {
       "champs": {
-        "description": "Pied à coulisse et micromètre : cours et exercices interactifs repris de l'ancien dépôt pied-a-coulisse-lecture-vernier.",
+        "description": "Cours et exercices interactifs de métrologie : lire un pied à coulisse à vernier (1/10, 1/20, 1/50) et un micromètre (douille, demi-millimètre, tambour).",
         "ordre": [
           "pied-a-coulisse-lecture-vernier"
         ],
@@ -1200,7 +2063,7 @@
     },
     "contenus/rdm/collection.json": {
       "champs": {
-        "description": "Résistance des matériaux : cours et exercices interactifs repris de l'ancien dépôt RDM.",
+        "description": "Résistance des matériaux, cours et exercices interactifs de deux niveaux : traction, compression, cisaillement, concentration de contraintes, loi de Hooke ; études de cas.",
         "ordre": [
           "cours-traction-n1",
           "cours-cisaillement-n1",
@@ -1373,7 +2236,7 @@
     },
     "contenus/rdm/module/contenu.json": {
       "champs": {
-        "description": "Résistance des matériaux : cours, exercices et activités interactifs, en une seule page (ancien dépôt RDM).",
+        "description": "Résistance des matériaux : tout le module en une seule page (3 cours, 7 exercices et 3 études de cas).",
         "id": "module",
         "mode": "repris",
         "module": true,
@@ -1445,9 +2308,133 @@
       },
       "cree_par_reprise": true
     },
+    "contenus/refrigirateur-efficacite-energetique/collection.json": {
+      "champs": {
+        "description": "Puissance, énergie, lecture de courbes mesurées, écart relatif, coût de l'électricité, retour sur investissement.",
+        "ordre": [
+          "refrigirateur-efficacite-energetique"
+        ],
+        "pages_d_origine": {
+          "index.html": "refrigirateur-efficacite-energetique"
+        },
+        "publics": [
+          "si",
+          "sti2d"
+        ],
+        "theme": "energie",
+        "titre": "Consommation électrique d'un réfrigérateur-congélateur : faut-il le remplacer ?"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/refrigirateur-efficacite-energetique/refrigirateur-efficacite-energetique/contenu.json": {
+      "champs": {
+        "description": "Puissance, énergie, lecture de courbes mesurées, écart relatif, coût de l'électricité, retour sur investissement.",
+        "id": "refrigirateur-efficacite-energetique",
+        "mode": "repris",
+        "source": "S-Kajzar/refrigirateur-efficacite-energetique : index.html",
+        "statut": "relu",
+        "titre": "Consommation électrique d'un réfrigérateur-congélateur : faut-il le remplacer ?",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "c61ba703cb098c2612b7dc6c65c13409d182a848d8dac5c6c9d8e18ec9a61e22"
+    },
+    "contenus/rendement-voiture/collection.json": {
+      "champs": {
+        "description": "Notion de rendement : chaînes énergétiques, rendement d'un bloc, rendement global par la méthode directe et par le produit des rendements.",
+        "ordre": [
+          "rendement-voiture"
+        ],
+        "pages_d_origine": {
+          "index.html": "rendement-voiture"
+        },
+        "publics": [
+          "si",
+          "sti2d"
+        ],
+        "theme": "energie",
+        "titre": "Rendements : voiture thermique ou voiture électrique ?"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/rendement-voiture/rendement-voiture/contenu.json": {
+      "champs": {
+        "description": "Notion de rendement : chaînes énergétiques, rendement d'un bloc, rendement global par la méthode directe et par le produit des rendements.",
+        "id": "rendement-voiture",
+        "mode": "repris",
+        "source": "S-Kajzar/rendement-voiture : index.html",
+        "statut": "relu",
+        "titre": "Rendements : voiture thermique ou voiture électrique ?",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "3297cb7428745280c45377715c34e0fd065fa41207331d2f1ba9c89212daceaa"
+    },
+    "contenus/resitance-thermique-mur/collection.json": {
+      "champs": {
+        "description": "Lecture d'un régime permanent, résistance thermique, flux thermique à travers une paroi, association de couches isolantes.",
+        "ordre": [
+          "resitance-thermique-mur"
+        ],
+        "pages_d_origine": {
+          "index.html": "resitance-thermique-mur"
+        },
+        "publics": [
+          "si",
+          "sti2d"
+        ],
+        "theme": "habitat",
+        "titre": "Résistance thermique et flux thermique d'un mur"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/resitance-thermique-mur/resitance-thermique-mur/contenu.json": {
+      "champs": {
+        "description": "Lecture d'un régime permanent, résistance thermique, flux thermique à travers une paroi, association de couches isolantes.",
+        "id": "resitance-thermique-mur",
+        "mode": "repris",
+        "source": "S-Kajzar/resitance-thermique-mur : index.html",
+        "statut": "relu",
+        "titre": "Résistance thermique et flux thermique d'un mur",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "c64ef741fd432e9a9bfebe3a9d29f50091f49b1c37d624f5f3d97fc30cadeb29"
+    },
+    "contenus/ressources-energetique/collection.json": {
+      "champs": {
+        "description": "Unités et puissances de 10, énergie primaire et finale, puissance et coûts par habitant. Deux modes : entraînement et examen.",
+        "ordre": [
+          "ressources-energetique"
+        ],
+        "pages_d_origine": {
+          "index.html": "ressources-energetique"
+        },
+        "publics": [
+          "si",
+          "sti2d"
+        ],
+        "theme": "energie",
+        "titre": "La mise à disposition des ressources sur Terre"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/ressources-energetique/ressources-energetique/contenu.json": {
+      "champs": {
+        "description": "Unités et puissances de 10, énergie primaire et finale, puissance et coûts par habitant. Deux modes : entraînement et examen.",
+        "id": "ressources-energetique",
+        "mode": "repris",
+        "source": "S-Kajzar/ressources-energetique : index.html",
+        "statut": "relu",
+        "titre": "La mise à disposition des ressources sur Terre",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "777533412f7338260eab268783cbb68331d41611ce823ea2653eea12097aa3ba"
+    },
     "contenus/schemacinematique/collection.json": {
       "champs": {
-        "description": "Liaisons mécaniques et schéma cinématique : cours et exercices interactifs repris de l'ancien dépôt SchemaCinematique.",
+        "description": "Cours et exercices interactifs sur les liaisons mécaniques : degrés de liberté, nom des liaisons, schéma cinématique.",
         "ordre": [
           "cours-1-1-liaisons-mecaniques",
           "cours-1-2-liaisons-mecaniques",
@@ -1666,9 +2653,40 @@
       "cree_par_reprise": true,
       "index": "72eaf7f7a63e376f0ac1c69a4414420c864ff39d3f8b8d436ba7923cdfe1a0f6"
     },
+    "contenus/solaire-pv/collection.json": {
+      "champs": {
+        "description": "Chaîne d'énergie d'une installation photovoltaïque autonome : identification des constituants, association de cellules et de batteries, puissance, énergie, rendement et autonomie.",
+        "ordre": [
+          "solaire-pv"
+        ],
+        "pages_d_origine": {
+          "index.html": "solaire-pv"
+        },
+        "publics": [
+          "si",
+          "sti2d"
+        ],
+        "theme": "energie",
+        "titre": "Le solaire photovoltaïque : alimenter une pompe de récupération d'eau de pluie"
+      },
+      "cree_par_reprise": true
+    },
+    "contenus/solaire-pv/solaire-pv/contenu.json": {
+      "champs": {
+        "description": "Chaîne d'énergie d'une installation photovoltaïque autonome : identification des constituants, association de cellules et de batteries, puissance, énergie, rendement et autonomie.",
+        "id": "solaire-pv",
+        "mode": "repris",
+        "source": "S-Kajzar/solaire-PV : index.html",
+        "statut": "relu",
+        "titre": "Le solaire photovoltaïque : alimenter une pompe de récupération d'eau de pluie",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "3efd3745138127a6e889c063c45aa6a8d7e142ceb2fb919d0ff566464a4be036"
+    },
     "contenus/specification-geometrique/collection.json": {
       "champs": {
-        "description": "Cotation GPS : cours et exercices : cours et exercices interactifs repris de l'ancien dépôt Specification-geometrique.",
+        "description": "Un cours interactif sur la cotation GPS et quatre exercices de spécification géométrique, chacun en mode entraînement ou en mode examen, réunis dans un seul fichier.",
         "ordre": [
           "specification-geometrique"
         ],
@@ -1682,7 +2700,7 @@
           "bac-pro-mspc"
         ],
         "theme": "mecanique",
-        "titre": "Cotation GPS : cours et exercices"
+        "titre": "Cotation GPS"
       },
       "cree_par_reprise": true
     },
@@ -1776,7 +2794,7 @@
     },
     "contenus/transformationdemouvement/collection.json": {
       "champs": {
-        "description": "Transformation de mouvement : portail, convoyeur, ascenseur : cours et exercices interactifs repris de l'ancien dépôt transformationdemouvement.",
+        "description": "Rapport de réduction, fréquence de rotation, vitesse angulaire et vitesse linéaire sur trois systèmes : portail à crémaillère, convoyeur à chaîne, ascenseur à treuil et réducteur roue et vis sans fin.",
         "ordre": [
           "transformationdemouvement"
         ],
@@ -1807,7 +2825,7 @@
     },
     "contenus/transmissiondemouvement/collection.json": {
       "champs": {
-        "description": "Transmission de mouvement : engrenages, chaînes et courroies : cours et exercices interactifs repris de l'ancien dépôt transmissiondemouvement.",
+        "description": "Rapport de transmission, nombre de tours et sens de rotation, fréquences de rotation d'un réducteur à deux étages, d'une boîte de vitesses à baladeur et d'une courroie d'accessoires.",
         "ordre": [
           "transmissiondemouvement"
         ],

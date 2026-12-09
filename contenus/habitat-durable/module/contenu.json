@@ -1,0 +1,10 @@
+{
+  "id": "module",
+  "titre": "Habitat durable",
+  "type": "activite",
+  "description": "Habitat durable : tout le module en une seule page (1 cours, 3 exercices, 1 étude de cas et 1 QCM).",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Habitat-durable : index.html",
+  "module": true
+}

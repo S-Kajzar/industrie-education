@@ -1,0 +1,20 @@
+{
+  "titre": "Habitat durable",
+  "theme": "habitat",
+  "publics": [
+    "si",
+    "sti2d"
+  ],
+  "description": "Habitat durable, cours et exercices interactifs : concevoir, rénover et habiter un logement économe en énergie et en eau, aux matériaux bien choisis.",
+  "ordre": [
+    "cours-habitat-durable",
+    "lecture-plan",
+    "isoler-paroi",
+    "qcm-re2020",
+    "iti-ite",
+    "etude-pavillon"
+  ],
+  "pages_d_origine": {
+    "index.html": "module"
+  }
+}

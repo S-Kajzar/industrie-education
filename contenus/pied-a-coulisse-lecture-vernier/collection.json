@@ -7,7 +7,7 @@
     "bts-ms",
     "bac-pro-mspc"
   ],
-  "description": "Pied à coulisse et micromètre : cours et exercices interactifs repris de l'ancien dépôt pied-a-coulisse-lecture-vernier.",
+  "description": "Cours et exercices interactifs de métrologie : lire un pied à coulisse à vernier (1/10, 1/20, 1/50) et un micromètre (douille, demi-millimètre, tambour).",
   "ordre": [
     "pied-a-coulisse-lecture-vernier"
   ],
