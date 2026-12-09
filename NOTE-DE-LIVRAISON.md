@@ -1,10 +1,11 @@
 # Note de livraison — lot 1-A : reprise des anciens dépôts
 
 Branche `claude/gifted-mccarthy-1rs5w8`, repartie de `main` (`1882dcb`, après le lot 1h, PR n° 14). Pull request du
-lot : n° PR_A_VENIR. Prompt : `prompts/LOT-1A.md` (décisions de Sébastien du 8/12). `npm test` (suite complète) :
-**TESTS_A_VENIR**. Critère d'acceptation (`npm run test:critere`) : **suite « publication » verte sur les trois dépôts
-factices**. **Aucune nouvelle dépendance** : `outils/reprendre.py` n'utilise que la bibliothèque standard de Python,
-`git` (pour cloner un dépôt public) et l'outil Node existant `outils/format-donnees.js`.
+lot : n° 15. Prompt : `prompts/LOT-1A.md` (décisions de Sébastien du 8/12). `npm test` (suite complète) :
+**900 tests, tous verts** (5 min 20 s, sans réseau). Critère d'acceptation (`npm run test:critere`) : **suite
+« publication » verte sur les trois dépôts factices**. **Aucune nouvelle dépendance** : `outils/reprendre.py` n'utilise
+que la bibliothèque standard de Python, `git` (pour cloner un dépôt public) et l'outil Node existant
+`outils/format-donnees.js`.
 
 Les anciens dépôts et l'ancien site ne sont pas touchés (lecture seule, clones dans `.cache/reprise/`, ignoré par git).
 Aucun fichier repris n'est modifié : chacun est copié octet pour octet, avec les ressources qu'il charge.
@@ -113,7 +114,7 @@ Specification-geometrique, Frottement-et-roulement, transmissiondemouvement.
 
 ## Testé
 
-- `npm test` : TESTS_A_VENIR. `npm run test:critere` : trois dépôts verts.
+- `npm test` : 900 tests verts. `npm run test:critere` : trois dépôts verts.
 - Suite « publication » sur le contenu réel après chaque lot de dépôts : verte (713 tests au dernier lot).
 - La chaîne signale 24 fichiers repris qui débordent à 360 px (« à compléter », rien n'est bloqué) : 21 de 4 px,
   `ressources-energetique` (356 px), `binaire-hexa-ipv4-ipv6` (65 px), `modelisation-des-actions-mecanique/cours-torseur`
