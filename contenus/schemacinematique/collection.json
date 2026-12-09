@@ -1,0 +1,38 @@
+{
+  "titre": "Liaisons mécaniques et schéma cinématique",
+  "theme": "mecanique",
+  "publics": [
+    "si",
+    "sti2d"
+  ],
+  "description": "Cours et exercices interactifs sur les liaisons mécaniques : degrés de liberté, nom des liaisons, schéma cinématique.",
+  "ordre": [
+    "cours-1-1-liaisons-mecaniques",
+    "cours-1-2-liaisons-mecaniques",
+    "cours-2-1-schema-cinematique",
+    "cours-2-2-schema-cinematique",
+    "exercice-1-degres-de-liberte-serie-1",
+    "exercice-1-degres-de-liberte-serie-2",
+    "exercice-1-degres-de-liberte-serie-3",
+    "exercice-1-degres-de-liberte",
+    "exercice-2-eolienne",
+    "exercice-2-grue-camera",
+    "exercice-2-imprimante-3d",
+    "exercice-2-support-smartphone"
+  ],
+  "pages_d_origine": {
+    "cours-1-1-liaisons-mecaniques.html": "cours-1-1-liaisons-mecaniques",
+    "cours-1-2-liaisons-mecaniques.html": "cours-1-2-liaisons-mecaniques",
+    "cours-2-1-schema-cinematique.html": "cours-2-1-schema-cinematique",
+    "cours-2-2-schema-cinematique.html": "cours-2-2-schema-cinematique",
+    "exercice-1-degres-de-liberte-serie-1.html": "exercice-1-degres-de-liberte-serie-1",
+    "exercice-1-degres-de-liberte-serie-2.html": "exercice-1-degres-de-liberte-serie-2",
+    "exercice-1-degres-de-liberte-serie-3.html": "exercice-1-degres-de-liberte-serie-3",
+    "exercice-1-degres-de-liberte.html": "exercice-1-degres-de-liberte",
+    "exercice-2-eolienne.html": "exercice-2-eolienne",
+    "exercice-2-grue-camera.html": "exercice-2-grue-camera",
+    "exercice-2-imprimante-3d.html": "exercice-2-imprimante-3d",
+    "exercice-2-support-smartphone.html": "exercice-2-support-smartphone",
+    "index.html": ""
+  }
+}

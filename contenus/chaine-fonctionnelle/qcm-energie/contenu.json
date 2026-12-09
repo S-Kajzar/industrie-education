@@ -1,0 +1,18 @@
+{
+  "id": "qcm-energie",
+  "titre": "QCM : énergie et chaîne d'énergie",
+  "type": "qcm",
+  "niveau": 2,
+  "description": "QCM corrigé et interactif : énergie et chaîne d'énergie.",
+  "mots_cles": [
+    "Conversions",
+    "Rendements",
+    "Signaux",
+    "Thermique",
+    "Photovoltaïque"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Chaine-Fonctionnelle : index.html?ex=qcm-energie",
+  "ex": "qcm-energie"
+}

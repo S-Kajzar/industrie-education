@@ -1,0 +1,17 @@
+{
+  "id": "adressage-maison",
+  "titre": "Le plan d'adressage de la maison",
+  "type": "exercice",
+  "niveau": 1,
+  "description": "Exercice corrigé et interactif : Le plan d'adressage de la maison.",
+  "mots_cles": [
+    "Box",
+    "Adresses IP",
+    "Masque",
+    "Débit"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Reseau-informatique : index.html?ex=adressage-maison",
+  "ex": "adressage-maison"
+}

@@ -1,0 +1,21 @@
+{
+  "titre": "Chaîne fonctionnelle",
+  "theme": "systemes",
+  "publics": [
+    "si",
+    "sti2d"
+  ],
+  "description": "Chaîne fonctionnelle, cours et exercices interactifs de deux niveaux : chaîne d'information, chaîne d'énergie, composants et symboles, puissances et rendements ; formulaire de la chaîne de puissance.",
+  "ordre": [
+    "cours-chaine-fonctionnelle",
+    "cours-chaine-energie",
+    "cours-chaine-information",
+    "chaines-information-energie",
+    "qcm-energie",
+    "formulaire"
+  ],
+  "pages_d_origine": {
+    "formulaire.html": "formulaire",
+    "index.html": "module"
+  }
+}

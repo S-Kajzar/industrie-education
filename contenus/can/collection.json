@@ -1,0 +1,15 @@
+{
+  "titre": "Numériser un signal : le convertisseur analogique/numérique",
+  "theme": "numerique",
+  "publics": [
+    "si",
+    "sti2d"
+  ],
+  "description": "Échantillonnage, quantification, résolution d'un convertisseur analogique/numérique et taille mémoire d'un signal numérisé.",
+  "ordre": [
+    "can"
+  ],
+  "pages_d_origine": {
+    "index.html": "can"
+  }
+}

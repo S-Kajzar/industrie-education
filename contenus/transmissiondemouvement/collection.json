@@ -1,0 +1,17 @@
+{
+  "titre": "Transmission de mouvement : engrenages, chaînes et courroies",
+  "theme": "mecanique",
+  "publics": [
+    "si",
+    "sti2d",
+    "bts-ms",
+    "bac-pro-mspc"
+  ],
+  "description": "Rapport de transmission, nombre de tours et sens de rotation, fréquences de rotation d'un réducteur à deux étages, d'une boîte de vitesses à baladeur et d'une courroie d'accessoires.",
+  "ordre": [
+    "transmissiondemouvement"
+  ],
+  "pages_d_origine": {
+    "index.html": "transmissiondemouvement"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "ascenseur-escalier",
+  "titre": "Ascenseur et escalier roulant",
+  "type": "activite",
+  "niveau": 1,
+  "description": "Activité corrigée et interactive : Ascenseur et escalier roulant.",
+  "mots_cles": [
+    "Travail",
+    "Puissance",
+    "Rendement"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Energetique : index.html?ex=ascenseur-escalier",
+  "ex": "ascenseur-escalier"
+}

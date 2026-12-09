@@ -1,0 +1,16 @@
+{
+  "id": "portail-vis",
+  "titre": "Portail à vis",
+  "type": "activite",
+  "description": "Activité corrigée et interactive : Portail à vis.",
+  "mots_cles": [
+    "Vis-écrou",
+    "CIR",
+    "Position fermée",
+    "Engrenages"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/CINEMATIQUE : index.html?ex=portail-vis",
+  "ex": "portail-vis"
+}

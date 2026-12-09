@@ -1,0 +1,19 @@
+{
+  "id": "cours-cinematique-graphique",
+  "titre": "Cinématique graphique",
+  "type": "cours",
+  "description": "Cours interactif : Cinématique graphique.",
+  "mots_cles": [
+    "Vecteur vitesse",
+    "Équiprojectivité",
+    "CIR",
+    "Composition"
+  ],
+  "notions": [
+    "cinematique-graphique"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/CINEMATIQUE : index.html?ex=cours-cinematique-graphique",
+  "ex": "cours-cinematique-graphique"
+}

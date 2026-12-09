@@ -1,0 +1,15 @@
+{
+  "id": "voiture-pente",
+  "titre": "Voiture à l'arrêt dans une pente",
+  "type": "activite",
+  "description": "Activité corrigée et interactive : Voiture à l'arrêt dans une pente.",
+  "mots_cles": [
+    "Frein à main",
+    "Adhérence",
+    "Pente limite"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Frottement-et-roulement : index.html?ex=voiture-pente",
+  "ex": "voiture-pente"
+}

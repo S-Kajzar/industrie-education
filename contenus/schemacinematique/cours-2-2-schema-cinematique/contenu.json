@@ -1,0 +1,12 @@
+{
+  "id": "cours-2-2-schema-cinematique",
+  "titre": "Le schéma cinématique",
+  "type": "cours",
+  "description": "Schéma cinématique minimal, lecture d'un mécanisme réel, mouvements et trajectoires.",
+  "notions": [
+    "cinematique-graphique"
+  ],
+  "statut": "brouillon",
+  "mode": "repris",
+  "source": "S-Kajzar/SchemaCinematique : cours-2-2-schema-cinematique.html"
+}

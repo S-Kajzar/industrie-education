@@ -1,0 +1,16 @@
+{
+  "id": "cours-traction-n1",
+  "titre": "Traction (cours 1.1)",
+  "type": "cours",
+  "niveau": 1,
+  "description": "Cours interactif : Traction (cours 1.1).",
+  "mots_cles": [
+    "Essai de traction",
+    "Contrainte",
+    "Condition de résistance"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/RDM : index.html?ex=cours-traction-n1",
+  "ex": "cours-traction-n1"
+}

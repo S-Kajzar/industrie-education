@@ -1,0 +1,16 @@
+{
+  "id": "voiture-pente-variantes",
+  "titre": "Voiture en pente : trois variantes",
+  "type": "activite",
+  "description": "Activité corrigée et interactive : Voiture en pente : trois variantes.",
+  "mots_cles": [
+    "Position limite",
+    "Frein arrière",
+    "Quatre roues",
+    "Forces parallèles"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Frottement-et-roulement : index.html?ex=voiture-pente-variantes",
+  "ex": "voiture-pente-variantes"
+}

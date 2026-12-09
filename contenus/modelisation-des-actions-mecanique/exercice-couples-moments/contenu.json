@@ -1,0 +1,9 @@
+{
+  "id": "exercice-couples-moments",
+  "titre": "Couples et moments",
+  "type": "exercice",
+  "description": "Couples et moments sur cinq systèmes réels : engrenage, poulie et courroie, balance romaine, chargeur sur pneus et écran d'affichage (produit vectoriel).",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Modelisation-des-actions-mecanique : exercice-couples-moments.html"
+}

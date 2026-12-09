@@ -1,0 +1,10 @@
+{
+  "id": "module",
+  "titre": "Résistance des matériaux",
+  "type": "activite",
+  "description": "Résistance des matériaux : tout le module en une seule page (3 cours, 7 exercices et 3 études de cas).",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/RDM : index.html",
+  "module": true
+}

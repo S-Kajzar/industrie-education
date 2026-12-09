@@ -1,0 +1,19 @@
+{
+  "id": "chargeur-bobcat",
+  "titre": "Chargeur Bobcat S185",
+  "type": "activite",
+  "description": "Activité corrigée et interactive : Chargeur Bobcat S185.",
+  "mots_cles": [
+    "CIR",
+    "Composition",
+    "Équiprojectivité",
+    "Sécurité"
+  ],
+  "notions": [
+    "cinematique-graphique"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/CINEMATIQUE : index.html?ex=chargeur-bobcat",
+  "ex": "chargeur-bobcat"
+}

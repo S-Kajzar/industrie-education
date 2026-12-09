@@ -198,6 +198,29 @@ dans **Fichier HTML du sujet**. Pour un exercice : **Contenus** → la collectio
 4. Cochez **Valider la nouvelle version**, puis **Enregistrer**. À la publication suivante, la nouvelle version
    remplace l'ancienne, à la même adresse, et l'ancienne est supprimée.
 
+### Contenus repris des anciens dépôts (lot 1-A)
+
+Les cours et exercices des anciens dépôts de GitHub (STATIQUE, RDM, CINEMATIQUE…) sont repris dans **Contenus**, une
+collection par dépôt, au statut **Relu**. Leur fichier est publié **tel quel** (jamais modifié) : corrigez-le dans
+l'ancien dépôt, puis faites relancer la reprise. Leurs fiches se modifient comme les autres (titre, description,
+notions, image, statut…) : **une relance ne touche jamais un champ que vous avez modifié**, ni un fichier remplacé
+par une nouvelle version, ni une fiche que vous avez supprimée (elle n'est pas recréée).
+
+Un **gros dépôt** (RDM, CINEMATIQUE, Energetique…) reste une seule page : chaque exercice a sa fiche et sa carte,
+qui ouvre la page du module sur cet exercice (adresse en `module/?ex=…`). La fiche « module » de la collection est
+la page elle-même : elle n'a pas de carte ; la passer en brouillon retire aussi tous ses exercices.
+
+**Relancer une reprise** (session Claude Code, ou sur un ordinateur avec le dépôt cloné) :
+
+```sh
+python3 outils/reprendre.py STATIQUE       # un dépôt (ou plusieurs, séparés par des espaces)
+python3 outils/reprendre.py --tous         # tous les dépôts de outils/reprise.json
+```
+
+Puis lire `outils/rapport-reprise.md` (contenus créés, champs gardés, fichiers retenus et pourquoi, ressources d'un
+autre site, mots-clés sans notion, liens encore cassés) et committer. Un nouveau dépôt se reprend après l'avoir ajouté
+à `outils/reprise.json` (avec son thème et ses filières).
+
 ---
 
 ## 2. Ta première image en 5 minutes

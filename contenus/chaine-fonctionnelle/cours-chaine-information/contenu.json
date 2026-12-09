@@ -1,0 +1,18 @@
+{
+  "id": "cours-chaine-information",
+  "titre": "Chaîne d'information des produits",
+  "type": "cours",
+  "niveau": 2,
+  "description": "Cours interactif : Chaîne d'information des produits.",
+  "mots_cles": [
+    "Acquérir",
+    "Traiter",
+    "Communiquer",
+    "Capteurs",
+    "Binaire"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Chaine-Fonctionnelle : index.html?ex=cours-chaine-information",
+  "ex": "cours-chaine-information"
+}

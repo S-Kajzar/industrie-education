@@ -1,0 +1,10 @@
+{
+  "id": "module",
+  "titre": "Énergétique",
+  "type": "activite",
+  "description": "Énergétique : tout le module en une seule page (1 cours, 14 activités et 1 formulaire).",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Energetique : index.html",
+  "module": true
+}

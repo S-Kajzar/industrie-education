@@ -1,0 +1,16 @@
+{
+  "id": "tire-bouchon",
+  "titre": "Tire-bouchon",
+  "type": "activite",
+  "niveau": 2,
+  "description": "Activité corrigée et interactive : Tire-bouchon.",
+  "mots_cles": [
+    "Travail virtuel",
+    "Pantographe",
+    "Rapport des efforts"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Energetique : index.html?ex=tire-bouchon",
+  "ex": "tire-bouchon"
+}

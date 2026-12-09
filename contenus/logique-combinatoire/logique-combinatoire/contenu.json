@@ -1,0 +1,9 @@
+{
+  "id": "logique-combinatoire",
+  "titre": "Logique combinatoire : portes de base et circuits",
+  "type": "exercice",
+  "description": "Portes logiques OU, NON-OU, OU exclusif et ET ; tables de vérité, équations, logigrammes et chronogrammes ; analyse de deux circuits combinatoires dont un additionneur.",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/logique-combinatoire : index.html"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "exercice-projections",
+  "titre": "Projections d'une force",
+  "type": "exercice",
+  "description": "Coordonnées d'une force dans un repère : composantes, supports inclinés, changement de repère et équilibre d'un gousset. Quatre parties à faire en mode entraînement ou en mode examen.",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Modelisation-des-actions-mecanique : exercice-projections.html"
+}

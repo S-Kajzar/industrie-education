@@ -1,0 +1,32 @@
+{
+  "titre": "Modélisation des actions mécaniques",
+  "theme": "mecanique",
+  "publics": [
+    "si",
+    "sti2d"
+  ],
+  "description": "Modéliser les actions mécaniques : forces, moments et couples, torseurs, liaisons et leurs actions transmissibles. Des cours, des exercices et des études de cas interactifs de deux niveaux, à faire en mode entraînement ou en mode examen.",
+  "ordre": [
+    "cours-couple-moment",
+    "cours-modelisation",
+    "cours-projection",
+    "cours-torseur",
+    "exercice-couples-moments",
+    "exercice-projections",
+    "exercice-quadrants",
+    "exercice-torseurs",
+    "force-moment"
+  ],
+  "pages_d_origine": {
+    "cours-couple-moment.html": "cours-couple-moment",
+    "cours-modelisation.html": "cours-modelisation",
+    "cours-projection.html": "cours-projection",
+    "cours-torseur.html": "cours-torseur",
+    "exercice-couples-moments.html": "exercice-couples-moments",
+    "exercice-projections.html": "exercice-projections",
+    "exercice-quadrants.html": "exercice-quadrants",
+    "exercice-torseurs.html": "exercice-torseurs",
+    "force-moment.html": "force-moment",
+    "index.html": ""
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "capteurs",
+  "titre": "Capteurs — nature du signal de sortie",
+  "type": "exercice",
+  "description": "Identifier la nature du signal délivré par six capteurs industriels (analogique, logique TOR ou numérique) et exploiter leurs documentations.",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/capteurs : index.html"
+}

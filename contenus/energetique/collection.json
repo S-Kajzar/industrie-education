@@ -1,0 +1,30 @@
+{
+  "titre": "Énergétique",
+  "theme": "energie",
+  "publics": [
+    "si",
+    "sti2d"
+  ],
+  "description": "Énergétique, cours et activités interactives de deux niveaux : travail d'une force et d'un couple, énergies potentielle et cinétique, puissance, rendement, théorème de l'énergie cinétique, conservation de l'énergie, travail virtuel.",
+  "ordre": [
+    "cours-energetique",
+    "formulaire-energetique",
+    "qcm-travail-energie",
+    "qcm-puissance",
+    "ascenseur-escalier",
+    "remonte-pente-bateau",
+    "skip-chargement",
+    "tire-bouchon",
+    "amortisseur",
+    "wagon-pente",
+    "freinage-pente",
+    "verin-levage",
+    "balancier",
+    "frein-sabot",
+    "frein-deux-sabots",
+    "roues-dentees"
+  ],
+  "pages_d_origine": {
+    "index.html": "module"
+  }
+}

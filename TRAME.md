@@ -113,7 +113,9 @@ gabarits/                gabarits Jinja2
 statique/                publié sous /_/ : commun.css, commun.js, projeter.js, polices/, lib/
 outils/
   construire.py          génération du site
-  reprendre.py           lot 1 : import d'un ancien dépôt
+  reprendre.py           lot 1-A : reprise des anciens dépôts (outils/reprise.json : dépôts et décisions ;
+                         outils/reprise-etat.json : valeurs écrites, pour une relance sans écraser ;
+                         outils/rapport-reprise.md : rapport régénéré)
   illustrations.py       traitement des illustrations (§ 10)
   annale.py              contrôle d'une annale ou d'un contenu autonome (§ 11)
   importer.py            import des fichiers déposés : fiches en brouillon, nouvelles versions (§ 11, lot 1e)
@@ -159,6 +161,17 @@ tests/
   Claude « Exercices interactifs »), copié tel quel. La construction l'enveloppe (fil d'Ariane, précédent / suivant,
   Signaler) sans modifier son corps.
 - `mode: "natif"` : le corps est écrit pour le gabarit `contenu`.
+- **Contenus repris d'un ancien dépôt** (lot 1-A, `outils/reprendre.py`) : `source` « S-Kajzar/<dépôt> : <fichier> »,
+  statut `relu`, ressources du fichier à côté de lui (chemin relatif d'origine). `collection.json` reçoit
+  `pages_d_origine` (`{"cours-statique-analytique.html": "cours-statique-analytique", "index.html": ""}`) : dans le
+  dossier de chaque contenu repris, la construction écrit une **page de correspondance** noindex par ancien nom de
+  page (hors du sitemap), qui renvoie vers le contenu qui la remplace (vide ou non publié : la page de la collection) ;
+  les liens relatifs d'origine du fichier, jamais modifié, mènent ainsi à la bonne page. Un nom déjà pris dans le
+  dossier (`index.html`) est laissé tel quel.
+- **Gros dépôt à une seule page** (`?ex=`, lot 1-A) : la page est copiée une fois dans
+  `contenus/<collection>/module/` (fiche `"module": true` : page publiée, sans carte) ; chaque exercice a sa fiche
+  (`"ex": "<id>"`, sans fichier), dont la carte et l'adresse mènent à `/<collection>/module/?ex=<id>`. Sans page de
+  module publiée, ses exercices sont retenus. Découpage en une page par exercice : lot 3.
 
 ## 6. Gabarits
 
@@ -184,7 +197,8 @@ Chaque lot : une session Claude Code, des tests verts, une pull request, une `NO
 | Lot | Contenu | État |
 |---|---|---|
 | **0 Socle** | Structure, gabarits, construction, démonstrations, 1 contenu repris, publication, tests | **livré** (PR n° 1) |
-| **1 Reprise + référencement de base** | `reprendre.py` : import des 37 dépôts ; pages relais (y compris `?ex=`) ; doublons ; socle SEO technique (§ 12.1 et 12.2) ; bascule du domaine | à faire |
+| **1-A Reprise** | `outils/reprendre.py` : reprise des anciens dépôts de cours de S-Kajzar (sauf exceptions et doublons tranchés le 8/12) en contenus repris, fichiers copiés sans modification, ressources à côté de chaque page, pages de correspondance des anciens noms, gros dépôts à une page avec `?ex=` (une fiche par exercice, un seul fichier `module/`), métadonnées de l'ancien catalogue, contrôles des fichiers autonomes, rapport de reprise ; à la une et démonstrations en brouillon. Prompt : `prompts/LOT-1A.md` | **livré** (PR n° 15) |
+| **1-B Bascule** | Pages relais dans les anciens dépôts (y compris `?ex=`) ; socle SEO technique (§ 12.1 et 12.2) ; bascule du domaine, indexation, Umami, Search Console | à faire |
 | **1b Back-office, images, dépôts** | Pages CMS (§ 9) ; images de cartes et planches (§ 10) ; dépôt des contenus et annales autonomes (§ 11) ; index des annales et première annale ; page Crédits. Prompt : `prompts/LOT-1B.md` | **livré** (PR n° 3) |
 | **1c Préproduction montrable** | Corrections du lot 1b (fiche d'annale compacte, filières et thèmes cohérents, notions avec libellés, mentions légales) ; source et licence des annales ; vérification automatique « annale parfaite » ; mesure d'audience (adresse du script, 5 événements) ; résumé de publication ; pages Labo et Maquettes « à venir » ; back-office réordonné. Prompt : `prompts/LOT-1C.md` | **livré** (PR n° 4) |
 | **1d Back-office sur le site** | Sveltia CMS à l'adresse `/admin/`, à la place de Pages CMS : connexion par jeton, rubriques reprises, notions choisies dans la liste, une rubrique pour toutes les collections, format des données aligné, guide réécrit. Prompt : `prompts/LOT-1D.md` | **livré** (PR n° 6) |

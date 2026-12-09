@@ -1,0 +1,18 @@
+{
+  "id": "etude-pavillon",
+  "titre": "Le pavillon face à la RE2020",
+  "type": "etude",
+  "niveau": 2,
+  "description": "Étude de cas corrigée et interactive : Le pavillon face à la RE2020.",
+  "mots_cles": [
+    "Bioclimatique",
+    "Compacité",
+    "Vitrages",
+    "Pompe à chaleur",
+    "Photovoltaïque"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Habitat-durable : index.html?ex=etude-pavillon",
+  "ex": "etude-pavillon"
+}

@@ -1,0 +1,17 @@
+{
+  "titre": "Pied à coulisse et micromètre",
+  "theme": "mecanique",
+  "publics": [
+    "si",
+    "sti2d",
+    "bts-ms",
+    "bac-pro-mspc"
+  ],
+  "description": "Cours et exercices interactifs de métrologie : lire un pied à coulisse à vernier (1/10, 1/20, 1/50) et un micromètre (douille, demi-millimètre, tambour).",
+  "ordre": [
+    "pied-a-coulisse-lecture-vernier"
+  ],
+  "pages_d_origine": {
+    "index.html": "pied-a-coulisse-lecture-vernier"
+  }
+}

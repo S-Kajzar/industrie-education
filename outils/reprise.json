@@ -1,0 +1,164 @@
+{
+  "explication": "Dépôts repris par outils/reprendre.py (lot 1-A) et décisions de Sébastien du 8/12/2026 : filières par collection (si et sti2d par défaut), gros dépôts à une page avec ?ex= (« gros »), dépôts écartés. L'ancien catalogue (S-Kajzar/industrie.education) n'existe pas ou n'est pas accessible : les thèmes suivent les exemples des thèmes du site (catalogue/themes.json, à vérifier), et les contenus (titre, type, niveau, mots-clés, description, ?ex=) sont lus dans chaque dépôt. Une entrée « contenus » ou « titre » ajoutée ici à un dépôt ferait foi.",
+  "format": 1,
+  "proprietaire": "S-Kajzar",
+  "publics_par_defaut": [
+    "si",
+    "sti2d"
+  ],
+  "depots": {
+    "ACV-agroalimentaire": {
+      "theme": "systemes"
+    },
+    "Ajustement": {
+      "theme": "mecanique",
+      "publics": [
+        "si",
+        "sti2d",
+        "bts-ms",
+        "bac-pro-mspc"
+      ]
+    },
+    "algorithmie": {
+      "theme": "numerique"
+    },
+    "binaire-hexa-IPv4-IPv6": {
+      "theme": "numerique"
+    },
+    "CAN": {
+      "theme": "numerique"
+    },
+    "capteurs": {
+      "theme": "numerique"
+    },
+    "chaine-energie-electricite": {
+      "theme": "energie"
+    },
+    "chaine-energie-information-diagramme": {
+      "theme": "systemes"
+    },
+    "Chaine-Fonctionnelle": {
+      "theme": "systemes",
+      "gros": true
+    },
+    "CINEMATIQUE": {
+      "theme": "mecanique",
+      "gros": true
+    },
+    "Descente-de-charges": {
+      "theme": "habitat"
+    },
+    "Energetique": {
+      "theme": "energie",
+      "gros": true
+    },
+    "etude-systeme-dechargement-et-levage-de-linge": {
+      "theme": "mecanique"
+    },
+    "Frottement-et-roulement": {
+      "theme": "mecanique",
+      "gros": true,
+      "publics": [
+        "si",
+        "sti2d",
+        "bts-ms",
+        "bac-pro-mspc"
+      ]
+    },
+    "Habitat-durable": {
+      "theme": "habitat",
+      "gros": true
+    },
+    "LABO-TP-chaine-information": {
+      "theme": "numerique"
+    },
+    "logique-combinatoire": {
+      "theme": "numerique"
+    },
+    "math-conversion-puissancede10-pourcentage": {
+      "theme": "energie"
+    },
+    "Modelisation-des-actions-mecanique": {
+      "theme": "mecanique"
+    },
+    "pied-a-coulisse-lecture-vernier": {
+      "theme": "mecanique",
+      "publics": [
+        "si",
+        "sti2d",
+        "bts-ms",
+        "bac-pro-mspc"
+      ]
+    },
+    "qcm-chaine-info-et-energie": {
+      "theme": "systemes"
+    },
+    "RDM": {
+      "theme": "mecanique",
+      "gros": true
+    },
+    "refrigirateur-efficacite-energetique": {
+      "theme": "energie"
+    },
+    "rendement-voiture": {
+      "theme": "energie"
+    },
+    "Reseau-informatique": {
+      "theme": "numerique",
+      "gros": true
+    },
+    "resitance-thermique-mur": {
+      "theme": "habitat"
+    },
+    "ressources-energetique": {
+      "theme": "energie"
+    },
+    "SchemaCinematique": {
+      "theme": "mecanique"
+    },
+    "solaire-PV": {
+      "theme": "energie"
+    },
+    "Specification-geometrique": {
+      "theme": "mecanique",
+      "publics": [
+        "si",
+        "sti2d",
+        "bts-ms",
+        "bac-pro-mspc"
+      ]
+    },
+    "STATIQUE": {
+      "theme": "mecanique"
+    },
+    "transformationdemouvement": {
+      "theme": "mecanique"
+    },
+    "transmissiondemouvement": {
+      "theme": "mecanique",
+      "publics": [
+        "si",
+        "sti2d",
+        "bts-ms",
+        "bac-pro-mspc"
+      ]
+    }
+  },
+  "ecartes": {
+    "acc-test2": "supprimé (décision du 8/12)",
+    "annales-sources": "privé (décision du 8/12)",
+    "carte-vent-arome": "hors sujet (décision du 8/12)",
+    "efficacit-nerg-tique-r-frig-rateur": "vide (décision du 8/12)",
+    "force-moment": "repris dans Modelisation-des-actions-mecanique (décision du 8/12)",
+    "industrie-education": "ce dépôt",
+    "industrie.education": "ancienne vitrine (décision du 8/12)",
+    "QCM-chaine-information": "doublon : qcm-chaine-info-et-energie est gardé (décision du 8/12)",
+    "RDM-Cisaillement": "doublon : RDM est gardé, supprimé de GitHub (décision du 8/12)",
+    "RDM-traction": "doublon : RDM est gardé, supprimé de GitHub (décision du 8/12)",
+    "reseaux-informatiques": "doublon : Reseau-informatique est gardé (décision du 8/12)",
+    "schema_chaine-energie-information": "doublon (décision du 8/12)",
+    "statique-potence": "repris dans STATIQUE (décision du 8/12)",
+    "test-depot-claude": "vide (décision du 8/12)",
+    "test-groupir": "ancienne vitrine (décision du 8/12)"
+  }
+}

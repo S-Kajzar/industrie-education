@@ -1,0 +1,9 @@
+{
+  "id": "cours-couple-moment",
+  "titre": "Moments et couples",
+  "type": "cours",
+  "description": "Cours interactif : moment d'une force, théorème de Varignon, vecteur-moment, moment par rapport à un axe, couple et vecteur-couple, avec des simulateurs (navette, clé, couple) et un quiz.",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Modelisation-des-actions-mecanique : cours-couple-moment.html"
+}

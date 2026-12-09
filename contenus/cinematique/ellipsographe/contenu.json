@@ -1,0 +1,15 @@
+{
+  "id": "ellipsographe",
+  "titre": "Ellipsographe",
+  "type": "activite",
+  "description": "Activité corrigée et interactive : Ellipsographe.",
+  "mots_cles": [
+    "Translation",
+    "Mouvement plan",
+    "CIR"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/CINEMATIQUE : index.html?ex=ellipsographe",
+  "ex": "ellipsographe"
+}

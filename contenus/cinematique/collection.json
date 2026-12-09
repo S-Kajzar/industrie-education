@@ -1,0 +1,28 @@
+{
+  "titre": "Cinématique",
+  "theme": "mecanique",
+  "publics": [
+    "si",
+    "sti2d"
+  ],
+  "description": "Cinématique : cours interactifs (cinématique analytique, cinématique graphique), atelier de construction, activités de cinématique analytique (MRU, MRUV, mouvement circulaire) et de résolution graphique (équiprojectivité, centre instantané de rotation, composition des vitesses).",
+  "ordre": [
+    "cours-cinematique-analytique",
+    "cours-cinematique-graphique",
+    "atelier-libre",
+    "imprimante-3d",
+    "vanne-admission",
+    "agv",
+    "moteur-electrique",
+    "arbre-transmission",
+    "embiellage-moto",
+    "pompe-petrole",
+    "ellipsographe",
+    "portail-vis",
+    "chargeur-bobcat",
+    "suspension-vtt"
+  ],
+  "pages_d_origine": {
+    "index.html": "module"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "titre": "Réseau informatique",
+  "theme": "numerique",
+  "publics": [
+    "si",
+    "sti2d"
+  ],
+  "description": "Réseau informatique, cours et exercices interactifs de deux niveaux : matériels d'un réseau, adressage, protocoles et services.",
+  "ordre": [
+    "cours-reseaux",
+    "qcm-reseaux",
+    "site-html",
+    "adressage-maison",
+    "video-youtube",
+    "requete-http",
+    "etude-mediatheque"
+  ],
+  "pages_d_origine": {
+    "index.html": "module"
+  }
+}

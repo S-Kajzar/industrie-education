@@ -1,0 +1,15 @@
+{
+  "titre": "Logique combinatoire : portes de base et circuits",
+  "theme": "numerique",
+  "publics": [
+    "si",
+    "sti2d"
+  ],
+  "description": "Portes logiques OU, NON-OU, OU exclusif et ET ; tables de vérité, équations, logigrammes et chronogrammes ; analyse de deux circuits combinatoires dont un additionneur.",
+  "ordre": [
+    "logique-combinatoire"
+  ],
+  "pages_d_origine": {
+    "index.html": "logique-combinatoire"
+  }
+}

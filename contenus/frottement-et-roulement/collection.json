@@ -1,0 +1,23 @@
+{
+  "titre": "Frottement et roulement",
+  "theme": "mecanique",
+  "publics": [
+    "si",
+    "sti2d",
+    "bts-ms",
+    "bac-pro-mspc"
+  ],
+  "description": "Frottement et roulement, cours et activités interactifs : adhérence, frottement, lois de Coulomb, arc-boutement, résistance au roulement.",
+  "ordre": [
+    "cours-frottement-roulement",
+    "cle-excentrique",
+    "voiture-pente",
+    "voiture-pente-variantes",
+    "voiture-route-mouillee",
+    "resistance-roulement",
+    "barbecue-arc-boutement"
+  ],
+  "pages_d_origine": {
+    "index.html": "module"
+  }
+}

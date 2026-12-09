@@ -1,0 +1,15 @@
+{
+  "titre": "Chaîne d'énergie électrique : du kart à l'onduleur",
+  "theme": "energie",
+  "publics": [
+    "si",
+    "sti2d"
+  ],
+  "description": "Chaîne d'énergie, puissance et rendement, moteur à courant continu, hacheur et rapport cyclique, onduleur, valeurs maximale et efficace, période et fréquence.",
+  "ordre": [
+    "chaine-energie-electricite"
+  ],
+  "pages_d_origine": {
+    "index.html": "chaine-energie-electricite"
+  }
+}

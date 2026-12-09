@@ -1,0 +1,16 @@
+{
+  "id": "qcm-travail-energie",
+  "titre": "QCM : travail et énergie cinétique",
+  "type": "activite",
+  "niveau": 1,
+  "description": "Activité corrigée et interactive : QCM : travail et énergie cinétique.",
+  "mots_cles": [
+    "Couple",
+    "Translation",
+    "Rotation"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Energetique : index.html?ex=qcm-travail-energie",
+  "ex": "qcm-travail-energie"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "qcm-re2020",
+  "titre": "La maison RE2020",
+  "type": "qcm",
+  "niveau": 1,
+  "description": "QCM corrigé et interactif : La maison RE2020.",
+  "mots_cles": [
+    "Révision",
+    "Bioclimatique",
+    "Isolation",
+    "Énergies renouvelables"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Habitat-durable : index.html?ex=qcm-re2020",
+  "ex": "qcm-re2020"
+}

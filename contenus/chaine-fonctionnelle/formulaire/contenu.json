@@ -1,0 +1,9 @@
+{
+  "id": "formulaire",
+  "titre": "Exercices : appliquer les formules",
+  "type": "formulaire",
+  "description": "Formulaire de la chaîne de puissance en carte mentale interactive, et exercices à valeurs aléatoires pour s’entraîner à appliquer les formules.",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Chaine-Fonctionnelle : formulaire.html"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "ressources-energetique",
+  "titre": "La mise à disposition des ressources sur Terre",
+  "type": "exercice",
+  "description": "Unités et puissances de 10, énergie primaire et finale, puissance et coûts par habitant. Deux modes : entraînement et examen.",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/ressources-energetique : index.html"
+}

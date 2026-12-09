@@ -1,0 +1,16 @@
+{
+  "id": "balancier",
+  "titre": "Levage de balancier",
+  "type": "activite",
+  "niveau": 2,
+  "description": "Activité corrigée et interactive : Levage de balancier.",
+  "mots_cles": [
+    "Rotation",
+    "Huygens",
+    "Pression"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Energetique : index.html?ex=balancier",
+  "ex": "balancier"
+}

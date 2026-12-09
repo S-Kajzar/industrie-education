@@ -1,0 +1,18 @@
+{
+  "id": "cours-chaine-energie",
+  "titre": "Chaîne d'énergie des produits",
+  "type": "cours",
+  "niveau": 2,
+  "description": "Cours interactif : Chaîne d'énergie des produits.",
+  "mots_cles": [
+    "Alimenter",
+    "Distribuer",
+    "Convertir",
+    "Transmettre",
+    "Rendements"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Chaine-Fonctionnelle : index.html?ex=cours-chaine-energie",
+  "ex": "cours-chaine-energie"
+}

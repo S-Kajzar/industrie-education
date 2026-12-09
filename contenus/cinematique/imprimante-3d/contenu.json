@@ -1,0 +1,16 @@
+{
+  "id": "imprimante-3d",
+  "titre": "Imprimante 3D",
+  "type": "activite",
+  "description": "Activité corrigée et interactive : Imprimante 3D.",
+  "mots_cles": [
+    "MRUV",
+    "Équation horaire",
+    "Graphes x, v, γ",
+    "Décélération"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/CINEMATIQUE : index.html?ex=imprimante-3d",
+  "ex": "imprimante-3d"
+}

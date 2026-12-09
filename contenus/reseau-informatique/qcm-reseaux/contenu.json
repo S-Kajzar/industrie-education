@@ -1,0 +1,17 @@
+{
+  "id": "qcm-reseaux",
+  "titre": "QCM : réseaux informatiques",
+  "type": "qcm",
+  "niveau": 1,
+  "description": "QCM corrigé et interactif : réseaux informatiques.",
+  "mots_cles": [
+    "Liaisons",
+    "MAC et IP",
+    "Routage",
+    "Modèle OSI"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Reseau-informatique : index.html?ex=qcm-reseaux",
+  "ex": "qcm-reseaux"
+}

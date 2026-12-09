@@ -1,0 +1,15 @@
+{
+  "titre": "Unités, puissances de 10, préfixes et pourcentages",
+  "theme": "energie",
+  "publics": [
+    "si",
+    "sti2d"
+  ],
+  "description": "Questions dynamiques : conversion d'unités, puissances de 10, préfixes, pourcentages. Deux modes (entraînement, examen), unité et arrondi notés, note sur 20.",
+  "ordre": [
+    "math-conversion-puissancede10-pourcentage"
+  ],
+  "pages_d_origine": {
+    "index.html": "math-conversion-puissancede10-pourcentage"
+  }
+}

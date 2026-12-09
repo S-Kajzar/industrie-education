@@ -2,7 +2,8 @@
 //   - filières : toute filière visée par un contenu ou une annale publiés est active ;
 //   - notions : libellés de catalogue/notions.json ; identifiant inconnu : fiche retenue (lot 1e), avec les
 //     identifiants proches ;
-//   - thèmes sans contenu publié : « Bientôt », sans page, absents du sitemap, jamais liés ; traitement automatique ;
+//   - thèmes sans contenu publié (dépôt factice, lot 1-A) : « Bientôt », sans page, absents du sitemap, jamais liés ;
+//     traitement automatique ;
 //   - mentions légales : indexable refusé tant qu'elles sont incomplètes ; « À compléter avant l'ouverture » ;
 //   - source des annales : obligatoire au statut « relu » (sinon la fiche est retenue, lot 1e), avertissement en
 //     brouillon, ligne de crédit sur chaque annale, section des crédits ;
@@ -14,8 +15,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { test, expect } = require('@playwright/test');
 const {
-  DEPOT, SITE, site, themes, annales, themeActif, pagesConstruites, fichierDePage,
-  depotFactice, construire, lireJSON, lireEssai, etat,
+  DEPOT, site, annales, pagesConstruites, fichierDePage, fichiersHtml,
+  depotFactice, construire, servirSite, lireJSON, lireEssai, etat,
 } = require('./outils');
 
 const NOTIONS = lireJSON('catalogue/notions.json');
@@ -111,20 +112,35 @@ test.describe('notions', () => {
 
 // --------------------------------------------------------------------------------------------------------------
 test.describe('thèmes sans contenu publié', () => {
-  const vides = themes.filter((t) => !themeActif(t.id));
+  // Lot 1-A : sur un dépôt factice (une seule collection, en mécanique) : le site réel peut avoir un contenu publié dans
+  // chaque thème, et ce bloc ne dépend pas du contenu.
+  let racine; let sortie; let vides; let serveur;
+  test.beforeAll(async ({}, infos) => {
+    racine = depotFactice();
+    const resultat = construire(racine);
+    expect(resultat.status, resultat.stderr).toBe(0);
+    sortie = path.join(racine, '_site');
+    const themesEssai = JSON.parse(fs.readFileSync(path.join(racine, 'catalogue', 'themes.json'), 'utf8'));
+    vides = themesEssai.filter((t) => t.id !== 'mecanique');
+    serveur = await servirSite(sortie, 4600 + infos.workerIndex);
+  });
+  test.afterAll(() => {
+    if (serveur) serveur.arreter();
+    if (racine) fs.rmSync(racine, { recursive: true, force: true });
+  });
 
   test('au moins un thème est concerné (sinon ce bloc ne vérifie rien)', () => {
     expect(vides.length).toBeGreaterThan(0);
   });
 
   test('pas de page, absents du sitemap, aucun lien vers eux', () => {
-    const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
+    const sitemap = fs.readFileSync(path.join(sortie, 'sitemap.xml'), 'utf8');
     for (const t of vides) {
-      expect(fs.existsSync(path.join(SITE, t.id)), `${t.id}/ ne doit pas être généré`).toBe(false);
+      expect(fs.existsSync(path.join(sortie, t.id)), `${t.id}/ ne doit pas être généré`).toBe(false);
       expect(sitemap).not.toContain(`${site.base}${t.id}/<`);
     }
-    for (const chemin of pagesConstruites()) {
-      const page = lire(chemin);
+    for (const chemin of fichiersHtml(sortie)) {
+      const page = fs.readFileSync(path.join(sortie, chemin.endsWith('.html') ? chemin : `${chemin}index.html`), 'utf8');
       for (const t of vides) {
         expect(page, `${chemin} : lien vers ${t.id}/`).not.toMatch(new RegExp(`href="(?:\\.\\./|\\./)*${t.id}/"`));
         expect(page, `${chemin} : lien vers ${t.id}/`).not.toContain(`href="${site.base}${t.id}/"`);
@@ -133,13 +149,13 @@ test.describe('thèmes sans contenu publié', () => {
   });
 
   test('accueil : « Bientôt » à la place du nombre, sans lien ; catalogue : filtre « bientôt » désactivé', async ({ page }) => {
-    await page.goto('');
+    await page.goto(serveur.adresse);
     for (const t of vides) {
       const ligne = page.locator('.index-themes li').filter({ hasText: t.nom });
       await expect(ligne.locator('.index-nb')).toHaveText('Bientôt');
       await expect(ligne.locator('a')).toHaveCount(0);
     }
-    await page.goto('catalogue/');
+    await page.goto(`${serveur.adresse}catalogue/`);
     for (const t of vides) {
       const option = page.locator(`[data-filtre="theme"][data-valeur="${t.id}"]`);
       await expect(option).toBeDisabled();

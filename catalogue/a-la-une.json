@@ -1,10 +1,10 @@
 {
   "contenus": [
-    "cadre-velo",
-    "moment-force",
-    "treuil",
-    "qcm-octets",
-    "brouette",
-    "compter-binaire"
+    "cours-statique-analytique",
+    "cours-chaine-fonctionnelle",
+    "rendement-voiture",
+    "binaire-hexa-ipv4-ipv6",
+    "descente-de-charges",
+    "etude-transbordeur"
   ]
 }

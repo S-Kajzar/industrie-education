@@ -1,0 +1,18 @@
+{
+  "id": "cours-reseaux",
+  "titre": "Réseaux informatiques",
+  "type": "cours",
+  "niveau": 1,
+  "description": "Cours interactif : Réseaux informatiques.",
+  "mots_cles": [
+    "Liaisons",
+    "MAC et IP",
+    "Routage",
+    "Client-serveur",
+    "Modèle OSI"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Reseau-informatique : index.html?ex=cours-reseaux",
+  "ex": "cours-reseaux"
+}

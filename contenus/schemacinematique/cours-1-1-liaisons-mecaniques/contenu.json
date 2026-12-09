@@ -1,0 +1,12 @@
+{
+  "id": "cours-1-1-liaisons-mecaniques",
+  "titre": "Les liaisons mécaniques",
+  "type": "cours",
+  "description": "Cours interactif : degrés de liberté, liaisons élémentaires et les 11 liaisons normalisées, avec schémas animés, jeu et quiz.",
+  "notions": [
+    "liaisons"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/SchemaCinematique : cours-1-1-liaisons-mecaniques.html"
+}

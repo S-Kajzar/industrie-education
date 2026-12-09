@@ -1,0 +1,17 @@
+{
+  "id": "etude-transbordeur",
+  "titre": "Pont transbordeur",
+  "type": "etude",
+  "niveau": 2,
+  "description": "Étude de cas corrigée et interactive : Pont transbordeur.",
+  "mots_cles": [
+    "Câbles",
+    "Allongement",
+    "Dilatation",
+    "Accessibilité"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/RDM : index.html?ex=etude-transbordeur",
+  "ex": "etude-transbordeur"
+}

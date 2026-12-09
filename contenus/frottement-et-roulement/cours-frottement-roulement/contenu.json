@@ -1,0 +1,19 @@
+{
+  "id": "cours-frottement-roulement",
+  "titre": "Frottement et roulement",
+  "type": "cours",
+  "description": "Cours interactif : Frottement et roulement.",
+  "mots_cles": [
+    "Adhérence",
+    "Frottement",
+    "Lois de Coulomb",
+    "Roulement"
+  ],
+  "notions": [
+    "roulements"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Frottement-et-roulement : index.html?ex=cours-frottement-roulement",
+  "ex": "cours-frottement-roulement"
+}

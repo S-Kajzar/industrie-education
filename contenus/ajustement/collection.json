@@ -1,0 +1,17 @@
+{
+  "titre": "Ajustements",
+  "theme": "mecanique",
+  "publics": [
+    "si",
+    "sti2d",
+    "bts-ms",
+    "bac-pro-mspc"
+  ],
+  "description": "Cours et exercices interactifs sur les ajustements : lecture du tableau des principaux écarts (ISO 286), cotes limites, intervalle de tolérance, jeux, serrages et ajustements usuels.",
+  "ordre": [
+    "ajustement"
+  ],
+  "pages_d_origine": {
+    "index.html": "ajustement"
+  }
+}

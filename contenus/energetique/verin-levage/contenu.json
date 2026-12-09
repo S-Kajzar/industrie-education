@@ -1,0 +1,16 @@
+{
+  "id": "verin-levage",
+  "titre": "Vérin de levage",
+  "type": "activite",
+  "niveau": 2,
+  "description": "Activité corrigée et interactive : Vérin de levage.",
+  "mots_cles": [
+    "Décélération",
+    "Effort",
+    "Pression"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Energetique : index.html?ex=verin-levage",
+  "ex": "verin-levage"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "traction-essais",
+  "titre": "Traction (exercice 2.3)",
+  "type": "exercice",
+  "niveau": 2,
+  "description": "Exercice corrigé et interactif : Traction (exercice 2.3).",
+  "mots_cles": [
+    "Essai de traction",
+    "Chaîne",
+    "Jauge",
+    "Câble d'ascenseur"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/RDM : index.html?ex=traction-essais",
+  "ex": "traction-essais"
+}

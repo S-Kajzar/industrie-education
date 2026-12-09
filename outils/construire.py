@@ -223,7 +223,17 @@ CHAMPS_CONTENU = {
     "mode": ("Mode (champ technique, sur GitHub)", "Corrigez le mode sur GitHub : « repris » ou « natif »."),
     "collection": ("Collection (contenus/<collection>/collection.json, sur GitHub)", "Corrigez collection.json sur "
                    "GitHub (titre, description, thème, filières), ou renommez le dossier de la collection."),
+    # Lot 1-A : contenus repris d'un gros dépôt (une seule page « module », un exercice par paramètre ?ex=).
+    "ex": ("Exercice du module (champ technique, sur GitHub)", "Corrigez « ex » sur GitHub : l'identifiant ?ex= de "
+           "l'exercice dans la page du module (contenus/<collection>/module/)."),
+    "module": ("Page du module (champ technique, sur GitHub)", "Corrigez « module » sur GitHub : true pour la page "
+               "du module d'un gros dépôt repris."),
 }
+# Lot 1-A : dossier de la page unique d'un gros dépôt repris, et identifiant d'un de ses exercices (?ex=…).
+DOSSIER_MODULE = "module"
+IDENTIFIANT_EX = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,80}$")
+# Ancien nom de page d'un dépôt repris (page de correspondance, lot 1-A).
+NOM_PAGE_ORIGINE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,120}\.html?$")
 
 
 class Controle:
@@ -874,15 +884,18 @@ def charger_contenus(lecteur, themes, publics, reserves, notions, verifications=
                 resultat["nouvelles_versions"].append({**signal["nouvelle_version"], "fiche": signal["fiche"],
                                                        "titre": signal["titre"], "rubrique": signal["rubrique"]})
             connus.add(signal["id"])
-            if signal["id"] in vus:
+            # Lot 1-A : la page du module d'un gros dépôt s'appelle « module » dans chaque collection (son adresse est
+            # /<collection>/module/) : elle échappe à l'unicité des identifiants sur tout le site.
+            cle_unique = f"{nom}/{DOSSIER_MODULE}" if signal["id"] == DOSSIER_MODULE else signal["id"]
+            if cle_unique in vus:
                 signal["erreurs"].append({
                     "champ": CHAMPS_CONTENU["id"][0],
-                    "message": f"Identifiant en double : « {signal['id']} » est déjà celui de {vus[signal['id']]}.",
+                    "message": f"Identifiant en double : « {signal['id']} » est déjà celui de {vus[cle_unique]}.",
                     "correction": "Chaque contenu doit avoir un identifiant unique sur tout le site : créez la fiche "
                                   "sous un autre identifiant.",
                 })
             else:
-                vus[signal["id"]] = signal["fiche"]
+                vus[cle_unique] = signal["fiche"]
             if signal["statut"] == "illisible":
                 resultat["retenues"].append(signal)  # fiche ignorée : statut inconnu, rien n'est publié
             elif signal["statut"] != "relu":
@@ -893,6 +906,25 @@ def charger_contenus(lecteur, themes, publics, reserves, notions, verifications=
                 resultat["publies"][signal["id"]] = lu["contenu"]
                 contenus.append(lu["contenu"])
 
+        # Lot 1-A : la page du module d'un gros dépôt est publiée sans carte ; ses exercices (?ex=) ne sont publiés que
+        # si elle l'est (sinon leur carte mènerait à une page absente).
+        modules = [x for x in contenus if x["module"]]
+        contenus = [x for x in contenus if not x["module"]]
+        module_publie = any(x["id"] == DOSSIER_MODULE for x in modules)
+        for x in [x for x in contenus if x["ex"]]:
+            if not module_publie:
+                contenus.remove(x)
+                del resultat["publies"][x["id"]]
+                resultat["retenues"].append({
+                    "fiche": f"contenus/{nom}/{x['id']}/contenu.json", "id": x["id"], "titre": x["titre"],
+                    "rubrique": "Contenus", "chemin": x["chemin"], "type": x["type"], "statut": "relu",
+                    "erreurs": [{"champ": CHAMPS_CONTENU["ex"][0],
+                                 "message": f"La page du module (contenus/{nom}/{DOSSIER_MODULE}/) n'est pas publiée : "
+                                            f"l'exercice « {x['id']} » ne l'est pas non plus.",
+                                 "correction": "Corrigez ou publiez la fiche « module » de la collection."}]})
+        collection["modules"] = modules
+        collection["pages_d_origine"] = lire_pages_d_origine(donnees.get("pages_d_origine"), ou, resultat["alertes"])
+
         collection["contenus"] = ordonner(contenus, donnees.get("ordre"), ou, resultat["alertes"], connus)
         if not collection["contenus"]:
             print(f"Attention : la collection « {nom} » ne contient aucun contenu publié.", file=sys.stderr)
@@ -902,6 +934,28 @@ def charger_contenus(lecteur, themes, publics, reserves, notions, verifications=
         resultat["collections"].append(collection)
 
     return resultat
+
+
+def lire_pages_d_origine(valeur, ou, alertes):
+    """Lot 1-A : anciens noms de pages d'un dépôt repris (collection.json → « pages_d_origine ») : {nom.html :
+    identifiant du contenu qui la remplace, ou "" pour la page de la collection}. Une entrée invalide est ignorée et
+    signalée, sans rien retenir."""
+    if vide(valeur):
+        return {}
+    if not isinstance(valeur, dict):
+        alertes.append({"objet": ou, "message": f"{ou} : « pages_d_origine » doit être un objet {{nom.html : "
+                                                 "identifiant}} ; ignoré.",
+                        "correction": "Relancez la reprise (outils/reprendre.py) ou corrigez collection.json."})
+        return {}
+    pages = {}
+    for nom, cible in valeur.items():
+        if not (isinstance(nom, str) and NOM_PAGE_ORIGINE.match(nom) and isinstance(cible, str)
+                and (cible == "" or IDENTIFIANT.match(cible))):
+            alertes.append({"objet": ou, "message": f"{ou} : page d'origine ignorée « {str(nom)[:60]} »",
+                            "correction": "Un nom de fichier .html, et l'identifiant d'un contenu (ou vide)."})
+            continue
+        pages[nom] = cible
+    return pages
 
 
 def essayer_enveloppe(chemin, ou):
@@ -1025,7 +1079,23 @@ def charger_contenu(lecteur, organisation, chemin, collection, themes_par_id, pu
                               f"{', '.join(MODES)}.")
             mode = "repris"
     source_html = dossier_ressources = None
-    if depose:
+    # Lot 1-A : exercice d'un module (gros dépôt repris) : pas de page propre, sa carte mène à la page du module
+    # (/<collection>/module/?ex=<id>), publiée par la fiche « module » de la même collection.
+    ex = donnees.get("ex")
+    if not vide(ex):
+        if not isinstance(ex, str) or not IDENTIFIANT_EX.match(ex.strip()):
+            c.noter("ex", f"Identifiant d'exercice invalide « {str(ex)[:60]} » dans {ou} : lettres, chiffres, tirets, "
+                          "points ou soulignés.")
+            ex = None
+        else:
+            ex = ex.strip()
+    else:
+        ex = None
+    if ex:
+        if not vide(donnees.get("fichier")):
+            c.noter("ex", f"{ou} : un exercice de module (« ex ») n'a pas de fichier HTML à lui.",
+                    "Retirez le fichier de la fiche, ou retirez « ex » sur GitHub.")
+    elif depose:
         source_html = depose
     elif organisation == "dossier" and vide(donnees.get("fichier")):
         source_html, dossier_ressources = chemin / "index.html", chemin
@@ -1068,6 +1138,10 @@ def charger_contenu(lecteur, organisation, chemin, collection, themes_par_id, pu
         "id": ident,
         "titre": titre,
         "description": description,
+        "ex": ex,
+        # Lot 1-A : page du module d'un gros dépôt repris : publiée, sans carte (ses exercices ont les leurs).
+        "module": donnees.get("module") is True and not ex,
+        "page": not ex,
         "type": type_,
         "type_nom": TYPES[type_],
         "niveau": niveau,
@@ -1080,7 +1154,7 @@ def charger_contenu(lecteur, organisation, chemin, collection, themes_par_id, pu
         "theme": theme,
         "publics": publics,
         "collection": collection,
-        "chemin": f"{collection['id']}/{ident}/",
+        "chemin": (f"{collection['id']}/{DOSSIER_MODULE}/?ex={ex}" if ex else f"{collection['id']}/{ident}/"),
         "html": source_html,
         "ressources": dossier_ressources if organisation == "dossier" else None,
         "dossier_ressources": dossier_ressources,
@@ -1854,8 +1928,10 @@ class Constructeur:
                 # créée par l'import) n'a pas de page, comme un thème sans contenu.
                 if collection["contenus"]:
                     self.page_collection(collection)
-                for contenu in collection["contenus"]:
-                    self.page_contenu(contenu)
+                for contenu in [*collection["contenus"], *collection["modules"]]:
+                    if contenu["page"]:
+                        self.page_contenu(contenu)
+                self.pages_de_correspondance(collection)
             self.pages_annales()
             for annale in self.annales:
                 self.page_annale(annale)
@@ -1976,6 +2052,30 @@ class Constructeur:
             self.pages.append(chemin)
         if contenu["ressources"]:
             self.copier_ressources(contenu)
+
+    def pages_de_correspondance(self, collection):
+        """Lot 1-A (TRAME § 5) : dans le dossier de chaque contenu repris de la collection, une page noindex par ancien
+        nom de page de son dépôt (cours-statique-analytique.html…), qui renvoie vers la nouvelle adresse : les liens
+        relatifs d'origine du fichier, jamais modifié, mènent ainsi à la bonne page. Cible non publiée : la page de la
+        collection. Un nom déjà pris dans le dossier (index.html, ressource) est laissé tel quel. Hors du sitemap."""
+        if not collection["pages_d_origine"]:
+            return
+        publies = {c["id"]: c for c in [*collection["contenus"], *collection["modules"]]}
+        gabarit = self.env.get_template("correspondance.html")
+        for contenu in publies.values():
+            if not contenu["page"] or contenu["mode"] != "repris":
+                continue
+            dossier = self.sortie / contenu["chemin"]
+            racine = self.prefixe(contenu["chemin"])
+            for nom, cible in sorted(collection["pages_d_origine"].items()):
+                if (dossier / nom).exists():
+                    continue
+                visee = publies.get(cible)
+                chemin = visee["chemin"] if visee and visee is not contenu else (
+                    contenu["chemin"] if visee is contenu else f"{collection['id']}/")
+                titre = visee["titre"] if visee else collection["titre"]
+                (dossier / nom).write_text(gabarit.render(site=self.site, racine=racine, cible=f"{racine}{chemin}",
+                                                          titre=titre, ancien=nom), encoding="utf-8")
 
     def copier_ressources(self, contenu):
         cible = self.sortie / contenu["chemin"]
@@ -2121,7 +2221,10 @@ class Constructeur:
             "a_completer": self.a_completer,
             "autres": self.alertes,
         }
-        publiees = sorted([*(c["chemin"] for c in self.contenus), *(a["chemin"] for a in self.annales)])
+        # Lot 1-A : la page du module d'un gros dépôt est publiée (sans carte) ; ses exercices ?ex= n'ont pas de page.
+        publiees = sorted([*(c["chemin"] for c in self.contenus if c["page"]),
+                           *(m["chemin"] for col in self.collections for m in col["modules"]),
+                           *(a["chemin"] for a in self.annales)])
         self._etat = {
             "format": 1,
             "construit_le": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),

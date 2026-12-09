@@ -1,0 +1,16 @@
+{
+  "id": "cours-cisaillement-n1",
+  "titre": "Cisaillement (cours 1.2)",
+  "type": "cours",
+  "niveau": 1,
+  "description": "Cours interactif : Cisaillement (cours 1.2).",
+  "mots_cles": [
+    "Simple / double",
+    "Contrainte tangentielle",
+    "Condition de résistance"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/RDM : index.html?ex=cours-cisaillement-n1",
+  "ex": "cours-cisaillement-n1"
+}

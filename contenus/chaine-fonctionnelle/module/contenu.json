@@ -1,0 +1,10 @@
+{
+  "id": "module",
+  "titre": "Chaîne fonctionnelle",
+  "type": "activite",
+  "description": "Chaîne fonctionnelle : tout le module en une seule page (3 cours, 1 exercice, 1 QCM et 1 formulaire).",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Chaine-Fonctionnelle : index.html",
+  "module": true
+}

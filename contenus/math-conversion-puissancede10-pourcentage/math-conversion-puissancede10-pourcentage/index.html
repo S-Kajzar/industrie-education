@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unités, puissances de 10, préfixes et pourcentages</title>
+<meta name="description" content="Questions dynamiques : conversion d'unités, puissances de 10, préfixes, pourcentages. Deux modes (entraînement, examen), unité et arrondi notés, note sur 20.">
+<style>
+:root{ --beton:#E3E5E0; --papier:#fff; --encre:#1C2530; --encre-2:#46525C;
+  --trait:#A5ADAA; --trait-fin:#D3D8D5; --jaune:#F2B705; --jaune-pale:#FFF3C4;
+  --bleu:#1F5FA8; --vert:#1B7A43; --vert-pale:#E2F1E7; --rouge:#B42318; --rouge-pale:#FBE6E4;
+  --orange:#B26A00; --orange-pale:#FCEFD8;
+  --f-titre:"Bahnschrift","DIN Alternate","Roboto Condensed","Arial Narrow",sans-serif;
+  --f-texte:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; --banner:60px;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--beton);color:var(--encre);font:16px/1.5 var(--f-texte);
+  font-variant-numeric:tabular-nums;padding-bottom:calc(var(--banner) + 30px)}
+.btn{border:1.5px solid var(--encre);background:var(--encre);color:#fff;padding:8px 14px;border-radius:2px;cursor:pointer;font:600 .95rem var(--f-texte)}
+.btn:hover{background:#2E3B47}.btn:disabled{background:#9AA2A8;border-color:#9AA2A8;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--encre)}.btn.ghost[aria-pressed=true]{background:var(--jaune);border-color:var(--encre)}
+.btn.ghost:hover{background:var(--jaune-pale)}
+.btn.regen{background:var(--jaune);color:var(--encre);border-color:var(--encre);font-weight:700}.btn.regen:hover{background:#e0a900}
+.btn.exam{background:var(--bleu);border-color:var(--bleu)}.btn.exam:hover{background:#17508F}
+
+/* accueil */
+body.no-mode #work, body.no-mode .banner{display:none}
+body:not(.no-mode) #home{display:none}
+#home{min-height:100vh;padding:30px 18px 40px}
+.home-inner{max-width:1000px;margin:0 auto}
+.home-head{background:var(--papier);border:2px solid var(--encre);border-left:10px solid var(--jaune);padding:18px 22px}
+#home h1{margin:0 0 8px;font:700 clamp(1.6rem,3.8vw,2.4rem)/1.08 var(--f-titre)}
+.home-sub{margin:.2rem 0;max-width:82ch;color:var(--encre-2)}
+.home-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 22px}
+.home-facts div{background:var(--encre);color:#fff;padding:10px 14px}
+.home-facts b{display:block;font:700 1.15rem var(--f-titre);color:var(--jaune)}
+.home-facts span{font-size:.82rem;color:#D7DDE2}
+@media(max-width:760px){.home-facts{grid-template-columns:repeat(2,1fr)}}
+.vol{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 18px}
+.vol .lab{font:600 .9rem var(--f-titre);color:var(--encre-2)}
+.home-choose{font:700 1.35rem var(--f-titre);margin:0 0 12px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.modes{grid-template-columns:1fr}}
+.mode-card{background:var(--papier);border:2px solid var(--encre);padding:18px 20px;display:flex;flex-direction:column}
+.mode-card.exam{border-color:var(--bleu)}
+.mc-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.mc-tag{font:700 .74rem var(--f-titre);background:var(--jaune);padding:2px 8px}
+.mode-card.exam .mc-tag{background:var(--bleu);color:#fff}
+.mode-card h3{margin:0;font:700 1.3rem var(--f-titre)}
+.mode-card ul{margin:6px 0 16px;padding-left:1.1rem}.mode-card li{margin:.3rem 0}
+.mode-card .btn{margin-top:auto;align-self:flex-start;padding:11px 18px;font-size:1.02rem}
+
+/* zone de travail */
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 0}
+.head{background:var(--papier);border:2px solid var(--encre);border-left:10px solid var(--jaune);padding:16px 20px;margin-bottom:16px}
+.head h1{margin:0 0 6px;font:700 clamp(1.4rem,3.2vw,2rem)/1.08 var(--f-titre)}
+.head p{margin:.2rem 0 0;color:var(--encre-2);max-width:82ch}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--papier);border:1px solid var(--trait);padding:10px 14px;margin-bottom:18px}
+.controls .mb{font:700 .8rem var(--f-titre);padding:3px 9px;border:1.5px solid var(--encre)}
+.controls .mb.tr{background:var(--jaune)}.controls .mb.ex{background:var(--bleu);color:#fff;border-color:var(--bleu)}
+.themecard{background:var(--papier);border:1px solid var(--trait-fin);margin:0 0 22px}
+.themecard>h2{font:700 1.25rem var(--f-titre);margin:0;padding:12px 18px 10px;border-bottom:2px solid var(--encre);display:flex;align-items:baseline;gap:10px;justify-content:space-between}
+.themecard>h2 .cnt{font:600 .8rem var(--f-titre);color:var(--encre-2)}
+.qs{padding:6px 18px 14px;display:grid;grid-template-columns:1fr 1fr;gap:4px 26px}
+@media(max-width:680px){.qs{grid-template-columns:1fr}}
+.q{padding:9px 0 10px;border-bottom:1px dashed var(--trait-fin)}
+.stem{margin:0 0 2px}
+.qn{display:inline-block;background:var(--encre);color:var(--jaune);font:700 .8rem var(--f-titre);border-radius:3px;padding:0 6px;margin-right:5px}
+.hint{margin:0 0 6px;font-size:.8rem;color:var(--encre-2)}
+.row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.in{flex:1 1 150px;min-width:120px;max-width:230px;border:1.5px solid var(--encre-2);padding:7px 9px;border-radius:2px;background:#fff;font-size:1rem}
+.in:disabled{background:#F2F3F1;color:var(--encre);-webkit-text-fill-color:var(--encre)}
+.q.ok .in{border-color:var(--vert);background:var(--vert-pale)}
+.q.half .in{border-color:var(--orange);background:var(--orange-pale)}
+.q.ko .in{border-color:var(--rouge);background:var(--rouge-pale)}
+.v{padding:7px 12px}
+body.mode-exam .v{display:none}
+.st{font-weight:700;font-size:.88rem}
+.q.ok .st{color:var(--vert)} .q.half .st{color:var(--orange)} .q.ko .st{color:var(--rouge)}
+.exp{margin:5px 0 0;font-size:.9rem;background:#F6F7F4;border-left:3px solid var(--jaune);padding:4px 10px}
+.exp b{font:700 .95rem var(--f-titre)}
+#submitwrap{display:none;background:var(--papier);border:2px solid var(--bleu);padding:14px 18px;margin:0 0 24px}
+body.mode-exam:not(.graded) #submitwrap{display:block}
+#submitwrap .es-lead{margin:0 0 10px;max-width:74ch}
+#warn{margin:8px 0 0;color:var(--rouge);font-weight:600}#warn:empty{display:none}
+.banner{position:fixed;left:0;right:0;bottom:0;height:var(--banner);background:var(--encre);color:#fff;display:flex;align-items:center;gap:18px;padding:0 18px;border-top:3px solid var(--jaune);z-index:50}
+.banner .sc{font:700 1.7rem/1 var(--f-titre);color:var(--jaune);white-space:nowrap;min-width:4.5ch}
+.banner .sc small{font-size:.9rem;color:#fff}
+.banner .timer{font:700 1.25rem/1 var(--f-titre);color:#fff}
+.banner .lab{font:600 .78rem var(--f-titre);color:#C9D1D8}
+.banner .sub{font-size:.9rem;color:#E7EBEE}
+@media(max-width:600px){.banner .sub{display:none}}
+</style>
+</head>
+<body class="no-mode">
+
+<section id="home" aria-labelledby="home-title">
+  <div class="home-inner">
+    <header class="home-head">
+      <h1 id="home-title">Unités, puissances de 10, préfixes et pourcentages</h1>
+      <p class="home-sub">Entraînement au volume, avec des questions générées à chaque tirage. Quand une unité est attendue, réponds avec l'unité (l'oublier ou la tromper retire la moitié des points). Quand un arrondi est demandé, respecte-le (sinon la moitié des points en moins).</p>
+    </header>
+    <div class="home-facts">
+      <div><b>4 thèmes</b><span>conversions, puissances, préfixes, %</span></div>
+      <div><b>5 à 15</b><span>questions par thème</span></div>
+      <div><b>Valeurs dynamiques</b><span>nouveau tirage à chaque relance</span></div>
+      <div><b>Note sur 20</b><span>affichée en bas de page</span></div>
+    </div>
+    <div class="vol">
+      <span class="lab">Questions par thème :</span>
+      <button type="button" class="btn ghost" data-per="5">5</button>
+      <button type="button" class="btn ghost" data-per="10" aria-pressed="true">10</button>
+      <button type="button" class="btn ghost" data-per="15">15</button>
+    </div>
+    <h2 class="home-choose">Choisis ton mode de travail</h2>
+    <div class="modes">
+      <article class="mode-card">
+        <div class="mc-head"><span class="mc-tag">Mode 1</span><h3>Mode entraînement</h3></div>
+        <ul><li>Chaque question se valide isolément ; la correction s'affiche aussitôt.</li>
+          <li>La note sur 20 s'actualise en continu (moyenne des questions validées).</li>
+          <li>Sans contrainte de temps.</li></ul>
+        <button type="button" class="btn btn-mode" data-mode="training">Commencer l'entraînement</button>
+      </article>
+      <article class="mode-card exam">
+        <div class="mc-head"><span class="mc-tag">Mode 2</span><h3>Mode examen</h3></div>
+        <ul><li>Aucune correction ni note pendant la composition ; les réponses restent modifiables.</li>
+          <li>Le chronomètre tourne.</li>
+          <li>En fin de page, le bouton « J'ai fini » dévoile d'un coup les corrections et la note sur 20.</li></ul>
+        <button type="button" class="btn btn-mode exam" data-mode="exam">Composer en examen</button>
+      </article>
+    </div>
+    <p class="home-sub" style="margin-top:16px;font-size:.85rem">Le mode se choisit une fois ; recharge la page pour en changer. Rien n'est enregistré sur l'ordinateur.</p>
+  </div>
+</section>
+
+<div class="wrap" id="work">
+  <header class="head">
+    <h1>Unités, puissances de 10, préfixes et pourcentages</h1>
+    <p>Unité attendue : réponds avec l'unité (moitié des points). Arrondi demandé : respecte le centième (moitié des points). Note sur 20 en bas.</p>
+  </header>
+  <div class="controls">
+    <button type="button" class="btn regen" id="regen">↻ Nouvelles valeurs</button>
+    <span class="mb tr" style="display:none"></span>
+  </div>
+  <div id="drill"></div>
+  <div id="submitwrap">
+    <p class="es-lead">Ta copie n'est pas encore corrigée : tu peux revenir sur tes réponses jusqu'à la remise.</p>
+    <button type="button" class="btn exam" id="submit">J'ai fini, je fais corriger ma copie</button>
+    <p id="warn" role="alert"></p>
+  </div>
+</div>
+
+<footer class="banner" aria-label="Suivi">
+  <div><div class="lab">Note</div><div class="sc" id="sc">- <small>/20</small></div></div>
+  <div><div class="lab">Temps</div><div class="timer" id="timer">0:00:00</div></div>
+  <div class="sub" id="scsub"></div>
+</footer>
+<script>/*GRADING-START*/
+var Grading = (function () {
+  "use strict";
+
+  function stripAccents(s) {
+    return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/œ/g, "oe").replace(/Œ/g, "oe").replace(/æ/g, "ae").replace(/Æ/g, "ae");
+  }
+  function norm(s) {
+    return stripAccents(String(s == null ? "" : s).toLowerCase())
+      .replace(/[\u2019\u2018'`´]/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function tokens(s) {
+    return norm(s).split(/[^a-z0-9]+/).filter(Boolean);
+  }
+  function compact(s) {
+    return norm(s).replace(/[^a-z0-9]/g, "");
+  }
+
+  // Distance de Damerau-Levenshtein (alignement optimal) : une inversion de deux lettres compte pour 1
+  function lev(a, b) {
+    if (a === b) return 0;
+    var m = a.length, n = b.length, i, j;
+    if (!m) return n;
+    if (!n) return m;
+    var d = [];
+    for (i = 0; i <= m; i++) { d[i] = [i]; }
+    for (j = 0; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) {
+      for (j = 1; j <= n; j++) {
+        var c = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+        var v = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+        if (i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1))
+          v = Math.min(v, d[i - 2][j - 2] + 1);
+        d[i][j] = v;
+      }
+    }
+    return d[m][n];
+  }
+  // Seuil adapté à la longueur du mot attendu : pas de tolérance sur les mots courts
+  function fuzzyEq(tok, word) {
+    if (tok === word) return true;
+    var L = word.length;
+    var thr = L <= 4 ? 0 : (L <= 8 ? 1 : 2);
+    if (thr === 0) return false;
+    if (Math.abs(tok.length - L) > thr) return false;
+    return lev(tok, word) <= thr;
+  }
+
+  // ---------- Nombres (locale FR) ----------
+  // Sépare la valeur numérique du reste de la saisie (qui porte l'unité)
+  function splitNum(raw) {
+    if (raw == null) return null;
+    var s = String(raw);
+    var cut = Math.max(s.lastIndexOf("="), s.lastIndexOf(":"));
+    if (cut >= 0) s = s.slice(cut + 1);
+    s = s.replace(/[\u2212\u2012\u2013\u2014\u2010\u2011]/g, "-")
+         .replace(/[\u00a0\u202f\u2009\u2007]/g, " ");
+    s = s.replace(/(\d) (?=\d{3}(?:\D|$))/g, "$1");
+    s = s.replace(/-\s+(?=\d)/g, "-");
+    s = s.replace(/,/g, ".");
+    s = s.replace(/\s*[x\u00d7*\u00b7]?\s*10\s*\^\s*\(?\s*([-+]?\d+)\s*\)?/gi, "e$1");
+    var m = s.match(/-?\d+(?:\.\d+)?(?:e[-+]?\d+)?|-?\.\d+/i);
+    if (!m) return null;
+    var txt = m[0];
+    if (/^-?e/i.test(txt)) return null;
+    var v = parseFloat(txt);
+    if (!isFinite(v)) return null;
+    return { value: v, rest: s.slice(m.index + txt.length) };
+  }
+  function parseNum(raw) {
+    var sp = splitNum(raw);
+    return sp ? sp.value : null;
+  }
+
+  // ---------- Unités ----------
+  var SUP = { "\u00b9": "1", "\u00b2": "2", "\u00b3": "3", "\u2070": "0", "\u2074": "4",
+              "\u2075": "5", "\u2076": "6", "\u2077": "7", "\u2078": "8", "\u2079": "9" };
+  function normUnit(raw) {
+    var s = stripAccents(String(raw == null ? "" : raw).toLowerCase());
+    s = s.replace(/[\u207b\u2212\u2013\u2014\u2010\u2011]/g, "-");
+    s = s.replace(/[\u00b9\u00b2\u00b3\u2070\u2074-\u2079]/g, function (c) { return SUP[c] || ""; });
+    s = s.replace(/\^/g, "");
+    s = s.replace(/[.\u00b7\u2219\u22c5*\u00d7_,;:()\[\]'"\u2019`]/g, " ");
+    s = s.replace(/\s+/g, " ").trim();
+    return s;
+  }
+  // Mots parasites fréquents autour d'une unité (« 84,8 kg au total »)
+  var UNIT_STOP = ["environ","soit","au","aux","du","de","des","la","le","les","un","une","en","par","sur","et",
+                   "total","totale","valeur","absolue","arrondi","arrondie","donc","ainsi","pres","peu","dans","cas","je","trouve"];
+  // 'ok' : unité attendue reconnue | 'missing' : aucune unité saisie | 'wrong' : autre unité
+  function unitCheck(rest, unit) {
+    var s = normUnit(rest);
+    if (!s || !/[a-z\u00b0]/.test(s)) return "missing";
+    var chunks = s.split(" ").filter(function (t) {
+      return t && UNIT_STOP.indexOf(t) < 0 && /[a-z\u00b0]/.test(t);
+    });
+    if (!chunks.length) return "missing";
+    // Une unité composée (« N.m », « m s-1 ») doit être jugée en entier, jamais sur un seul de ses morceaux
+    var forms = [chunks.join("")];
+    if (chunks.length === 1) forms.push(chunks[0]);
+    for (var i = 0; i < unit.accept.length; i++)
+      if (forms.indexOf(unit.accept[i]) >= 0) return "ok";
+    return "wrong";
+  }
+
+  function nearValue(x, g) {
+    var v = g.value;
+    if (g.abs) { x = Math.abs(x); v = Math.abs(v); }
+    var tol = Math.max(g.absTol || 0, (g.relTol || 0) * Math.abs(v));
+    return Math.abs(x - v) <= tol + 1e-12;
+  }
+  // Nombre de décimales significatives écrites par l'élève (mantisse si notation scientifique),
+  // zéros de fin ignorés : sert à repérer un résultat non arrondi (plus précis que demandé).
+  function decimalsWritten(ans) {
+    var s = String(ans == null ? "" : ans);
+    var cut = Math.max(s.lastIndexOf("="), s.lastIndexOf(":"));
+    if (cut >= 0) s = s.slice(cut + 1);
+    s = s.replace(/[\u00a0\u202f\u2009\u2007\s]/g, "").replace(/,/g, ".");
+    s = s.replace(/[\u00d7x\u00b7*]10\^?[-+]?\d+/gi, "");
+    s = s.replace(/10\^[-+]?\d+/g, "");
+    s = s.replace(/e[-+]?\d+/gi, "");
+    var m = s.match(/-?\d*\.(\d+)/);
+    if (!m) return 0;
+    return m[1].replace(/0+$/, "").length;
+  }
+  function gradeNum(ans, g) {
+    var sp = splitNum(ans);
+    if (!sp) return { ok: false, score: 0, invalid: "Aucune valeur num\u00e9rique reconnue : saisis un nombre (ex. 12,5)." };
+    var roundBad = (g.round != null) && (decimalsWritten(ans) > g.round);
+    var cands = [g].concat(g.variants || []), best = null;
+    for (var i = 0; i < cands.length; i++) {
+      var c = cands[i];
+      if (!nearValue(sp.value, c)) continue;
+      var u = c.unit || (c === g ? g.unit : null);
+      var unitState = u ? unitCheck(sp.rest, u) : "ok";
+      if (u && unitState !== "ok" && c.strictUnit) continue;
+      var score = 1;
+      if (u && unitState !== "ok") score -= 0.5;   // unit\u00e9 manquante/fausse : -50%
+      if (roundBad) score -= 0.5;                   // r\u00e9sultat non arrondi : -50%
+      if (score < 0) score = 0;
+      var res = { ok: score === 1, score: score, valueOk: true };
+      if (u && unitState !== "ok") { res.unit = unitState; res.unitLabel = u.label; }
+      if (roundBad) res.round = true;
+      if (score === 1) return res;
+      if (!best || score > best.score) best = res;
+    }
+    return best || { ok: false, score: 0 };
+  }
+
+  function tokenMatches(toks, word) {
+    for (var i = 0; i < toks.length; i++) if (fuzzyEq(toks[i], word)) return true;
+    return false;
+  }
+  function gradeKw(ans, g) {
+    var toks = tokens(ans);
+    if (!toks.length) return { ok: false, invalid: "Réponse vide." };
+    var f = g.forbid || [];
+    for (var k = 0; k < f.length; k++) if (tokenMatches(toks, f[k])) return { ok: false };
+    for (var p = 0; p < g.any.length; p++) {
+      var pattern = g.any[p], all = true;
+      for (var q = 0; q < pattern.length && all; q++) {
+        var alts = pattern[q], hit = false;
+        for (var r = 0; r < alts.length && !hit; r++) hit = tokenMatches(toks, alts[r]);
+        all = hit;
+      }
+      if (all) return { ok: true };
+    }
+    return { ok: false };
+  }
+
+  function gradeCode(ans, g) {
+    var c = compact(ans);
+    if (!c) return { ok: false, invalid: "Réponse vide." };
+    var rawNoSpace = norm(ans).replace(/\s+/g, "");
+    var rj = g.rejectRaw || [];
+    for (var i = 0; i < rj.length; i++) if (new RegExp(rj[i], "i").test(rawNoSpace)) return { ok: false };
+    var rc = g.rejectContains || [];
+    for (i = 0; i < rc.length; i++) if (c.indexOf(rc[i]) >= 0) return { ok: false };
+    var eq = g.equals || [];
+    for (i = 0; i < eq.length; i++) if (c === eq[i]) return { ok: true };
+    var ct = g.contains || [];
+    for (i = 0; i < ct.length; i++) if (c.indexOf(ct[i]) >= 0) return { ok: true };
+    return { ok: false };
+  }
+
+  function gradeIntSet(ans, g) {
+    var m = String(ans).match(/\d+/g);
+    if (!m) return { ok: false, invalid: "Aucun numéro reconnu." };
+    var set = {}, n = 0, i;
+    for (i = 0; i < m.length; i++) { if (!set[+m[i]]) { set[+m[i]] = 1; n++; } }
+    if (n !== g.value.length) return { ok: false };
+    for (i = 0; i < g.value.length; i++) if (!set[g.value[i]]) return { ok: false };
+    return { ok: true };
+  }
+
+  function yesNo(ans) {
+    var n = norm(ans).replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+    if (!n) return null;
+    var first = n.split(" ")[0];
+    if (["oui", "o", "yes", "ok", "vrai"].indexOf(first) >= 0) return true;
+    if (["non", "n", "no", "faux"].indexOf(first) >= 0) return false;
+    var neg = ["ne convient pas", "insuffisant", "pas suffisant", "sous dimensionne", "trop faible", "ne suffit pas", "incapable", "pas capable", "pas adapte", "n est pas"];
+    for (var i = 0; i < neg.length; i++) if (n.indexOf(neg[i]) >= 0) return false;
+    var pos = ["convient", "suffisant", "suffit", "bien dimensionne", "surdimensionne", "adapte", "capable", "correct"];
+    for (i = 0; i < pos.length; i++) if (n.indexOf(pos[i]) >= 0) return true;
+    return null;
+  }
+  function gradeYesNo(ans, g) {
+    var v = yesNo(ans);
+    if (v === null) return { ok: false, invalid: "Commence ta réponse par « oui » ou « non »." };
+    return { ok: v === g.value };
+  }
+
+  // ---------- Composition des vitesses (relation de Chasles) ----------
+  function termSolids(term, solids) {
+    var toks = norm(term).split(/[^a-z0-9]+/).filter(Boolean), out = [];
+    for (var i = 0; i < toks.length; i++) {
+      var t = toks[i], cands = [t];
+      if (/^v[ab]?[a-z]{2,}$/.test(t)) cands.push(t.replace(/^v[ab]?/, ""));
+      var found = null;
+      for (var key in solids) {
+        if (!Object.prototype.hasOwnProperty.call(solids, key)) continue;
+        var syn = solids[key];
+        for (var s = 0; s < syn.length && !found; s++)
+          for (var c = 0; c < cands.length && !found; c++)
+            if (fuzzyEq(cands[c], syn[s])) found = key;
+        if (found) break;
+      }
+      if (found && out[out.length - 1] !== found) out.push(found);
+    }
+    return out;
+  }
+  function gradeChasles(ans, g) {
+    var s = String(ans);
+    if (!s.trim()) return { ok: false, invalid: "Réponse vide." };
+    if (/[-\u2212]\s*v/i.test(s.replace(/\/\s*-/g, "/"))) {
+      // signe moins devant un vecteur : forme non retenue
+      return { ok: false };
+    }
+    var sides = s.split("=");
+    if (sides.length !== 2) return { ok: false, invalid: "La relation doit contenir un seul signe « = »." };
+    function parseSide(x) {
+      var terms = x.split("+"), res = [];
+      for (var i = 0; i < terms.length; i++) {
+        if (!terms[i].trim()) continue;
+        var sol = termSolids(terms[i], g.solids);
+        if (sol.length !== 2) return null;
+        res.push(sol);
+      }
+      return res;
+    }
+    var L = parseSide(sides[0]), R = parseSide(sides[1]);
+    if (!L || !R) return { ok: false };
+    if (L.length === 2 && R.length === 1) { var tmp = L; L = R; R = tmp; }
+    if (L.length !== 1 || R.length !== 2) return { ok: false };
+    var i1 = L[0][0], k1 = L[0][1];
+    if (i1 === k1) return { ok: false };
+    function same(p, a, b) { return p[0] === a && p[1] === b; }
+    var a = R[0], b = R[1];
+    var okForm =
+      (same(a, i1, a[1]) && a[1] !== i1 && a[1] !== k1 && same(b, a[1], k1)) ||
+      (same(b, i1, b[1]) && b[1] !== i1 && b[1] !== k1 && same(a, b[1], k1));
+    return { ok: !!okForm };
+  }
+
+  function grade(ans, g) {
+    if (ans == null || !String(ans).trim()) return { ok: false, score: 0, invalid: "Saisis une réponse avant de valider." };
+    var r;
+    switch (g.type) {
+      case "num": return gradeNum(ans, g);
+      case "kw": r = gradeKw(ans, g); break;
+      case "code": r = gradeCode(ans, g); break;
+      case "intset": r = gradeIntSet(ans, g); break;
+      case "yesno": r = gradeYesNo(ans, g); break;
+      case "chasles": r = gradeChasles(ans, g); break;
+      default: return { ok: false, score: 0, invalid: "Type de question inconnu." };
+    }
+    r.score = r.ok ? 1 : 0;
+    return r;
+  }
+
+  function fmt(x, d) {
+    if (d == null) d = 2;
+    return x.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+
+  return { norm: norm, tokens: tokens, compact: compact, lev: lev, fuzzyEq: fuzzyEq,
+           parseNum: parseNum, splitNum: splitNum, normUnit: normUnit, unitCheck: unitCheck,
+           yesNo: yesNo, termSolids: termSolids, grade: grade, fmt: fmt };
+})();
+if (typeof module !== "undefined") module.exports = Grading;
+/*GRADING-END*/
+</script>
+<script>
+/* Générateur de questions à variables dynamiques (v2).
+   Questions numériques avec unité => l'unité est exigée (½ des points).
+   Pourcentages => arrondi au centième exigé (½ des points). */
+(function (root) {
+  "use strict";
+  var RI = function (a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; };
+  var CH = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+  function round2(x) { return Math.round(x * 100) / 100; }
+  function fr(x) { return String(x).replace(".", ","); }
+  function sup(e) { return "10<sup>" + e + "</sup>"; }
+  function numstr(v) {
+    if (v === 0) return "0";
+    var a = Math.abs(v), s;
+    if (a >= 1e-4 && a < 1e15) s = String(Number(v.toFixed(10)));
+    else s = v.toExponential(10).replace(/(\.\d*?)0+e/, "$1e").replace(/\.e/, "e");
+    return s.replace(".", ",");
+  }
+  function uforms(u) {
+    var b = u.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    var arr = [b];
+    if (b.indexOf("\u00b5") >= 0) arr.push(b.replace(/\u00b5/g, "u"));
+    return arr;
+  }
+  function unit(u) { return { label: u, accept: uforms(u) }; }
+
+  var C_UNIT = "R\u00e9ponds <strong>avec l'unit\u00e9</strong> (elle vaut la moiti\u00e9 des points).";
+  var C_ROUND = "Arrondis <strong>au centi\u00e8me</strong> (un r\u00e9sultat non arrondi retire la moiti\u00e9 des points).";
+  var C_EXP = "R\u00e9ponds par l'exposant seul.";
+  var C_NUM = "R\u00e9ponds par le nombre seul.";
+
+  var FAM = {
+    "longueur": [["km", 3], ["m", 0], ["dm", -1], ["cm", -2], ["mm", -3], ["\u00b5m", -6]],
+    "masse":    [["t", 6], ["kg", 3], ["g", 0], ["mg", -3], ["\u00b5g", -6]],
+    "\u00e9nergie": [["MWh", 6], ["kWh", 3], ["Wh", 0], ["mWh", -3]],
+    "puissance": [["GW", 9], ["MW", 6], ["kW", 3], ["W", 0], ["mW", -3]],
+    "informatique": [["To", 12], ["Go", 9], ["Mo", 6], ["ko", 3], ["o", 0]],
+    "volume": [["kL", 3], ["L", 0], ["dL", -1], ["cL", -2], ["mL", -3]]
+  };
+  function genConv() {
+    var us = FAM[CH(Object.keys(FAM))], i = RI(0, us.length - 1), j;
+    do { j = RI(0, us.length - 1); } while (j === i || Math.abs(us[i][1] - us[j][1]) > 6);
+    var u1 = us[i], u2 = us[j];
+    var V = round2(CH([RI(1, 9), RI(11, 99) / 10, RI(1, 9) * 10, RI(1, 9) + 0.5]));
+    var ans = V * Math.pow(10, u1[1] - u2[1]);
+    return { cat: "conv",
+      stem: "Convertis <strong>" + fr(V) + " " + u1[0] + "</strong> en " + u2[0] + ".",
+      hint: C_UNIT + " Notation scientifique autoris\u00e9e (ex. 2,5e-3).",
+      grader: { type: "num", value: ans, relTol: 0.005, absTol: 1e-12, unit: unit(u2[0]) },
+      ans: numstr(ans) + " " + u2[0] };
+  }
+
+  function genPow() {
+    var t = RI(1, 5), a, b, m, n, val, stem, hint = C_EXP;
+    if (t === 1) { a = RI(-4, 6); b = RI(-4, 6); val = a + b; stem = sup(a) + " \u00d7 " + sup(b) + " = 10<sup>?</sup>"; }
+    else if (t === 2) { a = RI(-3, 7); b = RI(-3, 6); val = a - b; stem = sup(a) + " \u00f7 " + sup(b) + " = 10<sup>?</sup>"; }
+    else if (t === 3) { a = RI(-3, 4); b = RI(2, 3); val = a * b; stem = "(" + sup(a) + ")<sup>" + b + "</sup> = 10<sup>?</sup>"; }
+    else if (t === 4) {
+      m = RI(2, 9); n = RI(2, 9); a = RI(-3, 4); b = RI(-3, 4);
+      val = m * n * Math.pow(10, a + b);
+      return { cat: "pow", stem: "(" + m + "\u00d7" + sup(a) + ") \u00d7 (" + n + "\u00d7" + sup(b) + ") = ?",
+        hint: C_NUM + " Notation scientifique autoris\u00e9e.",
+        grader: { type: "num", value: val, relTol: 0.005, absTol: 1e-12 }, ans: numstr(val) };
+    }
+    else { var k = RI(2, 8), lead = RI(1, 9), N = lead * Math.pow(10, k); val = k;
+      stem = "Dans l'\u00e9criture scientifique de <strong>" + N.toLocaleString("fr-FR") + "</strong>, quel est l'exposant de 10 ?"; }
+    return { cat: "pow", stem: stem, hint: hint, grader: { type: "num", value: val, absTol: 0 }, ans: String(val) };
+  }
+
+  var PREF = [
+    { n: "t\u00e9ra", s: "T", e: 12, syn: ["tera", "terra"] }, { n: "giga", s: "G", e: 9, syn: ["giga"] },
+    { n: "m\u00e9ga", s: "M", e: 6, syn: ["mega"] }, { n: "kilo", s: "k", e: 3, syn: ["kilo"] },
+    { n: "hecto", s: "h", e: 2, syn: ["hecto"] }, { n: "d\u00e9ca", s: "da", e: 1, syn: ["deca"] },
+    { n: "d\u00e9ci", s: "d", e: -1, syn: ["deci"] }, { n: "centi", s: "c", e: -2, syn: ["centi"] },
+    { n: "milli", s: "m", e: -3, syn: ["milli"] }, { n: "micro", s: "\u00b5", e: -6, syn: ["micro"] },
+    { n: "nano", s: "n", e: -9, syn: ["nano"] }, { n: "pico", s: "p", e: -12, syn: ["pico"] }
+  ];
+  var PUNIT = ["W", "m", "g", "o", "Hz", "L"];
+  function genPref() {
+    var t = RI(1, 4), p = CH(PREF), u = CH(PUNIT);
+    if (t === 1) return { cat: "pref", stem: "Le pr\u00e9fixe <strong>« " + p.n + " »</strong> correspond \u00e0 10<sup>?</sup>",
+      hint: C_EXP + " (ex. -6)", grader: { type: "num", value: p.e, absTol: 0 }, ans: String(p.e) };
+    if (t === 2) return { cat: "pref", stem: "10<sup>" + p.e + "</sup> correspond \u00e0 quel pr\u00e9fixe ?",
+      hint: "R\u00e9ponds par le nom du pr\u00e9fixe.", grader: { type: "kw", any: [[[p.n].concat(p.syn)]] }, ans: p.n };
+    if (t === 3) { var V = round2(CH([RI(1, 9), RI(11, 99) / 10])), val = V * Math.pow(10, p.e);
+      return { cat: "pref", stem: "\u00c9cris <strong>" + fr(V) + " " + p.s + u + "</strong> en " + u + ".",
+        hint: C_UNIT + " Notation scientifique autoris\u00e9e.",
+        grader: { type: "num", value: val, relTol: 0.005, absTol: 1e-14, unit: unit(u) }, ans: numstr(val) + " " + u }; }
+    var m = round2(CH([RI(1, 9), RI(11, 99) / 10])), N = m * Math.pow(10, p.e), pu = p.s + u;
+    return { cat: "pref", stem: "\u00c9cris <strong>" + fr(N) + " " + u + "</strong> en " + pu + ".",
+      hint: C_UNIT, grader: { type: "num", value: m, relTol: 0.005, absTol: 1e-12, unit: unit(pu) }, ans: fr(m) + " " + pu };
+  }
+
+  var PC = [5, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 75];
+  var BASES = [20, 40, 50, 60, 80, 100, 120, 150, 200, 240, 300, 400, 500];
+  function pctQ(stem, val, hint) {
+    return { cat: "pct", stem: stem, hint: (hint || C_ROUND), grader: { type: "num", value: round2(val), relTol: 0, absTol: 0.005, round: 2 }, ans: fr(round2(val)) };
+  }
+  function genPct() {
+    var t = RI(1, 5), p, N, a, b;
+    if (t === 1) { p = CH(PC); N = CH(BASES); return pctQ("Combien font <strong>" + p + " % de " + N + "</strong> ?", N * p / 100); }
+    if (t === 2) { b = RI(30, 480); a = RI(5, b - 1); return pctQ("<strong>" + a + "</strong> repr\u00e9sente quel pourcentage de <strong>" + b + "</strong> ?", a / b * 100); }
+    if (t === 3) { p = CH(PC); N = CH(BASES); return pctQ("Augmente <strong>" + N + "</strong> de <strong>" + p + " %</strong> : r\u00e9sultat ?", N * (1 + p / 100)); }
+    if (t === 4) { p = CH([5, 10, 15, 20, 25, 30, 40, 50]); N = CH(BASES); return pctQ("Diminue <strong>" + N + "</strong> de <strong>" + p + " %</strong> : r\u00e9sultat ?", N * (1 - p / 100)); }
+    a = RI(40, 400); do { b = RI(40, 400); } while (b === a);
+    return pctQ("Un prix passe de <strong>" + a + "</strong> \u00e0 <strong>" + b + "</strong>. Variation en % ?", (b - a) / a * 100,
+      C_ROUND + " Signe + ou \u2212 selon hausse ou baisse.");
+  }
+
+  var GENS = { conv: genConv, pow: genPow, pref: genPref, pct: genPct };
+  var SECTIONS = [
+    { key: "conv", title: "Conversion d'unit\u00e9s" }, { key: "pow", title: "Puissances de 10" },
+    { key: "pref", title: "Pr\u00e9fixes (suffixes de puissance de 10)" }, { key: "pct", title: "Pourcentages" }
+  ];
+  function generate(perCat) {
+    perCat = perCat || 10; var out = [];
+    SECTIONS.forEach(function (s) { var arr = []; for (var i = 0; i < perCat; i++) arr.push(GENS[s.key]()); out.push({ key: s.key, title: s.title, questions: arr }); });
+    return out;
+  }
+  var api = { generate: generate, SECTIONS: SECTIONS };
+  if (typeof module !== "undefined") module.exports = api; else root.QGEN = api;
+})(typeof window !== "undefined" ? window : this);
+
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var GEN=window.QGEN, G=window.Grading, PER=10, MODE=null, graded=false;
+  var cnt={sum:0,val:0,total:0};
+  var tStart=0,tTick=null;
+  function hms(ms){var s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h+":"+String(m).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+  function renderTimer(){var el=document.getElementById("timer"); if(el) el.textContent=hms(tStart?Date.now()-tStart:0);}
+  function startTimer(){tStart=Date.now(); if(tTick)clearInterval(tTick); tTick=setInterval(renderTimer,1000); renderTimer();}
+  function stopTimer(){if(tTick){clearInterval(tTick);tTick=null;}}
+  function fmtHTML(v){
+    if(v===0) return "0";
+    var a=Math.abs(v);
+    if(a>=1e-4 && a<1e15) return String(Number(v.toFixed(6))).replace(".",",");
+    var s=v.toExponential(3).replace(/(\.\d*?)0+e/,"$1e").replace(/\.e/,"e");
+    return s.replace(/e([-+]?\d+)/,"\u00d710<sup>$1</sup>").replace(".",",");
+  }
+  function note20(){ return cnt.val? Math.round(cnt.sum/cnt.val*200)/10 : null; }
+  function statusText(r){
+    if(r.empty) return "\u2717 Non r\u00e9pondue";
+    if(r.score===1) return "\u2713 Juste";
+    var d=[]; if(r.unit) d.push(r.unit==="wrong"?"unit\u00e9 incorrecte":"unit\u00e9 manquante"); if(r.round) d.push("non arrondi");
+    if(r.valueOk && r.score>0) return "\u2248 Valeur juste, "+d.join(" et ")+" : \u00bd point";
+    if(r.valueOk) return "\u2717 Valeur juste, mais "+d.join(" et ")+" : 0 point";
+    return "\u2717 Faux";
+  }
+  function updateBanner(){
+    var sc=document.getElementById("sc"), sub=document.getElementById("scsub");
+    if(MODE==="exam" && !graded){
+      sc.innerHTML="Masqu\u00e9e";
+      var filled=0; Array.prototype.forEach.call(document.querySelectorAll(".in"),function(i){ if(i.value.trim())filled++; });
+      sub.textContent=filled+" r\u00e9ponse(s) sur "+cnt.total+"  \u00b7  note d\u00e9voil\u00e9e \u00e0 la remise de la copie";
+      return;
+    }
+    var nv=note20();
+    sc.innerHTML=(nv===null?"-":String(nv).replace(".",","))+' <small>/20</small>';
+    sub.textContent=cnt.val?(cnt.val+" valid\u00e9e(s) sur "+cnt.total+"  \u00b7  "+(Math.round(cnt.sum*10)/10)+" pt"):"Aucune question valid\u00e9e";
+  }
+  function applyResult(d,q,r){
+    d.dataset.done="1";
+    d.querySelector(".in").disabled=true;
+    var vb=d.querySelector(".v"); if(vb) vb.disabled=true;
+    cnt.val++; cnt.sum+=r.score;
+    d.classList.add(r.score===1?"ok":(r.score===0.5?"half":"ko"));
+    d.querySelector(".st").textContent=statusText(r);
+    var exp=d.querySelector(".exp"); exp.hidden=false;
+    exp.querySelector("b").innerHTML=(q.grader.type==="kw")?q.ans:(fmtHTML(q.grader.value)+(q.grader.unit?" "+q.grader.unit.label:""));
+  }
+  function qEl(idx,q){
+    var d=document.createElement("div"); d.className="q"; d.__q=q;
+    d.innerHTML='<p class="stem"><span class="qn">'+(idx+1)+'</span> '+q.stem+'</p>'+
+      '<p class="hint">'+q.hint+'</p>'+
+      '<div class="row"><input type="text" class="in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="R\u00e9ponse"><button type="button" class="btn v">Valider</button><span class="st" aria-live="polite"></span></div>'+
+      '<div class="exp" hidden><span>R\u00e9ponse\u00a0: </span><b></b></div>';
+    var inp=d.querySelector(".in"), btn=d.querySelector(".v"), st=d.querySelector(".st");
+    function val(){
+      if(MODE!=="training"||d.dataset.done) return;
+      var r=G.grade(inp.value,q.grader);
+      if(r.invalid){ st.textContent=r.invalid; inp.focus(); return; }
+      applyResult(d,q,r); updateBanner();
+    }
+    btn.addEventListener("click",val);
+    inp.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); val(); } });
+    inp.addEventListener("input",function(){ if(MODE==="exam"&&!graded) updateBanner(); });
+    return d;
+  }
+  function build(){
+    var data=GEN.generate(PER); cnt={sum:0,val:0,total:0}; graded=false;
+    document.body.classList.remove("graded");
+    var sb=document.getElementById("submit");
+    if(sb){ sb.disabled=false; delete sb.dataset.armed; sb.textContent="J'ai fini, je fais corriger ma copie"; }
+    document.getElementById("warn").textContent="";
+    var host=document.getElementById("drill"); host.innerHTML="";
+    data.forEach(function(sec){
+      cnt.total+=sec.questions.length;
+      var card=document.createElement("section"); card.className="themecard";
+      var h=document.createElement("h2"); h.innerHTML=sec.title+' <span class="cnt">'+sec.questions.length+" questions</span>";
+      card.appendChild(h);
+      var wrap=document.createElement("div"); wrap.className="qs";
+      sec.questions.forEach(function(q,i){ wrap.appendChild(qEl(i,q)); });
+      card.appendChild(wrap); host.appendChild(card);
+    });
+    window.__drill=data; startTimer(); updateBanner(); window.scrollTo(0,0);
+  }
+  function gradeAll(){
+    if(graded) return; graded=true; document.body.classList.add("graded"); stopTimer();
+    Array.prototype.forEach.call(document.querySelectorAll(".q"),function(d){
+      if(d.dataset.done) return;
+      var q=d.__q, v=d.querySelector(".in").value;
+      var r=v.trim()?G.grade(v,q.grader):{ok:false,score:0,empty:true};
+      if(r.invalid) r={ok:false,score:0};
+      applyResult(d,q,r);
+    });
+    updateBanner();
+    var sw=document.getElementById("submitwrap"); if(sw) sw.scrollIntoView({block:"center"});
+  }
+  function startMode(m){
+    MODE=m;
+    document.body.classList.remove("no-mode");
+    document.body.classList.add(m==="exam"?"mode-exam":"mode-training");
+    build();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".btn-mode"),function(b){
+    b.addEventListener("click",function(){ startMode(b.getAttribute("data-mode")); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-per]"),function(b){
+    b.addEventListener("click",function(){
+      PER=+b.getAttribute("data-per");
+      Array.prototype.forEach.call(document.querySelectorAll("[data-per]"),function(x){ x.setAttribute("aria-pressed",x===b?"true":"false"); });
+    });
+  });
+  document.getElementById("regen").addEventListener("click",build);
+  var submitBtn=document.getElementById("submit");
+  submitBtn.addEventListener("click",function(){
+    if(!submitBtn.dataset.armed){
+      var filled=0,total=0; Array.prototype.forEach.call(document.querySelectorAll(".in"),function(i){ total++; if(i.value.trim())filled++; });
+      submitBtn.dataset.armed="1"; submitBtn.textContent="Confirmer : corriger d\u00e9finitivement";
+      document.getElementById("warn").textContent=(total-filled)+" r\u00e9ponse(s) vide(s), compt\u00e9e(s) fausse(s). Apr\u00e8s correction, plus aucune modification possible.";
+      return;
+    }
+    document.getElementById("warn").textContent=""; submitBtn.disabled=true; gradeAll();
+  });
+  renderTimer();
+})();
+</script>
+
+</body>
+</html>

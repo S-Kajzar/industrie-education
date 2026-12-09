@@ -1,0 +1,16 @@
+{
+  "id": "agv",
+  "titre": "Automotrice à grande vitesse",
+  "type": "activite",
+  "description": "Activité corrigée et interactive : Automotrice à grande vitesse.",
+  "mots_cles": [
+    "MRUV",
+    "Continuité",
+    "Repère absolu",
+    "Diagramme des vitesses"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/CINEMATIQUE : index.html?ex=agv",
+  "ex": "agv"
+}

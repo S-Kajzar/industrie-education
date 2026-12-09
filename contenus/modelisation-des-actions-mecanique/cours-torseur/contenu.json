@@ -1,0 +1,9 @@
+{
+  "id": "cours-torseur",
+  "titre": "Torseur d'action mécanique",
+  "type": "cours",
+  "description": "Cours interactif : écrire une action mécanique sous forme de torseur, changer de point de réduction et additionner des torseurs, avec un simulateur, un exemple pas à pas et un quiz.",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Modelisation-des-actions-mecanique : cours-torseur.html"
+}

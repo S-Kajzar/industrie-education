@@ -1,0 +1,18 @@
+{
+  "id": "iti-ite",
+  "titre": "ITI ou ITE : choisir son isolation",
+  "type": "exercice",
+  "niveau": 2,
+  "description": "Exercice corrigé et interactif : ITI ou ITE : choisir son isolation.",
+  "mots_cles": [
+    "ITI / ITE",
+    "Ponts thermiques",
+    "Déphasage",
+    "Inertie",
+    "Climats"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Habitat-durable : index.html?ex=iti-ite",
+  "ex": "iti-ite"
+}

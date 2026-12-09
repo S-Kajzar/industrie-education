@@ -35,6 +35,7 @@ npm run chaine                      # contrôle 20/20 des annales (outils/verifi
 python3 outils/importer.py          # importe les fichiers HTML de medias/import/ (l'Action le fait, avec --commit)
 python3 outils/importer.py --reimporter annales/<id>.json   # réimporte une fiche selon les règles du dépôt rapide
 python3 outils/annale.py F.html     # contrôle un fichier autonome (ou une fiche d'annale .json) avant dépôt
+python3 outils/reprendre.py STATIQUE   # reprend un ancien dépôt (--tous : tous ceux de outils/reprise.json), lot 1-A
 python3 production/proteger.py brut.html final.html   # protège les réponses (gabarit v2 ; met à niveau un fichier v1)
 npm run servir                      # http://127.0.0.1:4173/industrie-education/, comme GitHub Pages
 npm test                            # suite complète : chaîne (20/20 + construction), puis tous les tests (sans réseau)
@@ -105,6 +106,8 @@ outils/annale.py         contrôle d'un fichier autonome (HTML complet, aucune r
                          source d'une annale
 outils/illustrations.py  variantes WebP des images (cache hors dépôt dans .cache/)
 outils/importer.py       import des fichiers déposés : fiches préremplies (brouillon, ou relu si « Déjà relus »), nouvelles versions (lots 1e, 1g)
+outils/reprendre.py      reprise des anciens dépôts de cours (lot 1-A) : reprise.json (dépôts et décisions),
+                         reprise-etat.json (valeurs écrites : relance sans écraser le back-office), rapport-reprise.md
 outils/verifier-annales.js, annale-parfaite.js   contrôle 20/20 des annales avant la construction
 outils/charge-annale.js  lecture des corrections d'un fichier v1 ou v2 protégé (contrôle 20/20, lot 2)
 outils/chaine.js         chaîne de publication : contrôle 20/20, contrôle des fichiers déposés, puis construction

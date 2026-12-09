@@ -1,0 +1,9 @@
+{
+  "id": "force-moment",
+  "titre": "Force, moment et couple",
+  "type": "exercice",
+  "description": "Moment d'une force, bras de levier, équilibre, basculement, double levier et composantes d'une force : neuf parties à faire en mode entraînement ou en mode examen.",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Modelisation-des-actions-mecanique : force-moment.html"
+}

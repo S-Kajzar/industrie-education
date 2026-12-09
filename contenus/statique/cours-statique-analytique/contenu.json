@@ -1,0 +1,12 @@
+{
+  "id": "cours-statique-analytique",
+  "titre": "Statique analytique",
+  "type": "cours",
+  "description": "Cours interactif de statique analytique (niveau 3) : PFS, solide soumis à deux forces, torseurs des liaisons, problème plan, moment d'une force, méthode de résolution, quiz.",
+  "notions": [
+    "statique"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/STATIQUE : cours-statique-analytique.html"
+}

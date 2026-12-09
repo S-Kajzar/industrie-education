@@ -1,0 +1,27 @@
+{
+  "titre": "Résistance des matériaux",
+  "theme": "mecanique",
+  "publics": [
+    "si",
+    "sti2d"
+  ],
+  "description": "Résistance des matériaux, cours et exercices interactifs de deux niveaux : traction, compression, cisaillement, concentration de contraintes, loi de Hooke ; études de cas.",
+  "ordre": [
+    "cours-traction-n1",
+    "cours-cisaillement-n1",
+    "cours-rdm",
+    "traction-n1",
+    "cisaillement-n1",
+    "traction",
+    "cisaillement",
+    "traction-essais",
+    "cisaillement-poinconnage",
+    "concentration",
+    "etude-potence",
+    "etude-transbordeur",
+    "etude-futuroscope"
+  ],
+  "pages_d_origine": {
+    "index.html": "module"
+  }
+}

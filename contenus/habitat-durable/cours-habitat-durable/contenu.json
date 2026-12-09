@@ -1,0 +1,18 @@
+{
+  "id": "cours-habitat-durable",
+  "titre": "Habitat durable : maison performante",
+  "type": "cours",
+  "niveau": 1,
+  "description": "Cours interactif : Habitat durable : maison performante.",
+  "mots_cles": [
+    "Bioclimatique",
+    "Isolation",
+    "Ventilation",
+    "Énergies renouvelables",
+    "RE2020"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Habitat-durable : index.html?ex=cours-habitat-durable",
+  "ex": "cours-habitat-durable"
+}

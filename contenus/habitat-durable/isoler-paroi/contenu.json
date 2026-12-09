@@ -1,0 +1,17 @@
+{
+  "id": "isoler-paroi",
+  "titre": "Isoler une paroi",
+  "type": "exercice",
+  "niveau": 1,
+  "description": "Exercice corrigé et interactif : Isoler une paroi.",
+  "mots_cles": [
+    "Conductivité λ",
+    "Résistance R",
+    "Coefficient U",
+    "Déperdition"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Habitat-durable : index.html?ex=isoler-paroi",
+  "ex": "isoler-paroi"
+}

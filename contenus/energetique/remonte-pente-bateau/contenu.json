@@ -1,0 +1,16 @@
+{
+  "id": "remonte-pente-bateau",
+  "titre": "Remonte-pente et bateau",
+  "type": "activite",
+  "niveau": 1,
+  "description": "Activité corrigée et interactive : Remonte-pente et bateau.",
+  "mots_cles": [
+    "Puissance moyenne",
+    "Rendement",
+    "Résistance"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Energetique : index.html?ex=remonte-pente-bateau",
+  "ex": "remonte-pente-bateau"
+}

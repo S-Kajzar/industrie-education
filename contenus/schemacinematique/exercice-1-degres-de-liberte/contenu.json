@@ -1,0 +1,9 @@
+{
+  "id": "exercice-1-degres-de-liberte",
+  "titre": "Degrés de liberté",
+  "type": "exercice",
+  "description": "Exercice interactif sur les degrés de liberté : trois séries.",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/SchemaCinematique : exercice-1-degres-de-liberte.html"
+}

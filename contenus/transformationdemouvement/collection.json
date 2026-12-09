@@ -1,0 +1,15 @@
+{
+  "titre": "Transformation de mouvement : portail, convoyeur, ascenseur",
+  "theme": "mecanique",
+  "publics": [
+    "si",
+    "sti2d"
+  ],
+  "description": "Rapport de réduction, fréquence de rotation, vitesse angulaire et vitesse linéaire sur trois systèmes : portail à crémaillère, convoyeur à chaîne, ascenseur à treuil et réducteur roue et vis sans fin.",
+  "ordre": [
+    "transformationdemouvement"
+  ],
+  "pages_d_origine": {
+    "index.html": "transformationdemouvement"
+  }
+}

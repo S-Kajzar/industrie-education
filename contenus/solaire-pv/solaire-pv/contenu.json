@@ -1,0 +1,9 @@
+{
+  "id": "solaire-pv",
+  "titre": "Le solaire photovoltaïque : alimenter une pompe de récupération d'eau de pluie",
+  "type": "exercice",
+  "description": "Chaîne d'énergie d'une installation photovoltaïque autonome : identification des constituants, association de cellules et de batteries, puissance, énergie, rendement et autonomie.",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/solaire-PV : index.html"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "vanne-admission",
+  "titre": "Vanne d'admission d'air",
+  "type": "activite",
+  "description": "Activité corrigée et interactive : Vanne d'admission d'air.",
+  "mots_cles": [
+    "MRU",
+    "MRUV",
+    "Glissière hélicoïdale",
+    "Distance parcourue"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/CINEMATIQUE : index.html?ex=vanne-admission",
+  "ex": "vanne-admission"
+}

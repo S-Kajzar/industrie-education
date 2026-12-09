@@ -1,0 +1,15 @@
+{
+  "titre": "Chaînes d'information et d'énergie",
+  "theme": "systemes",
+  "publics": [
+    "si",
+    "sti2d"
+  ],
+  "description": "QCM corrigé et interactif : Chaînes d'information et d'énergie.",
+  "ordre": [
+    "qcm-chaine-info-et-energie"
+  ],
+  "pages_d_origine": {
+    "index.html": "qcm-chaine-info-et-energie"
+  }
+}
