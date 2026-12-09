@@ -135,6 +135,8 @@ test('page simple : collection, contenu repris copié octet pour octet, métadon
     source: 'S-Kajzar/Levier-Simple : index.html',
     description: 'Calculer l’effort sur un levier en statique, avec le principe fondamental de la statique.',
   });
+  // Une seule page : la collection reprend sa description.
+  expect(lireJSON(racine, 'contenus/levier-simple/collection.json').description).toBe(fiche.description);
   // Notions rapprochées par le titre et la description (catalogue/notions.json) ; pas d'image (bandeau).
   expect(fiche.image).toBeUndefined();
   const c = construire(racine);
@@ -182,7 +184,10 @@ test('gros dépôt : page copiée une fois dans module/, une fiche par ?ex=, car
     .toEqual(['cisaillement-n2', 'collection.json', 'cours-traction', 'etude-pont', 'module', 'traction-n1']);
   expect(fs.readFileSync(path.join(racine, base, 'module/index.html'))).toEqual(fs.readFileSync(path.join(SOURCE, 'Gros-Module/index.html')));
   expect(lireJSON(racine, `${base}/module/contenu.json`)).toMatchObject({ id: 'module', module: true, mode: 'repris',
-    titre: 'Résistance des matériaux', source: 'S-Kajzar/Gros-Module : index.html' });
+    titre: 'Résistance des matériaux', source: 'S-Kajzar/Gros-Module : index.html',
+    description: 'Résistance des matériaux : tout le module en une seule page (1 cours, 2 exercices et 1 étude de cas).' });
+  // La collection prend la description lue dans la page du module.
+  expect(lireJSON(racine, `${base}/collection.json`).description).toBe('Le module de résistance des matériaux, avec ses cours et ses exercices.');
   // Une fiche par carte : titre, rubrique (type), mots-clés, niveau (-n1), sans fichier à elle.
   const exo = lireJSON(racine, `${base}/traction-n1/contenu.json`);
   expect(exo).toMatchObject({ id: 'traction-n1', ex: 'traction-n1', titre: 'Câble de grue', type: 'exercice', niveau: 1,

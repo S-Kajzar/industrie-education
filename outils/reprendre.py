@@ -66,6 +66,22 @@ PHRASES = {"cours": "Cours interactif", "exercice": "Exercice corrigé et intera
            "activite": "Activité corrigée et interactive", "etude": "Étude de cas corrigée et interactive",
            "qcm": "QCM corrigé et interactif", "formulaire": "Formulaire interactif"}
 TEXTE_MIN = 20
+# Description générée d'une collection de plusieurs contenus : ce qu'elle contient, compté par type.
+NOMS_DE_TYPE = {"cours": ("cours", "cours"), "exercice": ("exercice", "exercices"), "activite": ("activité", "activités"),
+                "etude": ("étude de cas", "études de cas"), "qcm": ("QCM", "QCM"),
+                "formulaire": ("formulaire", "formulaires")}
+
+
+def contenu_de_collection(types):
+    """« 1 cours, 3 exercices et 1 étude de cas » : types comptés, dans l'ordre de NOMS_DE_TYPE."""
+    parties = []
+    for t, (un, plusieurs) in NOMS_DE_TYPE.items():
+        n = types.count(t)
+        if n:
+            parties.append(f"{n} {un if n == 1 else plusieurs}")
+    if len(parties) > 1:
+        return ", ".join(parties[:-1]) + " et " + parties[-1]
+    return parties[0] if parties else ""
 # Ressources qu'un fichier repris peut charger : copiées à côté de lui, avec leur chemin relatif d'origine.
 ATTRIBUTS_RESSOURCE = {"src", "href", "srcset", "poster", "data", "background"}
 URL_CSS = re.compile(r"""url\(\s*(['"]?)([^'")]+)\1\s*\)|@import\s+(['"])([^'"]+)\3""", re.IGNORECASE)
@@ -265,7 +281,7 @@ def nettoyer_titre(titre):
     titre = espaces(titre)
     titre = re.sub(r"^(exercice|qcm|cours)\s*[—–-]\s*", "", titre, flags=re.IGNORECASE)
     titre = re.split(r"\s+[—–|]\s+", titre)[0]
-    titre = re.sub(r"\s*:\s*exercices? interactifs?$", "", titre, flags=re.IGNORECASE)
+    titre = re.sub(r"\s*:\s*(cours et )?exercices?( interactifs?)?$", "", titre, flags=re.IGNORECASE)
     return titre.strip()
 
 
@@ -531,7 +547,7 @@ class Reprise:
         publics = reglages.get("publics") or self.config.get("publics_par_defaut") or ["si", "sti2d"]
 
         # Contenus
-        ordre, pages_d_origine = [], {}
+        ordre, pages_d_origine, types, descriptions = [], {}, [], []
         for c in plan["contenus"]:
             ident = c["id"]
             while ident in pris:
@@ -576,6 +592,22 @@ class Reprise:
             if gardes:
                 rapport["gardes"][ident] = gardes
             ordre.append(ident)
+            if statut == "relu":
+                types.append(type_)
+                descriptions.append(description)
+
+        # Description de la collection : reprise.json ; une seule page, la sienne ; plusieurs, celle de la page
+        # d'accueil (module ou menu), sinon ce qu'elle contient.
+        enumeration = contenu_de_collection(types)
+        description_collection = reglages.get("description")
+        if not description_collection and not plan["module"] and len(plan["pages"]) == 1 and descriptions:
+            description_collection = descriptions[0]
+        if not description_collection and accueil is not None:
+            lue = description_de_page(accueil)
+            description_collection = lue if len(lue) >= TEXTE_MIN else ""
+        if not description_collection:
+            description_collection = (f"{titre_collection.rstrip('.')} : {enumeration}, interactifs." if enumeration
+                                      else f"{titre_collection.rstrip('.')} : cours et exercices interactifs.")
 
         # Page du module d'un gros dépôt : publiée, sans carte.
         if plan["module"]:
@@ -587,8 +619,8 @@ class Reprise:
                 self.controler(fiche.parent / "index.html", fiche.parent, rapport)
                 # Page sans carte : son titre est celui de la collection, sa description dit ce qu'elle contient.
                 valeurs = {"id": DOSSIER_MODULE, "titre": titre_collection, "type": "activite",
-                           "description": f"{titre_collection} : cours, exercices et activités interactifs, en une "
-                                          f"seule page (ancien dépôt {nom}).",
+                           "description": f"{titre_collection.rstrip('.')} : tout le module en une seule page"
+                                          + (f" ({enumeration})." if enumeration else "."),
                            "mode": "repris", "source": f"{self.proprietaire}/{nom} : {plan['module']}",
                            "statut": "relu", "module": True}
                 cree, gardes = self.fiche(fiche, valeurs, list(valeurs))
@@ -607,8 +639,7 @@ class Reprise:
                     rapport["liens_casses"].append(f"{p} → {lien}")
 
         valeurs = {"titre": titre_collection, "theme": theme, "publics": publics,
-                   "description": reglages.get("description")
-                   or f"{titre_collection} : cours et exercices interactifs repris de l'ancien dépôt {nom}.",
+                   "description": description_collection,
                    "ordre": ordre, "pages_d_origine": dict(sorted(pages_d_origine.items()))}
         cree, gardes = self.fiche(base / "collection.json", valeurs, list(valeurs))
         if gardes:
