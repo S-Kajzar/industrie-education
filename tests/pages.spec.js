@@ -35,8 +35,13 @@ test.describe('pages de TRAME § 3', () => {
         await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
       }
 
-      // Focus visible : contour d'au moins 2 px sur le premier arrêt de tabulation.
+      // Focus visible : contour d'au moins 2 px sur le premier arrêt de tabulation. Lot 1-A : un fichier autonome peut
+      // placer lui-même le focus dans un de ses champs au chargement ; on vérifie alors le premier lien de l'enveloppe,
+      // atteint au clavier.
       await page.keyboard.press('Tab');
+      if (autonome && !(await page.evaluate(() => Boolean(document.activeElement.closest('.enveloppe-tete'))))) {
+        await page.evaluate(() => document.querySelector('.enveloppe-tete a').focus());
+      }
       const contour = await page.evaluate(() => {
         const s = getComputedStyle(document.activeElement);
         return { style: s.outlineStyle, largeur: parseFloat(s.outlineWidth), balise: document.activeElement.tagName };

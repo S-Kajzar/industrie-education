@@ -170,8 +170,19 @@ const PROPRIETES_RELEVEES = ['display', 'position', 'visibility', 'boxSizing', '
   'borderTopWidth', 'borderTopStyle', 'borderTopColor', 'borderLeftWidth', 'borderLeftColor', 'minHeight', 'cursor',
   'opacity', 'zIndex'];
 
+// Lot 1-A : Math.random est amorcé de la même façon dans les deux pages comparées (original et enveloppé), pour qu'un
+// fichier qui tire son contenu au hasard (exercice à valeurs aléatoires, jeu) produise les mêmes éléments.
 async function stylesDuCorps(browser, adresse, apres) {
   const contexte = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  await contexte.addInitScript(() => {
+    let graine = 20261209;
+    Math.random = () => {
+      graine = (graine + 0x6D2B79F5) | 0;
+      let t = Math.imul(graine ^ (graine >>> 15), 1 | graine);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  });
   const page = await contexte.newPage();
   page.on('dialog', (d) => d.accept());
   await page.goto(adresse);

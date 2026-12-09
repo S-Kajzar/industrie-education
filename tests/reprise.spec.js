@@ -62,6 +62,18 @@ function anciensDepots() {
   ecrire('Avec-Tiers/graphe.html', page({ titre: 'Graphe de vitesse',
     tete: '<script src="https://cdn.exemple.test/graphe.min.js"></script>\n', corps: '<p>Tracer le graphe de la vitesse en fonction du temps.</p>' }));
   ecrire('Avec-Tiers/propre.html', page({ titre: 'Vitesse moyenne', corps: '<p>Calculer une vitesse moyenne sur un trajet en ligne droite.</p>' }));
+  // Cartes avec étiquette et pastille de niveau ; pages avec meta description, et page d'attente « en cours d'édition ».
+  const etiquetee = (ex, etiquette, pastille, titre) => `<article class="mode-card carte-v"><div class="mc-head"><span class="mc-tag">${etiquette}`
+    + `${pastille ? ` <span class="pastille ${pastille}">${pastille === 'n2' ? 'Niveau 2' : 'Graphique'}</span>` : ''}</span><h3>${titre}</h3></div>`
+    + `<ul class="cv-mots"><li>Contrainte</li></ul><a class="btn" href="?ex=${ex}">Ouvrir</a></article>`;
+  ecrire('Etiquettes/index.html', page({ titre: 'Module étiqueté', corps: `<h2>Tout</h2>${etiquetee('cours-traction', 'Cours 1', 'g', 'Traction')}`
+    + `${etiquetee('exo-traction', 'Exercice 2.3', 'n2', 'Traction')}${etiquetee('qcm-rdm', 'QCM 1.1', '', 'Questions de cours')}`
+    + `${etiquetee('atelier', 'Atelier', '', 'Atelier libre')}` }));
+  ecrire('Pages-Meta/index.html', page({ titre: 'Menu', corps: '<p>Menu des pages du dépôt factice des descriptions.</p>' }));
+  ecrire('Pages-Meta/cours-a.html', page({ titre: 'Cours A',
+    tete: '<meta name="description" content="Description de la balise meta, écrite pour les moteurs de recherche.">\n',
+    corps: '<p>Accueil · Cours A : fil d’Ariane, jamais une description.</p>' }));
+  ecrire('Pages-Meta/cours-b.html', page({ titre: 'Cours B', corps: '<p>Ce cours est en cours d’édition : il sera mis en ligne prochainement.</p>' }));
   return source;
 }
 
@@ -74,6 +86,8 @@ const CONFIG = {
     'Mecanique-Pages': { theme: 'mecanique' },
     'Gros-Module': { theme: 'mecanique' },
     'Avec-Tiers': { theme: 'mecanique' },
+    Etiquettes: { theme: 'mecanique' },
+    'Pages-Meta': { theme: 'mecanique' },
     // Ancien catalogue : ses métadonnées font foi.
     Catalogue: {},
   },
@@ -189,6 +203,13 @@ test('gros dépôt : page copiée une fois dans module/, une fiche par ?ex=, car
   expect(collection).toContain('href="../gros-module/module/?ex=traction-n1"');
   expect(collection).not.toMatch(/href="[^"]*gros-module\/module\/"/);
   expect(lire(racine, '_site/catalogue/index.html')).toContain('gros-module/module/?ex=etude-pont');
+  // Un second gros dépôt : sa page « module » est publiée aussi (l'identifiant « module » se répète d'une collection à
+  // l'autre) ; un identifiant ?ex= déjà pris ailleurs (« cours-traction ») reçoit le nom de sa collection.
+  expect(reprendre(racine, 'Etiquettes').status).toBe(0);
+  expect(existe(racine, 'contenus/etiquettes/etiquettes-cours-traction/contenu.json')).toBe(true);
+  expect(construire(racine).status).toBe(0);
+  expect(etatSite(racine).publiees).toEqual(expect.arrayContaining(['gros-module/module/', 'etiquettes/module/']));
+  expect(etatSite(racine).a_corriger.fiches_retenues).toEqual([]);
 }));
 
 test('gros dépôt sans page de module publiée : ses exercices sont retenus, pas de carte vers une page absente', () => avecSite(CONFIG, (racine) => {
@@ -281,3 +302,22 @@ test('ancien catalogue : ses métadonnées font foi ; nom réservé évité ; d�
   expect(ecarte.status).not.toBe(0);
   expect(ecarte.stderr).toContain('Dépôt « Vieille-Vitrine » écarté : ancienne vitrine.');
 }));
+
+test('cartes étiquetées : type et niveau lus sur la carte, titres en double distingués ; description de page ; page en cours d’édition en brouillon', () => avecSite(CONFIG, (racine) => {
+  const r = reprendre(racine, 'Etiquettes', 'Pages-Meta');
+  expect(r.status, r.stderr).toBe(0);
+  const fiche = (rel) => lireJSON(racine, `contenus/${rel}/contenu.json`);
+  expect(fiche('etiquettes/cours-traction')).toMatchObject({ titre: 'Traction (cours 1)', type: 'cours' });
+  // « Graphique » n'est pas un niveau ; « Niveau 2 » en est un.
+  expect(fiche('etiquettes/cours-traction').niveau).toBeUndefined();
+  expect(fiche('etiquettes/exo-traction')).toMatchObject({ titre: 'Traction (exercice 2.3)', type: 'exercice', niveau: 2 });
+  expect(fiche('etiquettes/qcm-rdm')).toMatchObject({ titre: 'Questions de cours', type: 'qcm' });
+  expect(fiche('etiquettes/atelier').type).toBe('activite');
+  expect(lireJSON(racine, 'contenus/etiquettes/collection.json').titre).toBe('Module étiqueté');
+  // Meta description d'abord, jamais un fil d'Ariane ; page d'attente : brouillon, signalée dans le rapport.
+  expect(fiche('pages-meta/cours-a').description).toBe('Description de la balise meta, écrite pour les moteurs de recherche.');
+  expect(fiche('pages-meta/cours-b')).toMatchObject({ statut: 'brouillon', description: 'Cours interactif : Cours B.' });
+  expect(fiche('pages-meta/cours-a').statut).toBe('relu');
+  expect(lire(racine, 'outils/rapport-reprise.md')).toContain('En brouillon : cours-b : page « en cours d\'édition » dans l\'ancien dépôt.');
+}));
+
