@@ -74,7 +74,7 @@
     return etapes;
   }
 
-  // Titre de l'accueil : celui du moment (heure locale), ou, une visite sur deux, une accroche tirée au hasard ;
+  // Titre de l'accueil : celui du moment (heure locale), ou, une visite sur deux, une accroche de la période tirée au hasard ;
   // puis tapé au clavier, faute comprise. Le h1 reçoit tout de suite le texte final (lecteurs d'écran, moteurs) ;
   // la frappe est une copie masquée aux lecteurs d'écran, dans la même case : rien ne bouge.
   function titreEvolutif() {
@@ -86,11 +86,15 @@
     if (etiquette) etiquette.textContent = JOURS[maintenant.getDay()] + ' · ' + maintenant.getHours() + ' h';
     var variante = document.querySelector('.accueil-titre-variante[data-moment="' + moment + '"]');
     if (!variante) return;
-    var accroches = tous('.accueil-titre-variante[data-accroche]');
+    // Accroches de la période : en semaine de 6 h à 18 h, « journee » ; le soir, la nuit et le week-end, « soir ».
+    var jour = maintenant.getDay();
+    var heure = maintenant.getHours();
+    var periode = jour !== 0 && jour !== 6 && heure >= 6 && heure < 18 ? 'journee' : 'soir';
+    var accroches = tous('.accueil-titre-variante[data-accroche="' + periode + '"]');
     var choisie = accroches.length && Math.random() < 0.5 ? accroches[auHasard(accroches.length)] : variante;
     titre.textContent = choisie.textContent;
     titre.setAttribute('data-moment', moment);
-    if (choisie !== variante) titre.setAttribute('data-accroche', '');
+    if (choisie !== variante) titre.setAttribute('data-accroche', periode);
     var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (calme || html.getAttribute('data-mode') === 'projection') return;
     taper(titre, choisie.textContent);

@@ -11,22 +11,34 @@
     "cours": "Comprendre\ncomment ça marche.",
     "matin": "Bien réveillé ?\nUn exercice avant le cours.",
     "midi": "Pause midi.\nCinq minutes, un exercice.",
-    "soir": "Ce soir,\non s’entraîne.",
+    "soir": "Ce soir,\non s’entraîne !",
     "nuit": "Encore debout ?\nUn dernier pour la route.",
     "week-end": "Le week-end aussi,\nça tourne."
   },
-  "accroches_accueil": [
-    "Bienvenue\nà l’atelier.",
-    "Un épisode de plus ?\nNon, un exercice.",
-    "Saison 1 :\nla statique.",
-    "Appuyez\nsur lecture.",
-    "Sans abonnement,\nsans compte.",
-    "Binge-watchez\nles torseurs.",
-    "Prochain épisode :\nla RDM.",
-    "Le catalogue\nest ouvert.",
-    "Plus addictif\nqu’une série.",
-    "Choisissez un thème.\nLancez-vous."
-  ],
+  "accroches_accueil": {
+    "journee": [
+      "Qu’est-ce qu’on révise\naujourd’hui ?",
+      "Par quoi\non commence ?",
+      "Une notion\nà éclaircir ?",
+      "Un sujet\nqui coince ?",
+      "Quelle machine\non décortique ?",
+      "Un torseur\nà apprivoiser ?",
+      "Une annale\nà terminer ?",
+      "Bonjour.\nOn s’y met ?",
+      "Prêt à\ndémonter un système ?",
+      "Qu’est-ce qui\nvous intrigue ?",
+      "On regarde\ncomment ça tourne ?",
+      "Un exercice,\net on y voit plus clair."
+    ],
+    "soir": [
+      "Bienvenue\nà l’atelier.",
+      "Saison 1 – épisode 8 :\nla statique analytique.",
+      "Sans abonnement,\nsans compte.",
+      "Binge-watchez\nles torseurs.",
+      "Prochain épisode :\nla RDM.",
+      "Choisissez un thème.\nLancez-vous."
+    ]
+  },
   "depot_rapide": {
     "type": "exercice",
     "theme": "systemes",

@@ -161,14 +161,16 @@ défaut (lu par les moteurs et sans JavaScript), puis le script le remplace. La 
 | 6 h – 8 h | Bien réveillé ? Un exercice avant le cours. |
 | 8 h – 12 h, 14 h – 17 h (par défaut) | Comprendre comment ça marche. |
 | 12 h – 14 h | Pause midi. Cinq minutes, un exercice. |
-| 17 h – 22 h | Ce soir, on s'entraîne. |
+| 17 h – 22 h | Ce soir, on s'entraîne ! |
 | 22 h – 6 h | Encore debout ? Un dernier pour la route. |
 
 **Titre tapé au clavier** (décisions de Sébastien, 10/12/2026). Le grand titre arrive comme tapé au clavier :
 lettre à lettre (40 à 95 ms par lettre, pause après la ponctuation), avec une faute de trois lettres sur des touches
 voisines (AZERTY) dans un mot d'au moins cinq lettres (jamais le premier), effacées une à une puis reprises ; curseur
 de la couleur du texte, retiré 2,4 s après la fin. Une visite sur deux, le titre tapé n'est pas celui du moment mais
-une accroche tirée au hasard dans `site.json` → `accroches_accueil` (même format que les titres : courte, retour à la
+une accroche tirée au hasard dans `site.json` → `accroches_accueil`, dans la liste de la période : `journee` en
+semaine de 6 h à 18 h (ton de conversation, questions courtes : « Par quoi on commence ? »), `soir` le soir, la nuit
+et le week-end (ton plus joueur : « Binge-watchez les torseurs. ») (même format que les titres : courte, retour à la
 ligne libre, 60 caractères au plus). Le h1 reçoit tout de suite le texte final (lecteurs d'écran), transparent
 pendant la frappe ; la frappe est une copie `aria-hidden` dans la même case. Les accroches sont empilées, masquées,
 avec les six titres : la hauteur réservée est celle du plus haut, rien ne bouge. Sans JavaScript : le titre par
