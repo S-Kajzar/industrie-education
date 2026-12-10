@@ -1,0 +1,71 @@
+{
+  "id": "station-epuration-degrilleur-cables",
+  "titre": "Station d'épuration : méthanisation des boues et dégrilleur à câbles",
+  "presentation": "Étude d'une station d'épuration qui méthanise ses boues : choix du type de traitement, bilan carbone de la digestion, réseau IP de surveillance, centrifugation, implantation d'une torchère ; puis un dégrilleur à câbles : ACV et choix d'épaisseur de la poche de raclage, chaîne de puissance du levage, cycle de dégrillage, trajectoire et course du vérin, pression de contact. Huit parties, 4 heures conseillées.",
+  "fichier": "/medias/depots/station-epuration-degrilleur-cables.html",
+  "publics": [
+    "sti2d"
+  ],
+  "theme": "mecanique",
+  "notions": [
+    "cinematique-graphique",
+    "statique"
+  ],
+  "notions_proposees": [
+    {
+      "id": "analyse-cycle-de-vie",
+      "nom": "Analyse du cycle de vie"
+    },
+    {
+      "id": "simulation-rdm",
+      "nom": "Simulation de résistance des matériaux"
+    },
+    {
+      "id": "rendement-global",
+      "nom": "Rendement global"
+    },
+    {
+      "id": "transmission-treuil",
+      "nom": "Transmission par treuil"
+    },
+    {
+      "id": "trajectoire",
+      "nom": "Trajectoire d'un point"
+    },
+    {
+      "id": "pression-de-contact",
+      "nom": "Pression de contact"
+    },
+    {
+      "id": "bilan-carbone",
+      "nom": "Bilan carbone"
+    }
+  ],
+  "requetes": [
+    "annale corrigée sti2d itec",
+    "exercice analyse du cycle de vie choix matériau corrigé",
+    "rendement global motoréducteur treuil exercice",
+    "trajectoire d'un point vérin palonnier exercice",
+    "bilan carbone station d'épuration méthanisation",
+    "adresse ip masque nombre d'hôtes exercice"
+  ],
+  "pistes_image": [
+    "Dégrilleur dans le canal d'entrée d'une station d'épuration",
+    "Digesteurs de méthanisation d'une station d'épuration",
+    "Torchère de biogaz"
+  ],
+  "duree_min": 240,
+  "origine": {
+    "diplome": "Baccalauréat technologique STI2D",
+    "epreuve": "Ingénierie, innovation et développement durable – Innovation technologique et éco-conception",
+    "session": 2025
+  },
+  "afficher_origine": false,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18390/18390-btn-sujet-2i2d-itec-me3-v1-0.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "brouillon",
+  "mis_a_jour": "2026-12-10"
+}
