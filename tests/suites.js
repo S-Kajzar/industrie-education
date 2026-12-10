@@ -25,6 +25,7 @@ const SUITES = {
     'projeter', // calque Projeter (projection)
     'requetes', // aucune requête vers un tiers, sur chaque page construite
     'theme', // mode sombre : système, bouton mémorisé, impression et projection en clair, contrastes AA
+    'accroche', // accroche tapée de l'accueil (bulle, faute effacée, mouvement réduit, sans saut)
     'titre', // titre évolutif de l'accueil
   ],
   code: [

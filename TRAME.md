@@ -85,7 +85,7 @@ CLAUDE.md                consignes pour Claude Code
 TRAME.md                 ce document
 DESIGN.md                design system
 admin/config.yml         configuration du back-office Sveltia CMS, servi à l'adresse /admin/ (§ 9)
-site.json                nom, base, indexable, GoatCounter, éditeur, contact, titres d'accueil
+site.json                nom, base, indexable, GoatCounter, éditeur, contact, titres et accroches d'accueil
 catalogue/
   themes.json            les 5 thèmes (id, nom, exemples, illustration, familles : lot 3a)
   publics.json           les 4 publics (id, nom, actif)
@@ -195,7 +195,7 @@ tests/
 
 | Gabarit | Contenu | Maquette |
 |---|---|---|
-| `accueil` | Titre évolutif sur illustration (DESIGN § 7 et § 9), recherche, index des 5 thèmes (lot 3a : nombre de familles et de contenus d'un thème présenté par familles), 4 publics, contenus à la une, Annales, bloc « Bientôt : Labo et Maquettes », bloc Enseignants | Canvas, « Accueil retenue — M1 × charte atelier » |
+| `accueil` | Accroche tapée et titre évolutif sur illustration (DESIGN § 7 et § 9), recherche, index des 5 thèmes (lot 3a : nombre de familles et de contenus d'un thème présenté par familles), 4 publics, contenus à la une, Annales, bloc « Bientôt : Labo et Maquettes », bloc Enseignants | Canvas, « Accueil retenue — M1 × charte atelier » |
 | `catalogue` | Filtres Thème / Famille (lot 3a : pour un thème présenté par familles) / Type / Filière / Niveau ; cartes (image si elle existe, sinon bandeau) ; compteur ; fonctionne sans JavaScript | Canvas, « Catalogue — M1 × charte atelier » |
 | `liste` | Public ou thème : titre sur rail, illustration du thème, collections groupées, cartes | — |
 | `theme` | Lot 3a, thème présenté par familles : titre sur rail, illustration du thème, une tuile par famille (nom, nombre de contenus, répartition par type, trois titres d'exemple, illustration ou bandeau typographique ; toute la tuile est un lien), « Autres », tuile des annales du thème ; aucune carte de contenu | — |
@@ -301,7 +301,7 @@ uniquement à Sébastien.
 | Accueil | `catalogue/a-la-une.json`, `catalogue/a-venir.json` | Contenus à la une ; Labo et Maquettes : titre, promesse, planche |
 | Notions | `catalogue/notions.json` (une entrée par notion) | Identifiant, libellé affiché, synonymes (import, lot 1g) |
 | Thèmes | `catalogue/themes.json` | Nom, nom court, exemples, illustration avec son crédit, mots-clés (thème proposé à l'import, lot 1g), familles (lot 3a : identifiant, nom, collections, ordre, illustration avec son crédit) |
-| Réglages du site | `site.json` | Éditeur, contact, code GoatCounter (lot 1i), indexable, titres de l'accueil par moment, planche de l'accueil, valeurs par défaut du dépôt rapide (type, filières, thème, collection, source ; lot 1g) |
+| Réglages du site | `site.json` | Éditeur, contact, code GoatCounter (lot 1i), indexable, titres de l'accueil par moment, phrases d'accroche de l'accueil, planche de l'accueil, valeurs par défaut du dépôt rapide (type, filières, thème, collection, source ; lot 1g) |
 | Ressources | `medias/cartes/`, `medias/illustrations/` (images), `medias/depots/` (fichiers HTML), `medias/import/` (dépôt rapide en attente) | Téléversement, 5 Mo au plus par fichier, noms nettoyés ; aucune transformation des images, aucune banque d'images |
 | Articles (lot 4) | `methodes/*.md` | Titre, résumé, date de publication, statut (brouillon, relu), notions, corps |
 

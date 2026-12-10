@@ -207,6 +207,16 @@ body:where(.vitrine,.atelier),.enveloppe-tete,.enveloppe-pied,.enveloppe-fiche,.
 :where(.vitrine,.atelier) .accueil-titre-pile{display:grid}
 :where(.vitrine,.atelier) .accueil-titre-pile>*{grid-area:1/1}
 :where(.vitrine,.atelier) .accueil-titre-variante{visibility:hidden}
+/* Accroche tapée comme dans une discussion (§ 7) : bulle bordée, pointe encre en bas à gauche, curseur encre.
+   Toutes les phrases sont empilées dans la même case (masquées) : la bulle a d'emblée la taille de la plus longue. */
+:where(.vitrine,.atelier) .accueil-bulle{display:grid; width:fit-content; max-width:min(100%,42rem); margin:0 0 24px; padding:10px 16px; border:var(--trait-fort) solid var(--encre); background:var(--jaune-pale); color:var(--encre); font:600 1.25rem/1.35 var(--f-texte); position:relative}
+:where(.vitrine,.atelier) .accueil-bulle::after{content:""; position:absolute; left:-2px; top:100%; width:16px; height:14px; background:var(--encre); clip-path:polygon(0 0,100% 0,0 100%)}
+:where(.vitrine,.atelier) .accueil-bulle>*{grid-area:1/1}
+:where(.vitrine,.atelier) .accueil-bulle-variante{visibility:hidden}
+/* Pendant la frappe, le texte final reste dans la page (lu par les lecteurs d'écran) mais transparent. */
+:where(.vitrine,.atelier) .accueil-bulle[data-frappe] .accueil-bulle-texte{opacity:0}
+:where(.vitrine,.atelier) .accueil-bulle-frappe::after{content:""; display:inline-block; width:.5em; height:1.1em; margin-left:2px; vertical-align:-.15em; background:var(--encre); animation:curseur-clignote 1s steps(1) infinite}
+@keyframes curseur-clignote{50%{opacity:0}}
 :where(.vitrine,.atelier) .accueil-suite{margin-top:36px; display:flex; flex-wrap:wrap; gap:24px; align-items:center; justify-content:space-between}
 :where(.vitrine,.atelier) .accueil-accroche{margin:0; font-size:1.1875rem; line-height:1.45; max-width:460px}
 :where(.vitrine,.atelier) .accueil-suite .recherche{flex:0 1 520px}

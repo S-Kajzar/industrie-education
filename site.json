@@ -15,6 +15,18 @@
     "nuit": "Encore debout ?\nUn dernier pour la route.",
     "week-end": "Le week-end aussi,\nça tourne."
   },
+  "accroches_accueil": [
+    "Bienvenue sur la plateforme des sciences industrielles.",
+    "Les sciences industrielles, à la demande.",
+    "Un épisode de plus ? Non : un exercice de plus.",
+    "Ici, on enchaîne les torseurs comme des épisodes.",
+    "Saison 1 : la statique. La suite au prochain exercice.",
+    "Pas d’abonnement, pas de compte. Appuyez sur lecture.",
+    "Tout le catalogue des sciences industrielles, gratuit.",
+    "Plus addictif qu’une série, et utile pour l’examen.",
+    "Le meilleur de la mécanique, en libre accès.",
+    "Choisissez un thème. Lancez un exercice. Recommencez."
+  ],
   "depot_rapide": {
     "type": "exercice",
     "theme": "systemes",

@@ -78,7 +78,7 @@ Dans le menu de gauche (sur téléphone, le menu ☰), de la plus utilisée à l
 | Accueil | contenus à la une ; textes de Labo et Maquettes |
 | Notions | ajouter une notion ou changer son libellé |
 | Thèmes | nom, exemples et planche des cinq thèmes ; leurs familles de collections (lot 3a) |
-| Réglages du site | mentions légales, mesure d'audience, ouverture aux moteurs, titres et planche de l'accueil |
+| Réglages du site | mentions légales, mesure d'audience, ouverture aux moteurs, titres, accroches et planche de l'accueil |
 
 Il n'y a plus de rubrique « Images et crédits » : le crédit d'une image se saisit avec l'image, dans la fiche qui
 l'utilise (partie 2). Chaque rubrique rappelle en tête ce qu'elle contient, et chaque champ délicat a une aide en
@@ -368,6 +368,9 @@ nouvelle page. Tant que l'ancienne fiche est publiée, rien n'est redirigé, et 
   publication le refuse tant que le nom de l'éditeur, le directeur de la publication ou l'adresse de contact
   manquent.
 - **Titre d'accueil selon le moment** : un retour à la ligne dans le champ est un retour à la ligne à l'écran.
+- **Phrases d'accroche de l'accueil** : une phrase par ligne (90 caractères au plus). L'accueil en tire une au hasard à
+  chaque visite et la tape, faute de frappe comprise, au-dessus du titre. La première est celle des moteurs et des
+  navigateurs sans JavaScript. Évitez les noms de marque (Netflix…) : voir la note de livraison.
 - **Planche de l'accueil** : voir la partie 3.
 - **Mesure d'audience** (code GoatCounter) : voir la partie 7.
 - **Valeurs par défaut du dépôt rapide** (lot 1g) : type, filières, thème, collection et source appliqués aux fichiers
