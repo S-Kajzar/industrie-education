@@ -22,7 +22,9 @@ Ce qui n'est pas décrit n'est pas à faire. Une contradiction entre ces documen
   le compteur GoatCounter (lot 1i), et seulement si `site.json` → `goatcounter` contient un code : `_/mesure.js`,
   servi par le site, envoie une image 1×1 à `https://<code>.goatcounter.com/count` (chemin sans paramètres, titre,
   provenance sans paramètres, taille d'écran ; événements : nom et identifiant de page). Jamais de script tiers
-  (`gc.zgo.at`), jamais de cookie ni de bandeau, jamais Google Analytics. Pas de Google Fonts, pas de CDN : les
+  (`gc.zgo.at`), jamais de cookie ni de bandeau, jamais Google Analytics. Lot 3s : le formulaire « Signaler une erreur »
+  envoie, au seul clic sur « Envoyer », la page, le type, l'endroit et le message à l'adresse de `site.json` →
+  `signalement` (service `signalement/`), et rien d'autre ; aucune requête au chargement. Pas de Google Fonts, pas de CDN : les
   polices et bibliothèques sont copiées dans le dépôt. Le back-office `/admin/` (Sveltia CMS) est une exception
   documentée, hors du site public : un adulte seul s'y connecte, sans aucune donnée de visiteur. Ses seuls hôtes
   autorisés sont `api.github.com` (lecture et commits), `avatars.githubusercontent.com` (avatar du compte connecté)

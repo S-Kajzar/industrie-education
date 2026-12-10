@@ -301,6 +301,22 @@ body:where(.vitrine,.atelier),.enveloppe-tete,.enveloppe-pied,.enveloppe-fiche,.
 :where(.vitrine,.atelier,.enveloppe-tete,.enveloppe-pied,.enveloppe-fiche,.projeter) .contenu-suite-sens{font-size:.8125rem; font-weight:600; color:var(--encre-2)}
 :where(.vitrine,.atelier,.enveloppe-tete,.enveloppe-pied,.enveloppe-fiche,.projeter) .contenu-suite-titre{font:700 1.125rem/1.15 var(--f-titre)}
 :where(.vitrine,.atelier,.enveloppe-tete,.enveloppe-pied,.enveloppe-fiche,.projeter) .contenu-signaler{margin:16px 0 0; text-align:center}
+/* Formulaire « Signaler une erreur » (lot 3s) : replié sous le lien, centré sous le contenu, aligné à gauche dedans. */
+:where(.vitrine,.atelier,.enveloppe-pied) .signaler-boite{max-width:36rem; margin:0 auto; text-align:left}
+:where(.vitrine,.atelier,.enveloppe-pied) .signaler-boite>summary{cursor:pointer; justify-content:center}
+:where(.vitrine,.atelier,.enveloppe-pied) .service-corps .signaler-boite{margin:0}
+:where(.vitrine,.atelier,.enveloppe-pied) .service-corps .signaler-boite>summary{justify-content:flex-start}
+:where(.vitrine,.atelier,.enveloppe-pied) .signaler-formulaire{margin:8px 0 0; padding:12px 14px; border:var(--trait-fort) solid var(--encre); background:var(--papier); color:var(--encre); font-size:.9375rem}
+:where(.vitrine,.atelier,.enveloppe-pied) .signaler-formulaire p{margin:0 0 12px}
+:where(.vitrine,.atelier,.enveloppe-pied) .signaler-formulaire label{display:block; font-weight:600; margin:0 0 4px}
+:where(.vitrine,.atelier,.enveloppe-pied) .signaler-formulaire :is(select,input,textarea){box-sizing:border-box; width:100%; min-height:44px; padding:8px 10px; border:1px solid var(--trait); background:var(--papier); color:var(--encre); font:inherit}
+:where(.vitrine,.atelier,.enveloppe-pied) .signaler-formulaire textarea{resize:vertical}
+:where(.vitrine,.atelier,.enveloppe-pied) .signaler-facultatif{font-weight:400; color:var(--encre-2)}
+:where(.vitrine,.atelier,.enveloppe-pied) .signaler-avertissement{font-size:.8125rem; color:var(--encre-2)}
+:where(.vitrine,.atelier,.enveloppe-pied) .signaler-piege{position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden}
+:where(.vitrine,.atelier,.enveloppe-pied) .signaler-etat:empty{display:none}
+:where(.vitrine,.atelier,.enveloppe-pied) .signaler-etat{margin:0; padding:8px 10px; border-left:var(--trait-fort) solid var(--vert); background:var(--vert-pale)}
+:where(.vitrine,.atelier,.enveloppe-pied) .signaler-etat[data-erreur]{border-left-color:var(--rouge); background:var(--rouge-pale)}
 :where(.vitrine,.atelier) .demonstration{margin:0 0 26px; background:var(--jaune-pale); border:var(--trait-fort) solid var(--encre); padding:10px 14px}
 :where(.vitrine,.atelier) .correction{margin:8px 0 18px; max-width:72ch; border:1px solid var(--trait-fin); background:var(--papier)}
 :where(.vitrine,.atelier) .correction>summary{cursor:pointer; padding:10px 12px; font-weight:600}

@@ -1,0 +1,33 @@
+# Effacement des tickets anciens (lot 3s) : public en partie mineur, on ne garde pas les messages plus de six mois
+# après leur traitement. Chaque mois, le texte de chaque ticket fermé depuis plus de 180 jours est remplacé par
+# « [effacé] » et le ticket est verrouillé ; ne restent que le titre, les étiquettes et le lien vers la PR.
+# L'historique des modifications d'un ticket reste visible du seul propriétaire (dépôt privé) : pour tout effacer,
+# bouton « Delete issue » dans GitHub.
+name: Effacer les tickets anciens
+
+on:
+  schedule:
+    - cron: '0 4 1 * *'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  effacer:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          LIMITE=$(date -u -d '180 days ago' +%Y-%m-%dT%H:%M:%SZ)
+          for page in 1 2 3 4 5 6 7 8 9 10; do
+            gh api "repos/$GITHUB_REPOSITORY/issues?state=closed&per_page=100&page=$page" \
+              --jq ".[] | select(.pull_request == null and .closed_at < \"$LIMITE\" and .body != \"[effacé]\") | .number" > numeros.txt
+            gh api "repos/$GITHUB_REPOSITORY/issues?state=closed&per_page=100&page=$page" --jq 'length' | grep -qx 0 && break
+            while read -r n; do
+              gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$n" -f body='[effacé]' > /dev/null
+              gh api -X PUT "repos/$GITHUB_REPOSITORY/issues/$n/lock" > /dev/null || true
+              echo "Ticket n° $n effacé."
+            done < numeros.txt
+          done
