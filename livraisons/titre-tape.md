@@ -23,6 +23,11 @@ nouvelle dépendance.**
   dans le h1 dès le chargement ; accroche une visite sur deux ; trois lettres fausses effacées une à une puis
   reprise ; rien ne bouge pendant la frappe à 360 et 1280 px ; mouvement réduit sans frappe.
 - `tests/titre.spec.js` : hasard figé sur le titre du moment.
+- `tests/images-annales.spec.js` (contraste du titre sur la planche) : la frappe est rendue transparente avec le h1
+  pour mesurer le fond (sinon le texte en cours de frappe était pris pour le fond). Vert 5 fois de suite.
+- `npm test` : 984 verts, 1 ignoré, 1 échec (le contraste ci-dessus), corrigé puis relancé seul. `npm run
+  test:critere` : vert sur les trois dépôts factices. Après fusion de `main` (documentation seule) : accroche,
+  titre, images-annales et pages relancés, verts.
 
 ## À faire par Sébastien
 
