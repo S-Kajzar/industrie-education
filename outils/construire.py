@@ -70,7 +70,10 @@ import illustrations  # noqa: E402  (outils/illustrations.py)
 DEPOT = Path(__file__).resolve().parent.parent
 # Gabarits Jinja2. La variable d'environnement permet aux tests de simuler une erreur de code (gabarit cassé).
 GABARITS = Path(os.environ.get("INDUSTRIE_GABARITS") or DEPOT / "gabarits")
-UMAMI_SCRIPT = "https://cloud.umami.is/script.js"
+# Mesure d'audience (lot 1i) : GoatCounter, compteur « code » de site.json. Le script d'envoi est servi par le site
+# (statique/mesure.js) ; le seul hôte extérieur contacté est celui du compteur.
+GOATCOUNTER_COMPTEUR = "https://{code}.goatcounter.com/count"
+GOATCOUNTER_CODE = r"^[a-z0-9](?:[a-z0-9-]{0,48}[a-z0-9])?$"
 # Paquet npm du back-office (npm install). La variable d'environnement permet aux tests d'en simuler l'absence.
 SVELTIA = Path(os.environ.get("INDUSTRIE_SVELTIA") or DEPOT / "node_modules" / "@sveltia" / "cms")
 # Modules que Sveltia charge à la demande depuis unpkg.com et que le site sert lui-même (table d'import de
@@ -585,18 +588,17 @@ def charger_site(lecteur):
         raise ErreurConstruction("site.json : « origine » doit être de la forme « https://hote », sans « / » final.")
     if not isinstance(site.get("indexable"), bool):
         raise ErreurConstruction("site.json : « indexable » doit valoir true ou false.")
-    umami = site.get("umami") or ""
-    if not isinstance(umami, str) or (umami.strip() and not re.match(r"^[0-9a-fA-F-]{8,}$", umami.strip())):
-        raise ErreurConstruction("site.json : « umami » doit être vide ou contenir l’identifiant du site Umami.")
-    site["umami"] = umami.strip()
-    # Adresse du script : elle dépend de la région choisie à la création du compte Umami Cloud.
-    script = site.get("umami_script") or UMAMI_SCRIPT
-    if not isinstance(script, str) or not re.match(r"^https://[a-z0-9.-]+\.[a-z]{2,}(:\d+)?/\S*$", script.strip(), re.I):
+    # Réglages d'Umami (avant le lot 1i) : plus lus, ignorés.
+    for ancien in ("umami", "umami_script"):
+        site.pop(ancien, None)
+    code = site.get("goatcounter") or ""
+    if not isinstance(code, str) or (code.strip() and not re.match(GOATCOUNTER_CODE, code.strip())):
         raise ErreurConstruction(
-            "site.json : « umami_script » doit être l’adresse complète du script Umami, en https:// "
-            f"(par défaut : {UMAMI_SCRIPT})."
+            "site.json : « goatcounter » doit être vide ou contenir le code du compte GoatCounter "
+            "(minuscules, chiffres et tirets, ex. « industrie-education » pour industrie-education.goatcounter.com)."
         )
-    site["umami_script"] = script.strip()
+    site["goatcounter"] = code.strip()
+    site["goatcounter_compteur"] = GOATCOUNTER_COMPTEUR.format(code=site["goatcounter"]) if site["goatcounter"] else ""
     for champ in ("editeur", "hebergeur"):
         # Le back-office n'écrit pas un champ facultatif vide : un éditeur entièrement vide peut être absent.
         site[champ] = {} if site.get(champ) is None else site[champ]
@@ -2110,7 +2112,6 @@ class Constructeur:
             racine=self.prefixe(chemin),
             chemin=chemin,
             url_absolue=self.url_absolue(chemin),
-            umami_script=self.site["umami_script"],
             # Lot 1g : titre raccourci entre deux mots (60 caractères au plus) avant le suffixe du site ;
             # description de 160 caractères au plus, coupée en fin de phrase ou entre deux mots.
             titre_document=titre if chemin == "" else f"{couper(titre, TITRE_PAGE_MAX)} — {self.site['nom']}",
@@ -2294,7 +2295,7 @@ class Constructeur:
             racine = self.prefixe(chemin)
             page = envelopper(
                 source, self.lecteur.rel(contenu["html"]),
-                str(module.tete(racine, self.site, self.site["umami_script"])),
+                str(module.tete(racine, self.site)),
                 str(module.haut(contenu, racine, self.site)),
                 str(module.bas(contenu, racine, self.site, self.url_absolue(chemin))),
             )
@@ -2379,7 +2380,7 @@ class Constructeur:
         racine = self.prefixe(chemin)
         page = envelopper(
             source, self.lecteur.rel(annale["html"]),
-            str(module.tete(racine, self.site, self.site["umami_script"])),
+            str(module.tete(racine, self.site)),
             str(module.haut(annale, racine, self.site, avec_fiche=True)),
             str(module.bas(annale, racine, self.site, self.url_absolue(chemin))),
             debut_tete=str(module.debut_tete(self.titre_annale(annale), couper(annale["presentation"],
@@ -2638,7 +2639,7 @@ class Constructeur:
                                        "**incomplètes** (Réglages du site : " + ", ".join(manquantes) + ")"),
             "- Ouvert aux moteurs de recherche (indexable) : " + ("**oui**" if self.site["indexable"] else
                                                                   "**non** (préproduction)"),
-            "- Mesure d’audience : " + ("**Umami**" if self.site["umami"] else "**aucune**"),
+            "- Mesure d’audience : " + ("**GoatCounter**" if self.site["goatcounter"] else "**aucune**"),
             "",
         ]
         return "\n".join(lignes)
@@ -2669,7 +2670,7 @@ class Constructeur:
             f"(dont {repris} autonome{'s' if repris > 1 else ''}), {pluriel(len(self.annales), 'annale')}, "
             f"{pluriel(len(self.images.publiees), 'image')} traitée{'s' if len(self.images.publiees) > 1 else ''}.",
             "Indexation : " + ("autorisée." if self.site["indexable"] else "interdite (noindex, robots.txt fermé)."),
-            "Mesure d’audience : " + ("Umami." if self.site["umami"] else "aucune (site.json, « umami » vide)."),
+            "Mesure d’audience : " + ("GoatCounter." if self.site["goatcounter"] else "aucune (site.json, « goatcounter » vide)."),
         ]
         brouillons = [b["fiche"] for b in self.brouillons]
         if brouillons:

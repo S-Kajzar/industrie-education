@@ -20,8 +20,8 @@ Bac Pro MSPC, BTS MS). Priorités, dans l'ordre : **1. contenu et site de qualit
 enseignants et visibilité auprès des élèves (référencement), 3. monétisation (reportée, rien à coder)**.
 
 Le site est **statique, gratuit, sans compte, sans cookie**. Une partie du public est mineure : aucune donnée
-personnelle, aucun traceur tiers, aucune ressource chargée depuis un tiers, sauf la mesure d'audience Umami
-(sans cookie).
+personnelle, aucun traceur tiers, aucune ressource chargée depuis un tiers, sauf la requête du compteur de la
+mesure d'audience GoatCounter (sans cookie, programme servi par le site).
 
 ## 2. Décisions
 
@@ -40,7 +40,7 @@ personnelle, aucun traceur tiers, aucune ressource chargée depuis un tiers, sau
 | Publication fiable (décisions du 27/11, lot 1e) | **Une erreur de contenu ne retient que sa fiche** : le reste du site part en ligne, la fiche est signalée « à corriger » (résumé de publication, bandeau de `/admin/`) ; une erreur de code arrête toujours la publication. Contrôles dès la saisie dans `/admin/`, brouillons jamais bloquants. Pas de branche par enregistrement : les commits restent directs sur `main` |
 | Annales | Produites hors du dépôt par le **projet Claude « Exercices interactifs »** (gabarit `gabarit-exercice-interactif.html`) : un fichier HTML autonome par sujet. Déposées par le back-office avec une fiche (`annale.json`), enveloppées par le site comme les contenus repris, jamais modifiées. Publication seulement au statut `relu` (§ 11) |
 | Référencement | Socle technique dès le lot 1 ; contenus lisibles par les moteurs et les IA ; articles Méthodes relus, publiés à date programmée (§ 12) |
-| Mesure d'audience | Umami Cloud, offre gratuite, sans cookie (adresse du script réglable dans `site.json`). Cinq actions comptées, avec le seul identifiant de la page : annale commencée en entraînement ou en examen, copie corrigée, impression, projection. Google Search Console et Bing Webmaster Tools à la bascule |
+| Mesure d'audience | **GoatCounter** (goatcounter.com, décision du 10/12/2026, lot 1i, à la place d'Umami Cloud et de ses 6 mois d'historique) : gratuit, sans cookie ni bandeau, hébergé dans l'UE, historique sans limite. Code du compte réglable dans `site.json` (`goatcounter`, vide = aucune mesure). Programme d'envoi `statique/mesure.js` servi par le site (pas de `count.js` chargé depuis `gc.zgo.at`) ; seule requête extérieure : `https://<code>.goatcounter.com/count`, avec le chemin sans paramètres, le titre, la provenance sans paramètres et la taille d'écran ; rien depuis `localhost`. Cinq actions comptées comme événements, avec le seul identifiant de la page en titre : annale commencée en entraînement ou en examen, copie corrigée, impression, projection. Export CSV trimestriel par Sébastien. Google Search Console et Bing Webmaster Tools à la bascule. Jamais Google Analytics |
 | Comptes élève / prof | Hors périmètre (V2 ultérieure) |
 | Monétisation, encarts partenaires | Hors périmètre. La page Partenaires existe en version « sans partenaire » |
 
@@ -85,7 +85,7 @@ CLAUDE.md                consignes pour Claude Code
 TRAME.md                 ce document
 DESIGN.md                design system
 admin/config.yml         configuration du back-office Sveltia CMS, servi à l'adresse /admin/ (§ 9)
-site.json                nom, base, indexable, Umami, éditeur, contact, titres d'accueil
+site.json                nom, base, indexable, GoatCounter, éditeur, contact, titres d'accueil
 catalogue/
   themes.json            les 5 thèmes (id, nom, exemples, illustration, familles : lot 3a)
   publics.json           les 4 publics (id, nom, actif)
@@ -218,7 +218,7 @@ Chaque lot : une session Claude Code, des tests verts, une pull request, une `NO
 |---|---|---|
 | **0 Socle** | Structure, gabarits, construction, démonstrations, 1 contenu repris, publication, tests | **livré** (PR n° 1) |
 | **1-A Reprise** | `outils/reprendre.py` : reprise des anciens dépôts de cours de S-Kajzar (sauf exceptions et doublons tranchés le 8/12) en contenus repris, fichiers copiés sans modification, ressources à côté de chaque page, pages de correspondance des anciens noms, gros dépôts à une page avec `?ex=` (une fiche par exercice, un seul fichier `module/`), métadonnées de l'ancien catalogue, contrôles des fichiers autonomes, rapport de reprise ; à la une et démonstrations en brouillon. Prompt : `prompts/LOT-1A.md` | **livré** (PR n° 15) |
-| **1-B Bascule** | Pages relais dans les anciens dépôts (y compris `?ex=`) ; socle SEO technique (§ 12.1 et 12.2) ; bascule du domaine, indexation, Umami, Search Console | à faire |
+| **1-B Bascule** | Pages relais dans les anciens dépôts (y compris `?ex=`) ; socle SEO technique (§ 12.1 et 12.2) ; bascule du domaine, indexation, Search Console (GoatCounter : rien à refaire, lot 1i) | à faire |
 | **1b Back-office, images, dépôts** | Pages CMS (§ 9) ; images de cartes et planches (§ 10) ; dépôt des contenus et annales autonomes (§ 11) ; index des annales et première annale ; page Crédits. Prompt : `prompts/LOT-1B.md` | **livré** (PR n° 3) |
 | **1c Préproduction montrable** | Corrections du lot 1b (fiche d'annale compacte, filières et thèmes cohérents, notions avec libellés, mentions légales) ; source et licence des annales ; vérification automatique « annale parfaite » ; mesure d'audience (adresse du script, 5 événements) ; résumé de publication ; pages Labo et Maquettes « à venir » ; back-office réordonné. Prompt : `prompts/LOT-1C.md` | **livré** (PR n° 4) |
 | **1d Back-office sur le site** | Sveltia CMS à l'adresse `/admin/`, à la place de Pages CMS : connexion par jeton, rubriques reprises, notions choisies dans la liste, une rubrique pour toutes les collections, format des données aligné, guide réécrit. Prompt : `prompts/LOT-1D.md` | **livré** (PR n° 6) |
@@ -226,6 +226,7 @@ Chaque lot : une session Claude Code, des tests verts, une pull request, une `NO
 | **1f Publication à l'abri des tests instables** | Lectures du dépôt local des tests de `/admin/` fiabilisées (nouvelles tentatives, attentes explicites) ; tests de `/admin/` sur un dépôt d'essai figé ; conformité des données réelles sans navigateur, signalée sans bloquer ; deux suites (« publication » à chaque enregistrement de contenu, complète dès que le code change, workflow « Vérifier le code » sur les pull requests) ; une nouvelle tentative en CI, tests instables signalés ; échec d'un test expliqué dans le résumé et le bandeau. Prompt : `prompts/LOT-1F.md` | **livré** (PR n° 10) |
 | **1g Dépôt rapide sans aucune saisie** | Aucun champ éditorial obligatoire dans `/admin/` ; ne retiennent plus une fiche qu'un fichier techniquement invalide et une annale relue sous 20/20 (plus les conflits d'adresse), le reste devient « à compléter » ou « source à régulariser » ; import qui préremplit tout (fiche intégrée, formulaire, Réglages, déduction : identifiant tiré du titre, thème par mots-clés, notions, durée, source par défaut, collection créée) ; case « Déjà relus et testés » ; aucun texte ne casse une page ; migration de la fiche « index ». Prompt : `prompts/LOT-1G.md` | **livré** (PR n° 11) |
 | **1h Image au dépôt, images rangées, publication indépendante du contenu** | Image de la carte (et son crédit) déposée avec chaque fichier du dépôt rapide, rangée dans `medias/cartes/<id>.<ext>` ; images de la rubrique Contenus rangées dans `medias/cartes/` (cause établie, correctif de configuration), et image restée dans le dossier de sa fiche acceptée par la construction ; licences Pexels et Unsplash (avec l'adresse de la photo) ; dépôt en double sans fiche créée, titre déjà utilisé signalé ; suite « publication » indépendante du contenu (sites d'essai, contrôle des fichiers déposés dans la chaîne, critère d'acceptation sur trois dépôts factices). Prompt : `prompts/LOT-1H.md` | **livré** (PR n° 14) |
+| **1i Mesure d'audience GoatCounter** | Umami remplacé par GoatCounter : `statique/mesure.js` servi par le site, code du compte dans `site.json` et `/admin/`, 5 événements, mentions légales et À propos, guide du back-office (§ 7), tests « seul hôte extérieur : le compteur » ; compte créé par Sébastien | **livré** (cette PR) |
 | **2 Gabarit v2** | Gabarit v2 dans `production/` (source unique du projet Claude) : réponses et corrections illisibles à l'inspection avant validation (entraînement) ou remise (examen), accueil écrit dans le HTML, fiche intégrée et ligne de crédit, `id` ou `name` sur chaque champ, console sans erreur ni avertissement, événement de résultats ; `production/proteger.py` (protection, mise à niveau d'un fichier v1) ; contrôle 20/20 des fichiers v1 et v2 ; avertissements « réponses lisibles » et « accueil construit par script » ; instructions du projet v2. Prompt : `prompts/LOT-2.md` | **livré** (PR n° 13) |
 | **2b Tracés** | Amélioration des tracés du gabarit (dans `production/`, puis rechargé dans le projet Claude), puis re-dépôt des fichiers concernés | plus tard |
 | **3a Sous-familles** | Familles de collections par thème (`catalogue/themes.json` → `familles`, éditables dans `/admin/`, rubrique Thèmes ; surcharge dans `contenu.json`) ; page de thème à tuiles (une par famille, « Autres » pour les collections sans famille, aucune carte) pour un thème de plus de 15 contenus publiés ; page de famille `/<theme>/<famille>/` (cours, exercices et activités par difficulté, QCM, études) ; filtre « Famille » du catalogue ; pages de module hors du sitemap ; doublons du dépôt rapide remplaçant les versions reprises, avec redirections ; même ordre sur les pages de collection ; familles annoncées sur l'accueil. Prompt : `prompts/LOT-3A.md` | **livré** (PR n° 17) |
@@ -237,7 +238,7 @@ Chaque lot : une session Claude Code, des tests verts, une pull request, une `NO
 ## 8. Critères de qualité (tous les lots)
 
 - Accueil < 300 Ko au premier affichage, illustration comprise ; aucune page > 1 Mo hors fichiers autonomes (contenus repris, annales) ; image de carte ≤ 40 Ko.
-- Aucune requête vers un tiers, sauf Umami quand il est configuré (test automatique). Le back-office `/admin/`,
+- Aucune requête vers un tiers, sauf le compteur GoatCounter quand il est configuré (test automatique). Le back-office `/admin/`,
   hors du site public, est une exception documentée (§ 9).
 - Aucun lien interne cassé (test automatique).
 - Contraste AA (y compris le titre posé sur l'illustration), focus visible, clavier, `lang="fr"`, un seul `h1`.
@@ -300,7 +301,7 @@ uniquement à Sébastien.
 | Accueil | `catalogue/a-la-une.json`, `catalogue/a-venir.json` | Contenus à la une ; Labo et Maquettes : titre, promesse, planche |
 | Notions | `catalogue/notions.json` (une entrée par notion) | Identifiant, libellé affiché, synonymes (import, lot 1g) |
 | Thèmes | `catalogue/themes.json` | Nom, nom court, exemples, illustration avec son crédit, mots-clés (thème proposé à l'import, lot 1g), familles (lot 3a : identifiant, nom, collections, ordre, illustration avec son crédit) |
-| Réglages du site | `site.json` | Éditeur, contact, identifiant Umami, adresse du script Umami, indexable, titres de l'accueil par moment, planche de l'accueil, valeurs par défaut du dépôt rapide (type, filières, thème, collection, source ; lot 1g) |
+| Réglages du site | `site.json` | Éditeur, contact, code GoatCounter (lot 1i), indexable, titres de l'accueil par moment, planche de l'accueil, valeurs par défaut du dépôt rapide (type, filières, thème, collection, source ; lot 1g) |
 | Ressources | `medias/cartes/`, `medias/illustrations/` (images), `medias/depots/` (fichiers HTML), `medias/import/` (dépôt rapide en attente) | Téléversement, 5 Mo au plus par fichier, noms nettoyés ; aucune transformation des images, aucune banque d'images |
 | Articles (lot 4) | `methodes/*.md` | Titre, résumé, date de publication, statut (brouillon, relu), notions, corps |
 

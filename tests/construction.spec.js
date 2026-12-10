@@ -1,7 +1,7 @@
 // outils/construire.py sur des dépôts factices (lot 1e) : une erreur de contenu (nom de collection réservé, type,
 // thème ou public inconnu, identifiant en double ou différent du dossier, fichier autonome invalide) retient seulement
 // la fiche, ou la collection, avec un message clair dans l'état de la publication ; le reste du site se construit,
-// sans lien vers ce qui est retenu. Une erreur de code (gabarit cassé) arrête la construction. Umami et l'indexation
+// sans lien vers ce qui est retenu. Une erreur de code (gabarit cassé) arrête la construction. GoatCounter et l'indexation
 // suivent site.json.
 'use strict';
 
@@ -16,7 +16,7 @@ const contenu = (id, autres = {}) => ({ id, titre: `Contenu ${id}`, type: 'cours
 const REPRIS = '<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<title>Repris</title>\n'
   + '<meta name="description" content="Contenu repris factice.">\n</head>\n<body>\n<h1>Repris</h1>\n</body>\n</html>\n';
 
-// Pages du site public (le back-office /admin/ en est exclu : ni Umami, ni règles du site public).
+// Pages du site public (le back-office /admin/ en est exclu : ni GoatCounter, ni règles du site public).
 function pagesHtml(dossier) {
   return fs.readdirSync(dossier, { recursive: true }).filter((f) => f.endsWith('.html') && !f.startsWith(`admin${path.sep}`))
     .map((f) => path.join(dossier, f));
@@ -172,19 +172,21 @@ test('le dépôt factice, sans erreur, se construit', () => {
   });
 });
 
-test('Umami : script inséré sur chaque page, contenus repris compris, quand site.json donne un identifiant', () => {
-  const IDENTIFIANT = '0f3c4b5a-1234-4cde-9abc-0123456789ab';
+test('GoatCounter : mesure.js et adresse du compteur sur chaque page, contenus repris compris, quand site.json donne un code', () => {
   avecDepot((ecrire) => {
     const site = lireEssai('site.json');
-    ecrire('site.json', { ...site, umami: IDENTIFIANT });
+    ecrire('site.json', { ...site, goatcounter: 'essai-ie' });
     ecrire('contenus/essai/trois/contenu.json', contenu('trois', { mode: 'repris' }));
     ecrire('contenus/essai/trois/index.html', REPRIS);
   }, (resultat, racine) => {
     expect(resultat.status, resultat.stderr).toBe(0);
     const pages = pagesHtml(path.join(racine, '_site'));
     expect(pages.length).toBeGreaterThan(20);
-    const balise = `<script defer src="https://cloud.umami.is/script.js" data-website-id="${IDENTIFIANT}"></script>`;
-    for (const page of pages) expect(fs.readFileSync(page, 'utf8'), page).toContain(balise);
+    for (const page of pages) {
+      expect(fs.readFileSync(page, 'utf8'), page)
+        .toMatch(/<script src="[^"]*\/_\/mesure\.js" data-goatcounter="https:\/\/essai-ie\.goatcounter\.com\/count" defer><\/script>/);
+    }
+    expect(fs.existsSync(path.join(racine, '_site', '_', 'mesure.js'))).toBe(true);
   });
 });
 
@@ -208,19 +210,20 @@ test('indexable : robots.txt ouvert avec le sitemap, plus de noindex', () => {
   });
 });
 
-test('umami_script : adresse https complète exigée ; l’adresse donnée remplace celle par défaut', () => {
-  const IDENTIFIANT = '0f3c4b5a-1234-4cde-9abc-0123456789ab';
+test('goatcounter : code de compte seul exigé ; anciens réglages Umami ignorés', () => {
   const reglages = () => lireEssai('site.json');
-  for (const mauvaise of ['http://cloud.umami.is/script.js', 'cloud.umami.is/script.js', 'https://']) {
-    avecDepot((ecrire) => ecrire('site.json', { ...reglages(), umami: IDENTIFIANT, umami_script: mauvaise }), (resultat) => {
-      expect(resultat.status, mauvaise).toBe(1);
-      expect(resultat.stderr).toContain('« umami_script » doit être l’adresse complète du script Umami, en https://');
+  for (const mauvais of ['https://essai.goatcounter.com/count', 'Essai', 'essai.goatcounter.com', '-essai', 'essai_ie', 12]) {
+    avecDepot((ecrire) => ecrire('site.json', { ...reglages(), goatcounter: mauvais }), (resultat) => {
+      expect(resultat.status, String(mauvais)).toBe(1);
+      expect(resultat.stderr).toContain('« goatcounter » doit être vide ou contenir le code du compte GoatCounter');
     });
   }
-  avecDepot((ecrire) => ecrire('site.json', { ...reglages(), umami: IDENTIFIANT, umami_script: 'https://eu.umami.exemple/script.js' }), (resultat, racine) => {
+  avecDepot((ecrire) => ecrire('site.json', {
+    ...reglages(), umami: '0f3c4b5a-1234-4cde-9abc-0123456789ab', umami_script: 'https://cloud.umami.is/script.js',
+  }), (resultat, racine) => {
     expect(resultat.status, resultat.stderr).toBe(0);
-    expect(fs.readFileSync(path.join(racine, '_site', 'index.html'), 'utf8'))
-      .toContain(`<script defer src="https://eu.umami.exemple/script.js" data-website-id="${IDENTIFIANT}"></script>`);
+    const accueil = fs.readFileSync(path.join(racine, '_site', 'index.html'), 'utf8');
+    expect(accueil).not.toMatch(/umami|goatcounter|mesure\.js/i);
   });
 });
 

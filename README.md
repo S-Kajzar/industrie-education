@@ -90,7 +90,7 @@ est retenue : elle n'est pas publiée, le reste du site l'est, et le résumé de
 
 ```
 admin/config.yml         configuration du back-office Sveltia CMS (servi à /admin/)
-site.json                nom, base, origine, indexable, Umami, éditeur, contact, hébergeur, titres et planche d'accueil
+site.json                nom, base, origine, indexable, GoatCounter, éditeur, contact, hébergeur, titres et planche d'accueil
 catalogue/               thèmes (et leurs familles, lot 3a), publics, notions (libellés), contenus à la une,
                          Labo et Maquettes à venir, partenaires (vide en V1)
 contenus/<collection>/   collection.json, puis un contenu par dossier (contenu.json, index.html et ressources, ou

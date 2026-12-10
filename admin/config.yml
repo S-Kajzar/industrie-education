@@ -709,7 +709,7 @@ collections:
   # --------------------------------------------------------------------------------------------------------------
   - name: reglages
     label: Réglages du site
-    description: "Mentions légales (éditeur, contact), mesure d'audience Umami, ouverture aux moteurs de recherche, titres et planche de l'accueil."
+    description: "Mentions légales (éditeur, contact), mesure d'audience GoatCounter, ouverture aux moteurs de recherche, titres et planche de l'accueil."
     icon: settings
     editor:
       preview: false
@@ -736,18 +736,12 @@ collections:
             hint: "Utilisée par « Signaler une erreur » et « Devenir partenaire »."
             pattern: ['^$|^[^@\s]+@[^@\s]+\.[^@\s]+$', "Une adresse électronique, ou rien."]
           - { name: hebergeur, widget: hidden }
-          - name: umami
-            label: Identifiant Umami (mesure d'audience)
+          - name: goatcounter
+            label: Code GoatCounter (mesure d'audience)
             widget: string
             required: false
-            hint: "Vide : aucune mesure d'audience. Renseigné : le script Umami (sans cookie) est ajouté à chaque page."
-            pattern: ['^$|^[0-9a-fA-F-]{8,}$', "L'identifiant du site donné par Umami (lettres a-f, chiffres et tirets)."]
-          - name: umami_script
-            label: Adresse du script Umami
-            widget: string
-            required: false
-            hint: "Celle du code de suivi donné par Umami (attribut src), elle dépend de la région choisie à la création du compte. Vide : https://cloud.umami.is/script.js."
-            pattern: ['^https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(:[0-9]+)?/\S*$', "Une adresse complète qui commence par https:// (ex. : https://cloud.umami.is/script.js)."]
+            hint: "Vide : aucune mesure d'audience. Renseigné : chaque page compte sa visite sur GoatCounter, sans cookie. C'est le début de l'adresse du compte : « industrie-education » pour industrie-education.goatcounter.com."
+            pattern: ['^$|^[a-z0-9](?:[a-z0-9-]{0,48}[a-z0-9])?$', "Le code du compte GoatCounter : minuscules, chiffres et tirets (ex. : industrie-education)."]
           - name: indexable
             label: Ouvert aux moteurs de recherche
             widget: boolean

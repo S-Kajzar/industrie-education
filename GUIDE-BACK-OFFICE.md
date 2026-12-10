@@ -369,7 +369,7 @@ nouvelle page. Tant que l'ancienne fiche est publiée, rien n'est redirigé, et 
   manquent.
 - **Titre d'accueil selon le moment** : un retour à la ligne dans le champ est un retour à la ligne à l'écran.
 - **Planche de l'accueil** : voir la partie 3.
-- **Mesure d'audience** : voir la partie 7.
+- **Mesure d'audience** (code GoatCounter) : voir la partie 7.
 - **Valeurs par défaut du dépôt rapide** (lot 1g) : type, filières, thème, collection et source appliqués aux fichiers
   déposés quand ni leur fiche intégrée ni le formulaire du dépôt n'en décident. Proposées : exercice, collection
   `exercices`, source « industrie.education » en œuvre personnelle ; le thème par défaut sert quand aucun mot-clé n'est
@@ -377,36 +377,51 @@ nouvelle page. Tant que l'ancienne fiche est publiée, rien n'est redirigé, et 
 
 ---
 
-## 7. Mesure d'audience (Umami)
+## 7. Mesure d'audience (GoatCounter)
 
-Umami compte les visites **sans cookie** ni donnée personnelle. En plus des pages vues, le site compte cinq
-actions, avec le seul identifiant de la page : annale commencée en entraînement (`annale-entrainement`) ou en examen
-(`annale-examen`), copie corrigée (`annale-copie-corrigee`), copie imprimée (`annale-impression`), page projetée
-(`projeter`). Les recherches du catalogue se lisent dans les adresses des pages vues (`/catalogue/?q=statique`).
+GoatCounter compte les visites **sans cookie**, sans bandeau et sans donnée personnelle ; les données sont hébergées
+dans l'Union européenne et gardées sans limite de durée. Le programme d'envoi (`_/mesure.js`) est servi par le site
+lui-même : la seule requête vers un autre site est celle du compteur (`https://<code>.goatcounter.com/count`). En plus
+des pages vues, le site compte cinq actions, avec le seul identifiant de la page : annale commencée en entraînement
+(`annale-entrainement`) ou en examen (`annale-examen`), copie corrigée (`annale-copie-corrigee`), copie imprimée
+(`annale-impression`), page projetée (`projeter`). Le texte des recherches et les paramètres d'adresse (`?q=`,
+`?theme=`) ne sont **pas** transmis : une page vue, c'est le chemin seul (`/catalogue/`).
 
-**Mise en place, une seule fois :**
+**Mise en place, une seule fois (5 minutes) :**
 
-1. Créez un compte gratuit sur <https://cloud.umami.is>. **Choisissez la région de données Europe (UE)** : ce choix
-   est définitif.
-2. Ajoutez le site (*Add website*) : nom `industrie.education`, domaine `s-kajzar.github.io` (à changer pour
-   `industrie.education` à la bascule).
-3. Ouvrez le code de suivi du site (*Tracking code*) : `<script defer src="…" data-website-id="…">`.
-4. Dans le back-office, **Réglages du site** : **Identifiant Umami** = la valeur de `data-website-id` ; **Adresse
-   du script Umami** = la valeur de `src` (par défaut `https://cloud.umami.is/script.js`). Enregistrez.
+1. Sur <https://www.goatcounter.com>, cliquez sur **Sign up**. Choisissez le **code** du compte, par exemple
+   `industrie-education` : il donne l'adresse du tableau de bord (`industrie-education.goatcounter.com`) et ne se
+   change pas facilement. Donnez votre e-mail et un mot de passe, puis validez l'e-mail reçu.
+2. Ne copiez **pas** le code de suivi que GoatCounter propose (`<script … src="//gc.zgo.at/count.js">`) : le site a
+   déjà le sien.
+3. Dans le back-office, **Réglages du site** : **Code GoatCounter** = le code choisi (ex. `industrie-education`,
+   sans `https://` ni `.goatcounter.com`). Enregistrez : le site se republie.
+4. Ouvrez le site en ligne sur votre téléphone (pas en local : les visites depuis `localhost` ne sont jamais
+   comptées), puis le tableau de bord GoatCounter : la page vue apparaît en une minute environ. Un bloqueur de
+   publicité ou le filtre d'un réseau d'établissement peut empêcher le comptage : c'est un sous-comptage, pas une
+   panne, le site fonctionne pareil.
+5. Dans les réglages de GoatCounter (*Settings*), vous pouvez exclure vos propres visites (option d'ignorer votre
+   adresse IP) pour ne pas compter vos tests.
+
+Changement d'hébergement ou de domaine (bascule vers `industrie.education`, passage à Cloudflare Pages) : **rien à
+refaire**. Le même code continue de compter, quel que soit l'hébergeur.
 
 **Les 6 chiffres à regarder une fois par mois** :
 
-| Chiffre | Où dans Umami |
+| Chiffre | Où dans GoatCounter |
 |---|---|
-| Visiteurs | tableau de bord du site, *Visitors* |
-| Pages les plus vues | *Pages* |
-| Sources d'arrivée | *Referrers* |
-| Annales commencées | *Events* : `annale-entrainement` + `annale-examen` (détail par annale : propriété `page`) |
-| Copies corrigées | *Events* : `annale-copie-corrigee` |
-| Projections en classe | *Events* : `projeter` |
+| Visiteurs | tableau de bord, total des visiteurs de la période |
+| Pages les plus vues | liste des chemins (*Paths*) |
+| Sources d'arrivée | *Referrers* (pages d'où l'on arrive) |
+| Annales commencées | chemins `annale-entrainement` + `annale-examen`, marqués comme événements (titre = identifiant de l'annale) |
+| Copies corrigées | événement `annale-copie-corrigee` |
+| Projections en classe | événement `projeter` |
 
-**Limites du plan gratuit** (à vérifier sur la page des tarifs d'Umami) : un nombre limité d'événements par mois
-(100 000 à ce jour, pages vues comprises) et **6 mois d'historique**.
+**Sauvegarde** : une fois par trimestre, exportez les données en CSV (*Settings* → *Export*) et rangez le fichier
+hors de GoatCounter : le service gratuit est tenu par une seule personne.
+
+**Conditions** : gratuit pour un usage raisonnable (« petite ou moyenne entreprise » acceptée par GoatCounter ; à
+revérifier si le site dépasse plusieurs centaines de milliers de pages vues par mois). Historique sans limite.
 
 ---
 

@@ -1,9 +1,9 @@
 /* industrie.education — commun.js
    Améliorations progressives : titre évolutif de l'accueil, filtres du catalogue, mode projection, et comptage
-   anonyme de quelques actions quand la mesure d'audience Umami est active.
+   anonyme de quelques actions quand la mesure d'audience GoatCounter est active.
    Sans ce script, chaque page reste complète (titre par défaut, toutes les cartes affichées).
-   Aucun cookie, aucun stockage, aucune requête : tout se calcule dans le navigateur. Les seuls envois sont ceux du
-   script Umami (s'il est configuré dans site.json), via window.umami.track(). */
+   Aucun cookie, aucun stockage, aucune requête : tout se calcule dans le navigateur. Les seuls envois sont ceux de
+   mesure.js (GoatCounter, s'il est configuré dans site.json), via window.goatcounter.count(). */
 (function () {
   'use strict';
 
@@ -129,8 +129,8 @@
       }
     }
 
-    // Pendant la frappe dans la recherche, l'adresse n'est réécrite qu'après une pause : Umami compte une page vue à
-    // chaque changement d'adresse, et une recherche ne doit pas compter une page par lettre. Elle est écrite tout de
+    // Pendant la frappe dans la recherche, l'adresse n'est réécrite qu'après une pause : l'historique du navigateur
+    // ne doit pas garder une adresse par lettre (la mesure d'audience, elle, ne compte que le chargement de la page). Elle est écrite tout de
     // suite avant de quitter la page, de suivre un lien ou de projeter (le QR code reprend l'adresse).
     var attente = null;
     function ecrirePlusTard() {
@@ -314,13 +314,14 @@
     'imprimer ma copie': 'annale-impression'
   };
 
-  // Envoi d'un événement, seulement si le script Umami est chargé. Seule propriété : l'identifiant de la page.
+  // Envoi d'un événement, seulement si mesure.js (GoatCounter) est chargé. Le nom de l'événement va dans « path » ;
+  // seule autre donnée, en titre : l'identifiant de la page.
   function envoyerEvenement(nom) {
-    var umami = window.umami;
-    if (!umami || typeof umami.track !== 'function') return;
+    var goatcounter = window.goatcounter;
+    if (!goatcounter || typeof goatcounter.count !== 'function') return;
     var porteur = document.querySelector('[data-page]');
     try {
-      umami.track(nom, { page: porteur ? porteur.getAttribute('data-page') : '' });
+      goatcounter.count({ path: nom, title: porteur ? porteur.getAttribute('data-page') : '', event: true });
     } catch (erreur) { /* la mesure d'audience ne doit jamais gêner la page */ }
   }
 
