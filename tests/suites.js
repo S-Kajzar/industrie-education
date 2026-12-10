@@ -24,6 +24,7 @@ const SUITES = {
     'poids', // poids de l'accueil et des pages construites
     'projeter', // calque Projeter (projection)
     'requetes', // aucune requête vers un tiers, sur chaque page construite
+    'accroche', // accroche tapée de l'accueil (bulle, faute effacée, mouvement réduit, sans saut)
     'titre', // titre évolutif de l'accueil
   ],
   code: [

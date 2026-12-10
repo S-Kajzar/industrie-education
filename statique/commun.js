@@ -1,5 +1,5 @@
 /* industrie.education — commun.js
-   Améliorations progressives : titre évolutif de l'accueil, filtres du catalogue, mode projection, et comptage
+   Améliorations progressives : titre évolutif et accroche tapée de l'accueil, filtres du catalogue, mode projection, et comptage
    anonyme de quelques actions quand la mesure d'audience GoatCounter est active.
    Sans ce script, chaque page reste complète (titre par défaut, toutes les cartes affichées).
    Aucun cookie, aucun stockage, aucune requête : tout se calcule dans le navigateur. Les seuls envois sont ceux de
@@ -42,6 +42,84 @@
     }
     var etiquette = document.querySelector('[data-moment-texte]');
     if (etiquette) etiquette.textContent = JOURS[maintenant.getDay()] + ' · ' + maintenant.getHours() + ' h';
+  }
+
+  /* ---------- accroche tapée de l'accueil (DESIGN.md § 7) ---------- */
+
+  // Touches voisines sur un clavier AZERTY : la faute de frappe tombe à côté de la bonne lettre.
+  var VOISINES = {
+    a: 'zq', z: 'aes', e: 'zrd', r: 'etf', t: 'ryg', y: 'tuh', u: 'yij', i: 'uok', o: 'ipl', p: 'om',
+    q: 'asw', s: 'qdz', d: 'sfe', f: 'dgr', g: 'fht', h: 'gjy', j: 'hku', k: 'jli', l: 'kmo', m: 'lp',
+    w: 'xs', x: 'wcd', c: 'xvf', v: 'cbg', b: 'vnh', n: 'bj'
+  };
+
+  function auHasard(n) {
+    return Math.floor(Math.random() * n);
+  }
+
+  function voisine(lettre) {
+    var bas = lettre.toLowerCase().normalize('NFD').charAt(0);
+    var choix = VOISINES[bas] || 'eiu';
+    return choix.charAt(auHasard(choix.length));
+  }
+
+  // Les étapes de la frappe : [texte affiché, attente avant l'étape suivante en ms]. Une faute de trois lettres,
+  // trois effacements, puis la reprise, dans un mot d'au moins cinq lettres (jamais le premier).
+  function etapesFrappe(phrase) {
+    var mots = [];
+    var re = /[A-Za-zÀ-ÿœ]{5,}/g;
+    var m;
+    while ((m = re.exec(phrase))) if (m.index > 0) mots.push(m);
+    var faute = mots.length ? mots[auHasard(mots.length)].index + 1 + auHasard(2) : -1;
+    var etapes = [];
+    for (var i = 1; i <= phrase.length; i++) {
+      if (i - 1 === faute) {
+        var juste = phrase.slice(0, i - 1);
+        var erreur = '';
+        for (var k = 0; k < 3; k++) {
+          erreur += voisine(phrase.charAt(i - 1 + k) || 'e');
+          etapes.push([juste + erreur, k === 2 ? 450 : 70 + auHasard(50)]);
+        }
+        for (var e = 2; e >= 0; e--) etapes.push([juste + erreur.slice(0, e), e === 0 ? 250 : 120]);
+      }
+      var c = phrase.charAt(i - 1);
+      etapes.push([phrase.slice(0, i), /[.,:;?!]/.test(c) ? 280 : 40 + auHasard(55)]);
+    }
+    return etapes;
+  }
+
+  function accrocheTapee() {
+    var bulle = document.querySelector('[data-accroche]');
+    if (!bulle) return;
+    var texte = bulle.querySelector('[data-accroche-texte]');
+    var phrases = tous('.accueil-bulle-variante', bulle).map(function (v) { return v.textContent; });
+    if (!texte || !phrases.length) return;
+    var phrase = phrases[auHasard(phrases.length)];
+    // Le texte final est en place tout de suite : c'est lui que lisent les lecteurs d'écran.
+    texte.textContent = phrase;
+    var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calme || html.getAttribute('data-mode') === 'projection') return;
+
+    var frappe = document.createElement('span');
+    frappe.className = 'accueil-bulle-frappe';
+    frappe.setAttribute('aria-hidden', 'true');
+    bulle.appendChild(frappe);
+    bulle.setAttribute('data-frappe', '');
+    var etapes = etapesFrappe(phrase);
+    var n = 0;
+    function suivante() {
+      if (n >= etapes.length) {
+        // Le curseur clignote encore un peu, puis la bulle redevient du texte simple.
+        window.setTimeout(function () {
+          bulle.removeAttribute('data-frappe');
+          frappe.remove();
+        }, 2400);
+        return;
+      }
+      frappe.textContent = etapes[n][0];
+      window.setTimeout(suivante, etapes[n++][1]);
+    }
+    window.setTimeout(suivante, 500);
   }
 
   /* ---------- catalogue : filtres et recherche, état dans l'adresse ---------- */
@@ -352,6 +430,7 @@
 
   function demarrer() {
     titreEvolutif();
+    accrocheTapee();
     catalogue();
     projection();
     mesureAudience();
