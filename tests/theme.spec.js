@@ -1,4 +1,4 @@
-// Mode sombre « néon » (DESIGN.md § 2 bis) : suit le réglage du système, bouton de l'en-tête mémorisé sans cookie
+// Mode sombre « néon rétro » (DESIGN.md § 2 bis) : suit le réglage du système, bouton de l'en-tête mémorisé sans cookie
 // (localStorage), jamais à l'impression ni en mode projection, calque Projeter et fichiers autonomes en clair.
 // Contrastes WCAG AA des couples de jetons sombres, lus dans statique/commun.css.
 // Seulement l'accueil, qui existe sur tout site construit (suite « publication », lot 1h).
@@ -13,7 +13,7 @@ const CSS = fs.readFileSync(path.join(__dirname, '..', 'statique', 'commun.css')
 // Les deux blocs de jetons sombres (système, choix enregistré) : leurs déclarations.
 function blocsSombres() {
   const motif = /body:where\(\.vitrine,\.atelier\)\{([^}]*)\}/g;
-  const debut = CSS.indexOf('mode sombre « néon »');
+  const debut = CSS.indexOf('mode sombre « néon rétro »');
   return [...CSS.slice(debut).matchAll(motif)].slice(0, 2).map((m) => m[1].replace(/\s+/g, ' ').trim());
 }
 
@@ -49,6 +49,7 @@ test.describe('jetons du mode sombre', () => {
       ['vert', 'papier'], ['rouge', 'papier'], ['orange', 'papier'], ['jaune', 'aplat'], ['jaune', 'papier'],
       ['sur-jaune', 'jaune'], ['sur-vert', 'vert'], ['sur-aplat', 'aplat'], ['sur-aplat-2', 'aplat'],
       ['vert', 'vert-pale'], ['rouge', 'rouge-pale'], ['bleu', 'bleu-pale'],
+      ['chiffre', 'aplat'], ['titre-bandeau', 'aplat'], ['encre', 'jaune-pale'], ['encre-2', 'fond-th'],
     ];
     for (const [a, b] of texte) {
       expect(j[a], a).toBeTruthy();
@@ -56,11 +57,15 @@ test.describe('jetons du mode sombre', () => {
       expect(contraste(j[a], j[b]), `--${a} sur --${b}`).toBeGreaterThanOrEqual(4.5);
     }
     expect(contraste(j.trait, j.papier), '--trait sur --papier').toBeGreaterThanOrEqual(3);
+    // Bordure des champs et boutons : 3:1 sur les deux fonds (WCAG 1.4.11).
+    expect(contraste(j['bordure-controle'], j.papier), '--bordure-controle sur --papier').toBeGreaterThanOrEqual(3);
+    expect(contraste(j['bordure-controle'], j.beton), '--bordure-controle sur --beton').toBeGreaterThanOrEqual(3);
+    expect(contraste(j.trait, j.beton), '--trait sur --beton').toBeGreaterThanOrEqual(3);
   });
 });
 
 const fond = (page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-const NOIR = 'rgb(11, 13, 16)'; // --papier sombre, fond de l'accueil (vitrine)
+const NOIR = 'rgb(18, 21, 27)'; // --papier sombre, fond de l'accueil (vitrine)
 const BLANC = 'rgb(255, 255, 255)';
 
 test.describe('système en mode sombre', () => {
