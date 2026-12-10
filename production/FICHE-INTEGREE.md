@@ -142,5 +142,8 @@ existante. Sans `id` dans le bloc, un fichier au même titre crée une nouvelle 
 ## Ce que le bloc ne change pas
 
 - L'intérieur du fichier n'est jamais réécrit par le site.
-- La valeur d'`afficher_origine` et l'image de la carte (avec son crédit) restent des décisions de Sébastien, dans le
-  back-office ; le statut « Relu » aussi (dans la fiche, ou par la case « Déjà relus » du dépôt).
+- La valeur d'`afficher_origine` reste une décision de Sébastien, dans le back-office.
+- Annales produites depuis S-Kajzar/annales-d-pot, tant que le site n'est pas ouvert (décision du 10/12/2026, voir
+  CLAUDE.md) : le titre finit par « — <filière> <année> » (Bac SI, Bac STI2D, BTS MS, Bac Pro MSPC ; 60 caractères
+  au plus), l'image de la carte est tirée du sujet (licence du sujet, adresse du sujet en source) et l'annale est
+  publiée directement (« Relu »). Sinon, l'image et le statut « Relu » restent des décisions de Sébastien.

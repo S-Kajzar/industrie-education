@@ -1,6 +1,6 @@
 {
   "id": "hydrolienne-canalisation-eau-potable",
-  "titre": "Hydrolienne de canalisations d'eau : puissance, asservissement et instrumentation",
+  "titre": "Hydrolienne de canalisation d'eau — Bac SI 2025",
   "presentation": "Étude d'une hydrolienne installée dans une conduite d'eau potable : couple des pales, chaîne de puissance et énergie annuelle, efficacité et asservissement de la vitesse, choix d'un correcteur, théorème du moment dynamique pour le frein, adressage IP d'un sous-réseau et trame Modbus. Trois sous-parties, 2 h 30 conseillées.",
   "fichier": "/medias/depots/hydrolienne-canalisation-eau-potable.html",
   "publics": [
@@ -65,6 +65,13 @@
     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18258/18258-25-scipcj1g11-v1-0.pdf",
     "licence": "cc-by-nc-sa-2.0-fr"
   },
-  "statut": "brouillon",
-  "mis_a_jour": "2026-12-10"
+  "statut": "relu",
+  "mis_a_jour": "2026-12-10",
+  "image": {
+    "fichier": "medias/cartes/hydrolienne-canalisation-eau-potable.webp",
+    "alt": "Vue 3D de la canalisation équipée de trois hydroliennes",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18258/18258-25-scipcj1g11-v1-0.pdf",
+    "auteur": "Sujet d'examen publié par éduscol"
+  }
 }

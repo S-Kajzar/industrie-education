@@ -130,7 +130,12 @@ LICENCES = {
     "autorisation-ecrite": "Autorisation écrite",
     "pexels": "Licence Pexels",
     "unsplash": "Licence Unsplash",
+    # Image de carte d'une annale, tirée du sujet lui-même (décision de Sébastien, 10/12/2026) : même licence que le
+    # sujet ; le crédit n'est complet qu'avec l'adresse du document d'origine.
+    "cc-by-nc-sa-2.0-fr": "CC BY-NC-SA 2.0 FR (sujet éduscol)",
+    "etalab-2.0": "Licence ouverte Etalab 2.0 (sujet éduscol)",
 }
+LICENCES_SUJET = ("cc-by-nc-sa-2.0-fr", "etalab-2.0")
 # Lot 1h : deux banques d'images acceptées, sous leur propre licence (usage commercial et modification permis, sans
 # attribution obligatoire ; le site crédite quand même). Leur crédit n'est complet qu'avec l'adresse de la page de la
 # photo, sur l'hôte de la banque (sous-domaines compris). Toute autre banque reste interdite.
@@ -1693,12 +1698,14 @@ class Images:
         if licence and licence not in LICENCES:
             return ("non-publiee", f"Licence non acceptée « {licence} » pour {fichier}.",
                     "Choisissez une licence de la liste (domaine public, CC0, œuvre personnelle, autorisation écrite, "
-                    "licence Pexels ou Unsplash) ou retirez l'image : la case de risque ne couvre pas une licence "
+                    "licence Pexels ou Unsplash, licence du sujet pour une annale) ou retirez l'image : la case de risque ne couvre pas une licence "
                     "refusée.")
         if not licence:
             manque = "licence manquante"
         elif licence == "autorisation-ecrite" and not image["reference_autorisation"]:
             manque = "référence de l’autorisation écrite manquante"
+        elif licence in LICENCES_SUJET and not image["source"]:
+            manque = "adresse du sujet d’origine manquante"
         elif licence in BANQUES_IMAGES and not adresse_de_banque(image["source"], licence):
             nom, hote = BANQUES_IMAGES[licence]
             manque = (f"adresse de la page de la photo sur {nom} manquante" if not image["source"] else

@@ -39,6 +39,16 @@ Ce qui n'est pas décrit n'est pas à faire. Une contradiction entre ces documen
   banque d'images que Pexels et Unsplash (Freepik, Adobe Stock, Shutterstock, Pixabay…), ni de copie Gallica. Claude
   n'ajoute aucune image lui-même et ne coche jamais cette case. Une image ne retient jamais sa fiche : sans crédit ni
   case cochée, elle n'est pas publiée (bandeau typographique).
+  Exception (décision de Sébastien, 10/12/2026) : l'image de carte d'une annale est tirée du sujet lui-même (photo ou
+  rendu 3D en couleur d'une partie technique du système, sans logo, marque lisible ni personne reconnaissable). Claude
+  la choisit et la pose, sous la licence du sujet (`cc-by-nc-sa-2.0-fr` ou `etalab-2.0`), avec l'adresse du sujet
+  d'origine en source.
+- **Annales, tant que le site n'est pas ouvert** (`site.json` : `indexable` vaut `false` ; décision de Sébastien,
+  10/12/2026) : une annale produite depuis S-Kajzar/annales-d-pot qui passe les contrôles et le 20/20 est publiée
+  directement. Claude la verse sur `main` (fiche au statut `relu`, ou dépôt avec « Déjà relus et testés » coché),
+  sans pull request ni validation dans le back-office. Sébastien relit en ligne et signale les corrections. Le titre
+  de la fiche finit par la filière et l'année (« Station d'épuration et dégrilleur — Bac STI2D 2025 », 60 caractères
+  au plus) ; le fichier HTML, lui, reste neutre. À l'ouverture du site, la règle ci-dessous redevient la seule.
 - **Relecture humaine** : une annale ou un article au statut `brouillon` n'est jamais publié. Les réponses
   attendues d'une annale ne sont jamais publiées sans le statut `relu` posé par Sébastien. Claude ne pose jamais le
   statut `relu`. Seul Sébastien le pose, depuis le back-office. L'import des fichiers déposés (`outils/importer.py`)
