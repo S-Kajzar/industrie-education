@@ -165,6 +165,8 @@ collections:
               - { value: autorisation-ecrite, label: Autorisation écrite }
               - { value: pexels, label: Licence Pexels }
               - { value: unsplash, label: Licence Unsplash }
+              - { value: cc-by-nc-sa-2.0-fr, label: "CC BY-NC-SA 2.0 FR (image tirée d'un sujet éduscol STI)" }
+              - { value: etalab-2.0, label: "Licence ouverte Etalab 2.0 (image tirée d'une annale du bac)" }
           - &credit-source
             name: source
             label: Source de l'image (adresse de la page d'origine)

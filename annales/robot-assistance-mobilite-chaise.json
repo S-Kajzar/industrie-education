@@ -1,6 +1,6 @@
 {
   "id": "robot-assistance-mobilite-chaise",
-  "titre": "Robot d'assistance à la mobilité : verticalisation, vitesse et autonomie",
+  "titre": "Robot d'assistance à la mobilité — Bac SI 2025",
   "presentation": "Étude d'un robot qui transforme une chaise en fauteuil roulant d'intérieur : trajectoires et course du vérin d'aide à la verticalisation, chaîne de puissance, modèle multiphysique et vitesse, énergie et autonomie, pont diviseur et conversion analogique-numérique, programme Python. Trois sous-parties, 2 h 30 conseillées.",
   "fichier": "/medias/depots/robot-assistance-mobilite-chaise.html",
   "publics": [
@@ -65,6 +65,13 @@
     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18369/18369-25-scipcj1me3.pdf",
     "licence": "cc-by-nc-sa-2.0-fr"
   },
-  "statut": "brouillon",
-  "mis_a_jour": "2026-12-10"
+  "statut": "relu",
+  "mis_a_jour": "2026-12-10",
+  "image": {
+    "fichier": "medias/cartes/robot-assistance-mobilite-chaise.webp",
+    "alt": "Robot d'assistance à la mobilité, vue d'ensemble",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18369/18369-25-scipcj1me3.pdf",
+    "auteur": "Sujet d'examen publié par éduscol"
+  }
 }

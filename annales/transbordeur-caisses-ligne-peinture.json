@@ -1,6 +1,6 @@
 {
   "id": "transbordeur-caisses-ligne-peinture",
-  "titre": "Transbordeur de caisses automobiles : cadence, retaquage, variateur et mesure de position",
+  "titre": "Transbordeur de caisses automobiles — BTS MS 2025",
   "presentation": "Étude d'un transbordeur de caisses automobiles en ligne de peinture : temps de cycle et taux de charge, adhérence et frottement sur la table basculante, couple de freinage à travers un motoréducteur et des engrenages, choix et paramétrage d'un variateur de vitesse, télémètre 4-20 mA, conversion analogique-numérique et adressage automate. Quatre parties, 4 heures conseillées.",
   "fichier": "/medias/depots/transbordeur-caisses-ligne-peinture.html",
   "publics": [
@@ -66,6 +66,13 @@
     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18794/18794-25msu4a-v1.pdf",
     "licence": "cc-by-nc-sa-2.0-fr"
   },
-  "statut": "brouillon",
-  "mis_a_jour": "2026-12-10"
+  "statut": "relu",
+  "mis_a_jour": "2026-12-10",
+  "image": {
+    "fichier": "medias/cartes/transbordeur-caisses-ligne-peinture.webp",
+    "alt": "Motoréducteur d'entraînement du transbordeur de caisses",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18794/18794-25msu4a-v1.pdf",
+    "auteur": "Sujet d'examen publié par éduscol"
+  }
 }

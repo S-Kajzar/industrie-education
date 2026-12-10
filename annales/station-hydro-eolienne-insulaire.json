@@ -1,6 +1,6 @@
 {
   "id": "station-hydro-eolienne-insulaire",
-  "titre": "Station hydro-éolienne d'une île : stockage par pompage, énergies renouvelables et salle des turbines",
+  "titre": "Station hydro-éolienne d'une île — Bac STI2D 2026",
   "presentation": "Étude d'une station hydro-éolienne insulaire : stockage d'énergie par pompage, part des énergies renouvelables et émissions de CO2, véhicules électriques connectés au réseau, réseau IP du parc éolien, puis isolation et poutres de la salle des turbines. Sept parties, 3 h 30 conseillées.",
   "fichier": "/medias/depots/station-hydro-eolienne-insulaire.html",
   "publics": [
@@ -70,6 +70,13 @@
     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19486/19486-26-2d2idacpo1-127814.pdf",
     "licence": "cc-by-nc-sa-2.0-fr"
   },
-  "statut": "brouillon",
-  "mis_a_jour": "2026-12-10"
+  "statut": "relu",
+  "mis_a_jour": "2026-12-10",
+  "image": {
+    "fichier": "medias/cartes/station-hydro-eolienne-insulaire.webp",
+    "alt": "Groupes turbine et alternateur de la salle des machines",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19486/19486-26-2d2idacpo1-127814.pdf",
+    "auteur": "Sujet d'examen publié par éduscol"
+  }
 }

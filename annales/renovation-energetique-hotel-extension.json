@@ -1,6 +1,6 @@
 {
   "id": "renovation-energetique-hotel-extension",
-  "titre": "Rénovation énergétique d'un hôtel : eau chaude solaire, climatisation VRV, ventilation et chauffage",
+  "titre": "Rénovation énergétique d'un hôtel — BTS MS 2026",
   "presentation": "Étude de la rénovation énergétique d'un hôtel : eau chaude sanitaire solaire, climatisation VRV 3 tubes, ventilation double flux, traitement d'air d'un jardin d'hiver et départ de chauffage. Cinq parties, 4 heures conseillées.",
   "fichier": "/medias/depots/renovation-energetique-hotel-extension.html",
   "publics": [
@@ -61,6 +61,13 @@
     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19461/19461-26mse8b-sujet.pdf",
     "licence": "cc-by-nc-sa-2.0-fr"
   },
-  "statut": "brouillon",
-  "mis_a_jour": "2026-12-10"
+  "statut": "relu",
+  "mis_a_jour": "2026-12-10",
+  "image": {
+    "fichier": "medias/cartes/renovation-energetique-hotel-extension.webp",
+    "alt": "Schéma hydraulique de l'installation d'eau chaude solaire et de ventilation",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19461/19461-26mse8b-sujet.pdf",
+    "auteur": "Sujet d'examen publié par éduscol"
+  }
 }

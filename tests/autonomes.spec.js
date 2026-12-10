@@ -26,14 +26,21 @@ test.describe('le fichier publié est l’original, plus les seuls ajouts de l�
     test(chemin, () => {
       const source = fs.readFileSync(original, 'utf8');
       const publie = fs.readFileSync(path.join(SITE, chemin, 'index.html'), 'utf8');
-      const [tete, haut, bas, ...reste] = publie.match(ENVELOPPE) || [];
+      const blocs = publie.match(ENVELOPPE) || [];
+      // Une annale reçoit en plus, en premier, le titre et la description du site juste après <meta charset>.
+      const annale = chemin.startsWith('annales/');
+      const [debutTete, tete, haut, bas, ...reste] = annale ? blocs : ['', ...blocs];
       expect(reste).toHaveLength(0);
+      expect(bas).toBeTruthy();
+      if (annale) expect(debutTete).toContain('<title>');
       expect(publie.replace(ENVELOPPE, '')).toBe(source);
-      // Tête juste avant </head>, bandeau juste après <body…>, pied juste avant le dernier </body>.
-      expect(publie.indexOf(tete) + tete.length).toBe(publie.indexOf('</head>'));
-      const body = publie.match(/<body[^>]*>/)[0];
-      expect(publie.indexOf(body) + body.length).toBe(publie.indexOf(haut));
+      // Tête juste avant </head>, bandeau juste après <body…>, pied juste avant le dernier </body>. Le texte d'un
+      // script peut contenir « </head> » ou « <body> » (annale qui imprime ses documents réponses) : on vérifie ce qui
+      // entoure chaque bloc, pas la première occurrence de la balise.
+      expect(publie.startsWith('</head>', publie.indexOf(tete) + tete.length)).toBe(true);
+      expect(publie.slice(0, publie.indexOf(haut))).toMatch(/<body[^>]*>$/);
       expect(publie.indexOf(bas) + bas.length).toBe(publie.lastIndexOf('</body>'));
+      if (annale) expect(publie.slice(0, publie.indexOf(debutTete))).toMatch(/<meta charset[^>]*>$|<head[^>]*>$/i);
     });
   }
 });

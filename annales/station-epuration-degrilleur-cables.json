@@ -1,6 +1,6 @@
 {
   "id": "station-epuration-degrilleur-cables",
-  "titre": "Station d'épuration : méthanisation des boues et dégrilleur à câbles",
+  "titre": "Station d'épuration et dégrilleur — Bac STI2D 2025",
   "presentation": "Étude d'une station d'épuration qui méthanise ses boues : choix du type de traitement, bilan carbone de la digestion, réseau IP de surveillance, centrifugation, implantation d'une torchère ; puis un dégrilleur à câbles : ACV et choix d'épaisseur de la poche de raclage, chaîne de puissance du levage, cycle de dégrillage, trajectoire et course du vérin, pression de contact. Huit parties, 4 heures conseillées.",
   "fichier": "/medias/depots/station-epuration-degrilleur-cables.html",
   "publics": [
@@ -67,5 +67,12 @@
     "licence": "cc-by-nc-sa-2.0-fr"
   },
   "statut": "relu",
-  "mis_a_jour": "2026-12-10"
+  "mis_a_jour": "2026-12-10",
+  "image": {
+    "fichier": "medias/cartes/station-epuration-degrilleur-cables.webp",
+    "alt": "Simulation de résistance des matériaux de la poche de raclage du dégrilleur",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18390/18390-btn-sujet-2i2d-itec-me3-v1-0.pdf",
+    "auteur": "Sujet d'examen publié par éduscol"
+  }
 }
