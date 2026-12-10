@@ -2,8 +2,9 @@
    Améliorations progressives : titre de l'accueil évolutif et tapé au clavier, filtres du catalogue, mode projection, et comptage
    anonyme de quelques actions quand la mesure d'audience GoatCounter est active.
    Sans ce script, chaque page reste complète (titre par défaut, toutes les cartes affichées).
-   Aucun cookie, aucun stockage, aucune requête : tout se calcule dans le navigateur. Les seuls envois sont ceux de
-   mesure.js (GoatCounter, s'il est configuré dans site.json), via window.goatcounter.count(). */
+   Aucun cookie, aucun stockage, aucune requête au chargement : tout se calcule dans le navigateur. Les seuls envois
+   sont ceux de mesure.js (GoatCounter, s'il est configuré dans site.json), via window.goatcounter.count(), et, lot 3s,
+   le formulaire « Signaler une erreur », seulement quand la personne clique sur « Envoyer le signalement ». */
 (function () {
   'use strict';
 
@@ -459,12 +460,53 @@
     return document.documentElement.getAttribute('data-gabarit') === '2';
   }
 
+  /* ---------- « Signaler une erreur » (lot 3s) ---------- */
+
+  // Sans ce script, le formulaire s'envoie normalement et le service répond par une page « Merci ». Avec lui, l'envoi
+  // se fait sans quitter la page ; le service répond en JSON quand on le lui demande (en-tête Accept).
+  function signaler() {
+    tous('form[data-signaler]').forEach(function (formulaire) {
+      var etat = formulaire.querySelector('.signaler-etat');
+      var bouton = formulaire.querySelector('button[type="submit"]');
+      function annoncer(texte, erreur) {
+        etat.textContent = texte;
+        if (erreur) etat.setAttribute('data-erreur', ''); else etat.removeAttribute('data-erreur');
+      }
+      formulaire.addEventListener('submit', function (evenement) {
+        if (!window.fetch || !window.FormData) return;
+        evenement.preventDefault();
+        bouton.disabled = true;
+        annoncer('Envoi en cours…');
+        var donnees = new URLSearchParams(new FormData(formulaire));
+        fetch(formulaire.action, {
+          method: 'POST',
+          body: donnees,
+          headers: { Accept: 'application/json' },
+          credentials: 'omit',
+          referrerPolicy: 'no-referrer',
+        }).then(function (reponse) {
+          return reponse.json().catch(function () { return {}; }).then(function (corps) {
+            if (!reponse.ok) throw new Error(corps.erreur || 'Envoi impossible pour le moment.');
+            formulaire.reset();
+            annoncer('Merci ! Le signalement est bien arrivé : il sera lu avant toute correction.');
+          });
+        }).catch(function (erreur) {
+          annoncer(erreur instanceof TypeError || !erreur || !erreur.message
+            ? 'Envoi impossible pour le moment (connexion ?). Réessayez plus tard.' : erreur.message, true);
+        }).then(function () {
+          bouton.disabled = false;
+        });
+      });
+    });
+  }
+
   function demarrer() {
     titreEvolutif();
     catalogue();
     projection();
     theme();
     mesureAudience();
+    signaler();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer);

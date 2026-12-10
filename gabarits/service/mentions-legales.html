@@ -16,13 +16,16 @@
 {{ ligne('Hébergeur', site.hebergeur.nom) }}{{ ligne('Adresse', site.hebergeur.adresse) }}</dl>
 
 <h2 id="donnees">Données personnelles et cookies</h2>
-<p>Le site ne dépose aucun cookie et ne collecte aucune donnée personnelle : pas de compte, pas de formulaire, pas de traceur. Aucune police, image ou programme n’est chargé depuis un autre site{% if site.goatcounter %}, et la seule requête vers un autre site est celle de la mesure d’audience{% endif %}.</p>
+<p>Le site ne dépose aucun cookie et ne collecte aucune donnée personnelle : pas de compte, {% if site.signalement %}aucun formulaire qui demande un nom ou une adresse{% else %}pas de formulaire{% endif %}, pas de traceur. Aucune police, image ou programme n’est chargé depuis un autre site{% if site.goatcounter %}, et la seule requête vers un autre site est celle de la mesure d’audience{% endif %}.</p>
 {% if site.goatcounter -%}
 <p>La fréquentation est mesurée avec GoatCounter (goatcounter.com), sans cookie ni bandeau : le programme d’envoi est servi par ce site, et GoatCounter, hébergé dans l’Union européenne, ne conserve que des statistiques globales et anonymes (pages vues, navigateur, taille d’écran, pays, site d’où l’on arrive). Le texte d’une recherche et les paramètres d’adresse ne sont pas transmis.</p>
 <p>Quelques actions sont aussi comptées, de façon anonyme : commencer une annale en entraînement ou en examen, faire corriger sa copie, l’imprimer, projeter une page. Seul l’identifiant de la page est transmis, jamais une réponse saisie ni une information sur la personne.</p>
 {%- else -%}
 <p>Aucune mesure d’audience n’est active.</p>
 {%- endif %}
+{% if site.signalement -%}
+<p>Le formulaire « Signaler une erreur » envoie seulement l’adresse de la page, le type de problème, l’endroit indiqué et le message saisi, sans nom, adresse électronique ni adresse IP. Le service de réception (Cloudflare Workers) n’en garde aucun journal ; le signalement devient un ticket dans un dépôt privé de l’auteur sur GitHub, lu par lui seul, puis effacé six mois après son traitement. Merci de n’écrire dans le message aucune information sur vous ou sur une autre personne.</p>
+{% endif -%}
 <p>L’hébergeur peut conserver des journaux techniques, dont l’adresse IP des visiteurs, pour la sécurité et le bon fonctionnement du service, selon sa propre politique de confidentialité.</p>
 
 <h2 id="sources-et-licences">Sources et licences</h2>

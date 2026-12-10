@@ -613,6 +613,15 @@ def charger_site(lecteur):
     if not isinstance(site.get("contact") or "", str):
         raise ErreurConstruction("site.json : « contact » doit être une adresse électronique ou vide.")
     site["contact"] = (site.get("contact") or "").strip()
+    # Lot 3s : adresse du service de signalement (Cloudflare Worker, dossier signalement/) qui reçoit le formulaire
+    # « Signaler une erreur » et en fait un ticket. Vide : lien vers un courriel prérempli, comme avant.
+    adresse = site.get("signalement") or ""
+    if not isinstance(adresse, str) or (adresse.strip() and not re.match(r"^https://[a-z0-9.-]+(?::\d+)?(?:/[A-Za-z0-9._~/-]*)?$", adresse.strip())):
+        raise ErreurConstruction(
+            "site.json : « signalement » doit être vide ou contenir l'adresse https du service de signalement, sans "
+            "paramètres (ex. « https://signalement.exemple.workers.dev/ »)."
+        )
+    site["signalement"] = adresse.strip()
     # Mentions légales : à compléter avant l'ouverture aux moteurs de recherche.
     site["mentions_manquantes"] = [
         libelle for chemin, libelle in MENTIONS_OBLIGATOIRES

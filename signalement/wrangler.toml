@@ -1,0 +1,21 @@
+# Service de signalement (lot 3s) : Cloudflare Worker, offre gratuite (100 000 requêtes par jour).
+# Mise en ligne : voir LISEZMOI.md. Le jeton GitHub n'est jamais écrit ici : `npx wrangler secret put GITHUB_TOKEN`.
+name = "industrie-education-signalement"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Aucun journal des requêtes : rien de ce qui passe (page, message, adresse IP) n'est conservé chez Cloudflare.
+[observability]
+enabled = false
+
+[vars]
+DEPOT = "S-Kajzar/industrie-education-tickets"
+ORIGINES = "https://s-kajzar.github.io,https://industrie.education"
+PLAFOND = "50"
+
+# Plafond de tickets par jour : créer l'espace KV (`npx wrangler kv namespace create COMPTEUR`), puis décommenter
+# et recopier l'identifiant affiché. Sans KV, pas de plafond (le champ piège et le tri restent).
+# [[kv_namespaces]]
+# binding = "COMPTEUR"
+# id = "<identifiant>"

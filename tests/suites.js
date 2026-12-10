@@ -49,6 +49,7 @@ const SUITES = {
     'proteger', // production/proteger.py : mise à niveau v1, refus, idempotence, --fiche, --verifier
     'repris', // contenu repris cadre-velo enveloppé, site d'essai « démonstration » (lot 1h : venu de « publication »)
     'reprise', // outils/reprendre.py (lot 1-A) sur des dépôts factices, et la construction des contenus repris
+    'signalement', // lot 3s : formulaire « Signaler une erreur » relié au service (site factice) et service simulé
   ],
 };
 

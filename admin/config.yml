@@ -742,6 +742,12 @@ collections:
             required: false
             hint: "Vide : aucune mesure d'audience. Renseigné : chaque page compte sa visite sur GoatCounter, sans cookie. C'est le début de l'adresse du compte : « industrie-education » pour industrie-education.goatcounter.com."
             pattern: ['^$|^[a-z0-9](?:[a-z0-9-]{0,48}[a-z0-9])?$', "Le code du compte GoatCounter : minuscules, chiffres et tirets (ex. : industrie-education)."]
+          - name: signalement
+            label: Adresse du service de signalement
+            widget: string
+            required: false
+            hint: "Vide : « Signaler une erreur » ouvre un courriel prérempli. Renseigné : un formulaire sans donnée personnelle envoie le signalement à ce service, qui en fait un ticket à trier (guide : signalement/LISEZMOI.md)."
+            pattern: ['^$|^https://[a-z0-9.-]+(:[0-9]+)?(/[A-Za-z0-9._~/-]*)?$', "Une adresse https sans paramètres (ex. : https://signalement.exemple.workers.dev/), ou rien."]
           - name: indexable
             label: Ouvert aux moteurs de recherche
             widget: boolean

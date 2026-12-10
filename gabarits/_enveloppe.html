@@ -32,13 +32,48 @@
 {% endif %}</nav>
 {%- endmacro %}
 
-{#- « Signaler une erreur » : courriel prérempli si site.json donne un contact, sinon la rubrique d'À propos. -#}
+{#- « Signaler une erreur » (lot 3s) : si site.json donne l'adresse du service de signalement (« signalement »), un
+    formulaire replié sous le lien ; sinon courriel prérempli si site.json donne un contact, sinon la rubrique
+    d'À propos. -#}
 {% macro signaler(c, racine, site, url_absolue) -%}
-{% if site.contact -%}
+{% if site.signalement -%}
+{{ formulaire_signaler(site, url_absolue, c.id, c.titre) }}
+{%- elif site.contact -%}
 <a class="signaler" href="mailto:{{ site.contact }}?subject={{ ('Signaler une erreur : ' ~ c.titre)|urlencode }}&amp;body={{ ('Page : ' ~ url_absolue ~ '\n\nErreur constatée : ')|urlencode }}">Signaler une erreur</a>
 {%- else -%}
 <a class="signaler" href="{{ racine }}a-propos/#signaler">Signaler une erreur</a>
 {%- endif %}
+{%- endmacro %}
+
+{#- Formulaire de signalement (lot 3s) : envoyé au service de signalement (site.json → « signalement »), qui en fait
+    un ticket à trier. Aucune donnée personnelle demandée : page, contenu, type, endroit facultatif, message. Le champ
+    « site » est un piège à robots, masqué. Sans JavaScript : envoi classique, le service répond par une page « Merci ».
+    Avec JavaScript (commun.js) : envoi sans quitter la page. contenu vaut « general » pour une remarque générale. -#}
+{% macro formulaire_signaler(site, page, contenu, titre, ouvert=false) -%}
+<details class="signaler-boite"{% if ouvert %} open{% endif %}>
+<summary class="signaler">{{ 'Écrire un signalement' if ouvert else 'Signaler une erreur' }}</summary>
+<form class="signaler-formulaire" method="post" action="{{ site.signalement }}" data-signaler>
+<input type="hidden" name="page" value="{{ page }}">
+<input type="hidden" name="contenu" value="{{ contenu }}">
+<input type="hidden" name="titre" value="{{ titre }}">
+<p><label for="signaler-type">Type de problème</label>
+<select id="signaler-type" name="type" required>
+<option value="enonce">Erreur dans un énoncé ou un cours</option>
+<option value="correction">Correction ou réponse attendue fausse</option>
+<option value="affichage">Affichage ou fonctionnement cassé</option>
+<option value="remarque"{% if contenu == 'general' %} selected{% endif %}>Remarque ou suggestion</option>
+</select></p>
+<p><label for="signaler-endroit">Question ou exercice concerné <span class="signaler-facultatif">(facultatif)</span></label>
+<input id="signaler-endroit" name="endroit" type="text" maxlength="120" autocomplete="off" placeholder="Ex. : partie 2, question 4"></p>
+<p><label for="signaler-message">Ce qui ne va pas</label>
+<textarea id="signaler-message" name="message" rows="5" minlength="10" maxlength="1000" required></textarea></p>
+<p class="signaler-piege" aria-hidden="true"><label for="signaler-site">Ne pas remplir</label>
+<input id="signaler-site" name="site" type="text" tabindex="-1" autocomplete="off"></p>
+<p class="signaler-avertissement">N’indiquez ni votre nom ni votre adresse électronique. Le message est lu par l’auteur du site, puis effacé six mois après son traitement.</p>
+<p><button type="submit" class="btn-contour">Envoyer le signalement</button></p>
+<p class="signaler-etat" role="status" aria-live="polite"></p>
+</form>
+</details>
 {%- endmacro %}
 
 {#- Ligne de crédit d'une annale (champ « source », TRAME § 11) : affichée dès que la source est complète, quel que
@@ -114,7 +149,7 @@
 {{ debut() }}
 <footer class="enveloppe-pied">
 {{ suite(c, racine) }}
-<p class="contenu-signaler">{{ signaler(c, racine, site, url_absolue) }}</p>
+<div class="contenu-signaler">{{ signaler(c, racine, site, url_absolue) }}</div>
 </footer>
 {{ fin() }}
 {%- endmacro %}
