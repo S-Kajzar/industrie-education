@@ -33,6 +33,9 @@ CONTENUS DE TIERS
 
 CRÉDIT ET LICENCE
 - Le texte affiché reste neutre : aucun diplôme, aucune session, aucun code ni intitulé d'épreuve. Seule la fiche intégrée, invisible, porte l'origine.
+  Depuis le 10/12/2026, le site affiche cette origine sur la fiche avec les intitulés d'éduscol, le sujet est repris en entier (sciences
+  physiques comprises), sa construction est respectée (figures sous les questions) et les DR sont tournés dans le sens de la lecture :
+  voir « Fidélité au sujet d'origine » dans INSTRUCTIONS-PROJET.md.
 - Il porte une seule ligne de crédit, en petit, en bas de la page d'accueil, à la place prévue par le gabarit v2 (paragraphe .home-credit), en plus de la source de la fiche intégrée, qui donne la ligne de crédit du site :
   - source sti.eduscol : « Adaptation interactive d'un sujet publié sur éduscol STI (ministère de l'Éducation nationale), licence CC BY-NC-SA 2.0 FR. Adaptation : industrie.education, sous la même licence. »
   - source eduscol, annales du bac : « D'après un document publié sur éduscol (ministère de l'Éducation nationale), Licence Ouverte etalab 2.0. Adaptation : industrie.education. »

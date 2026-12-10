@@ -166,3 +166,12 @@ Points de vigilance avant de livrer
 [ ] Chaque input, select et textarea a un id ou un name.
 [ ] Fichier livré protégé (python3 proteger.py --verifier final.html : « protégé ») ; fichier en clair et script de génération conservés.
 [ ] Note de livraison rédigée.
+
+## Fidélité au sujet d'origine (décision de Sébastien, 10/12/2026)
+
+Ces règles l'emportent sur toute consigne plus ancienne de ce fichier.
+
+1. **Intitulés d'éduscol.** La fiche affiche l'origine du sujet (`afficher_origine` : `true`) avec les mots d'éduscol et de la page de garde : `origine.diplome` court (Bac SI, Bac STI2D, BTS MS, Bac Pro MSPC), `origine.session` (l'année), `origine.epreuve` = libellé éduscol, éléments séparés par « · » : jour (« Jour 1 », « Jour 2 »), enseignement ou option (ITEC, AC, SIN, EE ; option A, systèmes de production…), lieu (Métropole, Centres étrangers, Polynésie, Nouvelle-Calédonie, Antilles-Guyane…), et « sujet de remplacement (septembre) » pour un sujet de remplacement. Exemple : « Jour 1 · Métropole · sujet de remplacement (septembre) ». Le titre de la fiche reste « <système> — <filière> <année> ». Le fichier HTML, lui, reste neutre (règle ci-dessus).
+2. **Sujet complet.** Toutes les parties du sujet sont reprises, y compris la partie sciences physiques d'un sujet de SI (exercices A et B, en parties « A » et « B » du fichier, à leur durée indicative). Sans corrigé officiel, chaque résultat est calculé et justifié, et la fiche de relecture le signale.
+3. **Construction du sujet.** On garde la mise en page du sujet : quand les figures sont dans le fil du texte, sous les questions (sujets de SI), elles s'affichent au même endroit dans le fichier (`FIGURES_EN_PLACE = True` dans le contenu ; `("place", "F7")` pour une figure citée par le texte seul), et non dans le panneau. Le panneau des documents ne sert qu'aux dossiers séparés prévus par le sujet (DT, DR, DP, DQR des sujets de STI2D et de BTS).
+4. **Sens de lecture.** Un document réponse ou une figure imprimés en travers de la page sont tournés dans le sens de la lecture : rotation dans `DOCS` (−90 pour un quart de tour dans le sens horaire) ou `ROTATION` dans `figures.py` pour un fond de tracé (la correction tourne avec lui). Vérifier chaque DR à l'œil avant de livrer.
