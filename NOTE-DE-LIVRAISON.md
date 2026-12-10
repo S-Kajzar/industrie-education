@@ -1,7 +1,7 @@
 # Note de livraison — lot 3a : sous-familles et pages de thème allégées
 
 Branche `claude/gifted-mccarthy-1rs5w8`, repartie de `main` (`c417e95`, après le lot 1-A, PR n° 15). Pull request du
-lot : n° __PR__. Prompt : `prompts/LOT-3A.md` (décisions de Sébastien du 9/12). `npm test` (suite complète) :
+lot : n° 17. Prompt : `prompts/LOT-3A.md` (décisions de Sébastien du 9/12). `npm test` (suite complète) :
 **921 tests, tous verts** (5 min 06 s, sans réseau). Critère d'acceptation (`npm run test:critere`) : **suite « publication » verte sur les trois dépôts factices**. **Aucune nouvelle dépendance.**
 
 ## En chiffres
