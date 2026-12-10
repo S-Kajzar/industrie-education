@@ -89,6 +89,8 @@ function pagesAttendues() {
     if (publies.length) pages.push([`${c.id}/`, 'collection']);
     for (const x of publies) pages.push([x.chemin, x.mode === 'repris' ? 'contenu repris' : 'contenu']);
   }
+  // Lot 3a : pages de famille (/<thème>/<famille>/), telles que la construction les a écrites.
+  for (const chemin of etat().pages_de_famille || []) pages.push([chemin, 'famille']);
   pages.push(['annales/', 'annales']);
   for (const p of publics) pages.push([`annales/${p.id}/`, 'annales']);
   for (const a of annales()) pages.push([a.chemin, 'annale']);
@@ -117,6 +119,9 @@ function fichiersHtml(racineSite = SITE) {
 }
 const pagesConstruites = () => fichiersHtml().filter((c) => !estCorrespondance(fichierDePage(c)));
 const pagesDeCorrespondance = () => fichiersHtml().filter((c) => estCorrespondance(fichierDePage(c)));
+
+// Lot 3a : pages de module des gros dépôts repris (?ex=) : publiées, hors du sitemap.
+const pagesDeModule = () => contenus().filter((c) => c.module === true).map((c) => c.chemin);
 
 const fichierDePage = (chemin) => path.join(SITE, chemin.endsWith('.html') ? chemin : `${chemin}index.html`);
 const estRepris = (chemin) => contenus().some((c) => c.chemin === chemin && (c.mode === 'repris' || c.fichier));
@@ -207,6 +212,6 @@ function construire(racine, env = {}) {
 
 module.exports = {
   CODE, DEPOT, SITE, ANNALE_REFERENCE, site, themes, publics, collections, contenus, annales, etat, cartesCatalogue, themeActif, themesActifs, pagesAttendues,
-  pagesConstruites, pagesDeCorrespondance, fichiersHtml, fichierDePage, estRepris, estAutonome, depotFactice, construire, servirSite, stylesDuCorps, lireJSON,
+  pagesConstruites, pagesDeCorrespondance, pagesDeModule, fichiersHtml, fichierDePage, estRepris, estAutonome, depotFactice, construire, servirSite, stylesDuCorps, lireJSON,
   DONNEES_ESSAI, lireEssai,
 };

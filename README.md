@@ -77,8 +77,11 @@ local » (Chrome ou Edge) : les modifications sont alors écrites directement da
    mots-clés, description, mode) et `index.html`, avec ses images et scripts. En mode `repris`, `index.html` est le
    fichier d'origine copié tel quel : la construction l'enveloppe sans toucher à son corps. En mode `natif`, c'est un
    fragment HTML (sans `<html>` ni `<body>`) écrit avec les classes de la charte.
-3. **Le ranger et vérifier** : ajouter son identifiant à `ordre` dans `collection.json` (et, si besoin, à
-   `catalogue/a-la-une.json`), lancer `npm test`, puis envoyer sur `main` : la publication suit si les tests passent.
+3. **Le ranger et vérifier** : l'ordre d'une collection est automatique (lot 3a : cours, formulaires, exercices et
+   activités par niveau, QCM, études de cas) ; `ordre` dans `collection.json` ne fait que départager deux contenus de
+   même type et de même niveau. Une nouvelle collection se range dans une famille de son thème (`/admin/`, rubrique
+   Thèmes). Ajouter si besoin l'identifiant à `catalogue/a-la-une.json`, lancer `npm test`, puis envoyer sur `main` :
+   la publication suit si les tests passent.
 
 Si un nom est réservé, un type, un thème ou un public inconnu, un identifiant en double, la fiche (ou la collection)
 est retenue : elle n'est pas publiée, le reste du site l'est, et le résumé de publication dit quoi corriger.
@@ -88,8 +91,8 @@ est retenue : elle n'est pas publiée, le reste du site l'est, et le résumé de
 ```
 admin/config.yml         configuration du back-office Sveltia CMS (servi à /admin/)
 site.json                nom, base, origine, indexable, Umami, éditeur, contact, hébergeur, titres et planche d'accueil
-catalogue/               thèmes, publics, notions (libellés), contenus à la une, Labo et Maquettes à venir,
-                         partenaires (vide en V1)
+catalogue/               thèmes (et leurs familles, lot 3a), publics, notions (libellés), contenus à la une,
+                         Labo et Maquettes à venir, partenaires (vide en V1)
 contenus/<collection>/   collection.json, puis un contenu par dossier (contenu.json, index.html et ressources, ou
                          fichier HTML déposé par le back-office dans medias/depots/)
 annales/                 une fiche par annale (<id>.json, avec sa source et sa licence), fichier HTML dans
