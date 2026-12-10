@@ -1,4 +1,4 @@
-{#- Accueil (vitrine) — maquette « Accueil retenue — M1 × charte atelier » : titre évolutif, recherche,
+{#- Accueil (vitrine) — maquette « Accueil retenue — M1 × charte atelier » : accroche tapée, titre évolutif, recherche,
     index des 5 thèmes (un thème sans contenu publié est « Bientôt », sans lien), 4 publics, contenus à la une,
     Annales, bloc « Bientôt » (Labo et Maquettes), bloc Enseignants. -#}
 {% extends "base.html" %}
@@ -8,6 +8,16 @@
 <section class="conteneur grille accueil-tete" aria-labelledby="titre-accueil">
 <p class="accueil-moment" data-moment-texte></p>
 <div class="accueil-titre">
+{% if accroches -%}
+{#- Accroche tapée comme dans une discussion (DESIGN.md § 7) : la première phrase sans JavaScript ; commun.js en tire
+    une au hasard et la tape. Les variantes masquées réservent la hauteur de la plus longue. -#}
+<p class="accueil-bulle" data-accroche>
+<span class="accueil-bulle-texte" data-accroche-texte>{{ accroches[0] }}</span>
+{% for a in accroches -%}
+<span class="accueil-bulle-variante" aria-hidden="true">{{ a }}</span>
+{% endfor -%}
+</p>
+{% endif -%}
 <div class="accueil-titre-pile">
 {% if planche %}{{ illustration(planche, racine, 'illustration-fond illustration-accueil', '(max-width: 640px) 100vw, 50vw', 'eager') }}
 {% endif -%}
