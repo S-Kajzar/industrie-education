@@ -512,6 +512,18 @@ collections:
       - <<: *publics
         label: Filières (facultatif)
         hint: "Vide : celles de la collection."
+      # Lot 3a : famille surchargée et anciennes adresses (fiches remplacées par celle-ci, redirigées vers elle).
+      - name: famille
+        label: Famille (facultatif)
+        widget: string
+        required: false
+        hint: "Vide : la famille de la collection (rubrique Thèmes → Familles). Sinon l'identifiant d'une famille du thème du contenu (ex. : rdm), ou « autres »."
+        pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', "Minuscules sans accent, chiffres et tirets seulement (ex. : rdm)."]
+      - name: anciennes_adresses
+        label: Anciennes adresses (redirections, facultatif)
+        widget: list
+        required: false
+        hint: "Adresses des fiches que ce contenu remplace, une par ligne, sous la forme collection/identifiant (ex. : ajustement/ajustement). Passez ces fiches en brouillon : leur adresse mène alors ici."
       - name: mots_cles
         label: Mots-clés (recherche du catalogue)
         widget: list
@@ -638,7 +650,7 @@ collections:
   - name: themes
     label: Thèmes
     label_singular: Thème
-    description: "Les cinq thèmes : nom, exemples, planche. Leur identifiant et leur adresse ne changent pas ; un thème sans contenu publié s'affiche « Bientôt »."
+    description: "Les cinq thèmes : nom, exemples, planche, familles de collections. Leur identifiant et leur adresse ne changent pas ; un thème sans contenu publié s'affiche « Bientôt »."
     icon: category
     file: catalogue/themes.json
     identifier_field: nom
@@ -661,6 +673,36 @@ collections:
         name: illustration
         label: Planche d'illustration
         hint: "Planche technique ancienne du domaine public ou sous CC0, avec son crédit. Elle s'affiche à droite du titre de la page du thème et en vignette sur l'accueil."
+      # Lot 3a : familles de collections. Au-delà de 15 contenus publiés, la page du thème montre une tuile par famille.
+      - name: familles
+        label: Familles (sous-parties du thème)
+        label_singular: Famille
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{fields.nom}} ({{fields.id}})"
+        hint: "Au-delà de 15 contenus publiés, la page du thème montre une tuile par famille, et chaque famille a sa page (/thème/famille/). Une collection sans famille va dans « Autres ». Attention : une collection inconnue, ou rangée dans deux familles, arrête la publication."
+        fields:
+          - name: id
+            label: Identifiant (adresse de la page de la famille)
+            widget: string
+            hint: "Minuscules sans accent, chiffres et tirets (ex. : rdm). Ne plus le changer une fois publié ; « autres » est réservé."
+            pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', "Minuscules sans accent, chiffres et tirets seulement (ex. : rdm)."]
+          - { name: nom, label: Nom, widget: string }
+          - name: collections
+            label: Collections
+            widget: list
+            hint: "Une collection par ligne : l'identifiant de son dossier, visible dans l'adresse de sa page (ex. : rdm pour /rdm/). Une collection n'appartient qu'à une seule famille."
+          - name: ordre
+            label: Ordre (facultatif)
+            widget: number
+            value_type: int
+            required: false
+            hint: "Rang de la tuile sur la page du thème (1, 2, 3…). Vide : après les familles numérotées, dans l'ordre de la liste."
+          - <<: *planche
+            name: illustration
+            label: Illustration (facultative)
+            hint: "Image de la tuile, avec son crédit. Sans crédit complet ni case de risque cochée, elle n'est pas publiée (bandeau typographique)."
 
   # --------------------------------------------------------------------------------------------------------------
   - name: reglages

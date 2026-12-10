@@ -1,0 +1,19 @@
+{#- Lot 3a : page d'un thème présenté par familles (plus de 15 contenus publiés et des familles déclarées dans
+    catalogue/themes.json) : titre sur rail, planche du thème, une tuile par famille (nom, nombre de contenus,
+    répartition par type, trois titres d'exemple, illustration ou bandeau typographique), « Autres » pour les
+    contenus sans famille, puis les annales du thème. Aucune carte de contenu. Les thèmes plus petits gardent liste.html. -#}
+{% extends "base.html" %}
+{% from "_composants.html" import bande, illustration, tuile %}
+{% block corps %}
+<main id="contenu">
+{{ bande(h1, lignes, illustration(planche, racine, 'illustration-fond illustration-theme', '(max-width: 640px) 100vw, 480px', 'eager') if planche else '') }}
+<div class="conteneur atelier-corps">
+<ul class="cartes tuiles">
+{% for f in theme.tuiles %}{{ tuile(racine, f.chemin, theme.court, f.nom, f.nb|pluriel('contenu'), f.repartition, f.exemples, f.image_publiee) }}
+{% endfor -%}
+{% if annales %}{{ tuile(racine, 'annales/', theme.court, 'Annales', annales|length|pluriel('sujet'), 'Sujets d’examen corrigés et interactifs', annales[:3]|map(attribute='titre')|list, none) }}
+{% endif -%}
+</ul>
+</div>
+</main>
+{% endblock %}

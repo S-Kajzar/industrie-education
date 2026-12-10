@@ -101,6 +101,24 @@ TYPES = {
     "formulaire": "Formulaire",
 }
 TYPE_ANNALE = ("annale", "Annale")
+# Lot 3a : ordre des contenus d'une collection et d'une famille : cours, formulaires, exercices et activités (par
+# difficulté croissante), QCM, études de cas. Sections d'une page de famille, dans cet ordre : (identifiant, titre,
+# types) ; la répartition d'une tuile compte chaque type à part : (type, singulier, pluriel).
+RANG_TYPE = {"cours": 0, "formulaire": 1, "exercice": 2, "activite": 2, "qcm": 3, "etude": 4}
+SECTIONS_FAMILLE = (
+    ("cours", "Cours", ("cours",)),
+    ("formulaires", "Formulaires", ("formulaire",)),
+    ("exercices", "Exercices et activités", ("exercice", "activite")),
+    ("qcm", "QCM", ("qcm",)),
+    ("etudes", "Études de cas", ("etude",)),
+)
+REPARTITION = (("cours", "cours", "cours"), ("formulaire", "formulaire", "formulaires"),
+               ("exercice", "exercice", "exercices"), ("activite", "activité", "activités"), ("qcm", "QCM", "QCM"),
+               ("etude", "étude de cas", "études de cas"))
+# Lot 3a : un thème est présenté par familles (page à tuiles, pages de famille, filtre du catalogue) au-delà de ce
+# nombre de contenus publiés ; « autres » rassemble les collections sans famille.
+SEUIL_FAMILLES = 15
+FAMILLE_AUTRES = ("autres", "Autres")
 NIVEAUX = (1, 2, 3)
 MODES = ("repris", "natif")
 STATUTS = ("brouillon", "relu")
@@ -228,7 +246,14 @@ CHAMPS_CONTENU = {
            "l'exercice dans la page du module (contenus/<collection>/module/)."),
     "module": ("Page du module (champ technique, sur GitHub)", "Corrigez « module » sur GitHub : true pour la page "
                "du module d'un gros dépôt repris."),
+    # Lot 3a : famille surchargée, et anciennes adresses du contenu (redirections vers sa page).
+    "famille": ("Famille (facultatif)", "Écrivez l'identifiant d'une famille du thème du contenu (rubrique Thèmes → "
+                "Familles), « autres », ou laissez vide : la famille de sa collection."),
+    "anciennes_adresses": ("Anciennes adresses (redirections)", "Écrivez une adresse par ligne, sous la forme "
+                           "collection/identifiant (ex. : ajustement/ajustement), sans le domaine."),
 }
+# Lot 3a : ancienne adresse d'un contenu remplacé (« collection/identifiant »).
+ANCIENNE_ADRESSE = re.compile(r"^/?([a-z0-9]+(?:-[a-z0-9]+)*)/([a-z0-9]+(?:-[a-z0-9]+)*)/?$")
 # Lot 1-A : dossier de la page unique d'un gros dépôt repris, et identifiant d'un de ses exercices (?ex=…).
 DOSSIER_MODULE = "module"
 IDENTIFIANT_EX = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,80}$")
@@ -630,6 +655,8 @@ def charger_catalogue(lecteur):
         t["exemples"] = liste_textes(t, "exemples", ou)
         t["illustration"] = image_declaree(t.get("illustration"), ou, f"Planche du thème « {nom} »",
                                            f"Thèmes → {nom} → Planche d'illustration")
+        t["familles"] = lire_familles(t, ou)
+        t["famille_de"] = {col: f for f in t["familles"] for col in f["collections"]}
         if ident in vus:
             raise ErreurConstruction(f"Identifiant en double dans catalogue/themes.json : « {ident} ».")
         vus.add(ident)
@@ -652,6 +679,73 @@ def charger_catalogue(lecteur):
     if not isinstance(a_la_une, list) or not all(isinstance(x, str) for x in a_la_une):
         raise ErreurConstruction("catalogue/a-la-une.json : « contenus » doit être une liste d’identifiants de contenus.")
     return themes, publics, [x.strip() for x in a_la_une if x.strip()]
+
+
+def lire_familles(theme, ou):
+    """Lot 3a : familles d'un thème (catalogue/themes.json → « familles », éditables dans /admin/, rubrique Thèmes) :
+    regroupements de collections, chacun {id, nom, collections, ordre facultatif, illustration facultative}. Rangées
+    par « ordre » (celles qui n'en ont pas ensuite, dans l'ordre du fichier). Une structure invalide arrête la
+    construction, comme pour un thème ; les collections sont vérifiées par verifier_familles."""
+    valeur = theme.get("familles")
+    if vide(valeur):
+        return []
+    correction = f"Corrigez la famille dans /admin/ (Thèmes → {theme['nom']} → Familles)."
+    if not isinstance(valeur, list):
+        raise ErreurConstruction(f"{ou} : « familles » doit être une liste de familles.", correction)
+    familles, vues = [], set()
+    for rang, f in enumerate(valeur, 1):
+        ouf = f"{ou}, famille n° {rang}"
+        if not isinstance(f, dict):
+            raise ErreurConstruction(f"{ouf} : un objet {{\"id\", \"nom\", \"collections\"}} est attendu.", correction)
+        ident = texte_requis(f, "id", ouf)
+        if not IDENTIFIANT.match(ident):
+            raise ErreurConstruction(f"Identifiant de famille invalide « {ident} » ({ouf}) : minuscules sans accent, "
+                                     "chiffres et tirets.", correction)
+        if ident == FAMILLE_AUTRES[0]:
+            raise ErreurConstruction(f"Identifiant de famille réservé « {ident} » ({ouf}) : « {FAMILLE_AUTRES[1]} » "
+                                     "rassemble déjà les collections sans famille.", correction)
+        if ident in vues:
+            raise ErreurConstruction(f"Famille déclarée deux fois dans le thème « {theme['nom']} » : « {ident} ».",
+                                     correction)
+        vues.add(ident)
+        nom = texte_requis(f, "nom", ouf)
+        ordre = None
+        if not vide(f.get("ordre")):
+            ordre = entier(f["ordre"])
+            if ordre is None:
+                raise ErreurConstruction(f"Champ « ordre » invalide dans {ouf} : un nombre entier est attendu.",
+                                         correction)
+        familles.append({
+            "id": ident, "nom": nom, "theme_id": theme["id"], "autres": False, "ordre": ordre, "rang": rang,
+            "collections": list(dict.fromkeys(liste_textes(f, "collections", ouf))),
+            "illustration": image_declaree(f.get("illustration"), ouf, f"Illustration de la famille « {nom} »",
+                                           f"Thèmes → {theme['nom']} → Familles → {nom} → Illustration"),
+        })
+    return sorted(familles, key=lambda f: (f["ordre"] is None, f["ordre"] or 0, f["rang"]))
+
+
+def verifier_familles(lecteur, themes):
+    """Lot 3a : chaque collection d'une famille existe (dossier contenus/<collection>/) et n'appartient qu'à une seule
+    famille, tous thèmes confondus ; sinon la construction s'arrête (le contenu de la famille serait faux)."""
+    dossier = lecteur.racine / "contenus"
+    existantes = ({d.name for d in dossier.iterdir() if d.is_dir() and not d.name.startswith(".")}
+                  if dossier.is_dir() else set())
+    rattachees = {}
+    for t in themes:
+        for f in t["familles"]:
+            ou = f"la famille « {f['nom']} » du thème « {t['nom']} » (catalogue/themes.json)"
+            for col in f["collections"]:
+                if col not in existantes:
+                    raise ErreurConstruction(
+                        f"Collection inconnue « {col} » dans {ou} : aucun dossier contenus/{col}/.",
+                        f"Dans /admin/ (Thèmes → {t['nom']} → Familles → {f['nom']}), corrigez l'identifiant de la "
+                        "collection (le nom de son dossier, visible dans l'adresse de sa page) ou retirez-la.")
+                if col in rattachees:
+                    autre = rattachees[col]
+                    raise ErreurConstruction(
+                        f"La collection « {col} » est rattachée à deux familles : {autre} et {ou}.",
+                        "Dans /admin/ (rubrique Thèmes → Familles), retirez-la de l'une des deux familles.")
+                rattachees[col] = ou
 
 
 def charger_notions(lecteur):
@@ -929,6 +1023,7 @@ def charger_contenus(lecteur, themes, publics, reserves, notions, verifications=
         if not collection["contenus"]:
             print(f"Attention : la collection « {nom} » ne contient aucun contenu publié.", file=sys.stderr)
         for i, contenu in enumerate(collection["contenus"]):
+            contenu["position"] = i  # lot 3a : place dans la collection, qui départage les contenus d'une famille
             contenu["precedent"] = collection["contenus"][i - 1] if i > 0 else None
             contenu["suivant"] = collection["contenus"][i + 1] if i + 1 < len(collection["contenus"]) else None
         resultat["collections"].append(collection)
@@ -1108,6 +1203,9 @@ def charger_contenu(lecteur, organisation, chemin, collection, themes_par_id, pu
     theme = (lire_theme(donnees["theme"], themes_par_id, ou, c, collection["theme"]) if not vide(donnees.get("theme"))
              else collection["theme"])
     publics = lire_publics(donnees.get("publics"), publics_par_id, ou, c) or collection["publics"]
+    famille = lire_famille(donnees.get("famille"), theme, collection, ou, c)
+    anciennes = lire_anciennes_adresses(donnees.get("anciennes_adresses"), ou, c,
+                                        f"{collection['id']}/{ident}/")
     mots_cles = c.doux("mots_cles", liste_textes, donnees, "mots_cles", ou, sinon=[])
     requetes = c.doux("requetes", liste_textes, donnees, "requetes", ou, sinon=[])
     description = texte_a_completer(donnees, "description", ou, c, TEXTE_MIN)
@@ -1154,6 +1252,8 @@ def charger_contenu(lecteur, organisation, chemin, collection, themes_par_id, pu
         "theme": theme,
         "publics": publics,
         "collection": collection,
+        "famille": famille,
+        "anciennes_adresses": anciennes,
         "chemin": (f"{collection['id']}/{DOSSIER_MODULE}/?ex={ex}" if ex else f"{collection['id']}/{ident}/"),
         "html": source_html,
         "ressources": dossier_ressources if organisation == "dossier" else None,
@@ -1173,10 +1273,47 @@ def charger_contenu(lecteur, organisation, chemin, collection, themes_par_id, pu
     # Texte lu par la recherche du catalogue (normalisé dans le navigateur : minuscules, sans accents).
     contenu["texte"] = " ".join(
         [titre, description, *mots_cles, *requetes, *(notions[n] for n in notions_contenu),
-         collection["titre"], theme["nom"], theme["court"], contenu["type_nom"], *(p["nom"] for p in publics)]
+         collection["titre"], theme["nom"], theme["court"], contenu["type_nom"], *(p["nom"] for p in publics),
+         *([famille["nom"]] if famille else [])]
     )
     resultat["contenu"] = contenu
     return resultat
+
+
+def lire_famille(valeur, theme, collection, ou, c):
+    """Lot 3a : famille d'un contenu : « famille » de contenu.json (une famille de son thème, ou « autres »), sinon
+    celle de sa collection dans son thème ; à défaut, aucune (None : « Autres »). Une famille inconnue est ignorée et
+    signalée, sans retenir la fiche."""
+    par_id = {f["id"]: f for f in theme["familles"]}
+    if not vide(valeur):
+        ident = valeur.strip() if isinstance(valeur, str) else ""
+        if ident in par_id:
+            return par_id[ident]
+        if ident == FAMILLE_AUTRES[0]:
+            return None
+        c.avertir("famille", f"Famille inconnue « {str(valeur)[:60]} » dans {ou}, ignorée : le contenu reste dans la "
+                             f"famille de sa collection. Familles du thème « {theme['nom']} » : "
+                             f"{', '.join([*par_id, FAMILLE_AUTRES[0]])}.")
+    return theme["famille_de"].get(collection["id"])
+
+
+def lire_anciennes_adresses(valeur, ou, c, propre):
+    """Lot 3a : anciennes adresses d'un contenu (« collection/identifiant »), celles des fiches qu'il remplace : la
+    construction y écrit une page de correspondance vers lui. Une adresse invalide est ignorée et signalée."""
+    if vide(valeur):
+        return []
+    if not isinstance(valeur, list):
+        valeur = [valeur]
+    adresses = []
+    for texte in valeur:
+        trouve = ANCIENNE_ADRESSE.match(texte.strip()) if isinstance(texte, str) else None
+        chemin = f"{trouve.group(1)}/{trouve.group(2)}/" if trouve else None
+        if not chemin or chemin == propre:
+            c.avertir("anciennes_adresses", f"Ancienne adresse invalide « {str(texte)[:80]} » dans {ou}, ignorée : "
+                                            "« collection/identifiant » d'une autre page est attendu.")
+        elif chemin not in adresses:
+            adresses.append(chemin)
+    return adresses
 
 
 def notions_proposees(donnees, ou):
@@ -1385,9 +1522,22 @@ def charger_annales(lecteur, themes, publics, reserves_annales, notions, verific
     return resultat
 
 
-def ordre_par_defaut(contenu):
-    # Cours d'abord, puis le reste par niveau (TRAME § 6) ; sans niveau en dernier.
-    return (0 if contenu["type"] == "cours" else 1, contenu["niveau"] or 99, cle_tri(contenu["titre"]))
+def ordre_par_defaut(contenu, position=None):
+    """Lot 3a (TRAME § 6) : cours, formulaires, exercices et activités, QCM, études de cas ; dans chaque type, par
+    niveau croissant (sans niveau en dernier), puis par la place du contenu dans « ordre » de collection.json, puis
+    par titre."""
+    rang = (position or {}).get(contenu["id"], len(position or {}))
+    return (RANG_TYPE.get(contenu["type"], 2), contenu["niveau"] or 99, rang, cle_tri(contenu["titre"]))
+
+
+def repartition(contenus):
+    """Lot 3a : « 2 cours · 9 exercices · 1 QCM » : chaque type compté, dans l'ordre d'une collection."""
+    morceaux = []
+    for type_, un, plusieurs in REPARTITION:
+        nombre = sum(1 for c in contenus if c["type"] == type_)
+        if nombre:
+            morceaux.append(pluriel(nombre, un, plusieurs))
+    return " · ".join(morceaux)
 
 
 def alerte(objet, message, correction):
@@ -1396,8 +1546,10 @@ def alerte(objet, message, correction):
 
 
 def ordonner(contenus, ordre, ou, alertes, connus=()):
-    """Ordre d'une collection (« ordre » de collection.json). Les contenus non publiés (brouillons, fiches retenues)
-    sont sautés ; un identifiant qui n'est aucun contenu de la collection est signalé."""
+    """Ordre d'une collection (ordre_par_defaut). Lot 3a : « ordre » de collection.json ne fait plus que départager
+    les contenus de même type et de même niveau (l'ordre d'origine d'un dépôt repris, par exemple). Les contenus non
+    publiés (brouillons, fiches retenues) sont sautés ; un identifiant qui n'est aucun contenu de la collection est
+    signalé."""
     if vide(ordre):
         return sorted(contenus, key=ordre_par_defaut)
     if not isinstance(ordre, list) or not all(isinstance(x, str) for x in ordre):
@@ -1409,9 +1561,8 @@ def ordonner(contenus, ordre, ou, alertes, connus=()):
         if ident not in par_id and ident not in connus:
             alertes.append(alerte(ou, f"« ordre » de {ou} cite « {ident} », qui n’est pas un contenu de la collection.",
                                   "Retirez cet identifiant de « ordre » sur GitHub."))
-    ordre = [i for i in dict.fromkeys(ordre) if i in par_id]
-    restants = sorted((c for c in contenus if c["id"] not in ordre), key=ordre_par_defaut)
-    return [par_id[i] for i in ordre] + restants
+    position = {i: rang for rang, i in enumerate(i for i in dict.fromkeys(ordre) if i in par_id)}
+    return sorted(contenus, key=lambda c: ordre_par_defaut(c, position))
 
 
 def choisir_a_la_une(identifiants, contenus_par_id, alertes):
@@ -1654,6 +1805,7 @@ class Constructeur:
     def charger(self):
         self.site = charger_site(self.lecteur)
         self.themes, self.publics, ids_une = charger_catalogue(self.lecteur)
+        verifier_familles(self.lecteur, self.themes)
         self.notions = charger_notions(self.lecteur)
         self.a_venir = charger_a_venir(self.lecteur)
         reserves = set(NOMS_RESERVES) | {t["id"] for t in self.themes} | {p["id"] for p in self.publics}
@@ -1702,6 +1854,8 @@ class Constructeur:
                     f"Passez « actif » à true pour « {p['id']} » dans catalogue/publics.json (sur GitHub), ou retirez "
                     "cette filière des fiches."))
 
+        self.preparer_familles()
+
         # Liens entre annales et contenus publiés par les notions (« Pour réviser »).
         for annale in self.annales:
             notions = set(annale["notions"])
@@ -1715,6 +1869,8 @@ class Constructeur:
             self.images.evaluer(objet["image"])
         for theme in self.themes:
             self.images.evaluer(theme["illustration"])
+            for famille in theme["tuiles"]:
+                self.images.evaluer(famille["illustration"])
         for section in self.a_venir:
             self.images.evaluer(section["illustration"])
         self.images.evaluer(self.site["illustration_accueil"])
@@ -1728,6 +1884,7 @@ class Constructeur:
         # Images téléversées que plus aucune fiche ne cite, fichiers déposés qui n'ont pas été importés.
         citees = contenus["images_citees"] | annales["images_citees"] | {
             i["fichier"] for i in [*(t["illustration"] for t in self.themes), *(s["illustration"] for s in self.a_venir),
+                                   *(f["illustration"] for t in self.themes for f in t["familles"]),
                                    self.site["illustration_accueil"]] if i}
         self.orphelines = []
         for dossier in DOSSIERS_IMAGES:
@@ -1750,6 +1907,58 @@ class Constructeur:
                 else:
                     problemes = [f"{ou} : seuls les fichiers HTML se déposent ici."]
                 self.non_importes.append({"fichier": ou, "problemes": problemes})
+
+    def preparer_familles(self):
+        """Lot 3a : un thème de plus de SEUIL_FAMILLES contenus publiés, et qui a des familles, est présenté par tuiles :
+        une par famille ayant des contenus publiés, puis « Autres » (contenus sans famille). Une tuile mène à la page
+        de la famille (/<thème>/<famille>/), ou à la page de sa collection quand tous ses contenus en viennent. Ordre
+        d'une famille : celui d'une collection (ordre_par_defaut), puis l'ordre des collections dans la famille."""
+        collections_par_id = {c["id"]: c for c in self.collections}
+        rang_collection = {c["id"]: i for i, c in enumerate(self.collections)}
+        for t in self.themes:
+            for f in t["familles"]:
+                for col in f["collections"]:
+                    autre = collections_par_id.get(col)
+                    if autre and autre["contenus"] and not any(c["theme"] is t for c in autre["contenus"]):
+                        self.alertes.append(alerte(
+                            "catalogue/themes.json", f"La collection « {col} » (thème « {autre['theme']['nom']} ») "
+                            f"est rangée dans la famille « {f['nom']} » du thème « {t['nom']} » : aucun de ses contenus "
+                            f"n’est du thème « {t['nom']} », la famille ne les montre pas.",
+                            f"Dans /admin/ (Thèmes → Familles), rangez-la dans une famille du thème "
+                            f"« {autre['theme']['nom']} »."))
+        for t in self.themes:
+            t["avec_familles"] = bool(t["familles"]) and t["nb"] > SEUIL_FAMILLES
+            t["tuiles"] = []
+            if not t["avec_familles"]:
+                continue
+            du_theme = [c for c in self.contenus if c["theme"] is t]
+            autres = {"id": FAMILLE_AUTRES[0], "nom": FAMILLE_AUTRES[1], "theme_id": t["id"], "autres": True,
+                      "collections": [], "illustration": None}
+            for c in du_theme:
+                c["famille_filtre"] = (c["famille"] or autres)["id"]  # filtre Famille du catalogue
+            for f in [*t["familles"], autres]:
+                contenus = [c for c in du_theme if (c["famille"] or autres) is f]
+                if not contenus:
+                    continue
+                place = {col: i for i, col in enumerate(f["collections"])}
+                contenus.sort(key=lambda c: (
+                    RANG_TYPE.get(c["type"], 2), c["niveau"] or 99,
+                    place.get(c["collection"]["id"], len(place) + rang_collection[c["collection"]["id"]]),
+                    c["position"]))
+                collections = list(dict.fromkeys(c["collection"]["id"] for c in contenus))
+                une_seule = len(collections) == 1
+                f.update({
+                    "contenus": contenus,
+                    "nb": len(contenus),
+                    "repartition": repartition(contenus),
+                    "exemples": [c["titre"] for c in contenus[:3]],
+                    "page": not une_seule,
+                    "chemin": f"{collections[0]}/" if une_seule else f"{t['id']}/{f['id']}/",
+                    "sections": [{"id": ident, "titre": titre, "contenus": [c for c in contenus if c["type"] in types]}
+                                 for ident, titre, types in SECTIONS_FAMILLE
+                                 if any(c["type"] in types for c in contenus)],
+                })
+                t["tuiles"].append(f)
 
     def images_de_fiches_orphelines(self, citees):
         """Lot 1h : images rangées dans le dossier d'une fiche (contenus/, annales/), comme Sveltia les enregistrait
@@ -1838,6 +2047,8 @@ class Constructeur:
         for theme in self.themes:
             theme["planche"] = self.images.publier(theme["illustration"], "theme")
             theme["vignette"] = self.images.publier(theme["illustration"], "vignette")
+            for famille in theme["tuiles"]:
+                famille["image_publiee"] = self.images.publier(famille["illustration"], "carte")
         for section in self.a_venir:
             section["planche"] = self.images.publier(section["illustration"], "theme")
             section["vignette"] = self.images.publier(section["illustration"], "vignette")
@@ -1921,6 +2132,9 @@ class Constructeur:
             for theme in self.themes:
                 if theme["actif"]:
                     self.page_theme(theme)
+                for famille in theme["tuiles"]:
+                    if famille["page"]:
+                        self.page_famille(theme, famille)
             for public in self.publics:
                 self.page_public(public)
             for collection in self.collections:
@@ -1938,6 +2152,7 @@ class Constructeur:
             for section in self.a_venir:
                 self.page_a_venir(section)
             self.pages_service()
+            self.pages_des_anciennes_adresses()
             self.ecrire_admin()  # hors du sitemap : self.pages n'en garde pas trace
             self.ecrire_sitemap_robots()
         except BaseException:
@@ -1979,6 +2194,9 @@ class Constructeur:
                         for p in self.publics],
             "niveaux": [{"valeur": str(n), "libelle": f"Niveau {n}", "nb": compte(lambda c, n=n: c["niveau"] == n),
                          "inactif": False} for n in niveaux],
+            # Lot 3a : familles des thèmes présentés par familles, proposées seulement quand leur thème est choisi.
+            "familles": [{"valeur": f["id"], "libelle": f["nom"], "nb": f["nb"], "theme": t["id"], "inactif": False}
+                         for t in self.themes for f in t["tuiles"]],
         }
         self.rendre(
             "catalogue.html", "catalogue/", "Catalogue",
@@ -1997,6 +2215,19 @@ class Constructeur:
 
     def page_theme(self, theme):
         exemples = ", ".join(theme["exemples"])
+        if theme["avec_familles"]:
+            # Lot 3a : une tuile par famille, aucune carte de contenu ; les annales du thème ont leur tuile.
+            familles = [f for f in theme["tuiles"] if not f["autres"]]
+            self.rendre(
+                "theme.html", f"{theme['id']}/", theme["nom"],
+                f"{theme['nom']} : {exemples}. {pluriel(len(familles), 'famille')} de cours et d’exercices de sciences "
+                "industrielles.",
+                h1=theme["nom"], theme=theme,
+                lignes=[f"{exemples} · {pluriel(len(familles), 'famille')} · "
+                        f"{compte_cartes(theme['nb'], theme['nb_annales'])}"],
+                annales=[a for a in self.annales if a["theme"] is theme], planche=theme["planche"],
+            )
+            return
         self.rendre(
             "liste.html", f"{theme['id']}/", theme["nom"],
             f"{theme['nom']} : {exemples}. Cours et exercices de sciences industrielles.",
@@ -2004,6 +2235,18 @@ class Constructeur:
             groupes=self.groupes(lambda c: c["theme"] is theme),
             annales=[a for a in self.annales if a["theme"] is theme], lien_annales="annales/",
             message_vide="Contenus en préparation pour ce thème.", planche=theme["planche"],
+        )
+
+    def page_famille(self, theme, famille):
+        """Lot 3a : /<thème>/<famille>/ : fil d'Ariane, puis les contenus par sections (SECTIONS_FAMILLE)."""
+        homonymes = sum(1 for f in theme["tuiles"] if f["nom"] == famille["nom"])
+        nom = famille["nom"] if homonymes == 1 else f"{famille['nom']} ({famille['id']})"
+        self.rendre(
+            "famille.html", famille["chemin"], f"{nom} — {theme['court']}",
+            f"{nom} ({theme['nom']}) : {famille['repartition']}, corrigés et interactifs. "
+            + ", ".join(famille["exemples"]) + ".",
+            h1=famille["nom"], theme=theme, famille=famille,
+            fil=[{"libelle": theme["court"], "chemin": f"{theme['id']}/"}, {"libelle": famille["nom"], "chemin": None}],
         )
 
     def page_public(self, public):
@@ -2049,7 +2292,8 @@ class Constructeur:
                 str(module.bas(contenu, racine, self.site, self.url_absolue(chemin))),
             )
             self.ecrire(chemin, page)
-            self.pages.append(chemin)
+            if not contenu["module"]:  # lot 3a : la page d'un module (?ex=) est publiée, hors du sitemap
+                self.pages.append(chemin)
         if contenu["ressources"]:
             self.copier_ressources(contenu)
 
@@ -2076,6 +2320,29 @@ class Constructeur:
                 titre = visee["titre"] if visee else collection["titre"]
                 (dossier / nom).write_text(gabarit.render(site=self.site, racine=racine, cible=f"{racine}{chemin}",
                                                           titre=titre, ancien=nom), encoding="utf-8")
+
+    def pages_des_anciennes_adresses(self):
+        """Lot 3a : à chaque ancienne adresse d'un contenu (« anciennes_adresses », fiche qu'il remplace), une page de
+        correspondance noindex vers lui, hors du sitemap. Une adresse encore prise par une page publiée (la fiche
+        remplacée n'est pas passée en brouillon) est laissée telle quelle et signalée."""
+        gabarit = self.env.get_template("correspondance.html")
+        ecrites = {}
+        for contenu in self.contenus:
+            for chemin in contenu["anciennes_adresses"]:
+                fichier = self.sortie / chemin / "index.html"
+                if chemin in ecrites or fichier.exists():
+                    occupe = f"la redirection vers « {ecrites[chemin]} »" if chemin in ecrites else "une page publiée"
+                    self.alertes.append(alerte(
+                        contenu["source"], f"Ancienne adresse « {chemin} » de « {contenu['titre']} » : c'est encore "
+                        f"{occupe}, la redirection n'est pas écrite.",
+                        "Passez en brouillon la fiche que ce contenu remplace, ou retirez l'adresse de ses anciennes "
+                        "adresses."))
+                    continue
+                racine = self.prefixe(chemin)
+                fichier.parent.mkdir(parents=True, exist_ok=True)
+                fichier.write_text(gabarit.render(site=self.site, racine=racine, cible=f"{racine}{contenu['chemin']}",
+                                                  titre=contenu["titre"], ancien=chemin), encoding="utf-8")
+                ecrites[chemin] = contenu["titre"]
 
     def copier_ressources(self, contenu):
         cible = self.sortie / contenu["chemin"]
@@ -2229,6 +2496,8 @@ class Constructeur:
             "format": 1,
             "construit_le": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
             "publiees": publiees,
+            # Lot 3a : pages de famille (/<thème>/<famille>/), lues par les tests de la suite « publication ».
+            "pages_de_famille": [f["chemin"] for t in self.themes for f in t["tuiles"] if f["page"]],
             "comptes": {
                 "publiees": len(publiees),
                 "fiches_retenues": len(a_corriger["fiches_retenues"]),
@@ -2477,9 +2746,15 @@ def main(arguments=None):
         print(constructeur.construire())
     except ErreurConstruction as erreur:
         print(f"Construction arrêtée : {erreur}", file=sys.stderr)
+        # Lot 3a : une erreur que le back-office peut corriger (familles d'un thème) porte sa correction.
+        if erreur.correction:
+            print(f"À faire : {erreur.correction}", file=sys.stderr)
+            suite = f"**À faire :** {erreur.correction}\n\n"
+        else:
+            suite = ("C’est une erreur de structure ou de code, à transmettre telle quelle dans une session Claude "
+                     "Code.\n\n")
         resumer("## À corriger\n\n**Publication arrêtée.** Rien n’a été mis en ligne ; le site précédent reste en "
-                "place. C’est une erreur de structure ou de code, à transmettre telle quelle dans une session Claude "
-                f"Code.\n\n```\nConstruction arrêtée : {erreur}\n```\n")
+                f"place. {suite}```\nConstruction arrêtée : {erreur}\n```\n")
         return 1
     except Exception as erreur:  # erreur de code (gabarit, programme) : rien n'est publié
         import traceback

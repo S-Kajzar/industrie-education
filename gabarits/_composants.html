@@ -10,7 +10,7 @@
     filtrable : ajoute les attributs lus par les filtres du catalogue (commun.js). -#}
 {% macro carte(c, racine, numero=none, avec_theme=true, avec_collection=true, filtrable=false) -%}
 {% set image = c.image_publiee -%}
-<li{% if filtrable %} data-theme="{{ c.theme.id }}" data-type="{{ c.type }}" data-publics="{{ c.publics|map(attribute='id')|join(' ') }}" data-niveau="{{ c.niveau if c.niveau else '' }}" data-texte="{{ c.texte }}"{% endif %}>
+<li{% if filtrable %} data-theme="{{ c.theme.id }}" data-famille="{{ c.get('famille_filtre') or '' }}" data-type="{{ c.type }}" data-publics="{{ c.publics|map(attribute='id')|join(' ') }}" data-niveau="{{ c.niveau if c.niveau else '' }}" data-texte="{{ c.texte }}"{% endif %}>
 <a class="carte" href="{{ racine }}{{ c.chemin }}">
 {% if image -%}
 <span class="carte-image"><img src="{{ racine }}{{ image.variantes[0].chemin }}" srcset="{{ srcset(image, racine) }}" sizes="(max-width: 640px) calc(100vw - 32px), 360px" width="{{ image.largeur }}" height="{{ image.hauteur }}" alt="{{ image.alt }}" loading="lazy" decoding="async"></span>
@@ -23,6 +23,29 @@
 {% if avec_collection %}<span class="carte-collection">{{ c.sous_titre }}</span>
 {% endif %}</span>
 </a>
+</li>
+{%- endmacro %}
+
+{#- Lot 3a : tuile d'une famille (page d'un thème) : en tête, l'illustration de la famille si elle est publiée, sinon le
+    bandeau typographique ; puis le nom (lien qui couvre toute la tuile), le nombre de contenus, la répartition par
+    type et trois titres d'exemple. -#}
+{% macro tuile(racine, chemin, theme, nom, nombre, repartition, exemples, image) -%}
+<li>
+<div class="carte tuile">
+{% if image -%}
+<span class="carte-image"><img src="{{ racine }}{{ image.variantes[0].chemin }}" srcset="{{ srcset(image, racine) }}" sizes="(max-width: 640px) calc(100vw - 32px), 360px" width="{{ image.largeur }}" height="{{ image.hauteur }}" alt="{{ image.alt }}" loading="lazy" decoding="async"></span>
+{%- else -%}
+<span class="carte-bandeau" aria-hidden="true"><span class="theme">{{ theme }}</span><span class="collection">{{ nom }}</span></span>
+{%- endif %}
+<div class="carte-corps">
+<h2 class="carte-titre"><a class="tuile-lien" href="{{ racine }}{{ chemin }}">{{ nom }}</a></h2>
+<p class="tuile-compte"><span class="tuile-nb">{{ nombre }}</span> · {{ repartition }}</p>
+{% if exemples %}<ul class="tuile-exemples" aria-label="Exemples">
+{% for e in exemples %}<li>{{ e }}</li>
+{% endfor -%}
+</ul>
+{% endif %}</div>
+</div>
 </li>
 {%- endmacro %}
 
@@ -41,14 +64,16 @@
 </form>
 {%- endmacro %}
 
-{#- Bloc de filtre du catalogue : en-tête encre à texte jaune, une option par ligne de 44 px. -#}
-{% macro filtre(cle, titre, tous, total, options) -%}
-<fieldset class="filtre">
+{#- Bloc de filtre du catalogue : en-tête encre à texte jaune, une option par ligne de 44 px. Lot 3a : o.theme (filtre
+    Famille) : l'option n'est proposée que pour ce thème ; cache : bloc masqué tant qu'aucun thème à familles n'est
+    choisi (commun.js). -#}
+{% macro filtre(cle, titre, tous, total, options, cache=false) -%}
+<fieldset class="filtre" data-bloc="{{ cle }}"{% if cache %} hidden{% endif %}>
 <legend class="visuellement-cache">{{ titre }}</legend>
 <p class="filtre-titre" aria-hidden="true">{{ titre }}</p>
 <button type="button" data-filtre="{{ cle }}" data-valeur="" aria-pressed="true"><span data-libelle>{{ tous }}</span><span class="filtre-nb">{{ total }}</span></button>
 {% for o in options -%}
-<button type="button" data-filtre="{{ cle }}" data-valeur="{{ o.valeur }}" aria-pressed="false"{% if o.inactif %} disabled{% endif %}><span data-libelle>{{ o.libelle }}</span><span class="filtre-nb">{{ 'bientôt' if o.inactif else o.nb }}</span></button>
+<button type="button" data-filtre="{{ cle }}" data-valeur="{{ o.valeur }}"{% if o.get("theme") %} data-theme="{{ o.theme }}"{% endif %} aria-pressed="false"{% if o.inactif %} disabled{% endif %}><span data-libelle>{{ o.libelle }}</span><span class="filtre-nb">{{ 'bientôt' if o.inactif else o.nb }}</span></button>
 {% endfor -%}
 </fieldset>
 {%- endmacro %}

@@ -57,9 +57,10 @@
     return propre ? propre.split(' ') : [];
   }
 
-  // Ordre des paramètres dans l'adresse (TRAME § 3).
-  var PARAMETRES = ['q', 'public', 'theme', 'type', 'niveau'];
-  var FILTRES = ['public', 'theme', 'type', 'niveau'];
+  // Ordre des paramètres dans l'adresse (TRAME § 3). Lot 3a : « famille » ne vaut qu'avec le thème de la famille
+  // (?theme=mecanique&famille=rdm) ; son bloc n'apparaît que pour un thème présenté par familles.
+  var PARAMETRES = ['q', 'public', 'theme', 'famille', 'type', 'niveau'];
+  var FILTRES = ['public', 'theme', 'famille', 'type', 'niveau'];
 
   function catalogue() {
     var racine = document.querySelector('[data-catalogue]');
@@ -69,6 +70,7 @@
       return {
         li: li,
         theme: li.getAttribute('data-theme') || '',
+        famille: li.getAttribute('data-famille') || '',
         type: li.getAttribute('data-type') || '',
         publics: (li.getAttribute('data-publics') || '').split(' '),
         niveau: li.getAttribute('data-niveau') || '',
@@ -83,26 +85,34 @@
     var compteur = racine.querySelector('[data-compteur]');
     var vide = racine.querySelector('[data-vide]');
     var effacer = racine.querySelector('[data-effacer]');
+    var blocFamille = racine.querySelector('[data-bloc="famille"]');
 
     // Valeurs admises pour chaque filtre : celles des boutons actifs. Une valeur inconnue dans l'adresse est ignorée.
+    // Une famille est rangée sous « thème/famille » : deux thèmes peuvent avoir une famille du même nom (« autres »).
     var admises = {};
     var libelles = {};
+    function cle(f, v, theme) { return f === 'famille' && v ? theme + '/' + v : v; }
     FILTRES.forEach(function (f) { admises[f] = ['']; libelles[f] = {}; });
     boutons.forEach(function (b) {
       var f = b.getAttribute('data-filtre');
-      var v = b.getAttribute('data-valeur');
+      var v = cle(f, b.getAttribute('data-valeur'), b.getAttribute('data-theme'));
       if (!admises[f] || b.disabled) return;
       if (admises[f].indexOf(v) < 0) admises[f].push(v);
       var libelle = b.querySelector('[data-libelle]');
       libelles[f][v] = libelle ? libelle.textContent : b.textContent;
     });
+    function libelleDe(f, e) { return libelles[f][cle(f, e[f], e.theme)]; }
+    // Le thème choisi est-il présenté par familles ?
+    function avecFamilles(theme) {
+      return Boolean(theme) && admises.famille.some(function (v) { return v.indexOf(theme + '/') === 0; });
+    }
 
     function lireAdresse() {
       var p = new URLSearchParams(window.location.search);
       var e = { q: (p.get('q') || '').trim() };
       FILTRES.forEach(function (f) {
         var v = p.get(f) || '';
-        e[f] = admises[f].indexOf(v) >= 0 ? v : '';
+        e[f] = admises[f].indexOf(cle(f, v, e.theme)) >= 0 ? v : '';
       });
       return e;
     }
@@ -141,6 +151,7 @@
 
     function correspond(carte, e, mots) {
       if (e.theme && carte.theme !== e.theme) return false;
+      if (e.famille && carte.famille !== e.famille) return false;
       if (e.type && carte.type !== e.type) return false;
       if (e.public && carte.publics.indexOf(e.public) < 0) return false;
       if (e.niveau && carte.niveau !== e.niveau) return false;
@@ -167,22 +178,28 @@
         if (ok) affichees++;
       });
 
+      // Filtre Famille : seulement pour un thème présenté par familles, avec les familles de ce thème.
+      if (blocFamille) blocFamille.hidden = !avecFamilles(etat.theme);
+
       // Boutons : état pressé et nombre de résultats si on choisissait cette option.
       boutons.forEach(function (b) {
         var f = b.getAttribute('data-filtre');
         var v = b.getAttribute('data-valeur');
-        b.setAttribute('aria-pressed', String(etat[f] === v));
+        var themeBouton = b.getAttribute('data-theme');
+        if (themeBouton) b.hidden = themeBouton !== etat.theme;
+        b.setAttribute('aria-pressed', String(etat[f] === v && (!themeBouton || themeBouton === etat.theme)));
         var nb = b.querySelector('.filtre-nb');
         if (nb && !b.disabled) {
           var essai = {};
           PARAMETRES.forEach(function (cle) { essai[cle] = etat[cle]; });
           essai[f] = v;
+          if (f === 'theme' && v !== etat.theme) essai.famille = '';
           nb.textContent = compter(essai, mots);
         }
       });
 
       var actifs = [];
-      FILTRES.forEach(function (f) { if (etat[f]) actifs.push(libelles[f][etat[f]]); });
+      FILTRES.forEach(function (f) { if (etat[f]) actifs.push(libelleDe(f, etat)); });
       if (etat.q) actifs.push('« ' + etat.q + ' »');
       if (compteur) {
         compteur.innerHTML = '';
@@ -209,8 +226,9 @@
       b.addEventListener('click', function () {
         var f = b.getAttribute('data-filtre');
         var v = b.getAttribute('data-valeur');
-        // Un second clic sur l'option choisie la retire.
+        // Un second clic sur l'option choisie la retire. Changer de thème retire la famille.
         etat[f] = (etat[f] === v) ? '' : v;
+        if (f === 'theme') etat.famille = '';
         appliquer(true);
       });
     });

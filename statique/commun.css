@@ -95,6 +95,8 @@ body:where(.vitrine,.atelier),.enveloppe-tete,.enveloppe-pied,.enveloppe-fiche,.
 :where(.vitrine,.atelier) .index-num{grid-column:span 1; align-self:stretch; min-height:76px; display:flex; align-items:center; justify-content:center; background:var(--encre); color:var(--jaune); font:800 2.25rem/1 var(--f-titre)}
 :where(.vitrine,.atelier) .index-nom{grid-column:span 6; font:700 2.5rem/1 var(--f-titre)}
 :where(.vitrine,.atelier) .index-ex{grid-column:span 4; font-size:.9375rem; color:var(--encre-2)}
+/* Lot 3a : thème présenté par familles : nombre de familles et de contenus, sous les exemples. */
+:where(.vitrine,.atelier) .index-familles{display:block; margin-top:4px; color:var(--encre); font-weight:600}
 :where(.vitrine,.atelier) .index-nb{grid-column:span 1; text-align:right; padding-right:12px; font-weight:700}
 
 /* ---------- filtres (catalogue) ---------- */
@@ -205,7 +207,7 @@ body:where(.vitrine,.atelier),.enveloppe-tete,.enveloppe-pied,.enveloppe-fiche,.
 :where(.vitrine,.atelier) .filtre{min-width:0}
 :where(.vitrine,.atelier) .filtre button:hover{background:var(--jaune-pale)}
 :where(.vitrine,.atelier) .filtre button:disabled{color:var(--encre-2); background:var(--papier); cursor:not-allowed}
-:where(.vitrine,.atelier) .filtre-nb{color:var(--encre-2); font-weight:400; padding-left:12px}
+:where(.vitrine,.atelier) .filtre-nb{flex:none; color:var(--encre-2); font-weight:400; padding-left:12px; overflow-wrap:normal}
 :where(.vitrine,.atelier) .filtres-ouvrir{display:none}
 :where(.vitrine,.atelier) .catalogue-resultats{flex:999 1 600px; min-width:0}
 :where(.vitrine,.atelier) .catalogue-barre{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px}
@@ -225,6 +227,17 @@ body:where(.vitrine,.atelier),.enveloppe-tete,.enveloppe-pied,.enveloppe-fiche,.
 :where(.vitrine,.atelier) .groupe-nb{font-size:.875rem; color:var(--encre-2)}
 .atelier .index-themes a,.atelier .index-bientot{background:var(--papier)}
 .atelier .index-themes a:hover{background:var(--jaune-pale)}
+
+/* ---------- tuiles de famille (page d'un thème, lot 3a) : la carte entière mène à la famille ---------- */
+:where(.vitrine,.atelier) .tuile{position:relative}
+:where(.vitrine,.atelier) .tuile h2{margin:0}
+:where(.vitrine,.atelier) .tuile-lien{color:var(--encre); text-decoration:none}
+:where(.vitrine,.atelier) .tuile-lien::after{content:""; position:absolute; inset:0}
+:where(.vitrine,.atelier) .tuile:focus-within{box-shadow:4px 4px 0 var(--encre)}
+:where(.vitrine,.atelier) .tuile-compte{margin:0; font-size:.875rem; color:var(--encre-2)}
+:where(.vitrine,.atelier) .tuile-nb{color:var(--encre); font-weight:700}
+:where(.vitrine,.atelier) .tuile-exemples{list-style:none; margin:auto 0 0; padding:0; font-size:.875rem; color:var(--encre-2)}
+:where(.vitrine,.atelier) .tuile-exemples li{padding:4px 0; border-top:1px solid var(--trait-fin); display:-webkit-box; -webkit-box-orient:vertical; overflow:hidden; -webkit-line-clamp:var(--lignes-carte-texte); line-clamp:var(--lignes-carte-texte)}
 
 /* ---------- pages de service (vitrine) ---------- */
 :where(.vitrine,.atelier) .service-tete{padding-top:56px; padding-bottom:32px}
