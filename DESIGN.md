@@ -38,11 +38,13 @@ Règles :
 - Juste et faux portent toujours un symbole en plus de la couleur : ✓ et ✕.
 - Une couleur par sens : bleu = information, orange = énergie. Elles ne servent pas de décoration.
 
-## 2 bis. Mode sombre « néon »
+## 2 bis. Mode sombre « néon rétro »
 
-Fond noir, couleurs néon. Il ne concerne que les **pages du site** (corps `.vitrine` ou `.atelier`) : un fichier
-autonome (contenu repris, annale) garde ses propres couleurs, en clair, avec son enveloppe, pour que les figures, les DT
-et les DR restent tels qu'ils ont été dessinés.
+Fond en plusieurs noirs, accents néon rétro : **rose** (marque, rails, boutons, badges), **vert** (chiffres sur aplat),
+**orange** (titres des bandeaux de carte). Le jaune disparaît en sombre (décision de Sébastien, 10/12/2026). Il ne
+concerne que les **pages du site** (corps `.vitrine` ou `.atelier`) : un fichier autonome (contenu repris, annale) garde
+ses propres couleurs, en clair, avec son enveloppe, pour que les figures, les DT et les DR restent tels qu'ils ont été
+dessinés.
 
 - **Déclenchement** : réglage du système (`prefers-color-scheme: dark`, en CSS seul, sans JavaScript), sauf choix
   enregistré par le bouton « Mode sombre » de l'en-tête (`html[data-theme="sombre"|"clair"]`). Le choix est gardé dans
@@ -50,27 +52,31 @@ et les DR restent tels qu'ils ont été dessinés.
   l'affichage (pas de flash).
 - **Toujours en clair** : impression (`@media screen` seulement), mode projection (`data-mode="projection"`, lisibilité
   à 3 m) et calque Projeter (QR code sombre sur blanc).
-- Mêmes jetons, autres valeurs ; trois rôles de `--encre` sont séparés pour que rien ne s'inverse mal :
+- **Nuances de noir** pour situer les zones sans cadres blancs : fond de page, surfaces (en-tête, cartes, filtres),
+  aplats (carrés de numéro, bandeaux) et bordures grises discrètes. Seuls les champs et boutons gardent une bordure
+  contrastée (3:1).
+- Mêmes jetons, autres valeurs ; plusieurs rôles de `--encre` et de `--jaune` sont séparés pour que rien ne s'inverse mal :
 
 | Jeton | Clair | Sombre | Usage |
 |---|---|---|---|
-| `--beton` / `--papier` | `#E3E5E0` / `#FFFFFF` | `#000000` / `#0B0D10` | Fonds |
-| `--encre` / `--encre-2` | `#1C2530` / `#46525C` | `#ECEFF3` / `#A9B4BE` | Texte, bordures |
-| `--trait` / `--trait-fin` | `#A5ADAA` / `#D3D8D5` | `#5F6A73` / `#2A3138` | Traits secondaires |
-| `--jaune` / `--jaune-pale` | `#F2B705` / `#FFF3C4` | `#FFE500` / `#2B2700` | Marque (jaune néon) ; survol |
-| `--bleu`, `--vert`, `--rouge`, `--orange` | charte | `#3DD6FF`, `#39FF88`, `#FF5C7A`, `#FFA41F` | Mêmes sens, versions néon |
-| `--aplat` / `--sur-aplat` | `#1C2530` / `#FFFFFF` | `#161A20` / `#FFFFFF` | Carrés de numéro, bandeau de carte, en-tête de filtre, bouton `.btn` |
-| `--sur-jaune` / `--sur-vert` | `#1C2530` / `#FFFFFF` | `#0B0D10` / `#0B0D10` | Texte posé sur jaune (boutons, badges) ou sur vert |
-| `--ombre` | encre | jaune | Ombre portée au survol d'une carte |
-| `--lueur`, `--lueur-texte` | aucune | halo jaune | Rail du logo, bouton jaune, chiffres jaunes sur aplat, carte survolée |
+| `--beton` / `--papier` / `--aplat` | `#E3E5E0` / `#FFFFFF` / `#1C2530` | `#07080B` / `#12151B` / `#1C212A` | Fond de page, surfaces, aplats |
+| `--encre` / `--encre-2` | `#1C2530` / `#46525C` | `#ECEFF3` / `#A9B4BE` | Texte |
+| `--bordure` | `#1C2530` | `#2E3540` | Cadres et séparateurs principaux (les 2 px de la charte) |
+| `--bordure-controle` | `#1C2530` | `#6B7682` | Cadre des champs et boutons (3:1 au moins) |
+| `--trait` / `--trait-fin` | `#A5ADAA` / `#D3D8D5` | `#6B7682` / `#262C35` | Traits secondaires |
+| `--jaune` / `--jaune-pale` | `#F2B705` / `#FFF3C4` | **rose** `#FF4FA3` / `#2A1020` | Marque : rails, boutons, badges ; survol |
+| `--chiffre` | jaune | **vert** `#39FF88` | Chiffres sur aplat, en-têtes de filtre |
+| `--titre-bandeau` | jaune | **orange** `#FF9F1C` | Collection dans le bandeau de carte |
+| `--bleu`, `--vert`, `--rouge`, `--orange` | charte | `#3DD6FF`, `#39FF88`, `#FF5C7A`, `#FF9F1C` | Mêmes sens, versions néon |
+| `--sur-aplat` / `--sur-jaune` / `--sur-vert` | `#FFFFFF` / `#1C2530` / `#FFFFFF` | `#FFFFFF` / `#0B0D10` / `#0B0D10` | Texte posé sur aplat, rose ou vert |
+| `--ombre` | encre | rose | Ombre portée au survol d'une carte |
+| `--lueur`, `--lueur-texte` | aucune | halo rose ; halo vert | Rail du logo, bouton principal, carte survolée ; chiffres |
 | `--planche-fusion` / `--planche-filtre` | `multiply` / aucun | `screen` / `invert(1)` | Planche de fond : traits clairs sur noir |
 
 Règles :
-- Contrastes WCAG AA vérifiés par `tests/theme.spec.js` : texte 4,5:1 au moins (le plus faible : rouge sur rouge pâle,
-  5,7:1), traits 3:1.
-- En sombre, le jaune peut être une couleur de texte (15:1 sur `--papier`) ; la règle « jamais de jaune sur fond
-  clair » reste entière.
-- Le halo néon reste discret et ne s'applique qu'aux éléments jaunes ; aucun clignotement.
+- Contrastes WCAG AA vérifiés par `tests/theme.spec.js` : texte 4,5:1 au moins, bordures de champs et traits 3:1.
+- La règle « jamais de jaune sur fond clair » reste entière en clair.
+- Le halo néon reste discret ; aucun clignotement.
 - Les images de carte et les vignettes ne sont jamais inversées ; seules les planches de fond (opacité 0,2 à 0,25) le
   sont, sinon la fusion `multiply` les ferait disparaître sur le noir.
 
