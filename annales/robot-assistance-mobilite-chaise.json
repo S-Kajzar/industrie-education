@@ -1,7 +1,7 @@
 {
   "id": "robot-assistance-mobilite-chaise",
   "titre": "Robot d'assistance à la mobilité — Bac SI 2025",
-  "presentation": "Étude d'un robot qui transforme une chaise en fauteuil roulant d'intérieur : trajectoires et course du vérin d'aide à la verticalisation, chaîne de puissance, modèle multiphysique et vitesse, énergie et autonomie, pont diviseur et conversion analogique-numérique, programme Python. Trois sous-parties, 2 h 30 conseillées.",
+  "presentation": "Étude d'un robot qui transforme une chaise en fauteuil roulant d'intérieur : trajectoires et course du vérin d'aide à la verticalisation, chaîne de puissance, modèle multiphysique et vitesse, énergie et autonomie, pont diviseur et conversion analogique-numérique, programme Python. Puis sciences physiques : effet photovoltaïque et orbite géostationnaire. Sujet complet, 3 h 30 conseillées.",
   "fichier": "/medias/depots/robot-assistance-mobilite-chaise.html",
   "publics": [
     "si"
@@ -53,13 +53,13 @@
     "Plateforme motorisée sous une chaise",
     "Télécommande à joystick de fauteuil électrique"
   ],
-  "duree_min": 150,
+  "duree_min": 210,
   "origine": {
-    "diplome": "Baccalauréat général, spécialité sciences de l'ingénieur",
-    "epreuve": "Épreuve écrite de spécialité sciences de l'ingénieur (partie sciences de l'ingénieur)",
+    "diplome": "Bac SI",
+    "epreuve": "Jour 1 · Métropole · sujet de remplacement (septembre)",
     "session": 2025
   },
-  "afficher_origine": false,
+  "afficher_origine": true,
   "source": {
     "editeur": "éduscol STI",
     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18369/18369-25-scipcj1me3.pdf",

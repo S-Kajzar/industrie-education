@@ -1,7 +1,7 @@
 {
   "id": "hydrolienne-canalisation-eau-potable",
   "titre": "Hydrolienne de canalisation d'eau — Bac SI 2025",
-  "presentation": "Étude d'une hydrolienne installée dans une conduite d'eau potable : couple des pales, chaîne de puissance et énergie annuelle, efficacité et asservissement de la vitesse, choix d'un correcteur, théorème du moment dynamique pour le frein, adressage IP d'un sous-réseau et trame Modbus. Trois sous-parties, 2 h 30 conseillées.",
+  "presentation": "Étude d'une hydrolienne installée dans une conduite d'eau potable : couple des pales, chaîne de puissance et énergie annuelle, efficacité et asservissement de la vitesse, choix d'un correcteur, théorème du moment dynamique pour le frein, adressage IP d'un sous-réseau et trame Modbus. Puis sciences physiques : mouvement d'une puce et transferts thermiques dans un igloo. Sujet complet, 3 h 30 conseillées.",
   "fichier": "/medias/depots/hydrolienne-canalisation-eau-potable.html",
   "publics": [
     "si"
@@ -53,13 +53,13 @@
     "Conduite d'eau potable de grand diamètre",
     "Local technique souterrain de génératrices"
   ],
-  "duree_min": 150,
+  "duree_min": 210,
   "origine": {
-    "diplome": "Baccalauréat général, spécialité sciences de l'ingénieur",
-    "epreuve": "Épreuve écrite de spécialité sciences de l'ingénieur (partie sciences de l'ingénieur)",
+    "diplome": "Bac SI",
+    "epreuve": "Jour 1 · Centres étrangers",
     "session": 2025
   },
-  "afficher_origine": false,
+  "afficher_origine": true,
   "source": {
     "editeur": "éduscol STI",
     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18258/18258-25-scipcj1g11-v1-0.pdf",

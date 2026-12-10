@@ -51,11 +51,11 @@
   ],
   "duree_min": 240,
   "origine": {
-    "diplome": "BTS Maintenance des systèmes",
-    "epreuve": "E8 – Intégration d'un bien (ex E4)",
+    "diplome": "BTS MS",
+    "epreuve": "E8 – Intégration d'un bien (ex E4) · option B, systèmes énergétiques et fluidiques · Métropole",
     "session": 2026
   },
-  "afficher_origine": false,
+  "afficher_origine": true,
   "source": {
     "editeur": "éduscol STI",
     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19461/19461-26mse8b-sujet.pdf",

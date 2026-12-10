@@ -60,11 +60,11 @@
   ],
   "duree_min": 210,
   "origine": {
-    "diplome": "Baccalauréat technologique STI2D",
-    "epreuve": "Ingénierie, innovation et développement durable – Architecture et construction",
+    "diplome": "Bac STI2D",
+    "epreuve": "AC · Polynésie",
     "session": 2026
   },
-  "afficher_origine": false,
+  "afficher_origine": true,
   "source": {
     "editeur": "éduscol STI",
     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19486/19486-26-2d2idacpo1-127814.pdf",

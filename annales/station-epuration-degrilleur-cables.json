@@ -56,11 +56,11 @@
   ],
   "duree_min": 240,
   "origine": {
-    "diplome": "Baccalauréat technologique STI2D",
-    "epreuve": "Ingénierie, innovation et développement durable – Innovation technologique et éco-conception",
+    "diplome": "Bac STI2D",
+    "epreuve": "ITEC · Métropole · sujet de remplacement (septembre)",
     "session": 2025
   },
-  "afficher_origine": false,
+  "afficher_origine": true,
   "source": {
     "editeur": "éduscol STI",
     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18390/18390-btn-sujet-2i2d-itec-me3-v1-0.pdf",

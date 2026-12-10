@@ -56,11 +56,11 @@
   ],
   "duree_min": 240,
   "origine": {
-    "diplome": "BTS Maintenance des systèmes",
-    "epreuve": "E8 – Intégration d'un bien (ex E4)",
+    "diplome": "BTS MS",
+    "epreuve": "E8 – Intégration d'un bien (ex E4) · option A, systèmes de production · Métropole",
     "session": 2025
   },
-  "afficher_origine": false,
+  "afficher_origine": true,
   "source": {
     "editeur": "éduscol STI",
     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18794/18794-25msu4a-v1.pdf",
