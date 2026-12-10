@@ -1,0 +1,66 @@
+{
+  "id": "renovation-energetique-hotel-extension",
+  "titre": "Rénovation énergétique d'un hôtel : eau chaude solaire, climatisation VRV, ventilation et chauffage",
+  "presentation": "Étude de la rénovation énergétique d'un hôtel : eau chaude sanitaire solaire, climatisation VRV 3 tubes, ventilation double flux, traitement d'air d'un jardin d'hiver et départ de chauffage. Cinq parties, 4 heures conseillées.",
+  "fichier": "/medias/depots/renovation-energetique-hotel-extension.html",
+  "publics": [
+    "bts-ms"
+  ],
+  "theme": "energie",
+  "notions_proposees": [
+    {
+      "id": "eau-chaude-sanitaire-solaire",
+      "nom": "Production d'eau chaude sanitaire solaire"
+    },
+    {
+      "id": "energie-chauffe-ballon",
+      "nom": "Énergie et puissance de chauffe d'un ballon"
+    },
+    {
+      "id": "cycle-frigorifique",
+      "nom": "Cycle frigorifique et coefficient EER"
+    },
+    {
+      "id": "autorite-de-vanne",
+      "nom": "Autorité d'une vanne de régulation"
+    },
+    {
+      "id": "diagramme-air-humide",
+      "nom": "Évolutions sur le diagramme de l'air humide"
+    },
+    {
+      "id": "loi-d-eau",
+      "nom": "Loi d'eau d'un régulateur de chauffage"
+    },
+    {
+      "id": "protection-moteur",
+      "nom": "Choix d'un disjoncteur moteur et d'un contacteur"
+    }
+  ],
+  "requetes": [
+    "annale corrigée bts ms systèmes énergétiques et fluidiques",
+    "exercice cycle frigorifique r410a corrigé",
+    "autorité vanne deux voies exercice corrigé",
+    "diagramme de l'air humide exercice taux d'air neuf",
+    "eau chaude sanitaire solaire dimensionnement ballon exercice"
+  ],
+  "pistes_image": [
+    "Photographie d'un ballon d'eau chaude solaire en chaufferie",
+    "Schéma de principe d'un VRV 3 tubes",
+    "Groupe extérieur de climatisation sur toiture"
+  ],
+  "duree_min": 240,
+  "origine": {
+    "diplome": "BTS Maintenance des systèmes",
+    "epreuve": "E8 – Intégration d'un bien (ex E4)",
+    "session": 2026
+  },
+  "afficher_origine": false,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19461/19461-26mse8b-sujet.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "brouillon",
+  "mis_a_jour": "2026-12-10"
+}
