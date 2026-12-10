@@ -20,7 +20,7 @@ code arrête la publication.
 | `DESIGN.md` | Tout ce qui se voit ; les valeurs sont dans `statique/commun.css` |
 | `CLAUDE.md` | Consignes pour Claude Code |
 | `prompts/LOT-<n>.md` | Le travail de chaque lot |
-| `NOTE-DE-LIVRAISON.md` | Ce qui a été fait, testé, ce qui reste à faire, les écarts |
+| `livraisons/<lot>.md` | Note de livraison de chaque lot : fait, testé, à faire, écarts (`NOTE-DE-LIVRAISON.md` : historique des lots passés) |
 | `GUIDE-BACK-OFFICE.md` | Mode d'emploi du back-office (`/admin/`, Sveltia CMS) : accès, dépôt rapide, annales, images, notions, réglages, « À corriger » |
 | `production/LISEZ-MOI.md` | Source unique du projet Claude « Exercices interactifs » : instructions, gabarit v2, `proteger.py`, `FICHE-INTEGREE.md` (bloc de métadonnées), et quoi charger où |
 

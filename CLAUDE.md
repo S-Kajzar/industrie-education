@@ -7,12 +7,14 @@
 3. `prompts/LOT-<n>.md` : le lot de la session.
 
 Ce qui n'est pas décrit n'est pas à faire. Une contradiction entre ces documents et le code se **signale** dans
-`NOTE-DE-LIVRAISON.md` ; on ne la tranche pas seul. Les décisions se prennent hors de ce dépôt, avec Sébastien.
+la note de livraison du lot (`livraisons/<lot>.md`) ; on ne la tranche pas seul. Les décisions se prennent hors de ce dépôt, avec Sébastien.
 
 ## Méthode
 
-- Une session = un lot = une pull request. À la fin : tests verts, `NOTE-DE-LIVRAISON.md` à jour (fait, testé,
-  à faire par Sébastien, écarts), puis on s'arrête.
+- Une session = un lot = une pull request. À la fin : tests verts, note de livraison du lot écrite dans
+  `livraisons/<lot>.md` (fait, testé, à faire par Sébastien, écarts), puis on s'arrête.
+- Notes de livraison : une par lot, dans `livraisons/<lot>.md` (ex. `livraisons/lot-1i.md`), pour éviter les conflits
+  entre pull requests. `NOTE-DE-LIVRAISON.md` n'est plus complété : il garde l'historique des lots passés.
 - Commencer par lire `TRAME.md`, `DESIGN.md` et le prompt du lot. Proposer un plan court avant d'écrire du code.
 - Petites étapes vérifiables ; lancer les tests après chaque étape.
 
@@ -98,4 +100,4 @@ que le code change ; « Vérifier le code » lance la suite complète sur chaque
       fiche (construction), elle ne fait jamais échouer un test.
 - [ ] Chaque page : un seul `h1`, `lang="fr"`, focus visible, lisible à 360 px.
 - [ ] Les pages s'affichent sans JavaScript.
-- [ ] `NOTE-DE-LIVRAISON.md` à jour.
+- [ ] `livraisons/<lot>.md` écrit (jamais `NOTE-DE-LIVRAISON.md`).
