@@ -112,6 +112,9 @@ figure{margin:14px 0}
 /* Image nette (consigne du 10/12/2026) : une image n'est jamais affichée plus large que ses pixels. Le générateur
    peut poser style="width:100%;max-width:<px>" ; sinon, l'image garde sa taille native, réduite si la colonne est étroite. */
 .fig img{width:auto; max-width:100%}
+/* Images centrées (consigne du 10/12/2026), légende comprise. */
+.fig img,.fig svg{margin-left:auto; margin-right:auto}
+.fig figcaption{text-align:center}
 figcaption{font-size:.85rem; color:var(--encre-2); margin-top:4px}
 .fig1 .lead line{stroke:#6B7580; stroke-width:1}
 .fig1 .lab text{font:600 15px var(--f-titre); fill:var(--encre)}
@@ -169,7 +172,7 @@ table.nomencl td:first-child{font-weight:700; text-align:center}
 .q-expl li{margin:.2rem 0}
 .cor-imgs{display:flex; gap:14px; flex-wrap:wrap; margin-top:8px}
 .cor-imgs figure{margin:0; flex:1 1 260px}
-.cor-imgs img{border:1px solid var(--trait-fin); background:#fff; display:block}
+.cor-imgs img{border:1px solid var(--trait-fin); background:#fff; display:block; max-width:100%; margin:0 auto}
 .reveal{animation:reveal .35s ease-out}
 @keyframes reveal{from{opacity:0; transform:translateY(-4px)}to{opacity:1; transform:none}}
 

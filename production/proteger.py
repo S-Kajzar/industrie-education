@@ -56,7 +56,9 @@ MOTEURS = {
 }
 STYLES = {
     "v1": "fd1ad8c6ba113cb85b2933444ee3ff8a7ae8c2ae848ba74260539bbcb50d570e",
-    "v2": "969f5b8f32f8443908a9e0c03b25d9c6a9fc56aaaf6fc9e16c9f8d0749824fdc",
+    "v2": "f07d4af279bc58cd38dacfdfda81a7d1286e0520fba452a37d20a6ebdcf91df3",
+    # v2 du 10/12/2026 avant le centrage des images : style remplacé par celui du gabarit
+    "v2-1": "969f5b8f32f8443908a9e0c03b25d9c6a9fc56aaaf6fc9e16c9f8d0749824fdc",
     # v2 d'avant le 10/12/2026 (textes limités en largeur, figures étirées) : style remplacé par celui du gabarit
     "v2-0": "896803a514e4f44be0dc0ff49fb0609ec6678834229eba35d217f55c6b0eec67",
 }
@@ -364,7 +366,7 @@ def mettre_a_niveau(texte, gabarit=GABARIT):
                      (p["grading"]["debut_contenu"], p["grading"]["fin_contenu"], g["grading"]["contenu"])]
     notes = []
     style_v = next((v for v, e in STYLES.items() if e == empreinte_style(p["style"].group(1))), None)
-    if style_v in ("v1", "v2-0"):
+    if style_v in ("v1", "v2-0", "v2-1"):
         remplacements.append((p["style"].start(1), p["style"].end(1), g["style"].group(1)))
     elif style_v is None:
         notes.append("style modifié à la main : conservé tel quel (non mis à niveau)")
