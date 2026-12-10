@@ -1,8 +1,8 @@
-// Mesure d'audience (lot 1c) : cinq événements au plus, envoyés par commun.js via umami.track(), seulement si
-// window.umami existe ; seule propriété : l'identifiant de la page. Ici, window.umami est simulé (le site de test n'a
-// pas d'identifiant Umami). Les boutons des annales sont reconnus à leur libellé, depuis l'enveloppe, sans rien
-// ajouter au fichier. Recherche et filtres n'envoient pas d'événement : l'adresse suffit, et elle n'est réécrite
-// qu'après une pause dans la frappe (Umami compte une page vue à chaque changement d'adresse).
+// Mesure d'audience (lot 1c) : cinq événements au plus, envoyés par commun.js via goatcounter.count(), seulement
+// si window.goatcounter.count existe (mesure.js, lot 1i) ; seule donnée : l'identifiant de la page. Ici,
+// window.goatcounter est simulé (le site de test n'a pas de code GoatCounter). Les boutons des annales
+// sont reconnus à leur libellé, depuis l'enveloppe, sans rien ajouter au fichier. Recherche et filtres n'envoient pas d'événement : l'adresse suffit, et elle n'est réécrite
+// qu'après une pause dans la frappe (l'historique ne garde pas une adresse par lettre).
 //
 // Correctif du lot 1g : ces tests portent sur un site d'essai figé (l'annale de référence, copiée dans
 // tests/donnees/annale-reference/, et un exercice factice), jamais sur le contenu réel. Supprimer la dernière annale
@@ -61,18 +61,21 @@ const test = base.extend({
 
 const aller = (page, essai, chemin) => page.goto(new URL(chemin, essai.adresse).href);
 
-// window.umami simulé : il note les événements. window.print est neutralisé (« Imprimer ma copie »).
-async function simulerUmami(page) {
+// window.goatcounter simulé : il note les événements sous la forme [nom, { page }]. Tout autre envoi qu'un événement
+// est une erreur. window.print est neutralisé (« Imprimer ma copie »).
+async function simulerGoatCounter(page) {
   await page.addInitScript(() => {
     window.__evenements = [];
-    window.umami = { track: (nom, donnees) => window.__evenements.push([nom, donnees]) };
+    window.goatcounter = {
+      count: (vars) => window.__evenements.push(vars.event === true ? [vars.path, { page: vars.title }] : ['?', vars]),
+    };
     window.print = () => {};
   });
 }
 const evenements = (page) => page.evaluate(() => window.__evenements);
 
 test('annale : entraînement, impression, examen et copie corrigée comptés une fois, avec l’identifiant seul', async ({ page, essai }) => {
-  await simulerUmami(page);
+  await simulerGoatCounter(page);
   const erreurs = [];
   page.on('pageerror', (e) => erreurs.push(e.message));
   page.on('dialog', (d) => d.accept());
@@ -96,7 +99,7 @@ test('annale : entraînement, impression, examen et copie corrigée comptés une
 });
 
 test('gabarit v2 : copie corrigée comptée une fois, à la remise (événement du gabarit), pas au premier clic', async ({ page, essai }) => {
-  await simulerUmami(page);
+  await simulerGoatCounter(page);
   const erreurs = [];
   page.on('pageerror', (e) => erreurs.push(e.message));
   page.on('dialog', (d) => d.accept());
@@ -129,7 +132,7 @@ test('gabarit v2 : copie corrigée comptée une fois, à la remise (événement 
 });
 
 test('Projeter : un événement « projeter » avec l’identifiant de la page', async ({ page, essai }) => {
-  await simulerUmami(page);
+  await simulerGoatCounter(page);
   await aller(page, essai, '');
   await page.getByRole('link', { name: 'Projeter' }).click();
   await expect(page.locator('.projeter-qr svg')).toBeVisible();
@@ -138,13 +141,13 @@ test('Projeter : un événement « projeter » avec l’identifiant de la page',
   expect(await evenements(page)).toEqual([['projeter', { page: ANNALE.id }]]);
 });
 
-test('sans window.umami : rien n’est envoyé et rien ne casse', async ({ page, essai }) => {
+test('sans window.goatcounter : rien n’est envoyé et rien ne casse', async ({ page, essai }) => {
   const erreurs = [];
   page.on('pageerror', (e) => erreurs.push(e.message));
   page.on('dialog', (d) => d.accept());
   await page.addInitScript(() => { window.print = () => {}; });
   await aller(page, essai, CHEMIN_ANNALE);
-  expect(await page.evaluate(() => typeof window.umami)).toBe('undefined');
+  expect(await page.evaluate(() => typeof window.goatcounter)).toBe('undefined');
   await page.locator('[data-mode=training]').click();
   await page.getByRole('button', { name: 'Imprimer ma copie' }).first().click();
   await page.locator('.enveloppe-tete').getByRole('link', { name: 'Projeter' }).click();
@@ -152,7 +155,7 @@ test('sans window.umami : rien n’est envoyé et rien ne casse', async ({ page,
 });
 
 test('recherche et filtres : aucun événement ; l’adresse garde les paramètres, réécrite une fois après la frappe', async ({ page, essai }) => {
-  await simulerUmami(page);
+  await simulerGoatCounter(page);
   await page.addInitScript(() => {
     window.__reecritures = 0;
     const original = history.replaceState.bind(history);

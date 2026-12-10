@@ -38,6 +38,7 @@ const SUITES = {
     'construction', // erreurs de contenu et de code de outils/construire.py, dépôts factices
     'debordement', // aucun texte venu des données ne casse une page (site factice extrême, 360 px)
     'familles', // lot 3a : familles, pages de thème à tuiles et de famille, filtre Famille, modules, anciennes adresses
+    'goatcounter', // mesure d'audience GoatCounter configurée (lot 1i), site factice
     'images-annales', // images, crédits, annales et dépôts sur un site factice illustré
     'import', // outils/importer.py sur des dépôts factices
     'mesure', // mesure d'audience, site d'essai (lot 1h : venu de « publication »)
@@ -46,7 +47,6 @@ const SUITES = {
     'proteger', // production/proteger.py : mise à niveau v1, refus, idempotence, --fiche, --verifier
     'repris', // contenu repris cadre-velo enveloppé, site d'essai « démonstration » (lot 1h : venu de « publication »)
     'reprise', // outils/reprendre.py (lot 1-A) sur des dépôts factices, et la construction des contenus repris
-    'umami', // mesure d'audience configurée, site factice
   ],
 };
 

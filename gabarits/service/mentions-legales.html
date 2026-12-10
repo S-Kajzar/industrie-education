@@ -16,9 +16,9 @@
 {{ ligne('Hébergeur', site.hebergeur.nom) }}{{ ligne('Adresse', site.hebergeur.adresse) }}</dl>
 
 <h2 id="donnees">Données personnelles et cookies</h2>
-<p>Le site ne dépose aucun cookie et ne collecte aucune donnée personnelle : pas de compte, pas de formulaire, pas de traceur. Aucune police, image ou programme n’est chargé depuis un autre site{% if site.umami %}, à l’exception du script de mesure d’audience{% endif %}.</p>
-{% if site.umami -%}
-<p>La fréquentation est mesurée avec Umami, sans cookie : seules des statistiques globales et anonymes sont conservées (pages vues, type d’appareil, pays, site d’où l’on arrive).</p>
+<p>Le site ne dépose aucun cookie et ne collecte aucune donnée personnelle : pas de compte, pas de formulaire, pas de traceur. Aucune police, image ou programme n’est chargé depuis un autre site{% if site.goatcounter %}, et la seule requête vers un autre site est celle de la mesure d’audience{% endif %}.</p>
+{% if site.goatcounter -%}
+<p>La fréquentation est mesurée avec GoatCounter (goatcounter.com), sans cookie ni bandeau : le programme d’envoi est servi par ce site, et GoatCounter, hébergé dans l’Union européenne, ne conserve que des statistiques globales et anonymes (pages vues, navigateur, taille d’écran, pays, site d’où l’on arrive). Le texte d’une recherche et les paramètres d’adresse ne sont pas transmis.</p>
 <p>Quelques actions sont aussi comptées, de façon anonyme : commencer une annale en entraînement ou en examen, faire corriger sa copie, l’imprimer, projeter une page. Seul l’identifiant de la page est transmis, jamais une réponse saisie ni une information sur la personne.</p>
 {%- else -%}
 <p>Aucune mesure d’audience n’est active.</p>

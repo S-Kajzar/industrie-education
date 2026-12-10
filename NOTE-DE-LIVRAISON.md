@@ -1,4 +1,69 @@
-# Note de livraison — lot 3a : sous-familles et pages de thème allégées
+# Note de livraison — lot 1i : mesure d'audience GoatCounter
+
+Branche `claude/lot-1i-goatcounter`, repartie de `main` (`128d273`). Décision de Sébastien du 10/12/2026 (contexte
+projet § 8 et § 10) : GoatCounter à la place d'Umami Cloud (6 mois d'historique en gratuit). `npm test` (suite
+complète) : **972 tests, tous verts** (4 min 54 s, sans réseau). `npm run test:critere` : **vert** sur les trois
+dépôts factices. **Aucune nouvelle dépendance.**
+
+## Fait
+
+- **`statique/mesure.js`** (nouveau, 71 lignes, servi sous `_/mesure.js`) : compteur GoatCounter écrit pour le site,
+  selon l'interface `/count` documentée par GoatCounter (image 1×1 en GET), et la même interface JavaScript que
+  `count.js` (`window.goatcounter.count({ path, title, event })`). Une page vue : chemin **sans paramètres ni ancre**
+  (le texte d'une recherche `?q=` n'est jamais transmis), titre, provenance **sans paramètres**, taille d'écran,
+  marqueur robot de `count.js` (GoatCounter écarte les navigateurs pilotés). Rien n'est envoyé depuis `localhost`,
+  `127.0.0.1` ou un fichier local (réglage `allow_local` pour les tests).
+- **Balise** (`gabarits/base.html`, `gabarits/_enveloppe.html`, donc aussi contenus repris et annales) :
+  `<script src="…/_/mesure.js" data-goatcounter="https://<code>.goatcounter.com/count" defer>`, seulement si
+  `site.json` → `goatcounter` contient un code.
+- **Événements** (`statique/commun.js`) : les 5 mêmes noms (`annale-entrainement`, `annale-examen`,
+  `annale-copie-corrigee`, `annale-impression`, `projeter`), envoyés par `goatcounter.count({ path: nom, title:
+  <identifiant de la page>, event: true })`, sans provenance.
+- **Construction** (`outils/construire.py`) : `goatcounter` = code du compte (minuscules, chiffres, tirets, sans
+  tiret au début ni à la fin) ; `umami` et `umami_script` ne sont plus lus (ignorés s'ils restent dans un
+  `site.json`) ; résumé de publication et bilan : « Mesure d'audience : GoatCounter / aucune ».
+- **`/admin/`** (Réglages du site) : champ **Code GoatCounter** à la place des deux champs Umami.
+- **Mentions légales et À propos** : GoatCounter, sans cookie ni bandeau, hébergé dans l'UE, statistiques globales,
+  recherche et paramètres non transmis.
+- **Documentation** : `GUIDE-BACK-OFFICE.md` § 7 réécrit (création du compte en 5 étapes, 6 chiffres à lire, export
+  CSV trimestriel) ; `TRAME.md` (§ 1, § 2, § 3, § 7 lot 1i, § 8, § 9) ; `CLAUDE.md` (règle « public mineur ») ;
+  `DESIGN.md` ; `README.md`.
+- `site.json` et `tests/donnees/depot-admin/site.json` : `umami_script` retiré ; `goatcounter` non renseigné (compte
+  à créer par Sébastien) : **aucune mesure tant qu'il est vide**.
+
+## Testé
+
+- `tests/goatcounter.spec.js` (remplace `tests/umami.spec.js`, suite « code ») sur un site factice avec un code et un
+  compteur simulé : balise sur chaque page, **seul hôte extérieur contacté : `<code>.goatcounter.com`**, une page vue
+  par page ; contenu exact d'une page vue (chemin sans `?q=`, provenance sans paramètres, robot signalé, aucune autre
+  donnée) ; événement `projeter` ; aucun envoi depuis `127.0.0.1`.
+- `tests/construction.spec.js` : balise sur chaque page (contenus repris compris) et `_/mesure.js` copié ; code
+  invalide refusé (adresse complète, majuscules, sous-domaine, tiret en tête, `_`, nombre) ; anciens réglages Umami
+  ignorés sans erreur.
+- `tests/mesure.spec.js` : les 5 événements via `window.goatcounter.count` simulé ; sans GoatCounter, rien ne casse.
+- `tests/requetes.spec.js` : sans code, aucune page ne cite `goatcounter`, `mesure.js` ni `umami`.
+
+## À faire par Sébastien
+
+1. Créer le compte GoatCounter et saisir son code dans **Réglages du site** (`GUIDE-BACK-OFFICE.md` § 7).
+2. Vérifier dans le tableau de bord qu'une visite depuis le téléphone apparaît, puis un événement (bouton Projeter).
+3. Une fois par trimestre : export CSV.
+4. À la bascule du domaine : Search Console et Bing Webmaster Tools (lot 1-B) ; **rien à changer** dans GoatCounter.
+
+## Écarts avec TRAME, DESIGN, CLAUDE.md et le prompt
+
+1. **`count.js` non utilisé** : le script officiel est chargé depuis `gc.zgo.at` (un second hôte tiers, et un
+   programme tiers exécuté sur les pages d'élèves). `mesure.js` reprend son comportement utile (page vue, événements,
+   robots, pas de comptage local) en 71 lignes. Contrepartie : pas de comptage automatique des clics
+   `data-goatcounter-click` (non utilisé) ni des changements d'adresse sans rechargement (non utilisé : le site est
+   statique). Si GoatCounter change son interface `/count`, elle est annoncée stable et une nouvelle adresse serait
+   créée.
+2. **Recherches du catalogue** : avec Umami, elles se lisaient dans les adresses vues (`?q=`). Elles ne sont plus
+   transmises (texte saisi par des élèves) ; les pages de catalogue filtrées comptent comme `/catalogue/`.
+3. **Bloqueurs de publicité et filtres d'établissement** : GoatCounter peut y figurer ; c'est un sous-comptage, sans
+   effet sur le site.
+
+# Annexe 0 : note de livraison du lot 3a (sous-familles et pages de thème allégées)
 
 Branche `claude/gifted-mccarthy-1rs5w8`, repartie de `main` (`c417e95`, après le lot 1-A, PR n° 15). Pull request du
 lot : n° 17. Prompt : `prompts/LOT-3A.md` (décisions de Sébastien du 9/12). `npm test` (suite complète) :
@@ -463,17 +528,16 @@ Pour information :
 - **Règles et réglages** :
   - n° 8, règles ajoutées à la source ;
   - n° 10, champ facultatif vide masqué en production ;
-  - n° 13, hôte d'envoi d'Umami Cloud à vérifier ;
-  - n° 14, limites du plan gratuit d'Umami à vérifier ;
-  - n° 15, double construction dans l'Action ;
-  - n° 16, adresse du script Umami.
+  - n° 15, double construction dans l'Action.
+
+**N° 13, 14 et 16** (Umami) : **sans objet** depuis le lot 1i (GoatCounter).
 
 **N° 12**, notions en saisie libre : **résolu** par le lot 1d.
 
 À faire depuis le lot 1c :
 - confirmer l'annale existante (origine, source, statut `relu`, `afficher_origine`) ;
 - remplir les mentions légales ;
-- créer le compte Umami ;
+- créer le compte GoatCounter (lot 1i, guide § 7) ;
 - ajouter les premières images ;
 - dans le projet Claude, `id` ou `name` des champs du gabarit et ligne de crédit dans le fichier ;
 - autorisation de la DGESCO (TRAME § 13).

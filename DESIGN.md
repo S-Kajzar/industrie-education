@@ -133,7 +133,7 @@ défaut (lu par les moteurs et sans JavaScript), puis le script le remplace. La 
 - Pas d'image de carte sans licence déclarée (TRAME § 10) ; pas de scan de manuel.
 - Pas d'image générée par IA, pas d'image de banque sous licence propriétaire, sauf Pexels et Unsplash avec l'adresse
   de la photo (voir § 9).
-- Pas de police, d'image ou de script chargé depuis un tiers (sauf Umami).
+- Pas de police, d'image ou de script chargé depuis un tiers (la mesure d'audience GoatCounter, quand elle est configurée, n'envoie qu'une requête à son compteur ; son programme est servi par le site).
 - Pas de couleur en dur dans une page : uniquement les jetons.
 - Pas de texte jaune sur fond clair.
 - Pas d'animation qui bloque la lecture ou l'usage en classe.

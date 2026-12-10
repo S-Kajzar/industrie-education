@@ -19,7 +19,10 @@ Ce qui n'est pas décrit n'est pas à faire. Une contradiction entre ces documen
 ## Règles non négociables
 
 - **Public mineur** : aucun cookie, aucune donnée personnelle, aucune requête vers un tiers. Seule exception :
-  le script Umami, et seulement si `site.json` contient un identifiant. Pas de Google Fonts, pas de CDN : les
+  le compteur GoatCounter (lot 1i), et seulement si `site.json` → `goatcounter` contient un code : `_/mesure.js`,
+  servi par le site, envoie une image 1×1 à `https://<code>.goatcounter.com/count` (chemin sans paramètres, titre,
+  provenance sans paramètres, taille d'écran ; événements : nom et identifiant de page). Jamais de script tiers
+  (`gc.zgo.at`), jamais de cookie ni de bandeau, jamais Google Analytics. Pas de Google Fonts, pas de CDN : les
   polices et bibliothèques sont copiées dans le dépôt. Le back-office `/admin/` (Sveltia CMS) est une exception
   documentée, hors du site public : un adulte seul s'y connecte, sans aucune donnée de visiteur. Ses seuls hôtes
   autorisés sont `api.github.com` (lecture et commits), `avatars.githubusercontent.com` (avatar du compte connecté)

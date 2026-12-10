@@ -1,6 +1,6 @@
-// Public mineur : aucune requête vers un autre hôte que le site lui-même (Umami vide), sur chaque page,
+// Public mineur : aucune requête vers un autre hôte que le site lui-même (GoatCounter vide), sur chaque page,
 // y compris quand on ouvre le calque Projeter (bibliothèque QR) ou qu'on filtre le catalogue. Suite « publication »
-// (tests/suites.js). Avec Umami configuré (site factice, script simulé) : tests/umami.spec.js, suite « code ».
+// (tests/suites.js). Avec GoatCounter configuré (site factice, compteur simulé) : tests/goatcounter.spec.js, suite « code ».
 'use strict';
 
 const fs = require('node:fs');
@@ -39,9 +39,9 @@ test.describe('aucune requête vers un autre hôte', () => {
   });
 });
 
-test('pas de script Umami tant que site.json ne donne pas d’identifiant', () => {
-  test.skip(Boolean(site.umami), 'Umami est configuré dans site.json');
+test('pas de mesure d’audience tant que site.json ne donne pas de code GoatCounter', () => {
+  test.skip(Boolean(site.goatcounter), 'GoatCounter est configuré dans site.json');
   for (const chemin of pagesConstruites()) {
-    expect(fs.readFileSync(fichierDePage(chemin), 'utf8'), chemin).not.toMatch(/umami/i);
+    expect(fs.readFileSync(fichierDePage(chemin), 'utf8'), chemin).not.toMatch(/goatcounter|mesure\.js|umami/i);
   }
 });
