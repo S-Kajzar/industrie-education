@@ -225,6 +225,16 @@ NOMS_SPECIALITES = {  # infobulle du filtre de la page de filière ; la bulle de
 }
 
 
+def lieu_annale(donnees, champ, ou):
+    """Lieu de l'épreuve (Métropole, Polynésie…) : filtre de la page de filière, seulement si l'origine est affichée."""
+    valeur = donnees.get(champ)
+    if vide(valeur):
+        return ""
+    if not isinstance(valeur, str) or len(valeur.strip()) > 40:
+        raise ErreurConstruction(f"Champ « {champ} » invalide dans {ou} : un texte de 40 caractères au plus est attendu.")
+    return " ".join(valeur.split())
+
+
 def specialite_annale(donnees, champ, ou):
     valeur = donnees.get(champ)
     if vide(valeur):
@@ -248,6 +258,8 @@ CHAMPS_ANNALE = {
     "theme": ("Thème", "Choisissez le thème dans la liste."),
     "notions": ("Notions", "Choisissez les notions dans la liste ; une notion manque ? Ajoutez-la d'abord dans la "
                 "rubrique « Notions »."),
+    "lieu": ("Lieu de l’épreuve", "Écrivez le lieu en 40 caractères au plus (ex. « Métropole », « Polynésie »), ou "
+             "laissez vide."),
     "specialite": ("Spécialité ou option", f"Écrivez la spécialité ou l'option en {SPECIALITE_MAX} caractères au plus "
                    "(ex. « ITEC », « Option A · Systèmes de production »), ou laissez vide."),
     "duree_min": ("Durée conseillée (en minutes)", "Indiquez une durée en minutes, par un nombre entier positif."),
@@ -1510,6 +1522,7 @@ def charger_annales(lecteur, themes, publics, reserves_annales, notions, verific
         duree_min = c.doux("duree_min", entier_positif, donnees, "duree_min", ou)
         requetes = c.doux("requetes", liste_textes, donnees, "requetes", ou, sinon=[])
         specialite = c.doux("specialite", specialite_annale, donnees, "specialite", ou, sinon="")
+        lieu = c.doux("lieu", lieu_annale, donnees, "lieu", ou, sinon="")
         # Lot 1g : la source n'est plus obligatoire, même au statut « relu ». Sans source complète, l'annale est
         # publiée sans ligne de crédit et listée « source à régulariser » (comme une image à régulariser).
         problemes_source = controle_autonome.controler_source(donnees.get("source"), ou)
@@ -1563,6 +1576,9 @@ def charger_annales(lecteur, themes, publics, reserves_annales, notions, verific
             "filieres": filieres,
             "origine_texte": origine_texte if montrer else "",
             "specialite": specialite,
+            # Bulle de la carte : sigle ou « Option B » (la carte garde une hauteur fixe) ; libellé entier en infobulle.
+            "specialite_court": specialite.split(" · ")[0],
+            "lieu": lieu if montrer else "",
             # La session ne sert au tri et au filtre que si l'origine est affichée (sinon, rien ne la révèle).
             "session": session if montrer and isinstance(session, int) and not isinstance(session, bool) else 0,
             "mis_a_jour": mis_a_jour,
@@ -1870,6 +1886,9 @@ def filtres_annales(annales):
         "specialites": [{"valeur": n, "court": n.split(" · ")[0], "nom": NOMS_SPECIALITES.get(n, n),
                          "nb": sum(1 for a in annales if a["specialite"] == n)} for n in specialites],
         "sessions": [{"valeur": n, "nb": sum(1 for a in annales if a["session"] == n)} for n in sessions],
+        "lieux": [{"valeur": n, "nb": sum(1 for a in annales if a["lieu"] == n)}
+                  for n in sorted({a["lieu"] for a in annales if a["lieu"]},
+                                  key=lambda n: (cle_tri(n) != "metropole", cle_tri(n)))],
     }
 
 

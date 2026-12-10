@@ -18,7 +18,7 @@
 <span class="carte-bandeau"{% if avec_theme and avec_collection %} aria-hidden="true"{% endif %}><span class="theme">{{ c.theme.court }}</span><span class="collection">{{ c.bandeau }}</span></span>
 {%- endif %}
 <span class="carte-corps">
-<span class="carte-badges">{% if numero %}<span class="carte-num">{{ numero }}</span>{% endif %}<span class="badge">{{ c.type_nom }}</span>{% if c.niveau %}<span class="badge badge-niveau">Niveau {{ c.niveau }}</span>{% endif %}{% if c.get("specialite") %}<span class="badge badge-specialite">{{ c.specialite }}</span>{% endif %}{% if avec_theme %}<span class="badge badge-theme">{{ c.theme.court }}</span>{% endif %}</span>
+<span class="carte-badges">{% if numero %}<span class="carte-num">{{ numero }}</span>{% endif %}<span class="badge">{{ c.type_nom }}</span>{% if c.niveau %}<span class="badge badge-niveau">Niveau {{ c.niveau }}</span>{% endif %}{% if c.get("specialite") %}<span class="badge badge-specialite" title="{{ c.specialite }}">{{ c.specialite_court }}</span>{% endif %}{% if avec_theme %}<span class="badge badge-theme">{{ c.theme.court }}</span>{% endif %}</span>
 <span class="carte-titre">{{ c.titre }}</span>
 {% if avec_collection %}<span class="carte-collection">{{ c.sous_titre }}</span>
 {% endif %}</span>

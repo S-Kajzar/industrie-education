@@ -504,21 +504,22 @@
     });
   }
 
-  // Annales d'une filière (10/12/2026) : filtres par spécialité ou option et par session. Sans ce script, toute la
+  // Annales d'une filière (10/12/2026) : filtres par spécialité ou option, par session et par lieu. Sans ce script, toute la
   // liste est affichée et la barre de filtres reste masquée.
   function annalesFiltres() {
     var zone = document.querySelector('[data-annales-filtres]');
     var liste = document.querySelector('[data-annales-liste]');
     if (!zone || !liste) return;
-    var choix = { specialite: '', session: '' };
+    var choix = {};
     var cartes = Array.prototype.slice.call(liste.children);
     var compte = zone.querySelector('[data-annales-compte]');
     var vide = document.querySelector('[data-annales-vide]');
     function appliquer() {
       var n = 0;
       cartes.forEach(function (li) {
-        var garde = (!choix.specialite || li.getAttribute('data-specialite') === choix.specialite)
-          && (!choix.session || li.getAttribute('data-session') === choix.session);
+        var garde = Object.keys(choix).every(function (cle) {
+          return !choix[cle] || li.getAttribute('data-' + cle) === choix[cle];
+        });
         li.hidden = !garde;
         if (garde) n += 1;
       });
@@ -539,10 +540,39 @@
     appliquer();
   }
 
+  // Index des annales (10/12/2026) : une rangée de cartes par filière, qui défile à l'horizontale (pavé tactile,
+  // molette horizontale, Maj + molette, glissé au doigt : défilement natif). Les flèches, ajoutées par ce script,
+  // avancent d'une largeur visible et s'éteignent aux extrémités. Sans script : la rangée défile quand même.
+  function carrousels() {
+    document.querySelectorAll('[data-carrousel]').forEach(function (zone) {
+      var piste = zone.querySelector('[data-carrousel-piste]');
+      var avant = zone.querySelector('[data-carrousel-precedent]');
+      var apres = zone.querySelector('[data-carrousel-suivant]');
+      if (!piste || !avant || !apres) return;
+      function etat() {
+        var reste = piste.scrollWidth - piste.clientWidth;
+        var deborde = reste > 2;
+        avant.hidden = !deborde;
+        apres.hidden = !deborde;
+        avant.disabled = piste.scrollLeft <= 2;
+        apres.disabled = piste.scrollLeft >= reste - 2;
+      }
+      function aller(sens) {
+        piste.scrollBy({ left: sens * Math.max(piste.clientWidth * 0.9, 200), behavior: 'smooth' });
+      }
+      avant.addEventListener('click', function () { aller(-1); });
+      apres.addEventListener('click', function () { aller(1); });
+      piste.addEventListener('scroll', etat, { passive: true });
+      window.addEventListener('resize', etat);
+      etat();
+    });
+  }
+
   function demarrer() {
     titreEvolutif();
     catalogue();
     annalesFiltres();
+    carrousels();
     projection();
     theme();
     mesureAudience();
