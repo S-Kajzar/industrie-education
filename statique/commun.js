@@ -1,5 +1,5 @@
 /* industrie.education — commun.js
-   Améliorations progressives : titre évolutif et accroche tapée de l'accueil, filtres du catalogue, mode projection, et comptage
+   Améliorations progressives : titre de l'accueil évolutif et tapé au clavier, filtres du catalogue, mode projection, et comptage
    anonyme de quelques actions quand la mesure d'audience GoatCounter est active.
    Sans ce script, chaque page reste complète (titre par défaut, toutes les cartes affichées).
    Aucun cookie, aucun stockage, aucune requête : tout se calcule dans le navigateur. Les seuls envois sont ceux de
@@ -29,22 +29,7 @@
     return 'cours';
   }
 
-  function titreEvolutif() {
-    var titre = document.querySelector('[data-titre-evolutif]');
-    if (!titre) return;
-    var maintenant = new Date();
-    var moment = momentDe(maintenant);
-    // Les six titres sont déjà dans la page (variantes masquées qui réservent la hauteur) : on recopie le bon.
-    var variante = document.querySelector('.accueil-titre-variante[data-moment="' + moment + '"]');
-    if (variante) {
-      titre.textContent = variante.textContent;
-      titre.setAttribute('data-moment', moment);
-    }
-    var etiquette = document.querySelector('[data-moment-texte]');
-    if (etiquette) etiquette.textContent = JOURS[maintenant.getDay()] + ' · ' + maintenant.getHours() + ' h';
-  }
-
-  /* ---------- accroche tapée de l'accueil (DESIGN.md § 7) ---------- */
+  /* ---------- titre de l'accueil tapé au clavier (DESIGN.md § 7) ---------- */
 
   // Touches voisines sur un clavier AZERTY : la faute de frappe tombe à côté de la bonne lettre.
   var VOISINES = {
@@ -88,30 +73,41 @@
     return etapes;
   }
 
-  function accrocheTapee() {
-    var bulle = document.querySelector('[data-accroche]');
-    if (!bulle) return;
-    var texte = bulle.querySelector('[data-accroche-texte]');
-    var phrases = tous('.accueil-bulle-variante', bulle).map(function (v) { return v.textContent; });
-    if (!texte || !phrases.length) return;
-    var phrase = phrases[auHasard(phrases.length)];
-    // Le texte final est en place tout de suite : c'est lui que lisent les lecteurs d'écran.
-    texte.textContent = phrase;
+  // Titre de l'accueil : celui du moment (heure locale), ou, une visite sur deux, une accroche tirée au hasard ;
+  // puis tapé au clavier, faute comprise. Le h1 reçoit tout de suite le texte final (lecteurs d'écran, moteurs) ;
+  // la frappe est une copie masquée aux lecteurs d'écran, dans la même case : rien ne bouge.
+  function titreEvolutif() {
+    var titre = document.querySelector('[data-titre-evolutif]');
+    if (!titre) return;
+    var maintenant = new Date();
+    var moment = momentDe(maintenant);
+    var etiquette = document.querySelector('[data-moment-texte]');
+    if (etiquette) etiquette.textContent = JOURS[maintenant.getDay()] + ' · ' + maintenant.getHours() + ' h';
+    var variante = document.querySelector('.accueil-titre-variante[data-moment="' + moment + '"]');
+    if (!variante) return;
+    var accroches = tous('.accueil-titre-variante[data-accroche]');
+    var choisie = accroches.length && Math.random() < 0.5 ? accroches[auHasard(accroches.length)] : variante;
+    titre.textContent = choisie.textContent;
+    titre.setAttribute('data-moment', moment);
+    if (choisie !== variante) titre.setAttribute('data-accroche', '');
     var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (calme || html.getAttribute('data-mode') === 'projection') return;
+    taper(titre, choisie.textContent);
+  }
 
+  function taper(titre, phrase) {
     var frappe = document.createElement('span');
-    frappe.className = 'accueil-bulle-frappe';
+    frappe.className = 'accueil-titre-frappe';
     frappe.setAttribute('aria-hidden', 'true');
-    bulle.appendChild(frappe);
-    bulle.setAttribute('data-frappe', '');
+    titre.parentNode.insertBefore(frappe, titre.nextSibling);
+    titre.setAttribute('data-frappe', '');
     var etapes = etapesFrappe(phrase);
     var n = 0;
     function suivante() {
       if (n >= etapes.length) {
-        // Le curseur clignote encore un peu, puis la bulle redevient du texte simple.
+        // Le curseur clignote encore un peu, puis le titre redevient du texte simple.
         window.setTimeout(function () {
-          bulle.removeAttribute('data-frappe');
+          titre.removeAttribute('data-frappe');
           frappe.remove();
         }, 2400);
         return;
@@ -119,7 +115,7 @@
       frappe.textContent = etapes[n][0];
       window.setTimeout(suivante, etapes[n++][1]);
     }
-    window.setTimeout(suivante, 500);
+    window.setTimeout(suivante, 400);
   }
 
   /* ---------- catalogue : filtres et recherche, état dans l'adresse ---------- */
@@ -465,7 +461,6 @@
 
   function demarrer() {
     titreEvolutif();
-    accrocheTapee();
     catalogue();
     projection();
     theme();

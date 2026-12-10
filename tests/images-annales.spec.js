@@ -440,7 +440,8 @@ test.describe('site factice illustré, dans le navigateur', () => {
     const planche = page.locator('.illustration-accueil');
     await expect(planche).toHaveJSProperty('complete', true);
     // Fond réel sous le texte : on rend le texte transparent et on cherche le pixel le plus sombre sous le titre.
-    await page.addStyleTag({ content: '#titre-accueil{color:transparent!important}' });
+    // La frappe du titre (copie masquée aux lecteurs d'écran, curseur compris) est rendue transparente elle aussi.
+    await page.addStyleTag({ content: '#titre-accueil,.accueil-titre-frappe{color:transparent!important}' });
     const zone = await page.locator('#titre-accueil').boundingBox();
     const capture = await page.screenshot({ clip: zone });
     const plusSombre = await page.evaluate(async (donnees) => {

@@ -33,6 +33,7 @@ test.describe('avec une date simulée', () => {
   for (const [date, moment, libelle] of CAS) {
     test(`${libelle} → ${moment}`, async ({ page }) => {
       await page.clock.setFixedTime(new Date(date));
+      await page.addInitScript(() => { Math.random = () => 0.99; }); // titre du moment, pas d'accroche
       await page.goto('');
       const h1 = page.locator('h1');
       await expect(h1).toHaveAttribute('data-moment', moment);
@@ -60,6 +61,7 @@ for (const largeur of [360, 1280]) {
       const contexte = await browser.newContext({ baseURL, timezoneId: 'UTC', viewport: { width: largeur, height: 900 }, ...options });
       const page = await contexte.newPage();
       if (date) await page.clock.setFixedTime(new Date(date));
+      await page.addInitScript(() => { Math.random = () => 0.99; });
       await page.goto('');
       await page.evaluate(() => document.fonts.ready);
       const haut = await page.locator('.accueil-suite').evaluate((e) => Math.round(e.getBoundingClientRect().top));
