@@ -167,6 +167,8 @@ A_VENIR = ("labo", "maquettes")
 MOMENTS = ("cours", "matin", "midi", "soir", "nuit", "week-end")
 # Accroches de l'accueil, tapées à la place du titre du moment une visite sur deux (DESIGN.md § 7) : courtes.
 ACCROCHE_MAX = 60
+# Périodes des accroches : en semaine de 6 h à 18 h ; le soir, la nuit et le week-end.
+PERIODES_ACCROCHE = ("journee", "soir")
 A_LA_UNE_MIN, A_LA_UNE_MAX = 3, 6
 ANNALES_ACCUEIL = 3
 
@@ -646,19 +648,30 @@ def charger_site(lecteur):
             + (f" Inconnus : {', '.join(inconnus)}." if inconnus else "")
         )
     site["titres_accueil"] = {m: titres[m].replace("\r\n", "\n") for m in MOMENTS}
-    # Accroches de l'accueil (facultatives) : des titres courts, un retour à la ligne = un retour à la ligne à l'écran.
-    # Sans JavaScript, c'est le titre du moment par défaut qui s'affiche.
-    accroches = site.get("accroches_accueil") or []
-    if not isinstance(accroches, list) or not all(isinstance(a, str) for a in accroches):
-        raise ErreurConstruction("site.json : « accroches_accueil » doit être une liste de phrases.")
-    accroches = ["\n".join(" ".join(ligne.split()) for ligne in a.strip().splitlines() if ligne.strip())
-                 for a in accroches if a.strip()]
-    trop_longues = [a for a in accroches if len(a) > ACCROCHE_MAX]
-    if trop_longues:
+    # Accroches de l'accueil (facultatives, DESIGN.md § 7) : deux listes, « journee » (en semaine, 6 h – 18 h) et
+    # « soir » (le soir, la nuit et le week-end). Des titres courts : un retour à la ligne = un retour à la ligne à
+    # l'écran. Une simple liste (ancien format) vaut pour les deux périodes. Sans JavaScript : le titre par défaut.
+    brutes = site.get("accroches_accueil") or {}
+    if isinstance(brutes, list):
+        brutes = {p: brutes for p in PERIODES_ACCROCHE}
+    if not isinstance(brutes, dict) or any(p not in PERIODES_ACCROCHE for p in brutes):
         raise ErreurConstruction(
-            f"site.json : une accroche de l'accueil tient en {ACCROCHE_MAX} caractères au plus. Trop longue : "
-            + ", ".join(f"« {a} »" for a in trop_longues) + "."
+            "site.json : « accroches_accueil » doit donner deux listes : " + ", ".join(PERIODES_ACCROCHE) + "."
         )
+    accroches = {}
+    for periode in PERIODES_ACCROCHE:
+        liste = brutes.get(periode) or []
+        if not isinstance(liste, list) or not all(isinstance(a, str) for a in liste):
+            raise ErreurConstruction(f"site.json : « accroches_accueil » → « {periode} » doit être une liste de phrases.")
+        liste = ["\n".join(" ".join(ligne.split()) for ligne in a.strip().splitlines() if ligne.strip())
+                 for a in liste if a.strip()]
+        trop_longues = [a for a in liste if len(a) > ACCROCHE_MAX]
+        if trop_longues:
+            raise ErreurConstruction(
+                f"site.json : une accroche de l'accueil tient en {ACCROCHE_MAX} caractères au plus. Trop longue : "
+                + ", ".join(f"« {a} »" for a in trop_longues) + "."
+            )
+        accroches[periode] = liste
     site["accroches_accueil"] = accroches
     site["illustration_accueil"] = image_declaree(site.get("illustration_accueil"), ou, "Planche de l’accueil",
                                                   "Réglages du site → Planche de l'accueil")

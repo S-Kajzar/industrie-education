@@ -15,10 +15,13 @@
 {% for moment, texte in titres.items() -%}
 <span class="accueil-titre-variante" aria-hidden="true" data-moment="{{ moment }}">{{ texte }}</span>
 {% endfor -%}
-{#- Accroches (DESIGN.md § 7) : une visite sur deux, commun.js tape l'une d'elles à la place du titre du moment.
-    Empilées, masquées, comme les titres : la hauteur réservée est celle du plus haut. -#}
-{% for a in accroches -%}
-<span class="accueil-titre-variante" aria-hidden="true" data-accroche>{{ a }}</span>
+{#- Accroches (DESIGN.md § 7) : une visite sur deux, commun.js tape l'une d'elles à la place du titre du moment,
+    prise dans la liste de la période (journée en semaine de 6 h à 18 h, sinon soir). Empilées, masquées, comme les
+    titres : la hauteur réservée est celle du plus haut. -#}
+{% for periode, liste in accroches.items() -%}
+{% for a in liste -%}
+<span class="accueil-titre-variante" aria-hidden="true" data-accroche="{{ periode }}">{{ a }}</span>
+{% endfor -%}
 {% endfor -%}
 </div>
 <div class="accueil-suite">

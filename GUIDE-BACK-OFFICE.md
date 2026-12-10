@@ -368,8 +368,8 @@ nouvelle page. Tant que l'ancienne fiche est publiée, rien n'est redirigé, et 
   publication le refuse tant que le nom de l'éditeur, le directeur de la publication ou l'adresse de contact
   manquent.
 - **Titre d'accueil selon le moment** : un retour à la ligne dans le champ est un retour à la ligne à l'écran.
-- **Accroches de l'accueil** : une visite sur deux, l'accueil tape au clavier l'une d'elles à la place du titre du
-  moment. Courtes comme les titres (60 caractères au plus) ; un retour à la ligne dans le champ est un retour à la
+- **Accroches de l'accueil** : deux listes, « En semaine, 6 h – 18 h » et « Le soir, la nuit et le week-end ». Une
+  visite sur deux, l'accueil tape au clavier une accroche de la liste du moment à la place du titre du moment. Courtes comme les titres (60 caractères au plus) ; un retour à la ligne dans le champ est un retour à la
   ligne à l'écran. Évitez les noms de marque (Netflix…).
 - **Planche de l'accueil** : voir la partie 3.
 - **Mesure d'audience** (code GoatCounter) : voir la partie 7.

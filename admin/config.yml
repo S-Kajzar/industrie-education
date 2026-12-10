@@ -767,14 +767,29 @@ collections:
               - { name: week-end, label: "Samedi et dimanche", widget: text }
           - name: accroches_accueil
             label: Accroches de l'accueil (à la place du titre)
-            widget: list
+            widget: object
             required: false
-            hint: "Une visite sur deux, l'accueil tape au clavier l'une de ces accroches à la place du titre du moment. Courtes comme les titres : 60 caractères au plus, un retour à la ligne dans le champ = un retour à la ligne à l'écran. Liste vide : toujours le titre du moment."
-            field:
-              name: accroche
-              label: Accroche
-              widget: text
-              maxlength: 60
+            collapsed: false
+            hint: "Une visite sur deux, l'accueil tape au clavier une accroche de la période à la place du titre du moment. Courtes comme les titres : 60 caractères au plus, un retour à la ligne dans le champ = un retour à la ligne à l'écran. Liste vide : toujours le titre du moment."
+            fields:
+              - name: journee
+                label: "En semaine, 6 h – 18 h"
+                widget: list
+                required: false
+                field:
+                  name: accroche
+                  label: Accroche
+                  widget: text
+                  maxlength: 60
+              - name: soir
+                label: "Le soir, la nuit et le week-end"
+                widget: list
+                required: false
+                field:
+                  name: accroche
+                  label: Accroche
+                  widget: text
+                  maxlength: 60
           - <<: *planche
             name: illustration_accueil
             label: Planche de l'accueil, derrière le titre
