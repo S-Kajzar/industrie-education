@@ -765,6 +765,16 @@ collections:
               - { name: soir, label: "En semaine, 17 h – 22 h", widget: text }
               - { name: nuit, label: "En semaine, 22 h – 6 h", widget: text }
               - { name: week-end, label: "Samedi et dimanche", widget: text }
+          - name: accroches_accueil
+            label: Phrases d'accroche de l'accueil
+            widget: list
+            required: false
+            hint: "Une phrase par ligne, 90 caractères au plus. À chaque visite, l'accueil en tire une au hasard et la tape comme dans une discussion, au-dessus du titre. La première est celle affichée sans JavaScript et lue par les moteurs. Liste vide : pas de bulle."
+            field:
+              name: accroche
+              label: Phrase
+              widget: string
+              maxlength: 90
           - <<: *planche
             name: illustration_accueil
             label: Planche de l'accueil, derrière le titre

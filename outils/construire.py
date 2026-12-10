@@ -165,6 +165,8 @@ MENTIONS_OBLIGATOIRES = (
 A_VENIR = ("labo", "maquettes")
 # DESIGN.md § 7 : les six moments du titre d'accueil ; « cours » est le titre par défaut.
 MOMENTS = ("cours", "matin", "midi", "soir", "nuit", "week-end")
+# Phrases d'accroche de l'accueil, tapées comme dans une discussion (DESIGN.md § 7) : une ligne chacune, courte.
+ACCROCHE_MAX = 90
 A_LA_UNE_MIN, A_LA_UNE_MAX = 3, 6
 ANNALES_ACCUEIL = 3
 
@@ -644,6 +646,19 @@ def charger_site(lecteur):
             + (f" Inconnus : {', '.join(inconnus)}." if inconnus else "")
         )
     site["titres_accueil"] = {m: titres[m].replace("\r\n", "\n") for m in MOMENTS}
+    # Accroches de l'accueil (facultatives) : une liste de phrases d'une ligne ; la première est celle lue sans
+    # JavaScript et par les moteurs, le navigateur en tire une au hasard à chaque visite.
+    accroches = site.get("accroches_accueil") or []
+    if not isinstance(accroches, list) or not all(isinstance(a, str) for a in accroches):
+        raise ErreurConstruction("site.json : « accroches_accueil » doit être une liste de phrases.")
+    accroches = [" ".join(a.split()) for a in accroches if a.strip()]
+    trop_longues = [a for a in accroches if len(a) > ACCROCHE_MAX]
+    if trop_longues:
+        raise ErreurConstruction(
+            f"site.json : une phrase d'accroche tient en {ACCROCHE_MAX} caractères au plus. Trop longue : "
+            + ", ".join(f"« {a} »" for a in trop_longues) + "."
+        )
+    site["accroches_accueil"] = accroches
     site["illustration_accueil"] = image_declaree(site.get("illustration_accueil"), ou, "Planche de l’accueil",
                                                   "Réglages du site → Planche de l'accueil")
     # Valeurs par défaut du dépôt rapide (lot 1g), lues par outils/importer.py ; la construction n'en garde que le
@@ -2185,7 +2200,7 @@ class Constructeur:
             "Cours, exercices interactifs, études de cas et annales en sciences industrielles : SI, STI2D, "
             "Bac Pro MSPC, BTS MS. Gratuit, sans compte, sans cookie.",
             registre="vitrine", avec_bande=False,
-            titres=self.site["titres_accueil"], nb_contenus=len(self.contenus),
+            titres=self.site["titres_accueil"], accroches=self.site["accroches_accueil"], nb_contenus=len(self.contenus),
             themes=self.themes, publics=self.publics, a_la_une=self.a_la_une,
             annales=self.annales[:ANNALES_ACCUEIL], nb_annales=len(self.annales),
             planche=self.site["planche_accueil"], a_venir=self.a_venir,
