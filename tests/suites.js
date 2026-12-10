@@ -24,6 +24,7 @@ const SUITES = {
     'poids', // poids de l'accueil et des pages construites
     'projeter', // calque Projeter (projection)
     'requetes', // aucune requête vers un tiers, sur chaque page construite
+    'theme', // mode sombre : système, bouton mémorisé, impression et projection en clair, contrastes AA
     'titre', // titre évolutif de l'accueil
   ],
   code: [

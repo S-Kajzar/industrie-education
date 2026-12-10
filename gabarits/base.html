@@ -7,6 +7,8 @@
 <meta name="description" content="{{ description }}">
 {% if not site.indexable %}<meta name="robots" content="noindex, nofollow">
 {% endif %}<link rel="icon" href="data:,">
+{#- Mode sombre (DESIGN § 2 bis) : choix enregistré appliqué avant l'affichage, sans flash ; sans cookie. -#}
+<script>try{var t=localStorage.getItem("ie-theme");if(t==="sombre"||t==="clair")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="{{ racine }}_/commun.css">
 <script src="{{ racine }}_/commun.js" defer></script>
 <script src="{{ racine }}_/projeter.js" defer></script>
@@ -21,6 +23,7 @@
 <a href="{{ racine }}catalogue/"{% if rubrique == 'catalogue' %} aria-current="page"{% endif %}>Catalogue</a>
 <a href="{{ racine }}annales/"{% if rubrique == 'annales' %} aria-current="page"{% endif %}>Annales</a>
 <a href="{{ racine }}enseignants/"{% if rubrique == 'enseignants' %} aria-current="page"{% endif %}>Enseignants</a>
+<button type="button" class="interrupteur" data-theme-bascule aria-pressed="false" hidden>Mode sombre</button>
 <a class="btn-jaune" href="{{ racine }}enseignants/#projeter" data-projeter>Projeter</a>
 </nav>
 </div>
