@@ -1,0 +1,70 @@
+{
+  "id": "hydrolienne-canalisation-eau-potable",
+  "titre": "Hydrolienne de canalisations d'eau : puissance, asservissement et instrumentation",
+  "presentation": "Étude d'une hydrolienne installée dans une conduite d'eau potable : couple des pales, chaîne de puissance et énergie annuelle, efficacité et asservissement de la vitesse, choix d'un correcteur, théorème du moment dynamique pour le frein, adressage IP d'un sous-réseau et trame Modbus. Trois sous-parties, 2 h 30 conseillées.",
+  "fichier": "/medias/depots/hydrolienne-canalisation-eau-potable.html",
+  "publics": [
+    "si"
+  ],
+  "theme": "energie",
+  "notions": [
+    "dynamique"
+  ],
+  "notions_proposees": [
+    {
+      "id": "chaine-de-puissance",
+      "nom": "Chaîne de puissance et rendements"
+    },
+    {
+      "id": "energie-produite",
+      "nom": "Énergie produite sur une année"
+    },
+    {
+      "id": "couple-et-puissance",
+      "nom": "Couple et puissance mécanique"
+    },
+    {
+      "id": "performances-asservissement",
+      "nom": "Précision, rapidité et dépassement d'un asservissement"
+    },
+    {
+      "id": "adressage-ip",
+      "nom": "Adressage IP d'un sous-réseau"
+    },
+    {
+      "id": "trame-modbus",
+      "nom": "Trame Modbus et débit de données"
+    },
+    {
+      "id": "codage-binaire",
+      "nom": "Codage binaire d'une mesure"
+    }
+  ],
+  "requetes": [
+    "annale corrigée sciences de l'ingénieur hydrolienne",
+    "exercice couple pale turbine hydrolienne",
+    "erreur statique dépassement correcteur exercice",
+    "théorème du moment dynamique frein exercice",
+    "masque sous-réseau nombre d'hôtes exercice",
+    "trame modbus débit exercice"
+  ],
+  "pistes_image": [
+    "Turbine à axe vertical dans une conduite d'eau",
+    "Conduite d'eau potable de grand diamètre",
+    "Local technique souterrain de génératrices"
+  ],
+  "duree_min": 150,
+  "origine": {
+    "diplome": "Baccalauréat général, spécialité sciences de l'ingénieur",
+    "epreuve": "Épreuve écrite de spécialité sciences de l'ingénieur (partie sciences de l'ingénieur)",
+    "session": 2025
+  },
+  "afficher_origine": false,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18258/18258-25-scipcj1g11-v1-0.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "brouillon",
+  "mis_a_jour": "2026-12-10"
+}

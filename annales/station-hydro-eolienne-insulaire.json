@@ -1,0 +1,75 @@
+{
+  "id": "station-hydro-eolienne-insulaire",
+  "titre": "Station hydro-éolienne d'une île : stockage par pompage, énergies renouvelables et salle des turbines",
+  "presentation": "Étude d'une station hydro-éolienne insulaire : stockage d'énergie par pompage, part des énergies renouvelables et émissions de CO2, véhicules électriques connectés au réseau, réseau IP du parc éolien, puis isolation et poutres de la salle des turbines. Sept parties, 3 h 30 conseillées.",
+  "fichier": "/medias/depots/station-hydro-eolienne-insulaire.html",
+  "publics": [
+    "sti2d"
+  ],
+  "theme": "energie",
+  "notions": [
+    "statique"
+  ],
+  "notions_proposees": [
+    {
+      "id": "energie-potentielle",
+      "nom": "Énergie potentielle de pesanteur"
+    },
+    {
+      "id": "stockage-step",
+      "nom": "Stockage par pompage (STEP)"
+    },
+    {
+      "id": "intensite-carbone",
+      "nom": "Intensité carbone"
+    },
+    {
+      "id": "vehicle-to-grid",
+      "nom": "Véhicule électrique et réseau (V2G)"
+    },
+    {
+      "id": "adressage-ip",
+      "nom": "Adressage IP et masque"
+    },
+    {
+      "id": "resistance-thermique-paroi",
+      "nom": "Résistance thermique d'une paroi"
+    },
+    {
+      "id": "isolation-acoustique-loi-de-masse",
+      "nom": "Isolation acoustique et loi de masse"
+    },
+    {
+      "id": "flexion-poutre-ipe",
+      "nom": "Flexion d'une poutre IPE"
+    }
+  ],
+  "requetes": [
+    "annale corrigée sti2d architecture et construction",
+    "exercice station de transfert d'énergie par pompage corrigé",
+    "calcul énergie potentielle barrage exercice",
+    "adresse ip masque sous-réseau exercice corrigé sti2d",
+    "résistance thermique mur exercice corrigé",
+    "loi de masse isolation acoustique exercice",
+    "contrainte flexion poutre ipe exercice corrigé"
+  ],
+  "pistes_image": [
+    "Éoliennes sur une crête au bord de l'océan",
+    "Réservoir d'eau en altitude d'une station de pompage",
+    "Salle des turbines d'une centrale hydroélectrique"
+  ],
+  "duree_min": 210,
+  "origine": {
+    "diplome": "Baccalauréat technologique STI2D",
+    "epreuve": "Ingénierie, innovation et développement durable – Architecture et construction",
+    "session": 2026
+  },
+  "afficher_origine": false,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19486/19486-26-2d2idacpo1-127814.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "brouillon",
+  "mis_a_jour": "2026-12-10"
+}

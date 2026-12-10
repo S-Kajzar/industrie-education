@@ -1,0 +1,71 @@
+{
+  "id": "transbordeur-caisses-ligne-peinture",
+  "titre": "Transbordeur de caisses automobiles : cadence, retaquage, variateur et mesure de position",
+  "presentation": "Étude d'un transbordeur de caisses automobiles en ligne de peinture : temps de cycle et taux de charge, adhérence et frottement sur la table basculante, couple de freinage à travers un motoréducteur et des engrenages, choix et paramétrage d'un variateur de vitesse, télémètre 4-20 mA, conversion analogique-numérique et adressage automate. Quatre parties, 4 heures conseillées.",
+  "fichier": "/medias/depots/transbordeur-caisses-ligne-peinture.html",
+  "publics": [
+    "bts-ms"
+  ],
+  "theme": "systemes",
+  "notions": [
+    "statique",
+    "pfs"
+  ],
+  "notions_proposees": [
+    {
+      "id": "adherence-frottement",
+      "nom": "Adhérence et frottement sur plan incliné"
+    },
+    {
+      "id": "couple-de-freinage",
+      "nom": "Couple de freinage à travers un réducteur"
+    },
+    {
+      "id": "rapport-de-transmission",
+      "nom": "Rapport de transmission et rendement"
+    },
+    {
+      "id": "taux-de-charge",
+      "nom": "Temps de cycle et taux de charge"
+    },
+    {
+      "id": "variateur-de-vitesse",
+      "nom": "Choix et paramétrage d'un variateur de vitesse"
+    },
+    {
+      "id": "conversion-analogique-numerique",
+      "nom": "Conversion analogique-numérique 4-20 mA"
+    },
+    {
+      "id": "adressage-automate",
+      "nom": "Adressage des entrées analogiques d'un automate"
+    }
+  ],
+  "requetes": [
+    "annale corrigée bts ms systèmes de production",
+    "exercice adhérence frottement plan incliné corrigé",
+    "couple de freinage motoréducteur rendement exercice",
+    "choix variateur de vitesse disjoncteur moteur exercice",
+    "conversion 4-20 mA analogique numérique exercice",
+    "adressage entrée analogique automate exercice"
+  ],
+  "pistes_image": [
+    "Caisse automobile suspendue à une balancelle en ligne de peinture",
+    "Convoyeur à luges dans un atelier de peinture automobile",
+    "Motoréducteur à couple conique avec frein"
+  ],
+  "duree_min": 240,
+  "origine": {
+    "diplome": "BTS Maintenance des systèmes",
+    "epreuve": "E8 – Intégration d'un bien (ex E4)",
+    "session": 2025
+  },
+  "afficher_origine": false,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18794/18794-25msu4a-v1.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "brouillon",
+  "mis_a_jour": "2026-12-10"
+}

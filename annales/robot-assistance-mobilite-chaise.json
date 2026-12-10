@@ -1,0 +1,70 @@
+{
+  "id": "robot-assistance-mobilite-chaise",
+  "titre": "Robot d'assistance à la mobilité : verticalisation, vitesse et autonomie",
+  "presentation": "Étude d'un robot qui transforme une chaise en fauteuil roulant d'intérieur : trajectoires et course du vérin d'aide à la verticalisation, chaîne de puissance, modèle multiphysique et vitesse, énergie et autonomie, pont diviseur et conversion analogique-numérique, programme Python. Trois sous-parties, 2 h 30 conseillées.",
+  "fichier": "/medias/depots/robot-assistance-mobilite-chaise.html",
+  "publics": [
+    "si"
+  ],
+  "theme": "systemes",
+  "notions": [
+    "cinematique-graphique"
+  ],
+  "notions_proposees": [
+    {
+      "id": "trajectoire-point",
+      "nom": "Trajectoire d'un point"
+    },
+    {
+      "id": "rapport-de-reduction",
+      "nom": "Rapport de réduction"
+    },
+    {
+      "id": "ecart-relatif-modele-reel",
+      "nom": "Écart relatif modèle-réel"
+    },
+    {
+      "id": "energie-aire-sous-courbe",
+      "nom": "Énergie par aire sous la courbe de puissance"
+    },
+    {
+      "id": "pont-diviseur",
+      "nom": "Pont diviseur de tension"
+    },
+    {
+      "id": "conversion-analogique-numerique",
+      "nom": "Conversion analogique-numérique"
+    },
+    {
+      "id": "programmation-python",
+      "nom": "Programmation Python"
+    }
+  ],
+  "requetes": [
+    "annale corrigée sciences de l'ingénieur spécialité",
+    "exercice trajectoire d'un point vérin corrigé",
+    "rapport de réduction poulies courroie exercice",
+    "énergie aire sous la courbe puissance exercice",
+    "pont diviseur de tension convertisseur analogique numérique exercice",
+    "programme python clignotement led bargraphe"
+  ],
+  "pistes_image": [
+    "Fauteuil roulant d'intérieur compact",
+    "Plateforme motorisée sous une chaise",
+    "Télécommande à joystick de fauteuil électrique"
+  ],
+  "duree_min": 150,
+  "origine": {
+    "diplome": "Baccalauréat général, spécialité sciences de l'ingénieur",
+    "epreuve": "Épreuve écrite de spécialité sciences de l'ingénieur (partie sciences de l'ingénieur)",
+    "session": 2025
+  },
+  "afficher_origine": false,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18369/18369-25-scipcj1me3.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "brouillon",
+  "mis_a_jour": "2026-12-10"
+}
