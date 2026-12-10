@@ -165,8 +165,8 @@ MENTIONS_OBLIGATOIRES = (
 A_VENIR = ("labo", "maquettes")
 # DESIGN.md § 7 : les six moments du titre d'accueil ; « cours » est le titre par défaut.
 MOMENTS = ("cours", "matin", "midi", "soir", "nuit", "week-end")
-# Phrases d'accroche de l'accueil, tapées comme dans une discussion (DESIGN.md § 7) : une ligne chacune, courte.
-ACCROCHE_MAX = 90
+# Accroches de l'accueil, tapées à la place du titre du moment une visite sur deux (DESIGN.md § 7) : courtes.
+ACCROCHE_MAX = 60
 A_LA_UNE_MIN, A_LA_UNE_MAX = 3, 6
 ANNALES_ACCUEIL = 3
 
@@ -637,16 +637,17 @@ def charger_site(lecteur):
             + (f" Inconnus : {', '.join(inconnus)}." if inconnus else "")
         )
     site["titres_accueil"] = {m: titres[m].replace("\r\n", "\n") for m in MOMENTS}
-    # Accroches de l'accueil (facultatives) : une liste de phrases d'une ligne ; la première est celle lue sans
-    # JavaScript et par les moteurs, le navigateur en tire une au hasard à chaque visite.
+    # Accroches de l'accueil (facultatives) : des titres courts, un retour à la ligne = un retour à la ligne à l'écran.
+    # Sans JavaScript, c'est le titre du moment par défaut qui s'affiche.
     accroches = site.get("accroches_accueil") or []
     if not isinstance(accroches, list) or not all(isinstance(a, str) for a in accroches):
         raise ErreurConstruction("site.json : « accroches_accueil » doit être une liste de phrases.")
-    accroches = [" ".join(a.split()) for a in accroches if a.strip()]
+    accroches = ["\n".join(" ".join(ligne.split()) for ligne in a.strip().splitlines() if ligne.strip())
+                 for a in accroches if a.strip()]
     trop_longues = [a for a in accroches if len(a) > ACCROCHE_MAX]
     if trop_longues:
         raise ErreurConstruction(
-            f"site.json : une phrase d'accroche tient en {ACCROCHE_MAX} caractères au plus. Trop longue : "
+            f"site.json : une accroche de l'accueil tient en {ACCROCHE_MAX} caractères au plus. Trop longue : "
             + ", ".join(f"« {a} »" for a in trop_longues) + "."
         )
     site["accroches_accueil"] = accroches

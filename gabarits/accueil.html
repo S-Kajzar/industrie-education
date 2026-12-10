@@ -1,4 +1,4 @@
-{#- Accueil (vitrine) — maquette « Accueil retenue — M1 × charte atelier » : accroche tapée, titre évolutif, recherche,
+{#- Accueil (vitrine) — maquette « Accueil retenue — M1 × charte atelier » : titre évolutif tapé au clavier, recherche,
     index des 5 thèmes (un thème sans contenu publié est « Bientôt », sans lien), 4 publics, contenus à la une,
     Annales, bloc « Bientôt » (Labo et Maquettes), bloc Enseignants. -#}
 {% extends "base.html" %}
@@ -8,22 +8,17 @@
 <section class="conteneur grille accueil-tete" aria-labelledby="titre-accueil">
 <p class="accueil-moment" data-moment-texte></p>
 <div class="accueil-titre">
-{% if accroches -%}
-{#- Accroche tapée comme dans une discussion (DESIGN.md § 7) : la première phrase sans JavaScript ; commun.js en tire
-    une au hasard et la tape. Les variantes masquées réservent la hauteur de la plus longue. -#}
-<p class="accueil-bulle" data-accroche>
-<span class="accueil-bulle-texte" data-accroche-texte>{{ accroches[0] }}</span>
-{% for a in accroches -%}
-<span class="accueil-bulle-variante" aria-hidden="true">{{ a }}</span>
-{% endfor -%}
-</p>
-{% endif -%}
 <div class="accueil-titre-pile">
 {% if planche %}{{ illustration(planche, racine, 'illustration-fond illustration-accueil', '(max-width: 640px) 100vw, 50vw', 'eager') }}
 {% endif -%}
 <h1 id="titre-accueil" data-titre-evolutif data-moment="cours">{{ titres['cours'] }}</h1>
 {% for moment, texte in titres.items() -%}
 <span class="accueil-titre-variante" aria-hidden="true" data-moment="{{ moment }}">{{ texte }}</span>
+{% endfor -%}
+{#- Accroches (DESIGN.md § 7) : une visite sur deux, commun.js tape l'une d'elles à la place du titre du moment.
+    Empilées, masquées, comme les titres : la hauteur réservée est celle du plus haut. -#}
+{% for a in accroches -%}
+<span class="accueil-titre-variante" aria-hidden="true" data-accroche>{{ a }}</span>
 {% endfor -%}
 </div>
 <div class="accueil-suite">

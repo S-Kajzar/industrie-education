@@ -112,7 +112,7 @@ Règles :
 |---|---|---|
 | En-tête du site | Bande blanche, bordure basse 2 px. Logo : rail jaune + « industrie.education » en titre 800. Liens Catalogue, Annales, Enseignants, interrupteur « Mode sombre » (§ 2 bis), bouton « Projeter » | `.site-tete` |
 | Pied de page | Liens de service, mention « gratuit, sans compte, sans cookie » | `.site-pied` |
-| Titre d'accueil | Grand titre sur rail jaune de 10 px, change selon le moment, surmonté de l'accroche tapée (voir § 7) | `.accueil-titre`, `.accueil-bulle` |
+| Titre d'accueil | Grand titre sur rail jaune de 10 px, change selon le moment ou laisse place à une accroche, tapé au clavier (voir § 7) | `.accueil-titre` |
 | Index des thèmes | Lignes bordées de noir : carré encre à chiffre jaune, nom du thème, exemples, nombre de contenus et d'annales. Un thème sans contenu publié : carré `--trait-fin` à chiffre `--encre-2`, texte `--encre-2`, « Bientôt » à la place du nombre, sans lien | `.index-themes`, `.index-bientot` |
 | Titre de page | H1 sur rail jaune, sous-titre en `--encre-2` | `.page-titre` |
 | Recherche | Champ bordé 2 px + bouton jaune collé | `.recherche` |
@@ -164,15 +164,15 @@ défaut (lu par les moteurs et sans JavaScript), puis le script le remplace. La 
 | 17 h – 22 h | Ce soir, on s'entraîne. |
 | 22 h – 6 h | Encore debout ? Un dernier pour la route. |
 
-**Accroche tapée** (décision de Sébastien, 10/12/2026). Au-dessus du titre, une bulle de discussion (bordure 2 px
-encre, fond `--jaune-pale`, texte encre 600 en 1,25 rem, pointe encre en bas à gauche, `.accueil-bulle`). À chaque
-visite, le navigateur tire une phrase au hasard dans `site.json` → `accroches_accueil` et la tape lettre à lettre
-(40 à 95 ms par lettre, pause après la ponctuation), avec une faute de trois lettres sur des touches voisines
-(AZERTY) dans un mot d'au moins cinq lettres, effacées une à une puis reprises ; curseur encre clignotant, retiré
-2,4 s après la fin. Sans JavaScript, la première phrase. La phrase entière est dans la page dès le chargement (lue
-par les lecteurs d'écran), la frappe est `aria-hidden`. Mouvement réduit ou mode projection : la phrase s'affiche
-d'un coup. Toutes les phrases sont empilées, masquées, dans la bulle : sa taille est celle de la plus longue, rien
-ne bouge. Liste vide : pas de bulle. Aucun stockage : la même phrase peut revenir d'une visite à l'autre.
+**Titre tapé au clavier** (décisions de Sébastien, 10/12/2026). Le grand titre arrive comme tapé au clavier :
+lettre à lettre (40 à 95 ms par lettre, pause après la ponctuation), avec une faute de trois lettres sur des touches
+voisines (AZERTY) dans un mot d'au moins cinq lettres (jamais le premier), effacées une à une puis reprises ; curseur
+de la couleur du texte, retiré 2,4 s après la fin. Une visite sur deux, le titre tapé n'est pas celui du moment mais
+une accroche tirée au hasard dans `site.json` → `accroches_accueil` (même format que les titres : courte, retour à la
+ligne libre, 60 caractères au plus). Le h1 reçoit tout de suite le texte final (lecteurs d'écran), transparent
+pendant la frappe ; la frappe est une copie `aria-hidden` dans la même case. Les accroches sont empilées, masquées,
+avec les six titres : la hauteur réservée est celle du plus haut, rien ne bouge. Sans JavaScript : le titre par
+défaut. Mouvement réduit ou mode projection : titre affiché d'un coup. Aucun stockage.
 
 ## 8. Ce qu'on ne fait pas
 
