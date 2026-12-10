@@ -504,9 +504,45 @@
     });
   }
 
+  // Annales d'une filière (10/12/2026) : filtres par spécialité ou option et par session. Sans ce script, toute la
+  // liste est affichée et la barre de filtres reste masquée.
+  function annalesFiltres() {
+    var zone = document.querySelector('[data-annales-filtres]');
+    var liste = document.querySelector('[data-annales-liste]');
+    if (!zone || !liste) return;
+    var choix = { specialite: '', session: '' };
+    var cartes = Array.prototype.slice.call(liste.children);
+    var compte = zone.querySelector('[data-annales-compte]');
+    var vide = document.querySelector('[data-annales-vide]');
+    function appliquer() {
+      var n = 0;
+      cartes.forEach(function (li) {
+        var garde = (!choix.specialite || li.getAttribute('data-specialite') === choix.specialite)
+          && (!choix.session || li.getAttribute('data-session') === choix.session);
+        li.hidden = !garde;
+        if (garde) n += 1;
+      });
+      if (compte) compte.textContent = n + (n > 1 ? ' sujets' : ' sujet');
+      if (vide) vide.hidden = n > 0;
+    }
+    zone.addEventListener('click', function (e) {
+      var bouton = e.target.closest('button[data-af]');
+      if (!bouton) return;
+      var cle = bouton.getAttribute('data-af');
+      choix[cle] = bouton.getAttribute('data-valeur');
+      zone.querySelectorAll('button[data-af="' + cle + '"]').forEach(function (b) {
+        b.setAttribute('aria-pressed', b === bouton ? 'true' : 'false');
+      });
+      appliquer();
+    });
+    zone.hidden = false;
+    appliquer();
+  }
+
   function demarrer() {
     titreEvolutif();
     catalogue();
+    annalesFiltres();
     projection();
     theme();
     mesureAudience();

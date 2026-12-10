@@ -1,6 +1,7 @@
 {#- Annales : /annales/ (toutes, groupées par filière) et /annales/<filiere>/. Seules les annales au statut « relu »
     sont publiées. L'origine du sujet (diplôme, session, épreuve) n'apparaît sur les cartes que si afficher_origine
-    vaut true. Les filtres par épreuve et session viendront avec le lot 2. -#}
+    vaut true. Page d'une filière (10/12/2026) : liste unique, sessions les plus récentes d'abord, filtres par spécialité
+    ou option (STI2D, BTS MS) et par session ; sans JavaScript, toute la liste, filtres masqués. -#}
 {% extends "base.html" %}
 {% from "_composants.html" import bande, carte %}
 {% block corps %}
@@ -9,10 +10,32 @@
 <div class="conteneur atelier-corps">
 {% if filiere -%}
 {% if annales -%}
-<ul class="cartes">
-{% for a in annales %}{{ carte(a, racine) }}
+{% if filtres.specialites or filtres.sessions|length > 1 -%}
+<div class="annales-filtres" data-annales-filtres hidden>
+{% if filtres.specialites -%}
+<div class="annales-filtre" role="group" aria-label="Spécialité ou option">
+<span class="annales-filtre-titre">{{ filtres.titre_specialite }}</span>
+<button type="button" data-af="specialite" data-valeur="" aria-pressed="true">Toutes <span class="filtre-nb">{{ annales|length }}</span></button>
+{% for o in filtres.specialites %}<button type="button" data-af="specialite" data-valeur="{{ o.valeur }}" aria-pressed="false" title="{{ o.nom }}">{{ o.court }} <span class="filtre-nb">{{ o.nb }}</span></button>
+{% endfor -%}
+</div>
+{% endif -%}
+{% if filtres.sessions|length > 1 -%}
+<div class="annales-filtre" role="group" aria-label="Session">
+<span class="annales-filtre-titre">Session</span>
+<button type="button" data-af="session" data-valeur="" aria-pressed="true">Toutes <span class="filtre-nb">{{ annales|length }}</span></button>
+{% for o in filtres.sessions %}<button type="button" data-af="session" data-valeur="{{ o.valeur }}" aria-pressed="false">{{ o.valeur }} <span class="filtre-nb">{{ o.nb }}</span></button>
+{% endfor -%}
+</div>
+{% endif -%}
+<p class="annales-compte" data-annales-compte aria-live="polite"></p>
+</div>
+{% endif -%}
+<ul class="cartes" data-annales-liste>
+{% for a in annales %}{{ carte(a, racine, donnees={"specialite": a.specialite, "session": a.session or ""}) }}
 {% endfor -%}
 </ul>
+<p class="etat-vide" data-annales-vide hidden>Aucune annale ne correspond à ces filtres.</p>
 <p class="annales-retour"><a href="{{ racine }}annales/">Toutes les filières</a></p>
 {%- else -%}
 <p class="etat-vide">Premières annales en préparation. <a href="{{ racine }}annales/">Toutes les filières</a>.</p>

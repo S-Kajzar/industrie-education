@@ -214,6 +214,27 @@ class ErreurConstruction(Exception):
 # Les signalements de la construction (résumé, bandeau de /admin/) citent ces libellés.
 CORRECTION_FICHIER = ("Faites corriger le fichier dans le projet Claude « Exercices interactifs », puis déposez la "
                       "nouvelle version (rubrique « Dépôt rapide »).")
+# Spécialité STI2D (AC, EE, ITEC, SIN) ou option de BTS MS : bulle sur la carte, sections de la page de filière
+# (décision de Sébastien, 10/12/2026).
+SPECIALITE_MAX = 60
+NOMS_SPECIALITES = {  # infobulle du filtre de la page de filière ; la bulle de la carte garde le sigle
+    "AC": "AC · Architecture et construction",
+    "EE": "EE · Énergies et environnement",
+    "ITEC": "ITEC · Innovation technologique et éco-conception",
+    "SIN": "SIN · Systèmes d’information et numérique",
+}
+
+
+def specialite_annale(donnees, champ, ou):
+    valeur = donnees.get(champ)
+    if vide(valeur):
+        return ""
+    if not isinstance(valeur, str) or len(valeur.strip()) > SPECIALITE_MAX:
+        raise ErreurConstruction(f"Champ « {champ} » invalide dans {ou} : un texte de {SPECIALITE_MAX} caractères au "
+                                 "plus est attendu.")
+    return " ".join(valeur.split())
+
+
 CHAMPS_ANNALE = {
     "fiche": ("Fiche entière (fichier JSON)", "Rétablissez la version précédente de la fiche sur GitHub (fichier → "
               "History), ou corrigez la syntaxe JSON à l'endroit indiqué."),
@@ -227,6 +248,8 @@ CHAMPS_ANNALE = {
     "theme": ("Thème", "Choisissez le thème dans la liste."),
     "notions": ("Notions", "Choisissez les notions dans la liste ; une notion manque ? Ajoutez-la d'abord dans la "
                 "rubrique « Notions »."),
+    "specialite": ("Spécialité ou option", f"Écrivez la spécialité ou l'option en {SPECIALITE_MAX} caractères au plus "
+                   "(ex. « ITEC », « Option A · Systèmes de production »), ou laissez vide."),
     "duree_min": ("Durée conseillée (en minutes)", "Indiquez une durée en minutes, par un nombre entier positif."),
     "afficher_origine": ("Afficher l'origine sur le site", "Cochez ou décochez la case."),
     "source": ("Source et licence du sujet", "Remplissez l'éditeur, l'adresse du document en https:// et la licence ; "
@@ -320,6 +343,11 @@ def cle_tri(texte):
     """Clé de tri insensible aux accents et à la casse."""
     decompose = unicodedata.normalize("NFD", texte)
     return "".join(ch for ch in decompose if not unicodedata.combining(ch)).casefold()
+
+
+def identifiant_de(texte):
+    """« Option A · Systèmes de production » → « option-a-systemes-de-production »."""
+    return re.sub(r"[^a-z0-9]+", "-", cle_tri(texte)).strip("-")
 
 
 def pluriel(nombre, mot, mot_pluriel=None):
@@ -1481,6 +1509,7 @@ def charger_annales(lecteur, themes, publics, reserves_annales, notions, verific
         notions_annale = lire_notions(donnees, ou, notions, c)
         duree_min = c.doux("duree_min", entier_positif, donnees, "duree_min", ou)
         requetes = c.doux("requetes", liste_textes, donnees, "requetes", ou, sinon=[])
+        specialite = c.doux("specialite", specialite_annale, donnees, "specialite", ou, sinon="")
         # Lot 1g : la source n'est plus obligatoire, même au statut « relu ». Sans source complète, l'annale est
         # publiée sans ligne de crédit et listée « source à régulariser » (comme une image à régulariser).
         problemes_source = controle_autonome.controler_source(donnees.get("source"), ou)
@@ -1533,6 +1562,9 @@ def charger_annales(lecteur, themes, publics, reserves_annales, notions, verific
             "publics": publics_annale,
             "filieres": filieres,
             "origine_texte": origine_texte if montrer else "",
+            "specialite": specialite,
+            # La session ne sert au tri et au filtre que si l'origine est affichée (sinon, rien ne la révèle).
+            "session": session if montrer and isinstance(session, int) and not isinstance(session, bool) else 0,
             "mis_a_jour": mis_a_jour,
             "chemin": f"annales/{ident}/",
             "html": source_html,
@@ -1553,14 +1585,15 @@ def charger_annales(lecteur, themes, publics, reserves_annales, notions, verific
         # Recherche du catalogue : l'origine n'y figure que si elle est affichée.
         annale["texte"] = " ".join(
             [titre, presentation, *requetes, *(notions[n] for n in notions_annale), theme["nom"], theme["court"],
-             TYPE_ANNALE[1], filieres, annale["origine_texte"]]
+             TYPE_ANNALE[1], filieres, specialite, annale["origine_texte"]]
         )
         resultat["publiees"].append(annale)
 
-    # Les plus récentes d'abord (date de mise à jour), puis par titre.
+    # Les sessions les plus récentes d'abord, puis la date de mise à jour, puis le titre (10/12/2026 : la session
+    # range les annales ; sans session, après les autres).
     annales = resultat["publiees"]
     annales.sort(key=lambda a: cle_tri(a["titre"]))
-    annales.sort(key=lambda a: a["mis_a_jour"], reverse=True)
+    annales.sort(key=lambda a: (a["session"], a["mis_a_jour"]), reverse=True)
     for i, annale in enumerate(annales):
         annale["precedent"] = annales[i - 1] if i > 0 else None
         annale["suivant"] = annales[i + 1] if i + 1 < len(annales) else None
@@ -1823,6 +1856,22 @@ class Images:
 # ---------------------------------------------------------------------------
 # Construction
 # ---------------------------------------------------------------------------
+
+
+def filtres_annales(annales):
+    """Page d'une filière (10/12/2026) : options des filtres « spécialité ou option » (sigle ou libellé de la fiche,
+    ordre alphabétique : AC, EE, ITEC, SIN ; Option A, B…) et « session » (la plus récente d'abord), avec leurs
+    nombres d'annales."""
+    specialites = sorted({a["specialite"] for a in annales if a["specialite"]}, key=cle_tri)
+    sessions = sorted({a["session"] for a in annales if a["session"]}, reverse=True)
+    return {
+        "titre_specialite": "Option" if specialites and all(cle_tri(n).startswith("option") for n in specialites)
+        else "Spécialité",
+        "specialites": [{"valeur": n, "court": n.split(" · ")[0], "nom": NOMS_SPECIALITES.get(n, n),
+                         "nb": sum(1 for a in annales if a["specialite"] == n)} for n in specialites],
+        "sessions": [{"valeur": n, "nb": sum(1 for a in annales if a["session"] == n)} for n in sessions],
+    }
+
 
 class Constructeur:
     def __init__(self, racine, sortie, verifications=None, precedentes=None, dernier_import=None):
@@ -2449,7 +2498,7 @@ class Constructeur:
                 if annales else f"Annales {public['nom']} de sciences industrielles : premières annales en préparation.",
                 h1=f"Annales {public['nom']}", lignes=[pluriel(len(annales), "sujet") if annales else
                                                        "Premières annales en préparation."],
-                filiere=public, publics=self.publics, annales=annales,
+                filiere=public, publics=self.publics, annales=annales, filtres=filtres_annales(annales),
             )
 
     def page_a_venir(self, section):

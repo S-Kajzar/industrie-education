@@ -116,6 +116,16 @@ body:where(.vitrine,.atelier),.enveloppe-tete,.enveloppe-pied,.enveloppe-fiche,.
 :where(.vitrine,.atelier) .badge{display:inline-block; background:var(--jaune); color:var(--sur-jaune); font:700 .75rem/1.4 var(--f-texte); padding:2px 8px}
 :where(.vitrine,.atelier) .badge-niveau{background:var(--vert); color:var(--sur-vert)}
 :where(.vitrine,.atelier) .badge-theme{background:none; color:var(--encre); border:1px solid var(--trait); padding:1px 7px; font-weight:600}
+:where(.vitrine,.atelier) .badge-specialite{background:var(--bleu-pale); color:var(--bleu); border:1px solid var(--bleu); padding:1px 7px}
+:where(.vitrine,.atelier) .annales-filtres{margin:0 0 24px}
+:where(.vitrine,.atelier) .annales-filtres[hidden]{display:none}
+:where(.vitrine,.atelier) .annales-filtre{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 10px}
+:where(.vitrine,.atelier) .annales-filtre-titre{font:700 1.05rem/1.2 var(--f-titre); min-width:6.5em}
+:where(.vitrine,.atelier) .annales-filtre button{min-height:44px; border:1px solid var(--bleu); color:var(--bleu); background:var(--bleu-pale); font:700 .95rem/1.2 var(--f-texte); padding:6px 12px; cursor:pointer}
+:where(.vitrine,.atelier) .annales-filtre button[aria-pressed="true"]{background:var(--bleu); color:var(--papier)}
+:where(.vitrine,.atelier) .annales-filtre .filtre-nb{font-weight:400; margin-left:4px; color:inherit}
+:where(.vitrine,.atelier) .annales-compte{margin:4px 0 0; color:var(--encre-2)}
+:where(.vitrine,.atelier) .cartes>li[hidden]{display:none}
 
 /* ---------- titres ---------- */
 :where(.vitrine,.atelier) .accueil-titre{border-left:var(--rail-titre) solid var(--jaune); padding-left:32px}

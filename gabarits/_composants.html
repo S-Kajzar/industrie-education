@@ -8,9 +8,9 @@
 {#- Carte de contenu ou d'annale : en tête, l'image de la carte si elle existe (16/9, dimensions fixées, chargement
     différé), sinon le bandeau typographique (thème + collection) ; puis badges, titre, collection.
     filtrable : ajoute les attributs lus par les filtres du catalogue (commun.js). -#}
-{% macro carte(c, racine, numero=none, avec_theme=true, avec_collection=true, filtrable=false) -%}
+{% macro carte(c, racine, numero=none, avec_theme=true, avec_collection=true, filtrable=false, donnees=none) -%}
 {% set image = c.image_publiee -%}
-<li{% if filtrable %} data-theme="{{ c.theme.id }}" data-famille="{{ c.get('famille_filtre') or '' }}" data-type="{{ c.type }}" data-publics="{{ c.publics|map(attribute='id')|join(' ') }}" data-niveau="{{ c.niveau if c.niveau else '' }}" data-texte="{{ c.texte }}"{% endif %}>
+<li{% if filtrable %} data-theme="{{ c.theme.id }}" data-famille="{{ c.get('famille_filtre') or '' }}" data-type="{{ c.type }}" data-publics="{{ c.publics|map(attribute='id')|join(' ') }}" data-niveau="{{ c.niveau if c.niveau else '' }}" data-texte="{{ c.texte }}"{% endif %}{% if donnees %}{% for k, v in donnees.items() %} data-{{ k }}="{{ v }}"{% endfor %}{% endif %}>
 <a class="carte" href="{{ racine }}{{ c.chemin }}">
 {% if image -%}
 <span class="carte-image"><img src="{{ racine }}{{ image.variantes[0].chemin }}" srcset="{{ srcset(image, racine) }}" sizes="(max-width: 640px) calc(100vw - 32px), 360px" width="{{ image.largeur }}" height="{{ image.hauteur }}" alt="{{ image.alt }}" loading="lazy" decoding="async"></span>
@@ -18,7 +18,7 @@
 <span class="carte-bandeau"{% if avec_theme and avec_collection %} aria-hidden="true"{% endif %}><span class="theme">{{ c.theme.court }}</span><span class="collection">{{ c.bandeau }}</span></span>
 {%- endif %}
 <span class="carte-corps">
-<span class="carte-badges">{% if numero %}<span class="carte-num">{{ numero }}</span>{% endif %}<span class="badge">{{ c.type_nom }}</span>{% if c.niveau %}<span class="badge badge-niveau">Niveau {{ c.niveau }}</span>{% endif %}{% if avec_theme %}<span class="badge badge-theme">{{ c.theme.court }}</span>{% endif %}</span>
+<span class="carte-badges">{% if numero %}<span class="carte-num">{{ numero }}</span>{% endif %}<span class="badge">{{ c.type_nom }}</span>{% if c.niveau %}<span class="badge badge-niveau">Niveau {{ c.niveau }}</span>{% endif %}{% if c.get("specialite") %}<span class="badge badge-specialite">{{ c.specialite }}</span>{% endif %}{% if avec_theme %}<span class="badge badge-theme">{{ c.theme.court }}</span>{% endif %}</span>
 <span class="carte-titre">{{ c.titre }}</span>
 {% if avec_collection %}<span class="carte-collection">{{ c.sous_titre }}</span>
 {% endif %}</span>
