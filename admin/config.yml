@@ -398,6 +398,11 @@ collections:
         value_type: int
         min: 1
         required: false
+      - name: specialite
+        label: Spécialité ou option
+        widget: string
+        required: false
+        hint: "Bulle sur la carte et section de la page de la filière : AC, EE, ITEC ou SIN en STI2D ; « Option A · Systèmes de production » en BTS MS. 60 caractères au plus. Vide pour la SI."
       - name: origine
         label: Origine du sujet (classement interne)
         widget: object
