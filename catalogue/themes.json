@@ -40,6 +40,68 @@
       "palan",
       "treuil",
       "usinage"
+    ],
+    "familles": [
+      {
+        "id": "statique-actions",
+        "nom": "Statique et actions mécaniques",
+        "collections": [
+          "statique",
+          "modelisation-des-actions-mecanique"
+        ]
+      },
+      {
+        "id": "rdm",
+        "nom": "Résistance des matériaux",
+        "collections": [
+          "rdm"
+        ]
+      },
+      {
+        "id": "cinematique",
+        "nom": "Cinématique",
+        "collections": [
+          "cinematique"
+        ]
+      },
+      {
+        "id": "liaisons-schemas",
+        "nom": "Liaisons et schémas cinématiques",
+        "collections": [
+          "schemacinematique"
+        ]
+      },
+      {
+        "id": "frottement",
+        "nom": "Frottement et roulement",
+        "collections": [
+          "frottement-et-roulement"
+        ]
+      },
+      {
+        "id": "cotation-metrologie",
+        "nom": "Cotation et métrologie",
+        "collections": [
+          "ajustement",
+          "specification-geometrique",
+          "pied-a-coulisse-lecture-vernier"
+        ]
+      },
+      {
+        "id": "mouvement",
+        "nom": "Transmission et transformation de mouvement",
+        "collections": [
+          "transmissiondemouvement",
+          "transformationdemouvement"
+        ]
+      },
+      {
+        "id": "etudes-systemes",
+        "nom": "Études de systèmes",
+        "collections": [
+          "etude-systeme-dechargement-et-levage-de-linge"
+        ]
+      }
     ]
   },
   {
@@ -77,6 +139,33 @@
       "pneumatique",
       "compresseur",
       "pompe"
+    ],
+    "familles": [
+      {
+        "id": "energetique",
+        "nom": "Énergétique",
+        "collections": [
+          "energetique"
+        ]
+      },
+      {
+        "id": "rendements-ressources",
+        "nom": "Rendements et ressources",
+        "collections": [
+          "rendement-voiture",
+          "ressources-energetique",
+          "refrigirateur-efficacite-energetique",
+          "math-conversion-puissancede10-pourcentage"
+        ]
+      },
+      {
+        "id": "energie-electrique",
+        "nom": "Énergie électrique",
+        "collections": [
+          "chaine-energie-electricite",
+          "solaire-pv"
+        ]
+      }
     ]
   },
   {
@@ -116,6 +205,33 @@
       "informatique",
       "logique",
       "codage"
+    ],
+    "familles": [
+      {
+        "id": "reseaux",
+        "nom": "Réseaux et codage",
+        "collections": [
+          "reseau-informatique",
+          "binaire-hexa-ipv4-ipv6"
+        ]
+      },
+      {
+        "id": "capteurs-conversion",
+        "nom": "Capteurs et conversion",
+        "collections": [
+          "capteurs",
+          "can",
+          "labo-tp-chaine-information"
+        ]
+      },
+      {
+        "id": "logique-algorithmique",
+        "nom": "Logique et algorithmique",
+        "collections": [
+          "logique-combinatoire",
+          "algorithmie"
+        ]
+      }
     ]
   },
   {

@@ -27,7 +27,7 @@
 <h2 class="visuellement-cache" id="titre-themes">Thèmes</h2>
 <ul class="index-themes">
 {% for t in themes -%}
-{% set interieur %}<span class="index-num" aria-hidden="true">{{ loop.index }}</span><span class="index-nom">{% if t.vignette %}{{ illustration(t.vignette, racine, 'illustration-vignette', '64px') }}{% endif %}{{ t.nom }}</span><span class="index-ex">{{ t.exemples|join(', ') }}</span>{% endset -%}
+{% set interieur %}<span class="index-num" aria-hidden="true">{{ loop.index }}</span><span class="index-nom">{% if t.vignette %}{{ illustration(t.vignette, racine, 'illustration-vignette', '64px') }}{% endif %}{{ t.nom }}</span><span class="index-ex">{{ t.exemples|join(', ') }}{% if t.avec_familles %}<span class="index-familles">{{ (t.tuiles|rejectattr('autres')|list|length)|pluriel('famille') }} · {{ t.nb|pluriel('contenu') }}</span>{% endif %}</span>{% endset -%}
 <li>{% if t.actif %}<a href="{{ racine }}{{ t.id }}/">{{ interieur }}<span class="index-nb"><span aria-hidden="true">{{ t.nb + t.nb_annales }}</span><span class="visuellement-cache">{{ t.nb|compte_cartes(t.nb_annales) }}</span></span></a>{% else %}<span class="index-bientot">{{ interieur }}<span class="index-nb">Bientôt</span></span>{% endif %}</li>
 {% endfor -%}
 </ul>

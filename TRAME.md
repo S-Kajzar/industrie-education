@@ -52,9 +52,10 @@ Adresses relatives à la racine du site (préfixe `/industrie-education/` en pr�
 | Page | URL | Gabarit |
 |---|---|---|
 | Accueil | `/` | `accueil` |
-| Catalogue | `/catalogue/` (filtres dans l'adresse : `?q=`, `public=`, `theme=`, `type=`, `niveau=`) | `catalogue` |
+| Catalogue | `/catalogue/` (filtres dans l'adresse : `?q=`, `public=`, `theme=`, `famille=` (lot 3a, avec son thème : `?theme=mecanique&famille=rdm`), `type=`, `niveau=`) | `catalogue` |
 | Public | `/si/`, `/sti2d/`, `/bac-pro-mspc/`, `/bts-ms/` | `liste` |
-| Thème | `/mecanique/`, `/energie/`, `/numerique/`, `/systemes/`, `/habitat/` | `liste` |
+| Thème | `/mecanique/`, `/energie/`, `/numerique/`, `/systemes/`, `/habitat/` | `liste` ; `theme` (tuiles) au-delà de 15 contenus publiés, si le thème a des familles (lot 3a) |
+| Famille (lot 3a) | `/<theme>/<famille>/` (ex. `/mecanique/rdm/`, `/mecanique/autres/`) : seulement pour un thème présenté par familles, et une famille dont les contenus viennent de plusieurs collections (sinon sa tuile mène à la page de la collection) | `famille` |
 | Collection | `/<collection>/` (ex. `/statique/`) | `collection` |
 | Contenu | `/<collection>/<contenu>/` (ex. `/statique/cadre-velo/`) | `contenu` |
 | Annales | `/annales/`, `/annales/<filiere>/` | `annales` |
@@ -86,7 +87,7 @@ DESIGN.md                design system
 admin/config.yml         configuration du back-office Sveltia CMS, servi à l'adresse /admin/ (§ 9)
 site.json                nom, base, indexable, Umami, éditeur, contact, titres d'accueil
 catalogue/
-  themes.json            les 5 thèmes (id, nom, exemples, illustration)
+  themes.json            les 5 thèmes (id, nom, exemples, illustration, familles : lot 3a)
   publics.json           les 4 publics (id, nom, actif)
   a-la-une.json          les contenus de l'accueil (identifiants)
   notions.json           les notions (id, nom) : identifiants des fiches, libellés affichés (lot 1c)
@@ -152,6 +153,22 @@ tests/
 
 - `type` ∈ `cours`, `exercice`, `activite`, `etude`, `qcm`, `formulaire`.
 - Thème et publics sont hérités de `collection.json` (surchargeables dans `contenu.json`).
+- **Familles** (lot 3a) : `catalogue/themes.json` → `familles` : `[{"id": "rdm", "nom": "Résistance des matériaux",
+  "collections": ["rdm"], "ordre": 2, "illustration": {…}}]` (`ordre` et `illustration` facultatifs), éditables dans
+  `/admin/` (rubrique Thèmes). Une collection appartient à une seule famille ; une collection inconnue (aucun dossier
+  `contenus/<collection>/`), rangée dans deux familles, ou un identifiant de famille invalide, en double ou `autres`
+  (réservé) **arrêtent la construction**, avec la correction à faire. La famille d'un contenu est celle de sa
+  collection dans son thème ; `contenu.json` → `famille` la surcharge (identifiant d'une famille de son thème, ou
+  `autres`) ; une famille inconnue est ignorée et signalée « à compléter ». Un thème de **plus de 15 contenus
+  publiés** qui a des familles est présenté par tuiles (une par famille, « Autres » pour les contenus sans famille) et
+  pages de famille ; sinon, la page du thème reste une liste par collection.
+- **Ordre** (lot 3a) d'une collection, d'une famille et de leurs pages : cours, formulaires, exercices et activités,
+  QCM, études de cas ; dans chaque type, par niveau croissant (sans niveau en dernier). `collection.json` → `ordre`
+  (liste d'identifiants, écrite par la reprise : ordre d'origine du dépôt) ne fait plus que départager les contenus de
+  même type et de même niveau ; dans une famille, ensuite, l'ordre des collections de la famille.
+- `anciennes_adresses` (lot 3a, facultatif) : adresses (`collection/identifiant`) des fiches que ce contenu remplace,
+  passées en brouillon ; la construction y écrit une page de correspondance noindex vers lui (hors du sitemap). Une
+  adresse encore prise par une page publiée est laissée telle quelle et signalée.
 - `requete_cible` (facultatif) : la recherche principale visée, utilisée pour le titre et la description (§ 12).
 - `image` (facultatif) : image de la carte, avec son crédit ou la case de risque (§ 10) ; sans image, bandeau
   typographique.
@@ -169,7 +186,8 @@ tests/
   les liens relatifs d'origine du fichier, jamais modifié, mènent ainsi à la bonne page. Un nom déjà pris dans le
   dossier (`index.html`) est laissé tel quel.
 - **Gros dépôt à une seule page** (`?ex=`, lot 1-A) : la page est copiée une fois dans
-  `contenus/<collection>/module/` (fiche `"module": true` : page publiée, sans carte) ; chaque exercice a sa fiche
+  `contenus/<collection>/module/` (fiche `"module": true` : page publiée, sans carte, non comptée, hors du sitemap
+  depuis le lot 3a) ; chaque exercice a sa fiche
   (`"ex": "<id>"`, sans fichier), dont la carte et l'adresse mènent à `/<collection>/module/?ex=<id>`. Sans page de
   module publiée, ses exercices sont retenus. Découpage en une page par exercice : lot 3.
 
@@ -177,10 +195,12 @@ tests/
 
 | Gabarit | Contenu | Maquette |
 |---|---|---|
-| `accueil` | Titre évolutif sur illustration (DESIGN § 7 et § 9), recherche, index des 5 thèmes, 4 publics, contenus à la une, Annales, bloc « Bientôt : Labo et Maquettes », bloc Enseignants | Canvas, « Accueil retenue — M1 × charte atelier » |
-| `catalogue` | Filtres Thème / Type / Filière / Niveau ; cartes (image si elle existe, sinon bandeau) ; compteur ; fonctionne sans JavaScript | Canvas, « Catalogue — M1 × charte atelier » |
+| `accueil` | Titre évolutif sur illustration (DESIGN § 7 et § 9), recherche, index des 5 thèmes (lot 3a : nombre de familles et de contenus d'un thème présenté par familles), 4 publics, contenus à la une, Annales, bloc « Bientôt : Labo et Maquettes », bloc Enseignants | Canvas, « Accueil retenue — M1 × charte atelier » |
+| `catalogue` | Filtres Thème / Famille (lot 3a : pour un thème présenté par familles) / Type / Filière / Niveau ; cartes (image si elle existe, sinon bandeau) ; compteur ; fonctionne sans JavaScript | Canvas, « Catalogue — M1 × charte atelier » |
 | `liste` | Public ou thème : titre sur rail, illustration du thème, collections groupées, cartes | — |
-| `collection` | Titre, description, contenus dans l'ordre | — |
+| `theme` | Lot 3a, thème présenté par familles : titre sur rail, illustration du thème, une tuile par famille (nom, nombre de contenus, répartition par type, trois titres d'exemple, illustration ou bandeau typographique ; toute la tuile est un lien), « Autres », tuile des annales du thème ; aucune carte de contenu | — |
+| `famille` | Lot 3a : fil d'Ariane (thème, famille), titre sur rail, sections Cours, Formulaires, Exercices et activités, QCM, Études de cas (§ 5, ordre) | — |
+| `collection` | Titre, description, contenus dans l'ordre (§ 5, ordre) | — |
 | `contenu` | Enveloppe des contenus repris ; gabarit complet pour les contenus natifs ; bloc de maillage (§ 12) | Charte atelier existante |
 | `annales` | Index par filière, épreuve, session | — |
 | `annale` | Enveloppe du fichier autonome (fil d'Ariane, Signaler, annales voisines) + fiche compacte au-dessus du fichier (filières, durée, thème, notions, « Pour réviser », ligne de crédit) ; titre et description de la page générés depuis la fiche | Lot 1b, fiche compacte au lot 1c |
@@ -208,6 +228,7 @@ Chaque lot : une session Claude Code, des tests verts, une pull request, une `NO
 | **1h Image au dépôt, images rangées, publication indépendante du contenu** | Image de la carte (et son crédit) déposée avec chaque fichier du dépôt rapide, rangée dans `medias/cartes/<id>.<ext>` ; images de la rubrique Contenus rangées dans `medias/cartes/` (cause établie, correctif de configuration), et image restée dans le dossier de sa fiche acceptée par la construction ; licences Pexels et Unsplash (avec l'adresse de la photo) ; dépôt en double sans fiche créée, titre déjà utilisé signalé ; suite « publication » indépendante du contenu (sites d'essai, contrôle des fichiers déposés dans la chaîne, critère d'acceptation sur trois dépôts factices). Prompt : `prompts/LOT-1H.md` | **livré** (PR n° 14) |
 | **2 Gabarit v2** | Gabarit v2 dans `production/` (source unique du projet Claude) : réponses et corrections illisibles à l'inspection avant validation (entraînement) ou remise (examen), accueil écrit dans le HTML, fiche intégrée et ligne de crédit, `id` ou `name` sur chaque champ, console sans erreur ni avertissement, événement de résultats ; `production/proteger.py` (protection, mise à niveau d'un fichier v1) ; contrôle 20/20 des fichiers v1 et v2 ; avertissements « réponses lisibles » et « accueil construit par script » ; instructions du projet v2. Prompt : `prompts/LOT-2.md` | **livré** (PR n° 13) |
 | **2b Tracés** | Amélioration des tracés du gabarit (dans `production/`, puis rechargé dans le projet Claude), puis re-dépôt des fichiers concernés | plus tard |
+| **3a Sous-familles** | Familles de collections par thème (`catalogue/themes.json` → `familles`, éditables dans `/admin/`, rubrique Thèmes ; surcharge dans `contenu.json`) ; page de thème à tuiles (une par famille, « Autres » pour les collections sans famille, aucune carte) pour un thème de plus de 15 contenus publiés ; page de famille `/<theme>/<famille>/` (cours, exercices et activités par difficulté, QCM, études) ; filtre « Famille » du catalogue ; pages de module hors du sitemap ; doublons du dépôt rapide remplaçant les versions reprises, avec redirections ; même ordre sur les pages de collection ; familles annoncées sur l'accueil. Prompt : `prompts/LOT-3A.md` | **livré** (PR n° 17) |
 | **3 Qualité + maillage** | Une page par contenu pour les gros dépôts ; notions et blocs de maillage ; mode projection ; Signaler relié à un formulaire ; checklist qualité ; filtres de l'index des annales | à faire |
 | **4 Méthodes** | Gabarits `methodes` / `article` ; publication programmée (`quotidien.yml`) ; `prompts/METHODE.md` ; 4 premiers articles relus (§ 12.4) | à faire |
 | **5 Automatisation** (optionnel) | Production d'une annale lancée depuis GitHub via l'Action Claude Code (clé d'API payante), avec les instructions du projet Claude | plus tard |
@@ -275,10 +296,10 @@ uniquement à Sébastien.
 |---|---|---|
 | Dépôt rapide (lots 1e, 1g, 1h) | `medias/import/` (une entrée par dépôt, supprimée par l'import) | Liste « ressources » de 1 à 10 éléments : fichier HTML (seul champ obligatoire), et, au choix, l'image de sa carte (JPEG, PNG ou WebP) avec son crédit (texte alternatif, licence, source, auteur, référence d'autorisation, case de risque) ; résumé de chaque élément : nom du fichier, « + image » ; facultatifs, appliqués à tous les fichiers du dépôt : type, filières, thème, collection, source ; case « Déjà relus et testés : publier dès l'import » (décochée) |
 | Annales | fiches des annales (`annales/<id>.json`) | Titre, présentation (sans limite de longueur), fichier HTML autonome (téléversé), « Tester le fichier » (téléchargement, validation d'une nouvelle version), image de carte avec son crédit, filières, thème, notions (choisies dans la liste), notions proposées, requêtes d'élèves, pistes d'illustration, durée, origine (diplôme, épreuve, session), affichage de l'origine, source (éditeur, adresse, licence, référence d'autorisation), statut. **Aucun champ éditorial obligatoire** (lot 1g) |
-| Contenus | toutes les collections en arborescence (`contenus/<collection>/<id>/contenu.json`) | Titre, type, niveau, durée, description, thème et filières (sinon ceux de la collection), mots-clés, requêtes, notions (choisies dans la liste), notions proposées, pistes d'illustration, **image de carte avec son crédit**, fichier HTML autonome (nouveaux contenus), « Tester le fichier », statut. **Aucun champ éditorial obligatoire** (lot 1g) |
+| Contenus | toutes les collections en arborescence (`contenus/<collection>/<id>/contenu.json`) | Titre, type, niveau, durée, description, thème et filières (sinon ceux de la collection), famille et anciennes adresses (lot 3a), mots-clés, requêtes, notions (choisies dans la liste), notions proposées, pistes d'illustration, **image de carte avec son crédit**, fichier HTML autonome (nouveaux contenus), « Tester le fichier », statut. **Aucun champ éditorial obligatoire** (lot 1g) |
 | Accueil | `catalogue/a-la-une.json`, `catalogue/a-venir.json` | Contenus à la une ; Labo et Maquettes : titre, promesse, planche |
 | Notions | `catalogue/notions.json` (une entrée par notion) | Identifiant, libellé affiché, synonymes (import, lot 1g) |
-| Thèmes | `catalogue/themes.json` | Nom, nom court, exemples, illustration avec son crédit, mots-clés (thème proposé à l'import, lot 1g) |
+| Thèmes | `catalogue/themes.json` | Nom, nom court, exemples, illustration avec son crédit, mots-clés (thème proposé à l'import, lot 1g), familles (lot 3a : identifiant, nom, collections, ordre, illustration avec son crédit) |
 | Réglages du site | `site.json` | Éditeur, contact, identifiant Umami, adresse du script Umami, indexable, titres de l'accueil par moment, planche de l'accueil, valeurs par défaut du dépôt rapide (type, filières, thème, collection, source ; lot 1g) |
 | Ressources | `medias/cartes/`, `medias/illustrations/` (images), `medias/depots/` (fichiers HTML), `medias/import/` (dépôt rapide en attente) | Téléversement, 5 Mo au plus par fichier, noms nettoyés ; aucune transformation des images, aucune banque d'images |
 | Articles (lot 4) | `methodes/*.md` | Titre, résumé, date de publication, statut (brouillon, relu), notions, corps |

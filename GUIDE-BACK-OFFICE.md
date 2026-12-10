@@ -77,7 +77,7 @@ Dans le menu de gauche (sur téléphone, le menu ☰), de la plus utilisée à l
 | Contenus | toutes les collections en arborescence : ouvrez une collection, puis un contenu ; ou créez un exercice autonome dans une collection |
 | Accueil | contenus à la une ; textes de Labo et Maquettes |
 | Notions | ajouter une notion ou changer son libellé |
-| Thèmes | nom, exemples et planche des cinq thèmes |
+| Thèmes | nom, exemples et planche des cinq thèmes ; leurs familles de collections (lot 3a) |
 | Réglages du site | mentions légales, mesure d'audience, ouverture aux moteurs, titres et planche de l'accueil |
 
 Il n'y a plus de rubrique « Images et crédits » : le crédit d'une image se saisit avec l'image, dans la fiche qui
@@ -328,6 +328,36 @@ enregistrée. Les **notions proposées** par le projet Claude attendent votre d�
   fichier sans thème, le thème dont les mots-clés reviennent le plus dans le titre, la présentation et les titres de
   parties est proposé. Ajoutez un mot-clé quand un thème est mal deviné.
 
+### Familles d'un thème (lot 3a)
+
+Un thème de **plus de 15 contenus publiés** se présente par **familles** : sa page montre une tuile par famille (nom,
+nombre de contenus, répartition cours / exercices / QCM / études, trois titres d'exemple), et chaque famille a sa
+page, `/mecanique/rdm/` par exemple, avec ses cours, puis ses exercices et activités du plus simple au plus difficile,
+puis ses QCM et ses études de cas. Une famille d'une seule collection n'a pas de page : sa tuile ouvre la page de la
+collection. Le catalogue propose alors le filtre **Famille**.
+
+- **Ranger une collection** : **Thèmes** → le thème → **Familles** → la famille → **Collections**, une ligne par
+  collection : l'identifiant de son dossier, celui de l'adresse de sa page (`rdm` pour `/rdm/`). Une collection
+  sans famille va dans **Autres**.
+- **Ajouter une famille** : bouton **Ajouter** sous **Familles** ; identifiant en minuscules sans accent ni espace
+  (`rdm`), qui devient l'adresse de sa page : ne plus le changer une fois publié. `autres` est réservé.
+- **Ordre des tuiles** : champ **Ordre** (1, 2, 3…) ; vide, la famille suit les familles numérotées, dans l'ordre de
+  la liste.
+- **Un contenu dans une autre famille** que celle de sa collection : **Contenus** → la fiche → **Famille**
+  (l'identifiant d'une famille de son thème, ou `autres`). Une famille inconnue est signalée « à compléter ».
+
+> **Attention : la publication s'arrête** (rien n'est mis en ligne) si une famille cite une collection qui n'existe
+> pas (faute de frappe, collection renommée ou supprimée sur GitHub) ou si une collection est rangée dans deux
+> familles. Le résumé de la publication dit quoi corriger, dans **Thèmes**. Avant de supprimer ou de renommer une
+> collection, retirez-la de sa famille.
+
+### Remplacer une fiche par une autre (anciennes adresses)
+
+Quand un nouveau contenu remplace une fiche publiée (un exercice déposé qui remplace sa version reprise, par
+exemple) : passez l'ancienne fiche en **Brouillon**, puis, dans la nouvelle, **Anciennes adresses** → l'adresse de
+l'ancienne, sous la forme `collection/identifiant` (`ajustement/ajustement`). L'ancienne adresse mène alors à la
+nouvelle page. Tant que l'ancienne fiche est publiée, rien n'est redirigé, et c'est signalé.
+
 ---
 
 ## 6. Réglages du site
@@ -461,9 +491,11 @@ vous le voulez.
 
 C'est une **erreur de code** (gabarit, réglages du site, test de page) : rien n'est publié, le site en ligne ne
 change pas. Le **Summary** de l'exécution affiche « Publication arrêtée » ; sinon, l'étape en rouge (tests) donne le
-détail. Une seule erreur de contenu ne peut pas en être la cause. Exception : **« « indexable » ne peut pas valoir
-true … »** : remplissez les mentions légales citées, dans **Réglages du site**. Pour tout le reste, transmettez le
-message tel quel dans une session Claude Code.
+détail. Une seule erreur de contenu ne peut pas en être la cause. Exceptions : **« « indexable » ne peut pas valoir
+true … »** : remplissez les mentions légales citées, dans **Réglages du site** ; une **famille** qui cite une
+collection inconnue, ou une collection rangée dans deux familles (lot 3a) : le Summary affiche **« À faire : … »**,
+à corriger dans **Thèmes** → **Familles**. Pour tout le reste, transmettez le message tel quel dans une session
+Claude Code.
 
 ### La publication s'arrête sur un test (« Arrêt sur un test »)
 

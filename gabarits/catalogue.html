@@ -1,5 +1,5 @@
 {#- Catalogue — maquette « Catalogue — M1 × charte atelier » : en-tête blanc + titre sur rail, fond béton,
-    filtres Thème / Type / Filière / Niveau, cartes, compteur, « Effacer les filtres », message si aucun résultat.
+    filtres Thème / Famille (lot 3a : seulement pour un thème présenté par familles) / Type / Filière / Niveau, cartes, compteur, « Effacer les filtres », message si aucun résultat.
     Sans JavaScript : toutes les cartes sont affichées, les filtres restent masqués. -#}
 {% extends "base.html" %}
 {% from "_composants.html" import carte, recherche, filtre, bande %}
@@ -11,6 +11,8 @@
 <button type="button" class="btn-contour filtres-ouvrir" data-filtres-ouvrir aria-expanded="false" aria-controls="filtres-panneau"><span>Filtres</span><span data-filtres-actifs></span></button>
 <div class="filtres-panneau" id="filtres-panneau">
 {{ filtre('theme', 'Thème', 'Tous les thèmes', contenus|length, options.themes) }}
+{% if options.familles %}{{ filtre('famille', 'Famille', 'Toutes les familles', contenus|length, options.familles, cache=true) }}
+{% endif -%}
 {{ filtre('type', 'Type', 'Tous les types', contenus|length, options.types) }}
 {{ filtre('public', 'Filière', 'Toutes les filières', contenus|length, options.publics) }}
 {{ filtre('niveau', 'Niveau', 'Tous les niveaux', contenus|length, options.niveaux) }}

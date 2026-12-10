@@ -37,6 +37,7 @@ const SUITES = {
     'contenu', // gabarit « contenu », site d'essai « démonstration » (lot 1h : venu de « publication »)
     'construction', // erreurs de contenu et de code de outils/construire.py, dépôts factices
     'debordement', // aucun texte venu des données ne casse une page (site factice extrême, 360 px)
+    'familles', // lot 3a : familles, pages de thème à tuiles et de famille, filtre Famille, modules, anciennes adresses
     'images-annales', // images, crédits, annales et dépôts sur un site factice illustré
     'import', // outils/importer.py sur des dépôts factices
     'mesure', // mesure d'audience, site d'essai (lot 1h : venu de « publication »)
