@@ -379,6 +379,41 @@
     });
   }
 
+  /* ---------- mode sombre (DESIGN.md § 2 bis) : bouton de l'en-tête, choix gardé dans localStorage ---------- */
+
+  // Sans choix enregistré, la page suit le réglage du système (prefers-color-scheme, en CSS seul). Le bouton
+  // enregistre « sombre » ou « clair » (clé ie-theme) ; le script en tête de base.html l'applique avant l'affichage.
+  var CLE_THEME = 'ie-theme';
+
+  function theme() {
+    var boutons = tous('[data-theme-bascule]');
+    if (!boutons.length) return;
+    var systeme = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+    function sombre() {
+      var choix = html.getAttribute('data-theme');
+      if (choix === 'sombre' || choix === 'clair') return choix === 'sombre';
+      return !!(systeme && systeme.matches);
+    }
+
+    function afficher() {
+      var etat = String(sombre());
+      boutons.forEach(function (b) { b.setAttribute('aria-pressed', etat); });
+    }
+
+    boutons.forEach(function (b) {
+      b.hidden = false;
+      b.addEventListener('click', function () {
+        var choix = sombre() ? 'clair' : 'sombre';
+        html.setAttribute('data-theme', choix);
+        try { window.localStorage.setItem(CLE_THEME, choix); } catch (erreur) { /* navigation privée : choix non gardé */ }
+        afficher();
+      });
+    });
+    if (systeme && systeme.addEventListener) systeme.addEventListener('change', afficher);
+    afficher();
+  }
+
   /* ---------- mesure d'audience : cinq actions comptées, sans donnée personnelle ---------- */
 
   // Boutons des annales, reconnus à leur libellé, fixé par le gabarit du projet Claude « Exercices interactifs » :
@@ -474,6 +509,7 @@
     accrocheTapee();
     catalogue();
     projection();
+    theme();
     mesureAudience();
     signaler();
   }

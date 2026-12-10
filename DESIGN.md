@@ -38,6 +38,42 @@ Règles :
 - Juste et faux portent toujours un symbole en plus de la couleur : ✓ et ✕.
 - Une couleur par sens : bleu = information, orange = énergie. Elles ne servent pas de décoration.
 
+## 2 bis. Mode sombre « néon »
+
+Fond noir, couleurs néon. Il ne concerne que les **pages du site** (corps `.vitrine` ou `.atelier`) : un fichier
+autonome (contenu repris, annale) garde ses propres couleurs, en clair, avec son enveloppe, pour que les figures, les DT
+et les DR restent tels qu'ils ont été dessinés.
+
+- **Déclenchement** : réglage du système (`prefers-color-scheme: dark`, en CSS seul, sans JavaScript), sauf choix
+  enregistré par le bouton « Mode sombre » de l'en-tête (`html[data-theme="sombre"|"clair"]`). Le choix est gardé dans
+  `localStorage` (clé `ie-theme`), jamais dans un cookie ; un petit script en tête de `base.html` l'applique avant
+  l'affichage (pas de flash).
+- **Toujours en clair** : impression (`@media screen` seulement), mode projection (`data-mode="projection"`, lisibilité
+  à 3 m) et calque Projeter (QR code sombre sur blanc).
+- Mêmes jetons, autres valeurs ; trois rôles de `--encre` sont séparés pour que rien ne s'inverse mal :
+
+| Jeton | Clair | Sombre | Usage |
+|---|---|---|---|
+| `--beton` / `--papier` | `#E3E5E0` / `#FFFFFF` | `#000000` / `#0B0D10` | Fonds |
+| `--encre` / `--encre-2` | `#1C2530` / `#46525C` | `#ECEFF3` / `#A9B4BE` | Texte, bordures |
+| `--trait` / `--trait-fin` | `#A5ADAA` / `#D3D8D5` | `#5F6A73` / `#2A3138` | Traits secondaires |
+| `--jaune` / `--jaune-pale` | `#F2B705` / `#FFF3C4` | `#FFE500` / `#2B2700` | Marque (jaune néon) ; survol |
+| `--bleu`, `--vert`, `--rouge`, `--orange` | charte | `#3DD6FF`, `#39FF88`, `#FF5C7A`, `#FFA41F` | Mêmes sens, versions néon |
+| `--aplat` / `--sur-aplat` | `#1C2530` / `#FFFFFF` | `#161A20` / `#FFFFFF` | Carrés de numéro, bandeau de carte, en-tête de filtre, bouton `.btn` |
+| `--sur-jaune` / `--sur-vert` | `#1C2530` / `#FFFFFF` | `#0B0D10` / `#0B0D10` | Texte posé sur jaune (boutons, badges) ou sur vert |
+| `--ombre` | encre | jaune | Ombre portée au survol d'une carte |
+| `--lueur`, `--lueur-texte` | aucune | halo jaune | Rail du logo, bouton jaune, chiffres jaunes sur aplat, carte survolée |
+| `--planche-fusion` / `--planche-filtre` | `multiply` / aucun | `screen` / `invert(1)` | Planche de fond : traits clairs sur noir |
+
+Règles :
+- Contrastes WCAG AA vérifiés par `tests/theme.spec.js` : texte 4,5:1 au moins (le plus faible : rouge sur rouge pâle,
+  5,7:1), traits 3:1.
+- En sombre, le jaune peut être une couleur de texte (15:1 sur `--papier`) ; la règle « jamais de jaune sur fond
+  clair » reste entière.
+- Le halo néon reste discret et ne s'applique qu'aux éléments jaunes ; aucun clignotement.
+- Les images de carte et les vignettes ne sont jamais inversées ; seules les planches de fond (opacité 0,2 à 0,25) le
+  sont, sinon la fusion `multiply` les ferait disparaître sur le noir.
+
 ## 3. Typographie
 
 | Jeton | Pile | Usage |
@@ -74,7 +110,7 @@ Règles :
 
 | Composant | Description | Classe |
 |---|---|---|
-| En-tête du site | Bande blanche, bordure basse 2 px. Logo : rail jaune + « industrie.education » en titre 800. Liens Catalogue, Annales, Enseignants, bouton « Projeter » | `.site-tete` |
+| En-tête du site | Bande blanche, bordure basse 2 px. Logo : rail jaune + « industrie.education » en titre 800. Liens Catalogue, Annales, Enseignants, interrupteur « Mode sombre » (§ 2 bis), bouton « Projeter » | `.site-tete` |
 | Pied de page | Liens de service, mention « gratuit, sans compte, sans cookie » | `.site-pied` |
 | Titre d'accueil | Grand titre sur rail jaune de 10 px, change selon le moment, surmonté de l'accroche tapée (voir § 7) | `.accueil-titre`, `.accueil-bulle` |
 | Index des thèmes | Lignes bordées de noir : carré encre à chiffre jaune, nom du thème, exemples, nombre de contenus et d'annales. Un thème sans contenu publié : carré `--trait-fin` à chiffre `--encre-2`, texte `--encre-2`, « Bientôt » à la place du nombre, sans lien | `.index-themes`, `.index-bientot` |
