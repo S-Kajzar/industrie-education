@@ -16,6 +16,7 @@ import datetime
 import json
 import os
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -38,6 +39,29 @@ def lire(code, jeton, jours, maintenant):
             if not h.get("event") and isinstance(h.get("path"), str)}
 
 
+def detail(erreur):
+    """Corps de la réponse d'erreur de GoatCounter (message court, jamais le jeton)."""
+    if isinstance(erreur, urllib.error.HTTPError):
+        try:
+            return " : " + erreur.read(300).decode("utf-8", "replace").strip()
+        except Exception:
+            return ""
+    return ""
+
+
+def diagnostic(code, jeton):
+    """Après un échec : ce que GoatCounter dit du jeton (nom, permissions, sites autorisés), pour le résumé."""
+    requete = urllib.request.Request(f"https://{code}.goatcounter.com/api/v0/me",
+                                     headers={"Authorization": f"Bearer {jeton}"})
+    try:
+        with urllib.request.urlopen(requete, timeout=30) as reponse:
+            info = json.load(reponse).get("token") or {}
+        print(f"Audience : jeton « {info.get('name')} », permissions {info.get('permissions')}, "
+              f"sites {info.get('sites')}.")
+    except Exception as erreur:
+        print(f"Audience : /api/v0/me impossible ({erreur}{detail(erreur)}).")
+
+
 def main():
     jeton = os.environ.get("GOATCOUNTER_TOKEN", "").strip()
     code = json.loads((DEPOT / "site.json").read_text(encoding="utf-8")).get("goatcounter") or ""
@@ -48,7 +72,8 @@ def main():
     try:
         periodes = {str(j): lire(code, jeton, j, maintenant) for j in PERIODES}
     except Exception as erreur:  # réseau, jeton refusé, réponse inattendue : la publication continue
-        print(f"Audience : lecture impossible ({erreur}), Top 10 masqué.")
+        print(f"Audience : lecture impossible ({erreur}{detail(erreur)}), Top 10 masqué.")
+        diagnostic(code, jeton)
         return 0
     SORTIE.parent.mkdir(parents=True, exist_ok=True)
     SORTIE.write_text(json.dumps({"periodes": periodes, "lu_le": maintenant.date().isoformat()},
