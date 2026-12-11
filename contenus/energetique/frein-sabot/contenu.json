@@ -4,6 +4,13 @@
   "type": "activite",
   "niveau": 2,
   "description": "Activité corrigée et interactive : Frein à sabot.",
+  "image": {
+    "fichier": "medias/cartes/energetique-frein-sabot.webp",
+    "alt": "Frein à sabot sur un tambour",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Energetique/?ex=frein-sabot",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Moment d'inertie",
     "Couple de freinage",

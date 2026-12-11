@@ -4,6 +4,13 @@
   "type": "activite",
   "niveau": 2,
   "description": "Activité corrigée et interactive : Tire-bouchon.",
+  "image": {
+    "fichier": "medias/cartes/energetique-tire-bouchon.webp",
+    "alt": "Tire-bouchon à pantographe",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Energetique/?ex=tire-bouchon",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Travail virtuel",
     "Pantographe",

@@ -4,6 +4,13 @@
   "type": "cours",
   "niveau": 1,
   "description": "Cours interactif : Réseaux informatiques.",
+  "image": {
+    "fichier": "medias/cartes/reseau-informatique-cours-reseaux.webp",
+    "alt": "Les sept couches du modèle OSI",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Reseau-informatique/?ex=cours-reseaux",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Liaisons",
     "MAC et IP",

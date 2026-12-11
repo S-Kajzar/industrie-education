@@ -4,6 +4,13 @@
   "type": "exercice",
   "niveau": 1,
   "description": "Exercice corrigé et interactif : Mon premier site.",
+  "image": {
+    "fichier": "medias/cartes/reseau-informatique-site-html.webp",
+    "alt": "Code HTML d'une page et son aperçu",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Reseau-informatique/?ex=site-html",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "HTML",
     "Liens",

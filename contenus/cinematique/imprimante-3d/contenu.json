@@ -3,6 +3,13 @@
   "titre": "Imprimante 3D",
   "type": "activite",
   "description": "Activité corrigée et interactive : Imprimante 3D.",
+  "image": {
+    "fichier": "medias/cartes/cinematique-imprimante-3d.webp",
+    "alt": "Schéma de l'axe x d'une imprimante 3D",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/CINEMATIQUE/?ex=imprimante-3d",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "MRUV",
     "Équation horaire",

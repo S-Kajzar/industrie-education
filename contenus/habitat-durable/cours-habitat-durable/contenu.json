@@ -4,6 +4,13 @@
   "type": "cours",
   "niveau": 1,
   "description": "Cours interactif : Habitat durable : maison performante.",
+  "image": {
+    "fichier": "medias/cartes/habitat-durable-cours-habitat-durable.webp",
+    "alt": "Maison en coupe équipée d'une VMC double flux",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Habitat-durable/?ex=cours-habitat-durable",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Bioclimatique",
     "Isolation",

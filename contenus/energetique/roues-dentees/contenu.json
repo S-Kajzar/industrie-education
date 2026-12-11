@@ -4,6 +4,13 @@
   "type": "activite",
   "niveau": 2,
   "description": "Activité corrigée et interactive : Roues dentées.",
+  "image": {
+    "fichier": "medias/cartes/energetique-roues-dentees.webp",
+    "alt": "Deux roues dentées en prise",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Energetique/?ex=roues-dentees",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Roulement",
     "Moment d'inertie",

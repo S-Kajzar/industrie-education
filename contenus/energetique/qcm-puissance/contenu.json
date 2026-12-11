@@ -4,6 +4,13 @@
   "type": "activite",
   "niveau": 1,
   "description": "Activité corrigée et interactive : QCM : puissance d'une force, d'un couple.",
+  "image": {
+    "fichier": "medias/cartes/energetique-qcm-puissance.webp",
+    "alt": "Palan levant une charge",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Energetique/?ex=qcm-puissance",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Produit scalaire",
     "Force",

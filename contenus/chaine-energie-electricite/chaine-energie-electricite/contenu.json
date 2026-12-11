@@ -3,6 +3,13 @@
   "titre": "Chaîne d'énergie électrique : du kart à l'onduleur",
   "type": "exercice",
   "description": "Chaîne d'énergie, puissance et rendement, moteur à courant continu, hacheur et rapport cyclique, onduleur, valeurs maximale et efficace, période et fréquence.",
+  "image": {
+    "fichier": "medias/cartes/chaine-energie-electricite.webp",
+    "alt": "Chaîne d'énergie : alimenter, distribuer, convertir, transmettre",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/chaine-energie-electricite/",
+    "auteur": "industrie.education"
+  },
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/chaine-energie-electricite : index.html"

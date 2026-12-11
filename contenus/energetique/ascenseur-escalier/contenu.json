@@ -4,6 +4,13 @@
   "type": "activite",
   "niveau": 1,
   "description": "Activité corrigée et interactive : Ascenseur et escalier roulant.",
+  "image": {
+    "fichier": "medias/cartes/energetique-ascenseur-escalier.webp",
+    "alt": "Cabine d'ascenseur et escalier roulant",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Energetique/?ex=ascenseur-escalier",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Travail",
     "Puissance",

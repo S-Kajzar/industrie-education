@@ -3,6 +3,13 @@
   "titre": "Chaîne d'information et chaîne d'énergie",
   "type": "exercice",
   "description": "Analyse fonctionnelle de quatre systèmes techniques : ascenseur, Toyota Prius, chauffage géothermique, portail automatisé. 14 questions, une seule note sur 20 en fin de page.",
+  "image": {
+    "fichier": "medias/cartes/chaine-energie-information-diagramme.webp",
+    "alt": "Chaîne de puissance d'un véhicule hybride",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/chaine-energie-information-diagramme/",
+    "auteur": "industrie.education"
+  },
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/chaine-energie-information-diagramme : index.html"

@@ -3,6 +3,13 @@
   "titre": "Embiellage de moto",
   "type": "activite",
   "description": "Activité corrigée et interactive : Embiellage de moto.",
+  "image": {
+    "fichier": "medias/cartes/cinematique-embiellage-moto.webp",
+    "alt": "Dessin d'un embiellage de moto",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/CINEMATIQUE/?ex=embiellage-moto",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Bielle-manivelle",
     "Équiprojectivité",

@@ -3,6 +3,13 @@
   "titre": "Transmission de mouvement : engrenages, chaînes et courroies",
   "type": "exercice",
   "description": "Rapport de transmission, nombre de tours et sens de rotation, fréquences de rotation d'un réducteur à deux étages, d'une boîte de vitesses à baladeur et d'une courroie d'accessoires.",
+  "image": {
+    "fichier": "medias/cartes/transmissiondemouvement.webp",
+    "alt": "Boîte de vitesses : arbre moteur, baladeur, arbre récepteur",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/transmissiondemouvement/",
+    "auteur": "industrie.education"
+  },
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/transmissiondemouvement : index.html"

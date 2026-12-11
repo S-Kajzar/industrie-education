@@ -3,6 +3,13 @@
   "titre": "Ellipsographe",
   "type": "activite",
   "description": "Activité corrigée et interactive : Ellipsographe.",
+  "image": {
+    "fichier": "medias/cartes/cinematique-ellipsographe.webp",
+    "alt": "Schéma d'un ellipsographe",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/CINEMATIQUE/?ex=ellipsographe",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Translation",
     "Mouvement plan",

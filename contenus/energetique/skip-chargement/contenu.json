@@ -4,6 +4,13 @@
   "type": "activite",
   "niveau": 1,
   "description": "Activité corrigée et interactive : Skip de chargement.",
+  "image": {
+    "fichier": "medias/cartes/energetique-skip-chargement.webp",
+    "alt": "Wagonnet guidé sur un rail incliné à 70°",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Energetique/?ex=skip-chargement",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Dénivellation",
     "Puissance du poids",

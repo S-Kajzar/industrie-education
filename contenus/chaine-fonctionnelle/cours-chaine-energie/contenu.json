@@ -4,6 +4,13 @@
   "type": "cours",
   "niveau": 2,
   "description": "Cours interactif : Chaîne d'énergie des produits.",
+  "image": {
+    "fichier": "medias/cartes/chaine-fonctionnelle-cours-chaine-energie.webp",
+    "alt": "Moteur électrique asynchrone",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Chaine-Fonctionnelle/?ex=cours-chaine-energie",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Alimenter",
     "Distribuer",

@@ -4,6 +4,13 @@
   "type": "exercice",
   "niveau": 1,
   "description": "Exercice corrigé et interactif : Isoler une paroi.",
+  "image": {
+    "fichier": "medias/cartes/habitat-durable-isoler-paroi.webp",
+    "alt": "Mur isolé par l'intérieur",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Habitat-durable/?ex=isoler-paroi",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Conductivité λ",
     "Résistance R",

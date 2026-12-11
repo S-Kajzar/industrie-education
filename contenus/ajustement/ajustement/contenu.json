@@ -3,6 +3,13 @@
   "titre": "Ajustements",
   "type": "exercice",
   "description": "Cours et exercices interactifs sur les ajustements : lecture du tableau des principaux écarts (ISO 286), cotes limites, intervalle de tolérance, jeux, serrages et ajustements usuels.",
+  "image": {
+    "fichier": "medias/cartes/ajustement.webp",
+    "alt": "Arbre coté Ø12 k6",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Ajustement/",
+    "auteur": "industrie.education"
+  },
   "statut": "brouillon",
   "mode": "repris",
   "source": "S-Kajzar/Ajustement : index.html"

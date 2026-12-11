@@ -4,6 +4,13 @@
   "type": "cours",
   "niveau": 2,
   "description": "Cours interactif : Chaîne d'information des produits.",
+  "image": {
+    "fichier": "medias/cartes/chaine-fonctionnelle-cours-chaine-information.webp",
+    "alt": "Capteur à ultrasons",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Chaine-Fonctionnelle/?ex=cours-chaine-information",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Acquérir",
     "Traiter",

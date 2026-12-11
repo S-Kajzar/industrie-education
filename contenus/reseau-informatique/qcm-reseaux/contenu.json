@@ -4,6 +4,13 @@
   "type": "qcm",
   "niveau": 1,
   "description": "QCM corrigé et interactif : réseaux informatiques.",
+  "image": {
+    "fichier": "medias/cartes/reseau-informatique-qcm-reseaux.webp",
+    "alt": "Topologie d'un réseau maillé",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Reseau-informatique/?ex=qcm-reseaux",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Liaisons",
     "MAC et IP",

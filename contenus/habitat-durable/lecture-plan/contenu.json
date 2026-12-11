@@ -4,6 +4,13 @@
   "type": "exercice",
   "niveau": 1,
   "description": "Exercice corrigé et interactif : Lecture de plan : initiation.",
+  "image": {
+    "fichier": "medias/cartes/habitat-durable-lecture-plan.webp",
+    "alt": "Le pavillon en perspective",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Habitat-durable/?ex=lecture-plan",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Plans",
     "Cotes",
