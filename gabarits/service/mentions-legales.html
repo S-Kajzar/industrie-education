@@ -7,6 +7,7 @@
 {% endif %}
 {%- endmacro -%}
 
+<section class="service-bloc" aria-labelledby="editeur">
 <h2 id="editeur">Éditeur</h2>
 {% if site.editeur_anonyme -%}
 <p>Ce site est édité à titre non professionnel par une personne physique qui a choisi de ne pas rendre public son nom, comme le permet l’article 1-1, II, de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l’économie numérique. Ses éléments d’identification ont été communiqués à l’hébergeur ci-dessous.</p>
@@ -17,12 +18,16 @@
 <dl class="fiche">
 {{ ligne('Éditeur', site.editeur.nom) }}{{ ligne('Adresse', site.editeur.adresse) }}{{ ligne('Directeur de la publication', site.editeur.directeur_publication) }}{{ ligne('Contact', site.contact, 'mailto:' ~ site.contact) }}</dl>
 {%- endif %}
+</section>
 
+<section class="service-bloc" aria-labelledby="hebergeur">
 <h2 id="hebergeur">Hébergeur</h2>
 <dl class="fiche">
 {{ ligne('Hébergeur', site.hebergeur.nom) }}{{ ligne('Adresse', site.hebergeur.adresse) }}</dl>
 <p>Le site est publié par le service GitHub Pages. Le nom de domaine industrie.education est enregistré auprès d’OVH SAS (OVHcloud), 2 rue Kellermann, 59100 Roubaix, France.</p>
+</section>
 
+<section class="service-bloc" aria-labelledby="donnees">
 <h2 id="donnees">Données personnelles et cookies</h2>
 <p>Le site ne dépose aucun cookie et ne collecte aucune donnée personnelle : pas de compte, {% if site.signalement %}aucun formulaire qui demande un nom ou une adresse{% else %}pas de formulaire{% endif %}, pas de traceur. Aucune police, image ou programme n’est chargé depuis un autre site{% if site.goatcounter or site.umami %}, et les seules requêtes vers un autre site sont celles de la mesure d’audience{% endif %}.</p>
 {% if site.goatcounter or site.umami -%}
@@ -35,57 +40,19 @@
 <p>Le formulaire « Signaler une erreur » envoie seulement l’adresse de la page, le type de problème, l’endroit indiqué et le message saisi, sans nom, adresse électronique ni adresse IP. Le service de réception (Cloudflare Workers) n’en garde aucun journal ; le signalement devient un ticket dans un dépôt privé de l’auteur sur GitHub, lu par lui seul, puis effacé six mois après son traitement. Merci de n’écrire dans le message aucune information sur vous ou sur une autre personne.</p>
 {% endif -%}
 <p>L’hébergeur peut conserver des journaux techniques, dont l’adresse IP des visiteurs, pour la sécurité et le bon fonctionnement du service, selon sa propre politique de confidentialité.</p>
+</section>
 
+<section class="service-bloc" aria-labelledby="propriete">
 <h2 id="propriete">Propriété intellectuelle</h2>
-<p>Les cours, exercices, études de cas, textes et images produits pour {{ site.nom }} sont protégés par le droit d’auteur, tous droits réservés. Leur usage est libre en classe et pour le travail personnel des élèves : projeter, imprimer pour une séance, partager le lien. Toute autre reproduction ou republication, en tout ou partie, demande une autorisation écrite. Les annales adaptées gardent la licence de leur sujet d’origine, indiquée sur chacune d’elles et dans les crédits ci-dessous.</p>
+<p>Les cours, exercices, études de cas, textes et images produits pour {{ site.nom }} sont protégés par le droit d’auteur, tous droits réservés. Leur usage est libre en classe et pour le travail personnel des élèves : projeter, imprimer pour une séance, partager le lien. Toute autre reproduction ou republication, en tout ou partie, demande une autorisation écrite. Les annales adaptées gardent la licence de leur sujet d’origine, indiquée sur chacune d’elles.</p>
 
+{#- Plus de liste de crédits (décision de Sébastien, 11/12/2026) : le crédit de chaque image reste saisi dans sa fiche
+    (TRAME § 10) ; chaque annale cite son sujet d'origine sur sa propre page, comme ses licences l'exigent
+    (CC BY-NC-SA, Licence Ouverte : attribution). Les textes des licences des polices et programmes sont servis avec
+    leurs fichiers (_/polices/OFL.txt, _/lib/LICENCE-qrcode.txt). -#}
+</section>
+
+<section class="service-bloc" aria-labelledby="sources-et-licences">
 <h2 id="sources-et-licences">Sources et licences</h2>
-<p>Les annales sont adaptées de sujets publiés sous licence Creative Commons ou Licence Ouverte (éduscol, avec attribution), ou avec l’autorisation écrite de leur éditeur. Les images sont des planches techniques anciennes du domaine public ou sous CC0, des photos et dessins de l’auteur, des photos des banques Pexels, Unsplash et Pixabay, sous leur licence, ou des images publiées avec l’autorisation écrite de leur propriétaire. Aucune n’est générée par une intelligence artificielle. La source et la licence de chacune figurent dans les <a href="#credits">crédits</a>.</p>
-
-{#- Crédits (ancienne page /credits/, fusionnée le 11/12/2026) : images publiées avec un crédit complet, saisi dans
-    leur fiche (TRAME § 10, lot 1e ; une image publiée sans crédit, case de risque cochée, n'y figure pas), et annales
-    publiées (champ « source », TRAME § 11). -#}
-{%- from "_enveloppe.html" import credit %}
-<h2 id="credits">Crédits</h2>
-{% if credits -%}
-<h3 id="images">Images</h3>
-<ul class="credits">
-{% for c in credits -%}
-<li class="credit">
-<p class="credit-titre">{{ c.usages|join(' · ') }}</p>
-<dl class="fiche">
-<dt>Auteur</dt><dd>{{ c.auteur or 'Inconnu' }}</dd>
-<dt>Licence</dt><dd>{{ c.licence_nom }}{% if c.reference_autorisation %} ({{ c.reference_autorisation }}){% endif %}</dd>
-{% if c.source %}<dt>Source</dt><dd>{% if c.source.startswith('http') %}<a href="{{ c.source }}">{{ c.source }}</a>{% else %}{{ c.source }}{% endif %}</dd>
-{% endif %}</dl>
-{% if c.banque %}<p class="credit-ligne">Photo : {% if c.auteur %}{{ c.auteur }}, {% endif %}<a href="{{ c.source }}">{{ c.banque }}</a> (licence {{ c.banque }})</p>
-{% endif %}</li>
-{% endfor -%}
-</ul>
-{%- else -%}
-<p class="etat-vide">Aucune image n’est encore publiée : les cartes affichent un bandeau typographique.</p>
-{%- endif %}
-
-{% set annales_creditees = annales|selectattr('credit')|list -%}
-{% if annales_creditees -%}
-<h3 id="annales">Annales</h3>
-<ul class="credits">
-{% for a in annales_creditees -%}
-<li class="credit">
-<p class="credit-titre"><a href="{{ racine }}{{ a.chemin }}">{{ a.titre }}</a></p>
-<dl class="fiche">
-{% if a.credit.editeur %}<dt>Éditeur</dt><dd>{{ a.credit.editeur }}</dd>
-{% endif %}{% if a.credit.url %}<dt>Source</dt><dd><a href="{{ a.credit.url }}">{{ a.credit.url }}</a></dd>
-{% endif %}<dt>Licence</dt><dd>{{ a.credit.licence_nom }}{% if a.credit.reference_autorisation %} ({{ a.credit.reference_autorisation }}){% endif %}</dd>
-</dl>
-<p class="credit-ligne">{{ credit(a) }}</p>
-</li>
-{% endfor -%}
-</ul>
-{%- endif %}
-
-<h3 id="polices-et-programmes">Polices et programmes</h3>
-<ul>
-<li>Police Barlow Condensed, The Barlow Project Authors, sous licence SIL Open Font License 1.1 (<a href="{{ racine }}_/polices/OFL.txt">texte de la licence</a>).</li>
-<li>Génération des QR codes : qrcode-generator, Kazuhiko Arase, sous licence MIT (<a href="{{ racine }}_/lib/LICENCE-qrcode.txt">texte de la licence</a>). « QR Code » est une marque déposée de DENSO WAVE INCORPORATED.</li>
-</ul>
+<p>Les annales sont adaptées de sujets publiés sous licence Creative Commons ou Licence Ouverte (éduscol), ou avec l’autorisation écrite de leur éditeur : chacune cite son sujet d’origine et sa licence au bas de sa page. Les images sont des planches techniques anciennes du domaine public ou sous CC0, des photos et dessins de l’auteur, des photos des banques Pexels, Unsplash et Pixabay, sous leur licence, ou des images publiées avec l’autorisation écrite de leur propriétaire. Aucune n’est générée par une intelligence artificielle.</p>
+</section>
