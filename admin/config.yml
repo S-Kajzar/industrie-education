@@ -398,6 +398,11 @@ collections:
         value_type: int
         min: 1
         required: false
+      - name: lieu
+        label: Lieu de l'épreuve
+        widget: string
+        required: false
+        hint: "Métropole, Polynésie, Centres étrangers… Filtre « Lieu » de la page de la filière, seulement si l'origine est affichée. 40 caractères au plus."
       - name: specialite
         label: Spécialité ou option
         widget: string

@@ -1,6 +1,6 @@
 [
-  { "id": "si", "nom": "SI", "actif": true },
-  { "id": "sti2d", "nom": "STI2D", "actif": true },
-  { "id": "bac-pro-mspc", "nom": "Bac Pro MSPC", "actif": false },
-  { "id": "bts-ms", "nom": "BTS MS", "actif": true }
+  { "id": "si", "nom": "SI", "nom_long": "Sciences de l’ingénieur", "actif": true },
+  { "id": "sti2d", "nom": "STI2D", "nom_long": "Sciences et technologies de l’industrie et du développement durable", "actif": true },
+  { "id": "bac-pro-mspc", "nom": "Bac Pro MSPC", "nom_long": "Maintenance des systèmes de production connectés", "actif": false },
+  { "id": "bts-ms", "nom": "BTS MS", "nom_long": "Maintenance des systèmes", "actif": true }
 ]
