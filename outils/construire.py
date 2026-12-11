@@ -215,6 +215,22 @@ SERVICE_RETIRES = (
 )
 
 
+
+def alleger_statique(dossier):
+    """Retire les commentaires des feuilles de style et des scripts copiés dans _site/_ (poids de l'accueil,
+    TRAME § 8 ; correctif de l'accueil, 11/12/2026). Les sources gardent leurs commentaires. CSS : commentaires
+    /* … */ et retraits ; JavaScript : seulement les lignes entières de commentaire (« // … » ou « /* … */ »), sans
+    toucher au code."""
+    for fichier in Path(dossier).glob("*.css"):
+        texte = fichier.read_text(encoding="utf-8")
+        texte = re.sub(r"/\*.*?\*/", "", texte, flags=re.S)
+        texte = re.sub(r"\n\s*\n+", "\n", re.sub(r"(?m)^[ \t]+", "", texte))
+        fichier.write_text(texte.lstrip("\n"), encoding="utf-8")
+    for fichier in Path(dossier).glob("*.js"):
+        lignes = fichier.read_text(encoding="utf-8").split("\n")
+        garde = [l for l in lignes if not re.match(r"^\s*(//.*|/\*.*\*/\s*)$", l)]
+        fichier.write_text("\n".join(garde), encoding="utf-8")
+
 class ErreurConstruction(Exception):
     """Erreur de structure ou de code ; levée dans le contrôle d'une fiche, c'est une erreur de contenu (Controle)."""
 
@@ -2395,6 +2411,7 @@ class Constructeur:
             # gabarits/ vient toujours de ce dépôt ; statique/ aussi quand le dépôt lu n'en a pas (dépôts de test).
             statique = self.racine / "statique" if (self.racine / "statique").is_dir() else DEPOT / "statique"
             shutil.copytree(statique, self.sortie / "_")
+            alleger_statique(self.sortie / "_")
             self.preparer_images()
             self.page_accueil()
             self.page_catalogue()
@@ -2968,7 +2985,7 @@ class Constructeur:
             f"- Cartes sans image : **{sans_image}** sur {len(cartes)} (bandeau typographique à la place)",
             "- Planche de l’accueil : " + ("**présente**" if self.site.get("planche_accueil") else "**absente**"),
             f"- Poids de l’accueil : **{poids / 1000:.0f} ko** au premier affichage (estimation : page, styles, "
-            "scripts, polices et planches ; limite 300 ko)",
+            "scripts, polices et planches ; indicatif : le critère est le LCP, TRAME § 8)",
             "- Mentions légales : " + ("**complètes**" if not manquantes else
                                        "**incomplètes** (Réglages du site : " + ", ".join(manquantes) + ")"),
             "- Ouvert aux moteurs de recherche (indexable) : " + ("**oui**" if self.site["indexable"] else

@@ -31,10 +31,15 @@
   /* Accueil immersif (11/12/2026) : voile du bandeau (texte blanc à gauche, lisible sur toute photo), contour des
      cartes dans les rangées. En sombre, un contour néon cyan sépare les images à fond blanc du noir. */
   --voile-bandeau:rgba(10,14,20,.86); --voile-bandeau-2:rgba(10,14,20,.55); --sur-photo:#FFFFFF;
-  --contour-carte:var(--trait-fin); --lueur-carte:0 0 0 transparent;
+  --contour-carte:var(--trait); --lueur-carte:0 0 0 transparent;
+  /* Fond teinté sous l'image des cartes (fusion « multiply ») : le blanc des schémas prend la teinte, la carte
+     ne paraît plus vide. En sombre, gris clair : le blanc ne éblouit plus sur le noir. */
+  --fond-image-carte:#E8EEF4;
 }
 :root{
   --f-titre:"Bahnschrift","Barlow Condensed","DIN Alternate","Roboto Condensed","Arial Narrow",sans-serif;
+  /* Titre du bandeau de l'accueil : Barlow Condensed d'abord, même sous Windows (Bahnschrift installée). */
+  --f-affiche:"Barlow Condensed","Bahnschrift","Roboto Condensed","Arial Narrow",sans-serif;
   --f-texte:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --trait-fort:2px; --rail-carte:8px; --rail-titre:10px;
   --marge:40px; --gouttiere:20px; --largeur:1360px;
@@ -60,7 +65,7 @@
     --bordure:#2E3540; --bordure-controle:#6B7682; --chiffre:#39FF88; --titre-bandeau:#FF9F1C;
     --ombre:#FF4FA3; --lueur:0 0 14px rgba(255,79,163,.45); --lueur-texte:0 0 10px rgba(57,255,136,.55);
     --planche-fusion:screen; --planche-filtre:invert(1);
-    --contour-carte:#3DD6FF; --lueur-carte:0 0 10px rgba(61,214,255,.45);
+    --contour-carte:#3DD6FF; --lueur-carte:0 0 10px rgba(61,214,255,.45); --fond-image-carte:#B4BEC9;
     color-scheme:dark;
   }
 }
@@ -77,7 +82,7 @@
     --bordure:#2E3540; --bordure-controle:#6B7682; --chiffre:#39FF88; --titre-bandeau:#FF9F1C;
     --ombre:#FF4FA3; --lueur:0 0 14px rgba(255,79,163,.45); --lueur-texte:0 0 10px rgba(57,255,136,.55);
     --planche-fusion:screen; --planche-filtre:invert(1);
-    --contour-carte:#3DD6FF; --lueur-carte:0 0 10px rgba(61,214,255,.45);
+    --contour-carte:#3DD6FF; --lueur-carte:0 0 10px rgba(61,214,255,.45); --fond-image-carte:#B4BEC9;
     color-scheme:dark;
   }
 }
@@ -560,53 +565,65 @@ html.projeter-ouvert{overflow:hidden}
 .icone .icone-soleil,.icone[aria-pressed="true"] .icone-lune{display:none}
 .icone[aria-pressed="true"] .icone-soleil{display:block}
 
-:where(.vitrine,.atelier) .bandeau-accueil{position:relative; display:flex; align-items:center; min-height:clamp(420px,68vh,640px); background:var(--aplat); color:var(--sur-photo); overflow:hidden; isolation:isolate}
+:where(.vitrine,.atelier) .bandeau-accueil{position:relative; display:flex; align-items:center; min-height:clamp(360px,55vh,540px); background:var(--aplat); color:var(--sur-photo); overflow:hidden; isolation:isolate}
 :where(.vitrine,.atelier) .bandeau-photo,:where(.vitrine,.atelier) .bandeau-photo img{position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; object-position:center 35%}
 :where(.vitrine,.atelier) .bandeau-accueil::before{content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,var(--voile-bandeau) 0,var(--voile-bandeau-2) 40%,transparent 72%)}
-:where(.vitrine,.atelier) .bandeau-texte{width:100%; max-width:920px; padding:48px var(--marge) 56px}
+:where(.vitrine,.atelier) .bandeau-texte{width:100%; max-width:860px; padding:36px var(--marge) 40px}
 :where(.vitrine,.atelier) .bandeau-accueil .accueil-moment{margin:0 0 12px; font:700 .875rem/1.2 var(--f-titre); letter-spacing:.12em; text-transform:uppercase; color:var(--sur-photo); opacity:.85; min-height:1.2em}
 :where(.vitrine,.atelier) .bandeau-accueil .accueil-titre{border-left:0; padding-left:0}
-:where(.vitrine,.atelier) .bandeau-accueil .accueil-titre h1,:where(.vitrine,.atelier) .bandeau-accueil .accueil-titre-variante,:where(.vitrine,.atelier) .bandeau-accueil .accueil-titre-frappe{font-size:clamp(2.75rem,5.6vw,5.75rem); line-height:.92; min-height:1.84em}
+:where(.vitrine,.atelier) .bandeau-accueil .accueil-titre h1,:where(.vitrine,.atelier) .bandeau-accueil .accueil-titre-variante,:where(.vitrine,.atelier) .bandeau-accueil .accueil-titre-frappe{font-family:var(--f-affiche); font-size:clamp(2.5rem,4.4vw,4.5rem); line-height:.95; min-height:1.9em}
 :where(.vitrine,.atelier) .bandeau-accueil .accueil-titre-frappe::after{background:var(--jaune)}
-:where(.vitrine,.atelier) .bandeau-accueil .accueil-accroche{margin:20px 0 0; max-width:46ch; font-size:1.125rem; line-height:1.5; color:var(--sur-photo)}
-:where(.vitrine,.atelier) .bandeau-accueil .recherche{margin-top:24px; max-width:560px}
+:where(.vitrine,.atelier) .bandeau-accueil .accueil-accroche{margin:14px 0 0; max-width:46ch; font-size:1.125rem; line-height:1.5; color:var(--sur-photo)}
+:where(.vitrine,.atelier) .bandeau-accueil .recherche{margin-top:18px; max-width:560px}
+:where(.vitrine,.atelier) .bandeau-accueil .accueil-suite{margin-top:0; display:block}
 
 :where(.vitrine,.atelier) .accueil .rangee{display:block; padding:28px 0 4px}
 :where(.vitrine,.atelier) .rangee-tete{display:flex; align-items:baseline; gap:8px 18px; padding:0 var(--marge) 10px}
 :where(.vitrine,.atelier) .rangee-tete h2{margin:0; font:800 1.625rem/1.1 var(--f-titre)}
 :where(.vitrine,.atelier) .rangee-tout{font-size:.875rem; color:var(--encre-2)}
-:where(.vitrine,.atelier) .rangee-fleches{margin-left:auto; display:flex; gap:8px; align-self:center}
+:where(.vitrine,.atelier) .rangee-tete:empty{display:none}
+/* Flèches posées sur les bords de la rangée, à hauteur des images : la gauche sur la marge, la droite sur la carte
+   suivante qui dépasse. Masquées aux extrémités et sur écran tactile (on fait glisser). */
+:where(.vitrine,.atelier) .rangee-defile{position:relative; container-type:inline-size}
 :where(.vitrine,.atelier) .rangee-fleches[hidden]{display:none}
-:where(.vitrine,.atelier) .rangee-fleches button{width:44px; height:44px; border:var(--trait-fort) solid var(--bordure-controle); background:var(--papier); color:var(--encre); font:700 1.5rem/1 var(--f-titre); cursor:pointer}
-:where(.vitrine,.atelier) .rangee-fleches button:hover{background:var(--jaune-pale)}
-:where(.vitrine,.atelier) .rangee-fleches button:disabled{opacity:.35; cursor:default}
+:where(.vitrine,.atelier) .rangee-fleche{position:absolute; top:8px; z-index:2; width:max(48px,var(--marge)); height:calc((100cqw - 4 * var(--marge) - (var(--visibles) - 1) * var(--ecart)) / var(--visibles) * 9 / 16); display:flex; align-items:center; justify-content:center; padding:0; border:0; color:var(--sur-photo); font:700 3.5rem/1 var(--f-affiche); cursor:pointer; opacity:.9; transition:opacity .2s ease}
+:where(.vitrine,.atelier) .rangee-fleche-gauche{left:0; background:linear-gradient(90deg,var(--voile-bandeau),transparent)}
+:where(.vitrine,.atelier) .rangee-fleche-droite{right:0; background:linear-gradient(270deg,var(--voile-bandeau),transparent)}
+:where(.vitrine,.atelier) .rangee-fleche:hover,:where(.vitrine,.atelier) .rangee-fleche:focus-visible{opacity:1}
+:where(.vitrine,.atelier) .rangee-fleche:hover span{transform:scale(1.2)}
+:where(.vitrine,.atelier) .rangee-fleche:disabled{opacity:0; pointer-events:none}
+:where(.vitrine,.atelier) .rangee-notions .rangee-fleche{height:112px}
+@media (hover:none){:where(.vitrine,.atelier) .rangee-fleches{display:none!important}}
 /* Nombre de cartes visibles selon la largeur : 6 au-delà de 1600 px, 5, 4, 3, puis 1,6 sur téléphone (la suivante dépasse). */
-:where(.vitrine,.atelier) .piste{--visibles:5; --ecart:16px; list-style:none; margin:0; display:flex; gap:var(--ecart); overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scroll-padding-inline:var(--marge); padding:8px var(--marge) 18px; scrollbar-width:none}
+:where(.vitrine,.atelier) .rangee-defile{--visibles:5; --ecart:16px}
+:where(.vitrine,.atelier) .piste{list-style:none; margin:0; display:flex; gap:var(--ecart); overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scroll-padding-inline:var(--marge); padding:8px var(--marge) 18px; scrollbar-width:none}
 :where(.vitrine,.atelier) .piste::-webkit-scrollbar{display:none}
-/* Rendu et images différés hors de l'écran (rangées plus bas, cartes au-delà du bord droit) : l'accueil reste léger. */
-:where(.vitrine,.atelier) .accueil .rangee~.rangee~.rangee{content-visibility:auto; contain-intrinsic-size:auto 400px}
-:where(.vitrine,.atelier) .piste>li{content-visibility:auto; contain-intrinsic-size:auto 300px}
 :where(.vitrine,.atelier) .piste>li{flex:0 0 calc((100% - 2 * var(--marge) - (var(--visibles) - 1) * var(--ecart)) / var(--visibles)); min-width:0; display:flex; scroll-snap-align:start}
-@media (min-width:1600px){:where(.vitrine,.atelier) .piste{--visibles:6}}
-@media (max-width:1200px){:where(.vitrine,.atelier) .piste{--visibles:4}}
-@media (max-width:900px){:where(.vitrine,.atelier) .piste{--visibles:3}}
-@media (max-width:640px){:where(.vitrine,.atelier) .piste{--visibles:1.6; --ecart:12px}}
-:where(.vitrine,.atelier) .rangee-disciplines .piste{--visibles:4.4}
-@media (max-width:900px){:where(.vitrine,.atelier) .rangee-disciplines .piste{--visibles:2.4}}
-@media (max-width:640px){:where(.vitrine,.atelier) .rangee-disciplines .piste{--visibles:1.6}}
+@media (min-width:1600px){:where(.vitrine,.atelier) .rangee-defile{--visibles:6}}
+@media (max-width:1200px){:where(.vitrine,.atelier) .rangee-defile{--visibles:4}}
+@media (max-width:900px){:where(.vitrine,.atelier) .rangee-defile{--visibles:3}}
+@media (max-width:640px){:where(.vitrine,.atelier) .rangee-defile{--visibles:1.6; --ecart:12px}}
+:where(.vitrine,.atelier) .rangee-disciplines .rangee-defile{--visibles:4.4}
+@media (max-width:900px){:where(.vitrine,.atelier) .rangee-disciplines .rangee-defile{--visibles:2.4}}
+@media (max-width:640px){:where(.vitrine,.atelier) .rangee-disciplines .rangee-defile{--visibles:1.6}}
 
-:where(.vitrine,.atelier) .vignette{position:relative; flex:1; display:block; aspect-ratio:16/9; overflow:hidden; border-radius:6px; background:var(--aplat); color:var(--sur-photo); text-decoration:none; box-shadow:var(--lueur-carte); transition:transform .2s ease}
-:where(.vitrine,.atelier) .vignette img{display:block; width:100%; height:100%; object-fit:cover}
+:where(.vitrine,.atelier) .vignette{position:relative; flex:1; display:block; aspect-ratio:16/9; overflow:hidden; border-radius:6px; background:var(--aplat); color:var(--sur-photo); text-decoration:none; box-shadow:var(--lueur-carte)}
+:where(.vitrine,.atelier) .vignette img{display:block; width:100%; height:100%; object-fit:cover; transition:transform .3s ease}
 :where(.vitrine,.atelier) .vignette-nom{position:absolute; inset:auto 0 0 0; padding:40px 14px 12px; font:800 clamp(1.25rem,1.9vw,1.875rem)/1 var(--f-titre); text-transform:uppercase; background:linear-gradient(0deg,var(--voile-bandeau),transparent)}
-:where(.vitrine,.atelier) .vignette:hover{transform:scale(1.04)}
+:where(.vitrine,.atelier) .vignette:hover img,:where(.vitrine,.atelier) .vignette:focus-visible img{transform:scale(1.06)}
 
-:where(.vitrine,.atelier) .accueil .piste .carte{flex:1; border:0; background:none; transition:transform .2s ease}
-:where(.vitrine,.atelier) .accueil .piste .carte-image,:where(.vitrine,.atelier) .accueil .piste .carte-bandeau{border:1px solid var(--contour-carte); border-radius:4px; box-shadow:var(--lueur-carte)}
+:where(.vitrine,.atelier) .accueil .piste .carte{flex:1; border:0; background:none}
+:where(.vitrine,.atelier) .accueil .piste .carte-image,:where(.vitrine,.atelier) .accueil .piste .carte-bandeau{border:var(--trait-fort) solid var(--contour-carte); border-radius:4px; box-shadow:var(--lueur-carte); transition:border-color .2s ease}
+:where(.vitrine,.atelier) .accueil .piste .carte-image{background:var(--fond-image-carte)}
+:where(.vitrine,.atelier) .accueil .piste .carte-image img{mix-blend-mode:multiply; transition:transform .3s ease}
 :where(.vitrine,.atelier) .accueil .piste .carte-bandeau .collection{font-size:1.375rem}
 :where(.vitrine,.atelier) .accueil .piste .carte-corps{padding:10px 2px 0; gap:6px}
 :where(.vitrine,.atelier) .accueil .piste .carte-titre{font-size:1.25rem; -webkit-line-clamp:2; line-clamp:2}
 :where(.vitrine,.atelier) .accueil .piste .carte-collection{margin-top:0; max-height:0; opacity:0; transition:max-height .2s ease, opacity .2s ease}
-:where(.vitrine,.atelier) .accueil .piste .carte:hover,:where(.vitrine,.atelier) .accueil .piste .carte:focus-visible{transform:scale(1.05); box-shadow:none; position:relative; z-index:1}
+/* Survol : l'image grossit dans son cadre et le cadre se renforce ; la carte garde sa taille (rien n'est coupé). */
+:where(.vitrine,.atelier) .accueil .piste .carte:hover,:where(.vitrine,.atelier) .accueil .piste .carte:focus-visible{transform:none; box-shadow:none}
+:where(.vitrine,.atelier) .accueil .piste .carte:hover .carte-image img,:where(.vitrine,.atelier) .accueil .piste .carte:focus-visible .carte-image img{transform:scale(1.08)}
+:where(.vitrine,.atelier) .accueil .piste .carte:hover :is(.carte-image,.carte-bandeau),:where(.vitrine,.atelier) .accueil .piste .carte:focus-visible :is(.carte-image,.carte-bandeau){border-color:var(--jaune)}
 :where(.vitrine,.atelier) .accueil .piste .carte:hover .carte-collection,:where(.vitrine,.atelier) .accueil .piste .carte:focus-visible .carte-collection{max-height:3em; opacity:1}
 @media (hover:none){:where(.vitrine,.atelier) .accueil .piste .carte-collection{max-height:3em; opacity:1}}
 /* Top 10 : grand chiffre détouré devant la carte. */
@@ -623,10 +640,10 @@ html[data-theme="sombre"] .carte-rang{-webkit-text-stroke-color:var(--chiffre)}
   :where(.vitrine,.atelier) .site-tete .conteneur{flex-wrap:wrap; gap:0 12px; padding-top:6px}
   :where(.vitrine,.atelier) .site-nav{order:3; flex-basis:100%; gap:18px; font-size:1rem; overflow-x:auto; flex-wrap:nowrap}
   :where(.vitrine,.atelier) .site-nav a{padding:10px 0 8px}
-  :where(.vitrine,.atelier) .bandeau-accueil{align-items:flex-end; min-height:520px}
+  :where(.vitrine,.atelier) .bandeau-accueil{align-items:flex-end; min-height:460px}
   :where(.vitrine,.atelier) .bandeau-accueil::before{background:linear-gradient(0deg,var(--voile-bandeau) 0,var(--voile-bandeau) 52%,var(--voile-bandeau-2) 78%,transparent 100%)}
   :where(.vitrine,.atelier) .bandeau-texte{padding-top:96px; padding-bottom:28px}
-  :where(.vitrine,.atelier) .bandeau-accueil .accueil-titre h1,:where(.vitrine,.atelier) .bandeau-accueil .accueil-titre-variante,:where(.vitrine,.atelier) .bandeau-accueil .accueil-titre-frappe{font-size:2.5rem}
+  :where(.vitrine,.atelier) .bandeau-accueil .accueil-titre h1,:where(.vitrine,.atelier) .bandeau-accueil .accueil-titre-variante,:where(.vitrine,.atelier) .bandeau-accueil .accueil-titre-frappe{font-size:2.375rem}
   :where(.vitrine,.atelier) .rangee-fleches{display:none!important}
   :where(.vitrine,.atelier) .carte-rang{font-size:5rem}
 }

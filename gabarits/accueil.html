@@ -5,23 +5,31 @@
 {% from "_composants.html" import carte, recherche, srcset %}
 
 {%- macro fleches(cible) -%}
-<span class="rangee-fleches" data-fleches="{{ cible }}" hidden><button type="button" data-sens="-1" aria-label="Précédents" aria-controls="{{ cible }}">‹</button><button type="button" data-sens="1" aria-label="Suivants" aria-controls="{{ cible }}">›</button></span>
+<span class="rangee-fleches" data-fleches="{{ cible }}" hidden><button type="button" class="rangee-fleche rangee-fleche-gauche" data-sens="-1" aria-label="Précédents" aria-controls="{{ cible }}"><span aria-hidden="true">‹</span></button><button type="button" class="rangee-fleche rangee-fleche-droite" data-sens="1" aria-label="Suivants" aria-controls="{{ cible }}"><span aria-hidden="true">›</span></button></span>
 {%- endmacro -%}
 
 {%- macro photo_carte(image, racine) -%}
 <span class="carte-image"><img src="{{ racine }}{{ image.variantes[0].chemin }}" srcset="{{ srcset(image, racine) }}" sizes="(max-width: 640px) 62vw, 360px" width="{{ image.largeur }}" height="{{ image.hauteur }}" alt="" loading="lazy" decoding="async"></span>
 {%- endmacro -%}
 
+{% block tete %}{% if photos -%}
+{%- set prefixe = 'medias/illustrations/bandeau-' -%}
+{% set choix %}[{% for p in photos %}["{{ p.variantes[0].chemin[prefixe|length:].rsplit('-', 1)[0] }}",[{{ p.variantes|map(attribute='largeur')|join(',') }}]]{{ "," if not loop.last }}{% endfor %}]{% endset -%}
+{#- Photo du bandeau choisie dans l'en-tête, avant les styles, et préchargée en priorité (LCP, TRAME § 8). Liste
+    compacte : [nom, [largeurs]] ; chaque variante est <prefixe><nom>-<largeur>.webp. Rotation sans redite
+    (11/12/2026) : ordre mélangé gardé dans localStorage « ie-bandeau » (sans cookie) ; chaque visite montre la photo
+    suivante, aucune ne revient avant que toutes aient été vues. -#}
+<script data-prefixe="{{ racine }}{{ prefixe }}">(function(){var c={{ choix }},n=c.length,e,k="ie-bandeau",d=document.currentScript.getAttribute("data-prefixe");try{e=JSON.parse(localStorage.getItem(k))}catch(x){}function m(v){var o=[],j,t,x;for(j=0;j<n;j++)o.push(j);for(j=n-1;j>0;j--){t=Math.floor(Math.random()*(j+1));x=o[j];o[j]=o[t];o[t]=x}if(n>1&&o[0]===v)o.push(o.shift());return{n:n,o:o,p:0}}if(!e||e.n!==n||!e.o||e.o.length!==n||typeof e.p!=="number")e=m(-1);if(e.p>=n)e=m(e.o[n-1]);var f=c[e.o[e.p++]],s=f[1].map(function(w){return d+f[0]+"-"+w+".webp "+w+"w"}).join(", ");try{localStorage.setItem(k,JSON.stringify(e))}catch(x){}window.ieBandeau=s;var l=document.createElement("link");l.rel="preload";l.as="image";l.setAttribute("imagesrcset",s);l.setAttribute("imagesizes","100vw");l.setAttribute("fetchpriority","high");document.head.appendChild(l)})()</script>
+{% endif %}{% endblock %}
+
 {% block corps %}
 <main id="contenu" class="accueil">
 <section class="bandeau-accueil{% if photos %} avec-photo{% endif %}" aria-labelledby="titre-accueil">
 {% if photos -%}
-{#- Une photo tirée au hasard à chaque visite, choisie avant son chargement (une seule photo téléchargée) ; sans
-    JavaScript, la première. -#}
+{#- Photo choisie par le script de l'en-tête (une seule téléchargée) ; sans JavaScript, la première. -#}
 <div class="bandeau-photo">
 <img id="bandeau-photo" alt="" width="{{ photos[0].largeur }}" height="{{ photos[0].hauteur }}" sizes="100vw" fetchpriority="high" decoding="async">
-{% set choix %}[{% for p in photos %}"{{ srcset(p, racine) }}"{{ "," if not loop.last }}{% endfor %}]{% endset -%}
-<script>(function(){var c={{ choix }},i=document.getElementById("bandeau-photo"),s=c[Math.floor(Math.random()*c.length)];i.srcset=s;i.src=s.split(" ")[0]})()</script>
+<script>(function(){var s=window.ieBandeau,i=document.getElementById("bandeau-photo");if(s){i.srcset=s;i.src=s.split(" ")[0]}})()</script>
 <noscript><img src="{{ racine }}{{ photos[0].variantes[0].chemin }}" srcset="{{ srcset(photos[0], racine) }}" sizes="100vw" width="{{ photos[0].largeur }}" height="{{ photos[0].hauteur }}" alt=""></noscript>
 </div>
 {% endif -%}
@@ -33,8 +41,8 @@
 {% for moment, texte in titres.items() -%}
 <span class="accueil-titre-variante" aria-hidden="true" data-moment="{{ moment }}">{{ texte }}</span>
 {% endfor -%}
-{#- Accroches (DESIGN.md § 7) : une visite sur deux, commun.js tape l'une d'elles à la place du titre du moment, prise
-    dans la liste de la période. Texte final affiché ; data-frappe : la version avec corrections enchaînées. -#}
+{#- Accroches (DESIGN.md § 7) : le titre du moment et les accroches de la période forment une seule liste, parcourue
+    sans redite par commun.js (une par visite). Texte final affiché ; data-frappe-texte : la version avec corrections. -#}
 {% for periode, liste in accroches.items() -%}
 {% for a in liste -%}
 <span class="accueil-titre-variante" aria-hidden="true" data-accroche="{{ periode }}"{% if a.frappe != a.texte %} data-frappe-texte="{{ a.frappe }}"{% endif %}>{{ a.texte }}</span>
@@ -50,17 +58,21 @@
 </section>
 
 <section class="rangee rangee-disciplines" aria-labelledby="titre-disciplines">
-<div class="rangee-tete"><h2 class="visuellement-cache" id="titre-disciplines">Disciplines</h2>{{ fleches('piste-disciplines') }}</div>
+<h2 class="visuellement-cache" id="titre-disciplines">Disciplines</h2>
+<div class="rangee-defile">
 <ul class="piste" id="piste-disciplines">
 {% for d in disciplines -%}
 <li><a class="vignette" href="{{ racine }}{{ d.chemin }}">{% if d.photo %}<img src="{{ racine }}{{ d.photo.variantes[0].chemin }}" srcset="{{ srcset(d.photo, racine) }}" sizes="(max-width: 640px) 62vw, 360px" width="{{ d.photo.largeur }}" height="{{ d.photo.hauteur }}" alt="" loading="lazy" decoding="async">{% endif %}<span class="vignette-nom">{{ d.nom }}</span>{% if d.nb %}<span class="visuellement-cache"> : {{ d.nb }} ressources</span>{% endif %}</a></li>
 {% endfor -%}
 </ul>
+{{ fleches('piste-disciplines') }}
+</div>
 </section>
 
 {% for r in rangees -%}
 <section class="rangee{% if r.classement %} rangee-classement{% endif %} rangee-{{ r.genre }}" aria-labelledby="titre-{{ r.id }}">
-<div class="rangee-tete"><h2 id="titre-{{ r.id }}">{{ r.titre }}</h2>{% if r.genre == 'cartes' %}<a class="rangee-tout" href="{{ racine }}{{ 'annales/' if r.elements[0].type == 'annale' else 'catalogue/' }}">Tout voir</a>{% endif %}{{ fleches('piste-' ~ r.id) }}</div>
+<div class="rangee-tete"><h2 id="titre-{{ r.id }}">{{ r.titre }}</h2>{% if r.genre == 'cartes' %}<a class="rangee-tout" href="{{ racine }}{{ 'annales/' if r.elements[0].type == 'annale' else 'catalogue/' }}">Tout voir</a>{% endif %}</div>
+<div class="rangee-defile">
 <ul class="piste cartes-rangee" id="piste-{{ r.id }}">
 {% if r.genre == 'cartes' -%}
 {% for c in r.elements %}{{ carte(c, racine, avec_theme=true, avec_collection=true, rang=loop.index if r.classement else none) }}
@@ -76,6 +88,8 @@
 {% endfor -%}
 {% endif -%}
 </ul>
+{{ fleches('piste-' ~ r.id) }}
+</div>
 </section>
 {% endfor -%}
 </main>

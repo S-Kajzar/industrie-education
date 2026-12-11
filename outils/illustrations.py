@@ -38,9 +38,12 @@ PROFILS = {
     "theme": {"largeurs": [(480, 30_000), (960, 60_000)], "format": None, "planche": True},
     "vignette": {"largeurs": [(128, 12_000)], "format": 1.0, "planche": True},
     # Photo du bandeau de l'accueil (11/12/2026) : pleine largeur, en couleur, format d'origine.
-    "bandeau": {"largeurs": [(640, 20_000), (1280, 38_000), (1920, 80_000)], "format": None, "planche": False},
-    # Vignette photo d'une discipline sous le bandeau : légère, l'accueil reste sous 300 Ko (TRAME § 8).
-    "vignette-photo": {"largeurs": [(400, 7_500), (800, 24_000)], "format": 16 / 9, "planche": False},
+    # Qualité élevée fixe, sans budget (décision de Sébastien, 11/12/2026 : photo d'accueil « top qualité », le plafond
+    # de 300 Ko de l'accueil est abandonné au profit des Core Web Vitals) ; jusqu'à 2560 px pour les écrans HiDPI.
+    "bandeau": {"largeurs": [(800, None), (1280, None), (1920, None), (2560, None)], "format": None, "planche": False,
+                "qualites": (86,)},
+    # Vignette photo d'une discipline sous le bandeau.
+    "vignette-photo": {"largeurs": [(400, 15_000), (800, 40_000)], "format": 16 / 9, "planche": False},
 }
 QUALITES = (82, 76, 70, 64, 58, 52, 46, 40, 34, 28, 22, 16, 10)
 
@@ -77,8 +80,8 @@ def recadrer(image, rapport):
     return image.crop((0, haut, largeur, haut + nouvelle))
 
 
-def encoder(image, budget):
-    for qualite in QUALITES:
+def encoder(image, budget, qualites=QUALITES):
+    for qualite in qualites:
         tampon = io.BytesIO()
         image.save(tampon, "WEBP", quality=qualite, method=6)
         if budget is None or tampon.tell() <= budget:
@@ -127,7 +130,7 @@ def variantes(original, profil, cache):
         largeur = min(largeur_cible, image.width)  # jamais d'agrandissement
         hauteur = round(image.height * largeur / image.width)
         reduite = image.resize((largeur, hauteur), Image.LANCZOS) if largeur != image.width else image
-        octets, qualite = encoder(reduite, budget)
+        octets, qualite = encoder(reduite, budget, reglages.get("qualites", QUALITES))
         nom = f"{original.stem}-{largeur_cible}.webp"
         (dossier / nom).write_bytes(octets)
         produites.append({"nom": nom, "largeur": largeur, "hauteur": hauteur, "octets": len(octets), "qualite": qualite})
