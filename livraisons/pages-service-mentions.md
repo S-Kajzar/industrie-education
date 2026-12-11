@@ -24,5 +24,8 @@
 - Relire le texte d'À propos, en particulier l'engagement « L'accès des élèves aux ressources est et restera gratuit ».
 
 ## Écarts signalés
-- Images Pixabay (hero de l'accueil, chantier 2) : non citées ici, aucune n'étant publiée. CLAUDE.md, TRAME § 10 et
-  la liste fermée des licences excluent Pixabay ; il faut d'abord décider d'ajouter la licence Pixabay à cette liste.
+- Images Pixabay (hero de l'accueil) : non citées ici, aucune n'étant encore publiée. La PR de refonte de l'accueil
+  ajoute la licence « pixabay » à la liste fermée ; elle ajoutera Pixabay à la phrase « Sources et licences » des
+  mentions légales (les entrées détaillées des crédits sont, elles, générées à partir des fiches).
+- Cette PR et la refonte de l'accueil touchent toutes deux `gabarits/base.html` et `gabarits/accueil.html` : la
+  seconde fusionnée devra être rebasée (même résultat attendu : plus de lien ni de bloc Enseignants).
