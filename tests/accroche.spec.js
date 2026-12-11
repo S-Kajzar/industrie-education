@@ -1,5 +1,5 @@
-// Titre de l'accueil tapé au clavier (DESIGN.md § 7) : titre du moment ou, une visite sur deux, accroche de
-// site.json ; texte final dans le h1 dès le chargement (lecteurs d'écran) ; frappe avec une faute de trois lettres
+// Titre de l'accueil tapé au clavier (DESIGN.md § 7) : titre du moment et accroches de site.json parcourus sans
+// redite, une par visite (rotation gardée dans localStorage, le titre du moment ouvre le premier tour) ; texte final dans le h1 dès le chargement (lecteurs d'écran) ; frappe avec une faute de trois lettres
 // effacée puis reprise ; rien ne bouge pendant la frappe ; sans frappe en mouvement réduit et sans JavaScript.
 // Valable pour n'importe quel contenu : sans accroche dans site.json, toujours le titre du moment.
 'use strict';
@@ -22,10 +22,18 @@ const DATES = { journee: new Date('2026-11-25T10:00:00Z'), soir: new Date('2026-
 // La période dont on teste le comportement : celle qui a le plus d'accroches.
 const PERIODE = PAR_PERIODE.journee.length >= PAR_PERIODE.soir.length ? 'journee' : 'soir';
 const ACCROCHES = PAR_PERIODE[PERIODE];
+const BRUTES = (Array.isArray(brutes) ? brutes : brutes[PERIODE] || []).filter((a) => String(a).trim());
 const TITRES = site.titres_accueil;
 
-// Fige le hasard : 0.99 donne le titre du moment ; une valeur sous 0,5 donne l'accroche n° floor(v × nombre).
+// Fige le hasard (fautes de frappe, mélange des tours suivants) ; sans mémoire, la première visite montre le titre du moment.
 const figerHasard = (page, valeur) => page.addInitScript((v) => { Math.random = () => v; }, valeur);
+// Force la rotation (localStorage « ie-titres-<période> ») : la visite montre l'élément k de la liste
+// [titre du moment, accroche 0, accroche 1…].
+const forcerTitre = (page, periode, k) => page.addInitScript(([cle, k, n]) => {
+  const o = [k];
+  for (let i = 0; i < n; i++) if (i !== k) o.push(i);
+  localStorage.setItem(cle, JSON.stringify({ n, o, p: 0 }));
+}, ['ie-titres-' + periode, k, PAR_PERIODE[periode].length + 1]);
 const titreDuMoment = (page) => page.locator('h1').getAttribute('data-moment').then((m) => TITRES[m]);
 
 async function etapesVues(page) {
@@ -71,28 +79,34 @@ test.describe('avec des accroches', () => {
     test(`période « ${periode} » : ses accroches seulement`, async ({ page }) => {
       test.skip(PAR_PERIODE[periode].length === 0, 'aucune accroche pour cette période');
       await page.clock.setFixedTime(DATES[periode]);
-      await figerHasard(page, 0.49);
+      await forcerTitre(page, periode, PAR_PERIODE[periode].length);
       await page.goto('');
-      expect(await page.locator('h1').textContent()).toBe(PAR_PERIODE[periode][Math.floor(0.49 * PAR_PERIODE[periode].length)]);
+      expect(await page.locator('h1').textContent()).toBe(PAR_PERIODE[periode][PAR_PERIODE[periode].length - 1]);
       await expect(page.locator('h1')).toHaveAttribute('data-accroche', periode);
     });
   }
 
-  test('une visite sur deux, une accroche à la place du titre', async ({ page }) => {
+  test('rotation sans redite : titre du moment d\'abord, puis chaque accroche une fois', async ({ page }) => {
     await page.clock.setFixedTime(DATES[PERIODE]);
-    await figerHasard(page, 0.49);
-    await page.goto('');
-    const h1 = page.locator('h1');
-    expect(await h1.textContent()).toBe(ACCROCHES[Math.floor(0.49 * ACCROCHES.length)]);
-    await expect(h1).toHaveAttribute('data-accroche', PERIODE);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const vus = [];
+    for (let v = 0; v <= ACCROCHES.length + 1; v++) {
+      await page.goto('');
+      vus.push(await page.locator('h1').textContent());
+    }
+    const tour = vus.slice(0, ACCROCHES.length + 1);
+    expect(tour[0]).toBe(await titreDuMoment(page));
+    expect([...tour].sort()).toEqual([await titreDuMoment(page), ...ACCROCHES].sort());
+    // Nouveau tour : le premier n'est pas le dernier du tour précédent.
+    expect(vus[ACCROCHES.length + 1]).not.toBe(vus[ACCROCHES.length]);
   });
 
   test('une faute de trois lettres, effacée puis reprise', async ({ page }) => {
-    // Une accroche avec un mot de cinq lettres après le premier, que le tirage v = (i + 0,25) / n atteint (v < 0,5).
-    const i = ACCROCHES.findIndex((a, j) => /[^A-Za-zÀ-ÿœ][A-Za-zÀ-ÿœ]{5,}/.test(a) && (j + 0.25) / ACCROCHES.length < 0.5);
+    // Une accroche sans correction enchaînée, avec un mot de cinq lettres après le premier.
+    const i = ACCROCHES.findIndex((a, j) => /[^A-Za-zÀ-ÿœ][A-Za-zÀ-ÿœ]{5,}/.test(a) && !String(BRUTES[j]).includes('['));
     test.skip(i < 0, 'aucune accroche utilisable pour ce test');
     await page.clock.install({ time: DATES[PERIODE] });
-    await figerHasard(page, (i + 0.25) / ACCROCHES.length);
+    await forcerTitre(page, PERIODE, i + 1);
     await page.goto('');
     const phrase = await page.locator('h1').textContent();
     const vus = await etapesVues(page);
@@ -111,7 +125,7 @@ test.describe('avec des accroches', () => {
       const haut = async (options, temps) => {
         const contexte = await browser.newContext({ baseURL, timezoneId: 'UTC', viewport: { width: largeur, height: 900 }, ...options });
         const page = await contexte.newPage();
-        if (options.javaScriptEnabled !== false) { await page.clock.install({ time: DATES[PERIODE] }); await figerHasard(page, 0); }
+        if (options.javaScriptEnabled !== false) { await page.clock.install({ time: DATES[PERIODE] }); await forcerTitre(page, PERIODE, 1); }
         await page.goto('');
         await page.evaluate(() => document.fonts.ready);
         const mesures = [];

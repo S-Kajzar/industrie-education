@@ -85,9 +85,13 @@ for (const largeur of [360, 1280]) {
     await page.goto('', { waitUntil: 'networkidle' });
     const photo = page.locator('#bandeau-photo');
     test.skip(await photo.count() === 0, 'accueil sans photo de bandeau');
+    // Liste compacte du script : [nom, [largeurs]] ; variante = <data-prefixe><nom>-<largeur>.webp.
     const choix = await page.evaluate(() => {
-      const script = document.querySelector('.bandeau-photo script').textContent;
-      return JSON.parse(script.match(/var c=(\[.*?\]),/)[1]);
+      const balise = document.querySelector('head script[data-prefixe]');
+      const script = balise.textContent;
+      const prefixe = balise.getAttribute('data-prefixe');
+      return JSON.parse(script.match(/var c=(\[.*?\]),n=/)[1])
+        .map(([nom, largeurs]) => largeurs.map((l) => `${prefixe}${nom}-${l}.webp ${l}w`).join(', '));
     });
     await page.addStyleTag({ content: '.bandeau-texte *{color:transparent!important;-webkit-text-stroke:0!important}.accueil-titre-frappe::after{display:none}.recherche{visibility:hidden}' });
     const plusClair = async (selecteur) => {
