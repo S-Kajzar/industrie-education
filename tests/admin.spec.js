@@ -181,7 +181,8 @@ test.describe('admin/config.yml', () => {
       expect(m.motif, m.ou).toMatch(/\[a-z0-9\]|https|@|0-9a-fA-F/);
       // Exceptions : l'identifiant (adresse de la page, d'une fiche ou d'une famille, lot 3a) et un élément de liste,
       // qui n'existe que s'il est rempli.
-      if (!['id', 'contenus › contenu', 'familles › id'].includes(m.ou)) expect(m.requis, `${m.ou} : un motif sur un champ facultatif`).toBe(false);
+      // Chantier Labo : les outils d'une rubrique (« labo › contenus › contenu ») sont aussi des éléments de liste.
+      if (!['id', 'contenus › contenu', 'familles › id'].includes(m.ou) && !m.ou.endsWith(' › contenus › contenu')) expect(m.requis, `${m.ou} : un motif sur un champ facultatif`).toBe(false);
     }
     const [motifUrl] = champ(champ(collection('annales').fields, 'source').fields, 'url').pattern;
     expect(new RegExp(motifUrl).test('https://sti.eduscol.education.fr/sujet.docx')).toBe(true);

@@ -493,6 +493,7 @@ html.projeter-ouvert{overflow:hidden}
 /* ---------- mobile ---------- */
 @media (max-width:640px){
   :root{--marge:16px}
+  :where(.vitrine,.atelier) .site-nav{gap:8px 16px}
   :where(.vitrine,.atelier) .grille,:where(.vitrine,.atelier) .index-themes a,:where(.vitrine,.atelier) .index-bientot{grid-template-columns:1fr}
   :where(.vitrine,.atelier) .grille>*,:where(.vitrine,.atelier) .index-themes a>*,:where(.vitrine,.atelier) .index-bientot>*{grid-column:1/-1!important}
   :where(.vitrine,.atelier) .index-num{min-height:48px; justify-content:flex-start; padding-left:12px}
