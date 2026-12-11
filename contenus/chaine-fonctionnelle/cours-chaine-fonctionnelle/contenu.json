@@ -4,6 +4,13 @@
   "type": "cours",
   "niveau": 1,
   "description": "Cours interactif : La chaîne fonctionnelle.",
+  "image": {
+    "fichier": "medias/cartes/chaine-fonctionnelle-cours-chaine-fonctionnelle.webp",
+    "alt": "Portail automatique à deux vantaux et ses composants numérotés",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Chaine-Fonctionnelle/?ex=cours-chaine-fonctionnelle",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Portail animé",
     "Information",

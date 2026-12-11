@@ -3,6 +3,13 @@
   "titre": "Consommation électrique d'un réfrigérateur-congélateur : faut-il le remplacer ?",
   "type": "exercice",
   "description": "Puissance, énergie, lecture de courbes mesurées, écart relatif, coût de l'électricité, retour sur investissement.",
+  "image": {
+    "fichier": "medias/cartes/refrigirateur-efficacite-energetique.webp",
+    "alt": "Puissance consommée par un réfrigérateur sur 24 heures",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/refrigirateur-efficacite-energetique/",
+    "auteur": "industrie.education"
+  },
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/refrigirateur-efficacite-energetique : index.html"

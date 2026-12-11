@@ -3,6 +3,13 @@
   "titre": "Résistance au roulement",
   "type": "activite",
   "description": "Activité corrigée et interactive : Résistance au roulement.",
+  "image": {
+    "fichier": "medias/cartes/frottement-et-roulement-resistance-roulement.webp",
+    "alt": "Voiture et résistances au roulement",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Frottement-et-roulement/?ex=resistance-roulement",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Facteur f_R",
     "Effort moteur",

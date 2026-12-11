@@ -3,6 +3,13 @@
   "titre": "Capteurs — nature du signal de sortie",
   "type": "exercice",
   "description": "Identifier la nature du signal délivré par six capteurs industriels (analogique, logique TOR ou numérique) et exploiter leurs documentations.",
+  "image": {
+    "fichier": "medias/cartes/capteurs.webp",
+    "alt": "Courbe de la résistance d'une thermistance selon la température",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/capteurs/",
+    "auteur": "industrie.education"
+  },
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/capteurs : index.html"

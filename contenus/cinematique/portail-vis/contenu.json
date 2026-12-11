@@ -3,6 +3,13 @@
   "titre": "Portail à vis",
   "type": "activite",
   "description": "Activité corrigée et interactive : Portail à vis.",
+  "image": {
+    "fichier": "medias/cartes/cinematique-portail-vis.webp",
+    "alt": "Schéma d'un portail ouvert par une vis",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/CINEMATIQUE/?ex=portail-vis",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Vis-écrou",
     "CIR",

@@ -3,6 +3,13 @@
   "titre": "Laboratoire virtuel CAN · CNA",
   "type": "exercice",
   "description": "Laboratoire virtuel hors ligne : CAN, CNA, roue codeuse, échantillonnage sonore, entête WAV, maquette R/2R et DAC08.",
+  "image": {
+    "fichier": "medias/cartes/labo-tp-chaine-information.webp",
+    "alt": "Montage d'un convertisseur analogique-numérique",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/LABO-TP-chaine-information/",
+    "auteur": "industrie.education"
+  },
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/LABO-TP-chaine-information : index.html"

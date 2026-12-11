@@ -4,6 +4,13 @@
   "type": "exercice",
   "niveau": 1,
   "description": "Exercice corrigé et interactif : Le plan d'adressage de la maison.",
+  "image": {
+    "fichier": "medias/cartes/reseau-informatique-adressage-maison.webp",
+    "alt": "Schéma du réseau d'une maison",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Reseau-informatique/?ex=adressage-maison",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Box",
     "Adresses IP",

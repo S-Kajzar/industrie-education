@@ -3,6 +3,13 @@
   "titre": "Frottement et roulement",
   "type": "cours",
   "description": "Cours interactif : Frottement et roulement.",
+  "image": {
+    "fichier": "medias/cartes/frottement-et-roulement-cours-frottement-roulement.webp",
+    "alt": "Colis poussé sur un plan et force d'adhérence",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Frottement-et-roulement/?ex=cours-frottement-roulement",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Adhérence",
     "Frottement",

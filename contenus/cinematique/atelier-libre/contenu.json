@@ -3,6 +3,13 @@
   "titre": "Atelier de construction libre",
   "type": "activite",
   "description": "Activité corrigée et interactive : Atelier de construction libre.",
+  "image": {
+    "fichier": "medias/cartes/cinematique-atelier-libre.webp",
+    "alt": "Feuille de construction quadrillée",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/CINEMATIQUE/?ex=atelier-libre",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Feuille vierge",
     "Règle",

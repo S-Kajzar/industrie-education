@@ -411,7 +411,7 @@ refaire**. Le même code continue de compter, quel que soit l'hébergeur.
 
 **Umami Cloud, en parallèle (depuis le 11/12/2026)** : même mesure, envoyée aussi à Umami (gratuit, 6 mois
 d'historique, tableau de bord plus lisible). Toujours sans cookie ni bandeau, et sans le script d'Umami : `_/mesure.js`
-envoie lui-même chaque page vue et chaque action à `https://cloud.umami.is/api/send`, avec les mêmes données réduites
+envoie lui-même chaque page vue et chaque action à `https://gateway.umami.is/api/send`, avec les mêmes données réduites
 (chemin sans paramètres, titre, provenance, écran, langue). Toutes les pages du site sont comptées.
 
 1. Sur <https://cloud.umami.is>, créez le compte, puis *Settings* → *Websites* → *Add website* (domaine

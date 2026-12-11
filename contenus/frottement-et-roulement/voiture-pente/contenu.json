@@ -3,6 +3,13 @@
   "titre": "Voiture à l'arrêt dans une pente",
   "type": "activite",
   "description": "Activité corrigée et interactive : Voiture à l'arrêt dans une pente.",
+  "image": {
+    "fichier": "medias/cartes/frottement-et-roulement-voiture-pente.webp",
+    "alt": "Voiture à l'arrêt dans une pente",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Frottement-et-roulement/?ex=voiture-pente",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Frein à main",
     "Adhérence",

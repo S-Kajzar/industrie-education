@@ -3,6 +3,13 @@
   "titre": "Résistance thermique et flux thermique d'un mur",
   "type": "exercice",
   "description": "Lecture d'un régime permanent, résistance thermique, flux thermique à travers une paroi, association de couches isolantes.",
+  "image": {
+    "fichier": "medias/cartes/resitance-thermique-mur.webp",
+    "alt": "Mur en brique et isolant traversés par un flux de chaleur",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/resitance-thermique-mur/",
+    "auteur": "industrie.education"
+  },
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/resitance-thermique-mur : index.html"

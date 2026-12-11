@@ -3,6 +3,13 @@
   "titre": "Transformation de mouvement : portail, convoyeur, ascenseur",
   "type": "exercice",
   "description": "Rapport de réduction, fréquence de rotation, vitesse angulaire et vitesse linéaire sur trois systèmes : portail à crémaillère, convoyeur à chaîne, ascenseur à treuil et réducteur roue et vis sans fin.",
+  "image": {
+    "fichier": "medias/cartes/transformationdemouvement.webp",
+    "alt": "Convoyeur à chaîne entraîné par un motoréducteur",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/transformationdemouvement/",
+    "auteur": "industrie.education"
+  },
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/transformationdemouvement : index.html"

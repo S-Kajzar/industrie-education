@@ -606,6 +606,16 @@ collections:
             fields: &champs-a-venir
               - { name: titre, label: Titre, widget: string }
               - { name: promesse, label: "Promesse (une phrase, sans date)", widget: text }
+              - name: contenus
+                label: Outils de la rubrique
+                widget: list
+                required: false
+                hint: "Identifiants des contenus publiés à ranger dans la rubrique (ex. : atelier-libre), un par ligne, dans l'ordre d'affichage. Dès qu'il y en a un, la page n'est plus « Bientôt » : elle liste leurs cartes."
+                field:
+                  name: contenu
+                  label: Identifiant
+                  widget: string
+                  pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', "Minuscules sans accent, chiffres et tirets seulement."]
               - &planche
                 name: illustration
                 label: Planche d'illustration

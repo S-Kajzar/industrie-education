@@ -3,6 +3,13 @@
   "titre": "Barbecue de cheminée : arc-boutement",
   "type": "activite",
   "description": "Activité corrigée et interactive : Barbecue de cheminée : arc-boutement.",
+  "image": {
+    "fichier": "medias/cartes/frottement-et-roulement-barbecue-arc-boutement.webp",
+    "alt": "Barbecue de cheminée",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Frottement-et-roulement/?ex=barbecue-arc-boutement",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Arc-boutement",
     "Adhérence en A et B",

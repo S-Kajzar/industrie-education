@@ -4,6 +4,13 @@
   "type": "activite",
   "niveau": 1,
   "description": "Activité corrigée et interactive : QCM : travail et énergie cinétique.",
+  "image": {
+    "fichier": "medias/cartes/energetique-qcm-travail-energie.webp",
+    "alt": "Camion de 14 000 kg roulant à 108 km/h",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Energetique/?ex=qcm-travail-energie",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Couple",
     "Translation",

@@ -3,6 +3,13 @@
   "titre": "Degrés de liberté — série 1 : application",
   "type": "exercice",
   "description": "Exercice interactif : degrés de liberté, série 1.",
+  "image": {
+    "fichier": "medias/cartes/schemacinematique-exercice-1-degres-de-liberte-serie-1.webp",
+    "alt": "Rétroviseur : miroir et support",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/SchemaCinematique/exercice-1-degres-de-liberte-serie-1.html",
+    "auteur": "industrie.education"
+  },
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/SchemaCinematique : exercice-1-degres-de-liberte-serie-1.html"

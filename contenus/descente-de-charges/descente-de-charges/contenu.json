@@ -3,6 +3,13 @@
   "titre": "Descente de charges sur le poteau d'un local de piscine",
   "type": "exercice",
   "description": "Descente de charges : surface réelle et projetée, poids propres de couverture et de charpente, charge de neige Eurocode 1, combinaisons ELU et ELS.",
+  "image": {
+    "fichier": "medias/cartes/descente-de-charges.webp",
+    "alt": "Descente de charges d'une charpente jusqu'à la fondation",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Descente-de-charges/",
+    "auteur": "industrie.education"
+  },
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/Descente-de-charges : index.html"

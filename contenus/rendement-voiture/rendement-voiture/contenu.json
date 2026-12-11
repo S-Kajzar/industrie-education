@@ -3,6 +3,13 @@
   "titre": "Rendements : voiture thermique ou voiture électrique ?",
   "type": "exercice",
   "description": "Notion de rendement : chaînes énergétiques, rendement d'un bloc, rendement global par la méthode directe et par le produit des rendements.",
+  "image": {
+    "fichier": "medias/cartes/rendement-voiture.webp",
+    "alt": "Chaîne de rendement d'une voiture thermique",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/rendement-voiture/",
+    "auteur": "industrie.education"
+  },
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/rendement-voiture : index.html"

@@ -3,6 +3,13 @@
   "titre": "Cinématique graphique",
   "type": "cours",
   "description": "Cours interactif : Cinématique graphique.",
+  "image": {
+    "fichier": "medias/cartes/cinematique-cours-cinematique-graphique.webp",
+    "alt": "Construction du centre instantané de rotation d'une bielle",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/CINEMATIQUE/?ex=cours-cinematique-graphique",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Vecteur vitesse",
     "Équiprojectivité",
