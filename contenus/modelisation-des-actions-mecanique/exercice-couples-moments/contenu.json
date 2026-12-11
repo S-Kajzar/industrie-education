@@ -3,6 +3,13 @@
   "titre": "Couples et moments",
   "type": "exercice",
   "description": "Couples et moments sur cinq systèmes réels : engrenage, poulie et courroie, balance romaine, chargeur sur pneus et écran d'affichage (produit vectoriel).",
+  "image": {
+    "fichier": "medias/cartes/modelisation-exercice-couples-moments.webp",
+    "alt": "Chargeuse sur pneus et les efforts qui s'exercent sur elle",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Modelisation-des-actions-mecanique/exercice-couples-moments.html",
+    "auteur": "industrie.education"
+  },
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/Modelisation-des-actions-mecanique : exercice-couples-moments.html"

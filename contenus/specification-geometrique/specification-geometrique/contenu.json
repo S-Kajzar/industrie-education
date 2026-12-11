@@ -3,6 +3,13 @@
   "titre": "Cotation GPS : cours et exercices",
   "type": "exercice",
   "description": "Un cours interactif sur la cotation GPS et quatre exercices de spécification géométrique, chacun en mode entraînement ou en mode examen, réunis dans un seul fichier.",
+  "image": {
+    "fichier": "medias/cartes/specification-geometrique.webp",
+    "alt": "Dessin de définition d'une pièce avec ses spécifications géométriques",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Specification-geometrique/",
+    "auteur": "industrie.education"
+  },
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/Specification-geometrique : index.html"

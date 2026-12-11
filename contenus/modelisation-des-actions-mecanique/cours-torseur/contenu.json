@@ -3,6 +3,13 @@
   "titre": "Torseur d'action mécanique",
   "type": "cours",
   "description": "Cours interactif : écrire une action mécanique sous forme de torseur, changer de point de réduction et additionner des torseurs, avec un simulateur, un exemple pas à pas et un quiz.",
+  "image": {
+    "fichier": "medias/cartes/modelisation-cours-torseur.webp",
+    "alt": "Roue à denture hélicoïdale et ses composantes d'effort",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Modelisation-des-actions-mecanique/cours-torseur.html",
+    "auteur": "industrie.education"
+  },
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/Modelisation-des-actions-mecanique : cours-torseur.html"

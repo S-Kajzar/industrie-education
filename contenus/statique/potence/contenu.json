@@ -3,6 +3,13 @@
   "titre": "Potence à tirant sur mur",
   "type": "exercice",
   "description": "Statique du solide : principe fondamental de la statique appliqué à trois isolements successifs (flèche, tirant, colonne), solide soumis à deux et à trois forces, moments, vérification par un isolement global.",
+  "image": {
+    "fichier": "medias/cartes/statique-potence.webp",
+    "alt": "Schéma de la potence à tirant : mur, flèche et tirant",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/STATIQUE/potence.html",
+    "auteur": "industrie.education"
+  },
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/STATIQUE : potence.html"

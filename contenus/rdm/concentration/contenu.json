@@ -4,6 +4,13 @@
   "type": "exercice",
   "niveau": 2,
   "description": "Exercice corrigé et interactif : Concentration de contraintes.",
+  "image": {
+    "fichier": "medias/cartes/rdm-concentration.webp",
+    "alt": "Plat percé avec épaulement, soumis à un effort de traction",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/RDM/?ex=concentration",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Abaques",
     "Kt",

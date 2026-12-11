@@ -4,6 +4,13 @@
   "type": "exercice",
   "niveau": 2,
   "description": "Exercice corrigé et interactif : Cisaillement (exercice 2.4).",
+  "image": {
+    "fichier": "medias/cartes/rdm-cisaillement-poinconnage.webp",
+    "alt": "Poinçon découpant une tôle posée sur la matrice",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/RDM/?ex=cisaillement-poinconnage",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Axe de chape",
     "Poinçonnage",

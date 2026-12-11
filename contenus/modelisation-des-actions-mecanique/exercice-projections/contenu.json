@@ -3,6 +3,13 @@
   "titre": "Projections d'une force",
   "type": "exercice",
   "description": "Coordonnées d'une force dans un repère : composantes, supports inclinés, changement de repère et équilibre d'un gousset. Quatre parties à faire en mode entraînement ou en mode examen.",
+  "image": {
+    "fichier": "medias/cartes/modelisation-exercice-projections.webp",
+    "alt": "Gousset et barres soudées, avec trois forces",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Modelisation-des-actions-mecanique/exercice-projections.html",
+    "auteur": "industrie.education"
+  },
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/Modelisation-des-actions-mecanique : exercice-projections.html"

@@ -4,6 +4,13 @@
   "type": "etude",
   "niveau": 2,
   "description": "Étude de cas corrigée et interactive : Potence de trottinette.",
+  "image": {
+    "fichier": "medias/cartes/rdm-etude-potence.webp",
+    "alt": "Potence de trottinette en vue 3D",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/RDM/?ex=etude-potence",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Statique graphique",
     "Simulation",

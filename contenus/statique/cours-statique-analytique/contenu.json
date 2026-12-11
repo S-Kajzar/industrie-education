@@ -3,6 +3,13 @@
   "titre": "Statique analytique",
   "type": "cours",
   "description": "Cours interactif de statique analytique (niveau 3) : PFS, solide soumis à deux forces, torseurs des liaisons, problème plan, moment d'une force, méthode de résolution, quiz.",
+  "image": {
+    "fichier": "medias/cartes/statique-cours-statique-analytique.webp",
+    "alt": "Solide en équilibre sous l'action de deux forces opposées",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/STATIQUE/cours-statique-analytique.html",
+    "auteur": "industrie.education"
+  },
   "notions": [
     "statique"
   ],

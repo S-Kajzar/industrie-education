@@ -5,6 +5,13 @@
   "niveau": 3,
   "duree_min": 70,
   "description": "Isolements successifs d'un cadre de VTT tout suspendu.",
+  "image": {
+    "fichier": "medias/cartes/statique-cadre-velo.webp",
+    "alt": "Cadre de VTT et ses liaisons, avec les efforts appliqués",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/STATIQUE/cadre-velo.html",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Statique analytique",
     "PFS",

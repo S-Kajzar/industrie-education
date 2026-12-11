@@ -4,6 +4,13 @@
   "type": "exercice",
   "niveau": 1,
   "description": "Exercice corrigé et interactif : Cisaillement (exercice 1.2).",
+  "image": {
+    "fichier": "medias/cartes/rdm-cisaillement-n1.webp",
+    "alt": "Arbre et clavette de forme B",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/RDM/?ex=cisaillement-n1",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Articulation",
     "Clavette",

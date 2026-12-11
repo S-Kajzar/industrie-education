@@ -4,6 +4,13 @@
   "type": "cours",
   "niveau": 2,
   "description": "Cours interactif : Résistance des matériaux.",
+  "image": {
+    "fichier": "medias/cartes/rdm-cours-rdm.webp",
+    "alt": "Coupure d'une poutre : contraintes normale et tangentielle sur la section",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/RDM/?ex=cours-rdm",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Torseur de cohésion",
     "Sollicitations",
