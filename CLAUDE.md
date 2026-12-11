@@ -25,7 +25,7 @@ la note de livraison du lot (`livraisons/<lot>.md`) ; on ne la tranche pas seul.
   servi par le site, envoie une image 1×1 à `https://<code>.goatcounter.com/count` (chemin sans paramètres, titre,
   provenance sans paramètres, taille d'écran ; événements : nom et identifiant de page). Même exception pour Umami Cloud
   si `site.json` → `umami` contient l'ID du site : le même `mesure.js` envoie les mêmes données en POST à
-  `https://cloud.umami.is/api/send` (plus la langue). Jamais de script tiers (`cloud.umami.is/script.js`,
+  `https://gateway.umami.is/api/send` (plus la langue). Jamais de script tiers (`cloud.umami.is/script.js`,
   `gc.zgo.at`), jamais de cookie ni de bandeau, jamais Google Analytics. Lot 3s : le formulaire « Signaler une erreur »
   envoie, au seul clic sur « Envoyer », la page, le type, l'endroit et le message à l'adresse de `site.json` →
   `signalement` (service `signalement/`), et rien d'autre ; aucune requête au chargement. Pas de Google Fonts, pas de CDN : les

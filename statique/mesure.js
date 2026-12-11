@@ -1,7 +1,7 @@
 /* industrie.education — mesure.js (lot 1i, Umami ajouté le 11/12/2026)
    Mesure d'audience GoatCounter et/ou Umami Cloud, sans cookie ni stockage. Umami : si la balise porte
    data-umami="<ID du site>", chaque page vue et chaque événement part aussi en POST vers
-   https://cloud.umami.is/api/send (interface documentée https://umami.is/docs/api/sending-stats), avec les mêmes
+   https://gateway.umami.is/api/send (adresse et en-têtes repris du script officiel cloud.umami.is/script.js, vérifiés le 11/12/2026), avec les mêmes
    données réduites (chemin sans paramètres, titre, provenance sans paramètres, écran, langue). Pas de script.js d'Umami.
    GoatCounter : Chargé seulement quand site.json donne un code
    « goatcounter » : la balise porte l'adresse du compteur (data-goatcounter="https://<code>.goatcounter.com/count").
@@ -22,7 +22,7 @@
   if (typeof reglages.count === 'function') return; // déjà chargé
   var compteur = reglages.endpoint || (balise && balise.getAttribute('data-goatcounter')) || '';
   var umami = (balise && balise.getAttribute('data-umami')) || '';
-  var UMAMI = 'https://cloud.umami.is/api/send';
+  var UMAMI = 'https://gateway.umami.is/api/send';
 
   function local() {
     var h = window.location.hostname;
@@ -70,7 +70,8 @@
     try {
       window.fetch(UMAMI, {
         method: 'POST', keepalive: true, credentials: 'omit',
-        headers: { 'Content-Type': 'application/json' },
+        // Mêmes en-têtes que le script officiel : la passerelle d'Umami Cloud s'en sert pour router l'envoi.
+        headers: { 'Content-Type': 'application/json', 'x-umami-website-id': umami, 'x-umami-hostname': donnees.hostname },
         body: JSON.stringify({ type: 'event', payload: donnees })
       }).catch(function () {});
     } catch (erreur) { /* la mesure d'audience ne doit jamais gêner la page */ }
