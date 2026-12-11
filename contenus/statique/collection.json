@@ -6,15 +6,31 @@
     "sti2d"
   ],
   "ordre": [
-    "cadre-velo"
+    "cours-statique-graphique",
+    "cours-statique-analytique",
+    "panneau-solaire",
+    "pince-kobelco",
+    "cric-hydraulique",
+    "statique-suspension-vtt",
+    "deplacer-torseur",
+    "coffre-fort",
+    "echelle-pompier",
+    "cadre-velo",
+    "potence"
   ],
   "description": "Cours et exercices interactifs de statique : isoler un solide, modéliser les actions mécaniques, appliquer le principe fondamental de la statique.",
   "pages_d_origine": {
     "cadre-velo.html": "cadre-velo",
     "coffre-fort.html": "coffre-fort",
     "cours-statique-analytique.html": "cours-statique-analytique",
+    "cours-statique-graphique.html": "cours-statique-graphique",
+    "cric-hydraulique.html": "cric-hydraulique",
+    "deplacer-torseur.html": "deplacer-torseur",
     "echelle-pompier.html": "echelle-pompier",
     "index.html": "",
-    "potence.html": "potence"
+    "panneau-solaire.html": "panneau-solaire",
+    "pince-kobelco.html": "pince-kobelco",
+    "potence.html": "potence",
+    "suspension-vtt.html": "statique-suspension-vtt"
   }
 }

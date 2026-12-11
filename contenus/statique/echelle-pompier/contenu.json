@@ -2,7 +2,8 @@
   "id": "echelle-pompier",
   "titre": "Échelle de pompier",
   "type": "exercice",
-  "description": "Statique analytique : solide soumis à deux forces, PFS dans le plan appliqué à une échelle de pompier, pression d'alimentation d'un vérin.",
+  "partie": "Statique analytique",
+  "description": "Statique : solide soumis à deux puis à trois forces, résolution graphique et calculée d'une échelle de pompier, capacité d'un vérin double effet en poussant et en tirant.",
   "image": {
     "fichier": "medias/cartes/statique-echelle-pompier.webp",
     "alt": "Échelle de pompier sur sa tourelle, avec le vérin de levage",
@@ -13,5 +14,5 @@
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/STATIQUE : echelle-pompier.html",
-  "partie": "Statique analytique"
+  "niveau": 2
 }

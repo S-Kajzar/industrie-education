@@ -1,0 +1,18 @@
+{
+  "id": "panneau-solaire",
+  "titre": "Panneau solaire",
+  "type": "exercice",
+  "description": "Statique graphique : poids, solide soumis à deux puis à trois forces, point de concours et dynamique des forces pour un panneau solaire.",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/STATIQUE : panneau-solaire.html",
+  "niveau": 1,
+  "partie": "Statique graphique",
+  "image": {
+    "fichier": "medias/cartes/statique-panneau-solaire.webp",
+    "alt": "Panneau solaire incliné sur son pied, barre de réglage horizontale",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/STATIQUE/panneau-solaire.html",
+    "auteur": "industrie.education"
+  }
+}

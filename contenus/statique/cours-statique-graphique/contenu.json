@@ -1,0 +1,20 @@
+{
+  "id": "cours-statique-graphique",
+  "titre": "Statique graphique",
+  "type": "cours",
+  "description": "Cours interactif de statique graphique (niveau 1) : isoler un solide, PFS, solide soumis à deux et à trois forces, point de concours, dynamique des forces, quiz.",
+  "notions": [
+    "statique"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/STATIQUE : cours-statique-graphique.html",
+  "niveau": 1,
+  "image": {
+    "fichier": "medias/cartes/statique-cours-statique-graphique.webp",
+    "alt": "Bride de serrage hydraulique et son levier",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/STATIQUE/cours-statique-graphique.html",
+    "auteur": "industrie.education"
+  }
+}

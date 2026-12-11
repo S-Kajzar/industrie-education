@@ -2,7 +2,7 @@
 
 Régénéré par `python3 outils/reprendre.py` à chaque reprise ; ne pas modifier à la main.
 
-33 dépôt(s) repris, 125 fiche(s), 41.8 Mo de fichiers repris.
+33 dépôt(s) repris, 131 fiche(s), 44.0 Mo de fichiers repris.
 
 ## Dépôts écartés
 
@@ -154,7 +154,7 @@ Régénéré par `python3 outils/reprendre.py` à chaque reprise ; ne pas modifi
 
 ## STATIQUE → `contenus/statique/`
 
-- Fiches créées : 0 ; mises à jour : 5 ; poids : 2648 Ko.
+- Fiches créées : 6 ; mises à jour : 5 ; poids : 4902 Ko.
 - `cadre-velo` : champs modifiés depuis la reprise, gardés : niveau, description, mots_cles, notions.
 - `collection.json` : champs modifiés depuis la reprise, gardés : description, ordre.
 

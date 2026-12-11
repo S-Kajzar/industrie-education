@@ -3,15 +3,9 @@
   "titre": "Cadre de vélo tout terrain",
   "type": "exercice",
   "niveau": 3,
+  "partie": "Statique analytique",
   "duree_min": 70,
   "description": "Isolements successifs d'un cadre de VTT tout suspendu.",
-  "image": {
-    "fichier": "medias/cartes/statique-cadre-velo.webp",
-    "alt": "Cadre de VTT et ses liaisons, avec les efforts appliqués",
-    "licence": "oeuvre-personnelle",
-    "source": "https://s-kajzar.github.io/STATIQUE/cadre-velo.html",
-    "auteur": "industrie.education"
-  },
   "mots_cles": [
     "Statique analytique",
     "PFS",
@@ -22,8 +16,14 @@
     "pfs",
     "solide-deux-forces"
   ],
+  "image": {
+    "fichier": "medias/cartes/statique-cadre-velo.webp",
+    "alt": "Cadre de VTT et ses liaisons, avec les efforts appliqués",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/STATIQUE/cadre-velo.html",
+    "auteur": "industrie.education"
+  },
   "statut": "relu",
   "mode": "repris",
-  "source": "S-Kajzar/STATIQUE : cadre-velo.html",
-  "partie": "Statique analytique"
+  "source": "S-Kajzar/STATIQUE : cadre-velo.html"
 }
