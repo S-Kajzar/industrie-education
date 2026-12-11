@@ -104,7 +104,33 @@
     return etapes;
   }
 
-  // Titre de l'accueil : celui du moment (heure locale), ou, une visite sur deux, une accroche de la période tirée au hasard ;
+  // Rotation sans redite (11/12/2026) : un ordre mélangé des n éléments est gardé dans le navigateur (localStorage,
+  // sans cookie) ; chaque appel donne le suivant. Aucun ne revient avant que tous aient été vus, et le premier d'un
+  // nouveau tour n'est jamais le dernier du précédent. Le tout premier tour commence par l'élément 0.
+  function suivantSansRedite(cle, n) {
+    var etat = null;
+    try { etat = JSON.parse(localStorage.getItem(cle)); } catch (e) { etat = null; }
+    function melange(premier, eviter) {
+      var ordre = [];
+      for (var i = 0; i < n; i++) if (i !== premier) ordre.push(i);
+      for (var j = ordre.length - 1; j > 0; j--) {
+        var t = auHasard(j + 1);
+        var x = ordre[j]; ordre[j] = ordre[t]; ordre[t] = x;
+      }
+      if (premier >= 0) ordre.unshift(premier);
+      else if (ordre.length > 1 && ordre[0] === eviter) ordre.push(ordre.shift());
+      return { n: n, o: ordre, p: 0 };
+    }
+    if (!etat || etat.n !== n || !etat.o || etat.o.length !== n || typeof etat.p !== 'number') etat = melange(0, -1);
+    if (etat.p >= n) etat = melange(-1, etat.o[n - 1]);
+    var choix = etat.o[etat.p];
+    etat.p += 1;
+    try { localStorage.setItem(cle, JSON.stringify(etat)); } catch (e) { /* stockage refusé : tirage sans mémoire */ }
+    return choix;
+  }
+
+  // Titre de l'accueil : le titre du moment (heure locale) et les accroches de la période forment une liste parcourue
+  // sans redite, une par visite (le titre du moment ouvre le premier tour) ;
   // puis tapé au clavier, faute comprise. Le h1 reçoit tout de suite le texte final (lecteurs d'écran, moteurs) ;
   // la frappe est une copie masquée aux lecteurs d'écran, dans la même case : rien ne bouge.
   function titreEvolutif() {
@@ -121,7 +147,8 @@
     var heure = maintenant.getHours();
     var periode = jour !== 0 && jour !== 6 && heure >= 6 && heure < 18 ? 'journee' : 'soir';
     var accroches = tous('.accueil-titre-variante[data-accroche="' + periode + '"]');
-    var choisie = accroches.length && Math.random() < 0.5 ? accroches[auHasard(accroches.length)] : variante;
+    var liste = [variante].concat(accroches);
+    var choisie = liste[suivantSansRedite('ie-titres-' + periode, liste.length)];
     titre.textContent = choisie.textContent;
     titre.setAttribute('data-moment', moment);
     if (choisie !== variante) titre.setAttribute('data-accroche', periode);

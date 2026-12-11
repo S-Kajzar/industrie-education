@@ -104,7 +104,7 @@ que le code change ; « Vérifier le code » lance la suite complète sur chaque
 
 ## Checklist avant de livrer
 
-- [ ] Tests verts (`npm test`), y compris : aucun lien cassé, aucune requête tierce, poids de l'accueil.
+- [ ] Tests verts (`npm test`), y compris : aucun lien cassé, aucune requête tierce, LCP et CLS de l'accueil.
 - [ ] La suite publication passe sur un dépôt sans contenu (`npm run test:critere`, lot 1h) : aucun test de la suite
       « publication » ne suppose un contenu précis ; un test de comportement passe sur un site d'essai.
 - [ ] Chaque nouveau fichier de tests est classé « publication » ou « code » dans `tests/suites.js` (lot 1f) ; les tests
