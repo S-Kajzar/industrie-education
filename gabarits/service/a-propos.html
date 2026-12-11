@@ -3,7 +3,7 @@
 <h2 id="principes">Principes</h2>
 <ul>
 <li>Gratuit, sans compte, sans cookie.</li>
-<li>Aucune donnée personnelle collectée, aucune ressource chargée depuis un autre site{% if site.goatcounter %}, à l’exception de la mesure d’audience GoatCounter, sans cookie, qui compte de façon anonyme les pages vues et quelques actions (annales commencées, copies corrigées, projections){% endif %}.</li>
+<li>Aucune donnée personnelle collectée, aucune ressource chargée depuis un autre site{% if site.goatcounter or site.umami %}, à l’exception de la mesure d’audience ({% if site.goatcounter %}GoatCounter{% endif %}{% if site.goatcounter and site.umami %} et {% endif %}{% if site.umami %}Umami{% endif %}), sans cookie, qui compte de façon anonyme les pages vues et quelques actions (annales commencées, copies corrigées, projections){% endif %}.</li>
 <li>Utilisable sur ordinateur, tablette et téléphone, et au vidéoprojecteur.</li>
 </ul>
 

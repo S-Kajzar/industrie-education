@@ -74,6 +74,8 @@ GABARITS = Path(os.environ.get("INDUSTRIE_GABARITS") or DEPOT / "gabarits")
 # (statique/mesure.js) ; le seul hôte extérieur contacté est celui du compteur.
 GOATCOUNTER_COMPTEUR = "https://{code}.goatcounter.com/count"
 GOATCOUNTER_CODE = r"^[a-z0-9](?:[a-z0-9-]{0,48}[a-z0-9])?$"
+# Umami Cloud (11/12/2026), en parallèle : « umami » de site.json = ID du site (UUID). Envoi par mesure.js, sans script Umami.
+UMAMI_ID = r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
 # Paquet npm du back-office (npm install). La variable d'environnement permet aux tests d'en simuler l'absence.
 SVELTIA = Path(os.environ.get("INDUSTRIE_SVELTIA") or DEPOT / "node_modules" / "@sveltia" / "cms")
 # Modules que Sveltia charge à la demande depuis unpkg.com et que le site sert lui-même (table d'import de
@@ -632,9 +634,14 @@ def charger_site(lecteur):
         raise ErreurConstruction("site.json : « origine » doit être de la forme « https://hote », sans « / » final.")
     if not isinstance(site.get("indexable"), bool):
         raise ErreurConstruction("site.json : « indexable » doit valoir true ou false.")
-    # Réglages d'Umami (avant le lot 1i) : plus lus, ignorés.
-    for ancien in ("umami", "umami_script"):
-        site.pop(ancien, None)
+    site.pop("umami_script", None)  # ancien réglage, ignoré : l'adresse d'envoi est fixe (mesure.js)
+    umami = site.get("umami") or ""
+    if not isinstance(umami, str) or (umami.strip() and not re.match(UMAMI_ID, umami.strip().lower())):
+        raise ErreurConstruction(
+            "site.json : « umami » doit être vide ou contenir l'ID du site Umami "
+            "(36 caractères, ex. « 0f3c4b5a-1234-4cde-9abc-0123456789ab »)."
+        )
+    site["umami"] = umami.strip().lower()
     code = site.get("goatcounter") or ""
     if not isinstance(code, str) or (code.strip() and not re.match(GOATCOUNTER_CODE, code.strip())):
         raise ErreurConstruction(
@@ -2745,7 +2752,7 @@ class Constructeur:
                                        "**incomplètes** (Réglages du site : " + ", ".join(manquantes) + ")"),
             "- Ouvert aux moteurs de recherche (indexable) : " + ("**oui**" if self.site["indexable"] else
                                                                   "**non** (préproduction)"),
-            "- Mesure d’audience : " + ("**GoatCounter**" if self.site["goatcounter"] else "**aucune**"),
+            "- Mesure d’audience : " + (" + ".join(n for n, v in (("**GoatCounter**", self.site["goatcounter"]), ("**Umami**", self.site["umami"])) if v) or "**aucune**"),
             "",
         ]
         return "\n".join(lignes)
@@ -2776,7 +2783,7 @@ class Constructeur:
             f"(dont {repris} autonome{'s' if repris > 1 else ''}), {pluriel(len(self.annales), 'annale')}, "
             f"{pluriel(len(self.images.publiees), 'image')} traitée{'s' if len(self.images.publiees) > 1 else ''}.",
             "Indexation : " + ("autorisée." if self.site["indexable"] else "interdite (noindex, robots.txt fermé)."),
-            "Mesure d’audience : " + ("GoatCounter." if self.site["goatcounter"] else "aucune (site.json, « goatcounter » vide)."),
+            "Mesure d’audience : " + (" + ".join(n for n, v in (("GoatCounter", self.site["goatcounter"]), ("Umami", self.site["umami"])) if v) + "." if (self.site["goatcounter"] or self.site["umami"]) else "aucune (site.json, « goatcounter » et « umami » vides)."),
         ]
         brouillons = [b["fiche"] for b in self.brouillons]
         if brouillons:

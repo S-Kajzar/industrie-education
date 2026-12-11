@@ -175,7 +175,7 @@ test('le dépôt factice, sans erreur, se construit', () => {
 test('GoatCounter : mesure.js et adresse du compteur sur chaque page, contenus repris compris, quand site.json donne un code', () => {
   avecDepot((ecrire) => {
     const site = lireEssai('site.json');
-    ecrire('site.json', { ...site, goatcounter: 'essai-ie' });
+    ecrire('site.json', { ...site, goatcounter: 'essai-ie', umami: '' });
     ecrire('contenus/essai/trois/contenu.json', contenu('trois', { mode: 'repris' }));
     ecrire('contenus/essai/trois/index.html', REPRIS);
   }, (resultat, racine) => {
@@ -210,7 +210,7 @@ test('indexable : robots.txt ouvert avec le sitemap, plus de noindex', () => {
   });
 });
 
-test('goatcounter : code de compte seul exigé ; anciens réglages Umami ignorés', () => {
+test('goatcounter : code de compte seul exigé ; umami : ID du site seul exigé', () => {
   const reglages = () => lireEssai('site.json');
   for (const mauvais of ['https://essai.goatcounter.com/count', 'Essai', 'essai.goatcounter.com', '-essai', 'essai_ie', 12]) {
     avecDepot((ecrire) => ecrire('site.json', { ...reglages(), goatcounter: mauvais }), (resultat) => {
@@ -218,12 +218,20 @@ test('goatcounter : code de compte seul exigé ; anciens réglages Umami ignoré
       expect(resultat.stderr).toContain('« goatcounter » doit être vide ou contenir le code du compte GoatCounter');
     });
   }
+  for (const mauvais of ['https://cloud.umami.is/script.js', '0f3c4b5a', 12]) {
+    avecDepot((ecrire) => ecrire('site.json', { ...reglages(), umami: mauvais }), (resultat) => {
+      expect(resultat.status, String(mauvais)).toBe(1);
+      expect(resultat.stderr).toContain('« umami » doit être vide ou contenir l\'ID du site Umami');
+    });
+  }
+  // Umami seul : mesure.js porte l'ID, sans adresse GoatCounter ; aucun script d'Umami chargé.
   avecDepot((ecrire) => ecrire('site.json', {
-    ...reglages(), umami: '0f3c4b5a-1234-4cde-9abc-0123456789ab', umami_script: 'https://cloud.umami.is/script.js',
+    ...reglages(), goatcounter: '', umami: '0F3C4B5A-1234-4cde-9abc-0123456789ab', umami_script: 'https://cloud.umami.is/script.js',
   }), (resultat, racine) => {
     expect(resultat.status, resultat.stderr).toBe(0);
     const accueil = fs.readFileSync(path.join(racine, '_site', 'index.html'), 'utf8');
-    expect(accueil).not.toMatch(/umami|goatcounter|mesure\.js/i);
+    expect(accueil).toMatch(/<script src="[^"]*\/_\/mesure\.js" data-umami="0f3c4b5a-1234-4cde-9abc-0123456789ab" defer><\/script>/);
+    expect(accueil).not.toMatch(/goatcounter|script\.js/i);
   });
 });
 
