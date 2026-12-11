@@ -48,11 +48,13 @@
 }
 
 /* ---------- mode sombre « néon rétro » (DESIGN § 2 bis) ----------
-   Pages du site seulement (corps .vitrine ou .atelier) : un fichier autonome (contenu repris, annale) garde ses propres
-   couleurs, en clair, avec son enveloppe. Suit le réglage du système, sauf choix enregistré par le bouton de l'en-tête
+   Pages du site (corps .vitrine ou .atelier). Un fichier autonome (contenu repris, annale) garde ses propres couleurs,
+   en clair, avec son enveloppe ; sauf s'il porte le repère <meta name="ie-theme" content="clair sombre"> (gabarit des
+   exercices depuis le 11/12/2026) : il gère lui-même son thème sombre et l'enveloppe le suit. Suit le réglage du système, sauf choix enregistré par le bouton de l'en-tête
    (html[data-theme], localStorage, sans cookie). Jamais à l'impression (@media screen) ni en mode projection.
    Les deux blocs portent les mêmes valeurs (vérifié par tests/theme.spec.js). */
 @media screen and (prefers-color-scheme:dark){
+  html:not([data-theme="clair"]):not([data-mode="projection"]):has(meta[name="ie-theme"][content~="sombre"]) :is(.enveloppe-tete,.enveloppe-pied,.enveloppe-fiche),
   html:not([data-theme="clair"]):not([data-mode="projection"]) body:where(.vitrine,.atelier){
     --beton:#07080B; --papier:#12151B; --encre:#ECEFF3; --encre-2:#A9B4BE;
     --trait:#6B7682; --trait-fin:#262C35;
@@ -70,6 +72,7 @@
   }
 }
 @media screen{
+  html[data-theme="sombre"]:not([data-mode="projection"]):has(meta[name="ie-theme"][content~="sombre"]) :is(.enveloppe-tete,.enveloppe-pied,.enveloppe-fiche),
   html[data-theme="sombre"]:not([data-mode="projection"]) body:where(.vitrine,.atelier){
     --beton:#07080B; --papier:#12151B; --encre:#ECEFF3; --encre-2:#A9B4BE;
     --trait:#6B7682; --trait-fin:#262C35;
@@ -128,10 +131,17 @@ body:where(.vitrine,.atelier),.enveloppe-tete,.enveloppe-pied,.enveloppe-fiche,.
 :where(.vitrine,.atelier) .badge-niveau{background:var(--vert); color:var(--sur-vert)}
 :where(.vitrine,.atelier) .badge-theme{background:none; color:var(--encre); border:1px solid var(--trait); padding:1px 7px; font-weight:600}
 :where(.vitrine,.atelier) .badge-specialite{background:var(--bleu-pale); color:var(--bleu); border:1px solid var(--bleu); padding:1px 7px}
-:where(.vitrine,.atelier) .annales-filtres{margin:0 0 24px}
+/* Filtres sur une ligne (11/12/2026) : les groupes se suivent et ne passent à la ligne que faute de place ;
+   empilés seulement sur mobile. */
+:where(.vitrine,.atelier) .annales-filtres{display:flex; flex-wrap:wrap; align-items:center; gap:12px 36px; margin:0 0 24px}
 :where(.vitrine,.atelier) .annales-filtres[hidden]{display:none}
-:where(.vitrine,.atelier) .annales-filtre{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 10px}
-:where(.vitrine,.atelier) .annales-filtre-titre{font:700 1.05rem/1.2 var(--f-titre); min-width:6.5em}
+:where(.vitrine,.atelier) .annales-filtre{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0}
+:where(.vitrine,.atelier) .annales-filtre-titre{font:700 1.05rem/1.2 var(--f-titre); margin-right:4px}
+@media (max-width:640px){
+  :where(.vitrine,.atelier) .annales-filtres{display:block}
+  :where(.vitrine,.atelier) .annales-filtre{margin:0 0 10px}
+  :where(.vitrine,.atelier) .annales-filtre-titre{min-width:6.5em; margin-right:0}
+}
 :where(.vitrine,.atelier) .annales-filtre button{min-height:44px; border:1px solid var(--bleu); color:var(--bleu); background:var(--bleu-pale); font:700 .95rem/1.2 var(--f-texte); padding:6px 12px; cursor:pointer}
 :where(.vitrine,.atelier) .annales-filtre button[aria-pressed="true"]{background:var(--bleu); color:var(--papier)}
 :where(.vitrine,.atelier) .annales-filtre .filtre-nb{font-weight:400; margin-left:4px; color:inherit}
@@ -660,8 +670,12 @@ html[data-mode="projection"] :where(.vitrine,.atelier) .bandeau-accueil{color:va
 :where(.vitrine,.atelier) .grille-large{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:24px 16px}
 :where(.vitrine,.atelier) .grille-large>li{display:flex; min-width:0}
 :where(.vitrine,.atelier) .page-large .service-corps{max-width:none}
-:where(.vitrine,.atelier) .page-large .service-corps>*:not(.credits){max-width:72ch}
-:where(.vitrine,.atelier) .page-large .credits{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+/* À propos, Mentions légales (11/12/2026) : toute la largeur, en grille de rubriques ; chaque rubrique garde des
+   lignes lisibles, les rubriques se rangent côte à côte sur grand écran, l'une sous l'autre sur mobile. */
+:where(.vitrine,.atelier) .page-large .service-corps:has(.service-bloc){display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr)); gap:0 56px; align-items:start}
+:where(.vitrine,.atelier) .page-large .service-corps>:not(.service-bloc){grid-column:1/-1}
+:where(.vitrine,.atelier) .page-large .service-corps p,:where(.vitrine,.atelier) .page-large .service-corps li{max-width:none}
+:where(.vitrine,.atelier) 
 :where(.vitrine,.atelier) .vignette-detail{display:block; margin-top:6px; font:600 .875rem/1.2 var(--f-texte); text-transform:none; opacity:.9}
 @media (max-width:640px){:where(.vitrine,.atelier) .bandeau-page{min-height:200px; align-items:flex-end}}
 

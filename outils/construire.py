@@ -28,7 +28,7 @@ Rien n'est publié au statut « brouillon ». Deux sortes d'erreurs (lot 1e) :
     (JSON invalide) est ignorée et signalée. Le reste du site se construit, sans lien vers les fiches retenues ;
   - erreur de structure ou de code (site.json, catalogue/, gabarit, paquet du back-office…) : la construction s'arrête
     et rien n'est publié.
-Une image ne retient jamais sa fiche : crédit complet, elle est publiée et citée sur /mentions-legales/#credits ; crédit incomplet et
+Une image ne retient jamais sa fiche : crédit complet (saisi dans sa fiche), elle est publiée ; crédit incomplet et
 case « J'accepte le risque » cochée, elle est publiée et listée « à régulariser » ; sinon, elle n'est pas publiée (le
 bandeau typographique la remplace) et elle est signalée « à corriger ».
 
@@ -181,8 +181,14 @@ PERIODES_ACCROCHE = ("journee", "soir")
 A_LA_UNE_MIN, A_LA_UNE_MAX = 3, 6
 ANNALES_ACCUEIL = 3
 # Accueil immersif (11/12/2026, catalogue/accueil.json) : photos du bandeau, vignettes des rubriques, rangées de cartes.
-SOURCES_RANGEE = ("a-la-une", "liste", "type", "recents", "annales", "a-venir", "notions")
+SOURCES_RANGEE = ("a-la-une", "liste", "type", "recents", "annales", "a-venir", "notions", "audience")
 CARTES_RANGEE = 8
+# Rangées « audience » (Top 10, Ressources populaires ; décision de Sébastien, 11/12/2026) : vraies statistiques
+# GoatCounter lues par outils/audience.py dans .cache/audience.json. Une carte n'y entre qu'à partir de
+# AUDIENCE_SEUIL visites sur la période ; la rangée reste masquée sous AUDIENCE_MINIMUM cartes : jamais de faux
+# classement.
+AUDIENCE_SEUIL = 3
+AUDIENCE_MINIMUM = 3
 VIGNETTES_RUBRIQUES = (("annales", "Annales", "annales/"), ("labo", "Labo", "labo/"))
 
 IDENTIFIANT = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -212,7 +218,7 @@ SERVICE = (
 SERVICE_RETIRES = (
     ("enseignants/", "a-propos/#partager", "À propos"),
     ("partenaires/", "a-propos/#financement", "À propos"),
-    ("credits/", "mentions-legales/#credits", "Mentions légales"),
+    ("credits/", "mentions-legales/#sources-et-licences", "Mentions légales"),
 )
 
 
@@ -924,7 +930,8 @@ def charger_accueil(lecteur, themes):
         rangees.append({"titre": r["titre"].strip(), "source": r["source"],
                         "types": [t for t in r.get("types") or [] if isinstance(t, str)],
                         "contenus": [x for x in r.get("contenus") or [] if isinstance(x, str) and x.strip()],
-                        "classement": r.get("classement") is True})
+                        "classement": r.get("classement") is True,
+                        "periode": str(r.get("periode") or 7)})
     return {"bandeau": [b for b in bandeau if b], "vignettes": {k: v for k, v in vignettes.items() if v},
             "rangees": rangees, "pages": pages, "filieres": filieres}
 
@@ -2022,22 +2029,6 @@ class Images:
         return {"alt": image["alt"], "variantes": sorties, "largeur": sorties[0]["largeur"],
                 "hauteur": sorties[0]["hauteur"]}
 
-    def credits(self):
-        """Entrées des crédits (/mentions-legales/#credits) : images publiées avec un crédit complet, une par fichier."""
-        par_fichier = {}
-        for image in self.evaluees:
-            if image["etat"] != "publiee":
-                continue
-            entree = par_fichier.setdefault(image["fichier"], {
-                "fichier": image["fichier"], "auteur": image["auteur"], "source": image["source"],
-                "licence": image["licence"], "licence_nom": LICENCES[image["licence"]],
-                "banque": BANQUES_IMAGES.get(image["licence"], ("", ""))[0],
-                "reference_autorisation": image["reference_autorisation"], "usages": [],
-            })
-            if image["usage"] not in entree["usages"]:
-                entree["usages"].append(image["usage"])
-        return sorted(par_fichier.values(), key=lambda e: cle_tri(e["usages"][0]))
-
 
 # ---------------------------------------------------------------------------
 # Construction
@@ -2519,6 +2510,29 @@ class Constructeur:
         """Les cartes les mieux illustrées d'abord (tri stable : à note égale, l'ordre d'origine est gardé)."""
         return sorted(cartes, key=lambda c: -self.note_illustration(c))
 
+    def par_audience(self, cartes, periode):
+        """Cartes classées par visites sur la période (« 7 » ou « 30 » jours), d'après .cache/audience.json.
+        Sans fichier (pas de jeton, essai local, dépôt factice) : aucune carte, la rangée est masquée."""
+        fichier = self.racine / ".cache" / "audience.json"
+        try:
+            visites = json.loads(fichier.read_text(encoding="utf-8"))["periodes"][periode]
+        except (OSError, ValueError, KeyError, TypeError):
+            return []
+        base = self.site["base"].strip("/")
+        par_chemin = {c["chemin"].strip("/"): c for c in cartes}
+        compte = {}
+        for chemin, nb in visites.items():
+            if not isinstance(chemin, str) or not isinstance(nb, int):
+                continue
+            chemin = chemin.strip("/")
+            if base and (chemin == base or chemin.startswith(base + "/")):
+                chemin = chemin[len(base):].strip("/")
+            carte = par_chemin.get(chemin)
+            if carte is not None:
+                compte[chemin] = (compte.get(chemin, (0, carte))[0] + nb, carte)
+        classees = sorted(compte.values(), key=lambda x: -x[0])
+        return [c for nb, c in classees if nb >= AUDIENCE_SEUIL]
+
     def rangees_accueil(self):
         """Rangées de cartes de l'accueil, dans l'ordre de catalogue/accueil.json ; une rangée vide n'est pas affichée
         (« Top 10 » et « Ressources populaires » restent vides tant qu'aucun classement n'est saisi)."""
@@ -2548,6 +2562,10 @@ class Constructeur:
                 genre = "a-venir"
                 photos = self.accueil["vignettes_publiees"]
                 elements = [{**s, "photo": photos.get(s["id"])} for s in self.a_venir if not s.get("contenus")]
+            elif r["source"] == "audience":
+                elements = self.par_audience(cartes, r["periode"])[:10 if r["classement"] else CARTES_RANGEE]
+                if len(elements) < AUDIENCE_MINIMUM:
+                    elements = []
             elif r["source"] == "notions":
                 genre = "notions"
                 compte = {}
@@ -2782,9 +2800,9 @@ class Constructeur:
     def pages_annales(self):
         lignes = ["Sujets d’examen corrigés et interactifs, par filière."]
         self.rendre(
-            "annales.html", "annales/", "Annales",
+            "annales.html", "annales/", "Annales interactives",
             "Annales de sciences industrielles, corrigées et interactives, classées par filière.",
-            registre="vitrine", avec_bande=False, rubrique="annales", h1="Annales", lignes=lignes, photo_page=self.accueil["pages_publiees"].get("annales"),
+            registre="vitrine", avec_bande=False, rubrique="annales", h1="Annales interactives", lignes=lignes, photo_page=self.accueil["pages_publiees"].get("annales"),
             filiere=None, publics=self.publics, annales=self.annales,
             photos_filieres=self.accueil["filieres_publiees"],
         )
@@ -2818,17 +2836,16 @@ class Constructeur:
         )
 
     def pages_service(self):
-        credits = self.images.credits()
         annales = sorted(self.annales, key=lambda a: cle_tri(a["titre"]))
         for chemin, page, titre, description in SERVICE:
             self.rendre(
                 "service.html", chemin, titre, description, registre="vitrine", avec_bande=False,
-                h1=titre, sous_titre="", page=page, credits=credits, annales=annales,
+                h1=titre, sous_titre="", page=page, annales=annales,
                 photo_page=self.accueil["pages_publiees"].get(chemin.strip("/")),
             )
         self.rendre(
             "service.html", "404.html", "Page introuvable", "Cette page n’existe pas ou a changé d’adresse.",
-            registre="vitrine", avec_bande=False, h1="Page introuvable", sous_titre="", page="404", credits=credits,
+            registre="vitrine", avec_bande=False, h1="Page introuvable", sous_titre="", page="404",
             annales=annales,
         )
         gabarit = self.env.get_template("correspondance.html")

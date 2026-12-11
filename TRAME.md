@@ -63,7 +63,7 @@ Adresses relatives à la racine du site (préfixe `/industrie-education/` en pr�
 | Labo | `/labo/`, puis `/labo/<tp>/` | `vitrine-section`, puis `labo` |
 | Maquettes | `/maquettes/`, puis `/maquettes/<maquette>/` | `vitrine-section`, puis `maquette` |
 | Méthodes | `/methodes/`, `/methodes/<article>/` | `methodes`, `article` |
-| Service | `/a-propos/`, `/mentions-legales/` (crédits compris). Retirées le 11/12/2026, adresses redirigées : `/enseignants/` → `/a-propos/#partager`, `/partenaires/` → `/a-propos/#financement`, `/credits/` → `/mentions-legales/#credits` | `service` |
+| Service | `/a-propos/`, `/mentions-legales/`. Retirées le 11/12/2026, adresses redirigées : `/enseignants/` → `/a-propos/#partager`, `/partenaires/` → `/a-propos/#financement`, `/credits/` → `/mentions-legales/#sources-et-licences` (liste de crédits supprimée le 11/12/2026) | `service` |
 | Back-office (hors du site public) | `/admin/` | `admin` (Sveltia CMS) |
 | Erreur | `/404.html` | `service` |
 
@@ -342,8 +342,8 @@ l'échec se répète, transmettre le résumé à une session Claude Code). Les f
 
 - **Crédit saisi avec l'image** (lot 1e) : chaque champ image (cartes des contenus et annales, planches de l'accueil,
   des thèmes, de Labo et Maquettes) est un objet : fichier, texte alternatif, licence, source (adresse), auteur,
-  référence d'autorisation, et la case `risque_accepte`. Plus de registre `medias/CREDITS.json` : la page `/credits/`
-  et le résumé de publication sont produits à partir des fiches.
+  référence d'autorisation, et la case `risque_accepte`. Plus de registre `medias/CREDITS.json` : le résumé de publication est produit à partir des fiches (plus de page de
+  crédits depuis le 11/12/2026, décision de Sébastien).
 - **Licences acceptées** (liste fermée) : `domaine-public`, `cc0`, `oeuvre-personnelle` (photo ou dessin de
   Sébastien), `autorisation-ecrite` (référence de l'autorisation obligatoire, ex. un constructeur), et, depuis le
   lot 1h (décision du 30/11), `pexels` (« Licence Pexels ») et `unsplash` (« Licence Unsplash ») : usage commercial et
@@ -351,8 +351,7 @@ l'échec se répète, transmettre le résumé à une session Claude Code). Les f
   n'est complet qu'avec l'**adresse de la page de la photo** (champ « source »), sur `pexels.com` ou `unsplash.com`
   (sous-domaines compris) ; l'auteur est recommandé. Sans adresse valable, le crédit est incomplet et la case de
   risque s'applique. Depuis le 11/12/2026 (décision de Sébastien, photos du bandeau et des vignettes de l'accueil),
-  `pixabay` (« Licence Pixabay ») aussi, même règle, adresse sur `pixabay.com`. Ligne de `/credits/` : « Photo : <auteur>, Pexels (licence Pexels) », avec un lien vers la page
-  de la photo. Ni personne reconnaissable, ni marque ou logo visible. Toute autre banque d'images reste interdite
+  `pixabay` (« Licence Pixabay ») aussi, même règle, adresse sur `pixabay.com`. Ni personne reconnaissable, ni marque ou logo visible. Toute autre banque d'images reste interdite
   (Freepik, Adobe Stock, Shutterstock, Pixabay…). Les anciennes vignettes du site ne sont reprises qu'une fois leur
   licence vérifiée et déclarée.
 - **Sources d'annales à régulariser** (lot 1g) : sur le modèle des images à régulariser, une annale publiée sans
@@ -360,8 +359,7 @@ l'échec se répète, transmettre le résumé à une session Claude Code). Les f
 - **Case de risque** (V1) : « J'accepte le risque : image publiée sans crédit », décochée par défaut, cochée par
   Sébastien seul. Trois cas : crédit complet (licence de la liste, référence pour une autorisation écrite, adresse de
   la photo pour Pexels et Unsplash) →
-  image publiée et citée sur `/credits/` ; crédit absent ou incomplet et case cochée → image publiée, absente de
-  `/credits/`, listée « Images à régulariser » ; ni l'un ni l'autre → image non publiée (bandeau typographique à la
+  image publiée ; crédit absent ou incomplet et case cochée → image publiée, listée « Images à régulariser » ; ni l'un ni l'autre → image non publiée (bandeau typographique à la
   place), signalée « À corriger ». La case ne couvre que l'absence de crédit : une licence hors liste n'est jamais
   publiée, et **jamais d'image générée par IA**. Une image ne retient jamais sa fiche. Claude n'ajoute aucune image et
   ne coche jamais la case. Une image téléversée que plus aucune fiche ne cite est signalée « image orpheline ».
@@ -376,8 +374,8 @@ l'échec se répète, transmettre le résumé à une session Claude Code). Les f
   (480 px, plus une variante 960 px pour les écrans denses), recadrée au format de la carte.
 - **Affichage** : voir DESIGN § 9. Texte alternatif facultatif : laissé vide, l'image est décorative (`alt=""`), ce
   qui convient à une image de carte posée à côté de son titre.
-- **Crédits** : page `/credits/` générée à partir des fiches (usage, auteur, licence, source), sans les images à
-  régulariser.
+- **Crédits** : plus de liste publique (décision de Sébastien, 11/12/2026) ; le crédit reste saisi dans la fiche. Chaque
+  annale cite son sujet d'origine au bas de sa page (attribution exigée par CC BY-NC-SA et Licence Ouverte).
 - **Circuit** : Claude propose des planches (lien, licence) ; Sébastien les télécharge et les téléverse par le
   back-office ; la construction les traite et les publie.
 
@@ -510,7 +508,7 @@ dans la fiche, **indépendamment de `afficher_origine`**, avec un lien sur le no
 - Autorisation écrite : « Reproduit avec l'autorisation de <éditeur>. »
 - Œuvre personnelle : « Sujet original : industrie.education. »
 
-La page `/credits/` a une section « Annales » (titre, éditeur et lien source, licence). Contrôle « annale parfaite »
+Chaque annale cite au bas de sa page son éditeur, le lien source et la licence. Contrôle « annale parfaite »
 (lot 1e) : avant la construction, chaque fichier d'annale doit obtenir 20/20 avec une copie entièrement juste, dans
 les deux modes, sans erreur JavaScript (`outils/verifier-annales.js`). Une annale relue qui échoue est retenue ; pour
 un brouillon ou une nouvelle version, c'est un avertissement. Le test « annale parfaite » vérifie ensuite les annales

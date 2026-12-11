@@ -73,6 +73,10 @@ la note de livraison du lot (`livraisons/<lot>.md`) ; on ne la tranche pas seul.
   ne pose `relu` que si Sébastien a coché la case « Déjà relus et testés : publier dès l'import » dans le dépôt (et
   si le fichier passe les contrôles et le 20/20) ; Claude ne la coche jamais. Sinon, l'import crée des brouillons.
 - **Référencement** : aucune page créée seulement pour se classer ; aucune génération d'articles en masse.
+- **Thème sombre des exercices** (décision de Sébastien, 11/12/2026) : tout exercice ou annale produit à partir de
+  `production/gabarit-exercice-interactif.html` garde le repère `<meta name="ie-theme" content="clair sombre">`, le script
+  de thème et les jetons sombres du gabarit, sans couleur en dur dans le contenu (DESIGN § 2 bis). Les contenus déjà
+  publiés ne sont pas transformés tant que Sébastien ne l'a pas demandé.
 
 ## Langue
 

@@ -16,6 +16,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Chaque nuit (4 h 17 UTC) : Top 10 et « Ressources populaires » recalculés d'après GoatCounter (outils/audience.py).
+  schedule:
+    - cron: '17 4 * * *'
 
 # L'import écrit dans le dépôt (fiches créées, fichiers rangés) : permission d'écriture sur le contenu, et rien
 # d'autre. Les commits faits avec ce jeton ne relancent pas l'Action : l'import est publié dans la même exécution.
@@ -80,6 +83,13 @@ jobs:
         run: |
           adresse=$(python3 -c "import json; s = json.load(open('site.json')); print(s['origine'] + s['base'] + 'admin/etat.json')")
           curl -fsSL "$adresse" -o .cache/etat-en-ligne.json || echo "Pas d'état en ligne (première publication du lot 1e)."
+
+      # Top 10 de l'accueil : vraies visites GoatCounter (7 et 30 jours), lues avec le jeton de lecture rangé dans
+      # les secrets du dépôt. Sans jeton ou en cas d'erreur : rien n'est écrit, les rangées restent masquées.
+      - name: Lire l'audience (Top 10)
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: python3 outils/audience.py
 
       # Résumé de publication de Sébastien : « À corriger » d'abord, puis images à régulariser, import, tableau de
       # bord éditorial. Des titres, des chemins et des comptes ; aucun secret.

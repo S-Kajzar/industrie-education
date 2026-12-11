@@ -465,8 +465,8 @@
     },
     {
       "titre": "Top 10 du moment",
-      "source": "liste",
-      "contenus": [],
+      "source": "audience",
+      "periode": "7",
       "classement": true
     },
     {
@@ -494,8 +494,8 @@
     },
     {
       "titre": "Ressources populaires",
-      "source": "liste",
-      "contenus": []
+      "source": "audience",
+      "periode": "30"
     },
     {
       "titre": "Ça arrive bientôt",

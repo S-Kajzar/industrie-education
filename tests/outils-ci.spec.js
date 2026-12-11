@@ -129,7 +129,9 @@ test.describe('workflows', () => {
   test('« Publier le site » : suite « publication » pour un commit de contenu seul, complète sinon, rapport des tests', () => {
     const w = workflow('publier.yml');
     expect(w.name).toBe('Publier le site');
-    expect(Object.keys(w.on).sort()).toEqual(['push', 'workflow_dispatch']);
+    // Chaque nuit : Top 10 recalculé d'après GoatCounter (11/12/2026).
+    expect(Object.keys(w.on).sort()).toEqual(['push', 'schedule', 'workflow_dispatch']);
+    expect(w.on.schedule).toEqual([{ cron: '17 4 * * *' }]);
     expect(w.on.push).toEqual({ branches: ['main'] });
     expect(w.on.push.paths).toBeUndefined();
     expect(w.permissions).toEqual({ contents: 'write', actions: 'read' });

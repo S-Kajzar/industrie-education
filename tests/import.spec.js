@@ -406,7 +406,7 @@ function imageEssai(chemin) {
 const lignesImport = (racine) => lireJSON(racine, 'import.json').lignes.map((l) => l.message).join('\n');
 const EXERCICE_IMAGE = { titre: 'Pied à coulisse et micromètre', accueil: 'Lire une mesure au pied à coulisse et au micromètre : six exercices corrigés.' };
 
-test('lot 1h : fichier et image avec crédit complet ; image renommée <id>.<ext> dans medias/cartes/, crédit tel que saisi, publiée et créditée', () => avecDepot((ecrire, racine) => {
+test('lot 1h : fichier et image avec crédit complet ; image renommée <id>.<ext> dans medias/cartes/, crédit tel que saisi, publiée', () => avecDepot((ecrire, racine) => {
   ecrire('medias/import/pied.html', fichier(EXERCICE_IMAGE));
   imageEssai(path.join(racine, 'medias', 'import', 'calculatrice-scientifique-sur-le-papier-de-cahier-18826194.png'));
   // Nom déjà pris dans medias/cartes/ : suffixe.
@@ -428,12 +428,11 @@ test('lot 1h : fichier et image avec crédit complet ; image renommée <id>.<ext
   expect(fs.readdirSync(path.join(racine, 'medias', 'import')).filter((f) => !f.startsWith('.'))).toEqual([]);
   expect(lire(racine, 'import.md')).toContain('Image `medias/cartes/pied-a-coulisse-et-micrometre-2.png` posée sur la fiche : crédit complet, publiée avec la fiche');
   expect(lignesImport(racine)).toContain('crédit complet, publiée avec la fiche');
-  // Construction : image sur la carte, citée dans les crédits (mentions légales) ; le message de l'import arrive dans le bandeau.
+  // Construction : image sur la carte (plus de liste de crédits depuis le 11/12/2026) ; le message de l'import arrive dans le bandeau.
   const c = construire(racine);
   expect(c.status, c.stderr).toBe(0);
   const etat = lireJSON(racine, '_site/admin/etat.json');
   expect(etat.a_corriger.images_non_publiees).toEqual([]);
-  expect(lire(racine, '_site/mentions-legales/index.html')).toContain('Carte du contenu « Pied à coulisse et micromètre »');
   expect(lire(racine, '_site/exercices/index.html')).toContain('medias/cartes/pied-a-coulisse-et-micrometre-2-480.webp');
   const c2 = spawnSync('python3', [path.join(DEPOT, 'outils', 'construire.py'), '--racine', racine, '--sortie', path.join(racine, '_site'),
     '--import', path.join(racine, 'import.md')], { encoding: 'utf8' });

@@ -31,6 +31,7 @@ const SUITES = {
   code: [
     'admin', // admin/config.yml, _site/admin/ et interface de Sveltia sur le dépôt d'essai figé
     'annales-specialites', // annales par spécialité ou option : bulle, liste par session, filtres (site factice)
+    'audience', // Top 10 d'après l'audience GoatCounter (dépôts factices) ; thème sombre du gabarit des exercices
     'annale', // enveloppe de l'annale de référence, site d'essai (lot 1h : venu de « publication »)
     'bandeau', // bandeau d'état et « Tester le fichier » (admin/admin.js), API simulée
     'catalogue', // filtres et recherche, site d'essai « démonstration » (lot 1h : venu de « publication »)
