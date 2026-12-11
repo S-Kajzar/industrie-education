@@ -16,17 +16,16 @@
 {% endif %}</head>
 <body class="{{ registre }}{% if avec_bande %} avec-bande{% endif %}" data-page="{{ chemin.rstrip('/') or 'accueil' }}">
 <a class="lien-evitement" href="#contenu">Aller au contenu</a>
-<header class="site-tete">
+{% from "_composants.html" import bouton_qr, bouton_theme %}<header class="site-tete">
 <div class="conteneur">
 <a class="logo" href="{{ racine }}">{{ site.nom }}</a>
 <nav class="site-nav" aria-label="Navigation principale">
+<a href="{{ racine }}"{% if rubrique == 'accueil' %} aria-current="page"{% endif %}>Accueil</a>
 <a href="{{ racine }}catalogue/"{% if rubrique == 'catalogue' %} aria-current="page"{% endif %}>Catalogue</a>
 <a href="{{ racine }}annales/"{% if rubrique == 'annales' %} aria-current="page"{% endif %}>Annales</a>
 <a href="{{ racine }}labo/"{% if rubrique == 'labo' %} aria-current="page"{% endif %}>Labo</a>
-<a href="{{ racine }}enseignants/"{% if rubrique == 'enseignants' %} aria-current="page"{% endif %}>Enseignants</a>
-<button type="button" class="interrupteur" data-theme-bascule aria-pressed="false" hidden>Mode sombre</button>
-<a class="btn-jaune" href="{{ racine }}enseignants/#projeter" data-projeter>Projeter</a>
 </nav>
+<div class="site-outils">{{ bouton_qr() }}{{ bouton_theme() }}</div>
 </div>
 </header>
 {% block corps %}{% endblock %}

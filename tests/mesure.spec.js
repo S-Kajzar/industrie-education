@@ -134,10 +134,10 @@ test('gabarit v2 : copie corrigée comptée une fois, à la remise (événement 
 test('Projeter : un événement « projeter » avec l’identifiant de la page', async ({ page, essai }) => {
   await simulerGoatCounter(page);
   await aller(page, essai, '');
-  await page.getByRole('link', { name: 'Projeter' }).click();
+  await page.getByRole('button', { name: 'Partager la page via un QR-Code' }).click();
   await expect(page.locator('.projeter-qr svg')).toBeVisible();
   await aller(page, essai, CHEMIN_ANNALE);
-  await page.locator('.enveloppe-tete').getByRole('link', { name: 'Projeter' }).click();
+  await page.locator('.enveloppe-tete').getByRole('button', { name: 'Partager la page via un QR-Code' }).click();
   expect(await evenements(page)).toEqual([['projeter', { page: ANNALE.id }]]);
 });
 
@@ -150,7 +150,7 @@ test('sans window.goatcounter : rien n’est envoyé et rien ne casse', async ({
   expect(await page.evaluate(() => typeof window.goatcounter)).toBe('undefined');
   await page.locator('[data-mode=training]').click();
   await page.getByRole('button', { name: 'Imprimer ma copie' }).first().click();
-  await page.locator('.enveloppe-tete').getByRole('link', { name: 'Projeter' }).click();
+  await page.locator('.enveloppe-tete').getByRole('button', { name: 'Partager la page via un QR-Code' }).click();
   expect(erreurs).toEqual([]);
 });
 
@@ -174,6 +174,6 @@ test('recherche et filtres : aucun événement ; l’adresse garde les paramètr
 test('avant de projeter, l’adresse en attente est écrite : le QR code reprend la recherche', async ({ page, essai }) => {
   await aller(page, essai, 'catalogue/');
   await page.locator('#q-catalogue').fill('cadre');
-  await page.getByRole('link', { name: 'Projeter' }).click();
+  await page.getByRole('button', { name: 'Partager la page via un QR-Code' }).click();
   await expect(page.locator('.projeter-adresse')).toContainText('catalogue/?q=cadre');
 });

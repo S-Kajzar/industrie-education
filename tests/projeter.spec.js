@@ -77,10 +77,10 @@ test.describe('au vidéoprojecteur (1280 × 720)', () => {
 test.describe('sans JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('« Projeter » mène à la rubrique Projeter de la page Enseignants', async ({ page }) => {
+  // 11/12/2026 : l'icône « Partager la page via un QR-Code » a besoin de JavaScript (le calque dessine le QR code) ;
+  // sans lui, elle n'est pas affichée plutôt que de mener nulle part.
+  test('l’icône QR est masquée sans JavaScript', async ({ page }) => {
     await page.goto('');
-    await page.locator('.site-tete [data-projeter]').click();
-    await expect(page).toHaveURL(/\/enseignants\/#projeter$/);
-    await expect(page.locator('#projeter')).toBeVisible();
+    await expect(page.locator('.site-tete [data-projeter]')).toBeHidden();
   });
 });

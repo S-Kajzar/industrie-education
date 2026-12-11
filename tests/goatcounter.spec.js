@@ -84,7 +84,7 @@ test.describe('avec GoatCounter configuré', () => {
   test('événement : nom dans « path », identifiant de la page en titre, sans provenance', async ({ context, page }) => {
     const { envois } = await preparer(context, page);
     await page.goto(serveur.adresse, { waitUntil: 'networkidle' });
-    await page.getByRole('link', { name: 'Projeter' }).first().click();
+    await page.getByRole('button', { name: 'Partager la page via un QR-Code' }).first().click();
     await expect.poll(() => envois.length).toBe(2);
     expect(envois[1]).toMatchObject({ p: 'projeter', t: 'accueil', e: 'true' });
     expect(envois[1].r).toBeUndefined();

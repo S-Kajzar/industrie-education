@@ -176,6 +176,9 @@
     }
   }
 
+  // Icône « Partager la page via un QR-Code » : masquée sans JavaScript (le calque en a besoin), révélée ici.
+  Array.prototype.forEach.call(document.querySelectorAll('button[data-projeter][data-attente]'), function (b) { b.removeAttribute('data-attente'); });
+
   document.addEventListener('click', function (evenement) {
     var cible = evenement.target;
     var lien = cible && cible.closest ? cible.closest('[data-projeter]') : null;

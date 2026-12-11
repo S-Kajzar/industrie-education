@@ -29,8 +29,9 @@
       "Bonjour.\nOn s’y met ?",
       "Prêt à\ndémonter un système ?",
       "Qu’est-ce qui\nvous intrigue ?",
-      "On regarde\ncomment ça tourne ?",
-      "Un exercice,\net on y voit plus clair."
+      "On regarde\ncomment ça [marche|fonctionne]",
+      "Un exercice,\net on y voit plus clair.",
+      "Pour l’éval,\non vise le [15|16.5|19.99 !!|20 !!]"
     ],
     "soir": [
       "Bienvenue\nà l’atelier.",
@@ -38,7 +39,8 @@
       "Sans abonnement,\nsans compte.",
       "Binge-watchez\nles torseurs.",
       "Prochain épisode :\nla RDM.",
-      "Choisissez un thème.\nLancez-vous."
+      "Choisissez un thème.\nLancez-vous.",
+      "Pour l’éval,\non vise le [15|16.5|19.99 !!|20 !!]"
     ]
   },
   "depot_rapide": {
