@@ -9,9 +9,13 @@
   ],
   "description": "Un cours interactif sur la cotation GPS et quatre exercices de spécification géométrique, chacun en mode entraînement ou en mode examen, réunis dans un seul fichier.",
   "ordre": [
-    "specification-geometrique"
+    "cours-gps",
+    "coulisseau",
+    "interpretation",
+    "piece-collerette",
+    "palier-manipulateur"
   ],
   "pages_d_origine": {
-    "index.html": "specification-geometrique"
+    "index.html": "module"
   }
 }

@@ -29,7 +29,7 @@ function ecrireContenu(ecrire, collection, id, autres = {}) {
   ecrire(`contenus/${collection}/${id}/contenu.json`, {
     id, titre: `Titre ${id}`, type: 'exercice', description: 'Contenu factice pour les tests des familles.', mode: 'natif', ...autres,
   });
-  if (!autres.ex) ecrire(`contenus/${collection}/${id}/index.html`, `<p>Contenu ${id}.</p>\n`);
+  if (!autres.ex && !autres.ancre) ecrire(`contenus/${collection}/${id}/index.html`, `<p>Contenu ${id}.</p>\n`);
 }
 
 function depotFamilles(modifier) {
@@ -280,4 +280,24 @@ test.describe('M1 : familles invalides, construction arrêtée avec la correctio
       fs.rmSync(racine, { recursive: true, force: true });
     }
   });
+});
+
+// 11/12/2026 : mini-site découpé dont le module ouvre un exercice par l'ancre (#…) ; ancienne adresse du module.
+test('module à ancres : carte vers /<collection>/module/#ancre, ancienne adresse du module redirigée', () => {
+  const racine = depotFamilles((ecrire) => {
+    ecrire('contenus/delta/module/contenu.json', { id: 'module', titre: 'Module delta', type: 'exercice', mode: 'repris',
+      module: true, anciennes_adresses: ['delta/ancien-module'], description: 'Page unique du module delta, pour les tests.' });
+    ecrireContenu(ecrire, 'delta', 'd-ex3', { ancre: 'partie-3', niveau: 2 });
+    ecrireContenu(ecrire, 'delta', 'd-ex4', { ancre: 'pas une ancre', niveau: 2 });
+  });
+  try {
+    const r = construire(racine);
+    expect(r.status, r.stderr).toBe(0);
+    const html = lire(racine, 'delta/');
+    expect(html).toContain('href="../delta/module/#partie-3"');
+    expect(html).not.toContain('Titre d-ex4');
+    expect(lire(racine, 'delta/ancien-module/')).toContain('data-correspondance');
+  } finally {
+    fs.rmSync(racine, { recursive: true, force: true });
+  }
 });

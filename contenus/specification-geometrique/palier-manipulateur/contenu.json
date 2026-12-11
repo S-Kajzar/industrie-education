@@ -1,0 +1,9 @@
+{
+  "id": "palier-manipulateur",
+  "titre": "Analyse GPS du palier d’un manipulateur préhenseur",
+  "type": "exercice",
+  "description": "Exercice de cotation GPS, en mode entraînement ou examen : analyse GPS du palier d'un manipulateur préhenseur.",
+  "ancre": "manip-entrainement",
+  "statut": "relu",
+  "mode": "repris"
+}

@@ -7,9 +7,11 @@
   ],
   "description": "Trois exercices progressifs sur les algorigrammes : tableau événements/actions, boucles d'attente, variables et compteurs, avec éditeur d'algorigramme intégré.",
   "ordre": [
-    "algorithmie"
+    "systeme-automatique",
+    "algorigrammes-quotidien",
+    "variables-compteurs"
   ],
   "pages_d_origine": {
-    "index.html": "algorithmie"
+    "index.html": "module"
   }
 }

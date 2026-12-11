@@ -576,6 +576,7 @@ collections:
       - { name: mode, widget: hidden }
       - { name: source, widget: hidden }
       - { name: ex, widget: hidden }
+      - { name: ancre, widget: hidden }
       - { name: module, widget: hidden }
 
   # --------------------------------------------------------------------------------------------------------------
