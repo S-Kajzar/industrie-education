@@ -339,7 +339,7 @@ test('annale « brouillon » : aucune page, aucune carte, absente du sitemap ; �
   for (const page of ['annales/index.html', 'annales/si/index.html', 'catalogue/index.html', 'index.html']) {
     expect(fs.readFileSync(path.join(site, page), 'utf8'), page).toContain(lien);
   }
-  expect(fs.readFileSync(path.join(site, 'sitemap.xml'), 'utf8')).toContain(`/industrie-education/${lien}</loc>`);
+  expect(fs.readFileSync(path.join(site, 'sitemap.xml'), 'utf8')).toContain(`industrie.education/${lien}</loc>`);
   // Le contenu autonome créé à plat par le back-office est publié à son adresse, enveloppé.
   const quatre = fs.readFileSync(path.join(site, 'essai', 'quatre', 'index.html'), 'utf8');
   expect(quatre).toContain('<!-- début de l’enveloppe industrie.education -->');

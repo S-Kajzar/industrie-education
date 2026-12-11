@@ -26,6 +26,10 @@
 {#- Précédent / suivant (contenus d'une collection, ou annales voisines) ; à défaut, retour à la liste. -#}
 {% macro suite(c, racine) -%}
 {% set annale = c.type == 'annale' -%}
+{#- Audit SEO du 11/12/2026 : d'un contenu vers les annales qui travaillent les mêmes notions (inverse de « Pour réviser »). -#}
+{% if c.get('annales_liees') -%}
+<p class="contenu-annales">S’entraîner sur un sujet d’examen : {% for a in c.annales_liees %}<a href="{{ racine }}{{ a.chemin }}">{{ a.titre }}</a>{{ ', ' if not loop.last }}{% endfor %}.</p>
+{% endif -%}
 <nav class="contenu-suite" aria-label="{{ 'Annales voisines' if annale else 'Autres contenus de la collection' }}">
 {% if c.precedent %}<a class="precedent" href="{{ racine }}{{ c.precedent.chemin }}" rel="prev"><span class="contenu-suite-sens">← {{ 'Annale précédente' if annale else 'Contenu précédent' }}</span><span class="contenu-suite-titre">{{ c.precedent.titre }}</span></a>
 {% endif %}{% if c.suivant %}<a class="suivant" href="{{ racine }}{{ c.suivant.chemin }}" rel="next"><span class="contenu-suite-sens">{{ 'Annale suivante' if annale else 'Contenu suivant' }} →</span><span class="contenu-suite-titre">{{ c.suivant.titre }}</span></a>
@@ -120,9 +124,10 @@
 
 {#- Ajouts dans <head> : commun.css est importé dans une couche (layer) placée après les styles du fichier,
     pour qu'aucune de ses règles ne l'emporte sur celles du fichier. -#}
-{% macro tete(racine, site) -%}
+{% macro tete(racine, site, ref=none) -%}
 {{ debut() }}
 {% if not site.indexable %}<meta name="robots" content="noindex, nofollow">
+{% endif %}{% if ref %}{% from "_referencement.html" import referencement %}{{ referencement(ref, site) }}
 {% endif %}<link rel="icon" href="data:,">
 <style>@import url("{{ racine }}_/commun.css{{ v('commun.css') }}") layer(site);</style>
 <script src="{{ racine }}_/commun.js{{ v('commun.js') }}" defer></script>

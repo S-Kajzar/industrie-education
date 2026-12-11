@@ -9,6 +9,13 @@
 {{ bandeau_page(h1, lignes, photo_page if photo_page is defined else none, racine) }}
 {% if filiere -%}
 <div class="page-large-corps">
+{% if sessions_filiere -%}
+<nav class="annales-sessions" aria-label="Annales {{ filiere.nom }} par session"><span class="annales-filtre-titre">Par session</span>
+{% if session_page %}<a href="{{ racine }}annales/{{ filiere.id }}/">Toutes</a>
+{% endif %}{% for s in sessions_filiere %}<a href="{{ racine }}annales/{{ filiere.id }}/{{ s }}/"{% if s == session_page %} aria-current="page"{% endif %}>{{ s }}</a>
+{% endfor -%}
+</nav>
+{% endif -%}
 {% if annales -%}
 {% if filtres.specialites or filtres.sessions|length > 1 or filtres.lieux|length > 1 -%}
 <div class="annales-filtres" data-annales-filtres hidden>

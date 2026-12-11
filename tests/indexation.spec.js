@@ -32,3 +32,22 @@ test('sitemap.xml : toutes les pages publiées, sauf la 404, les pages de module
     .map((c) => site.origine + site.base + c).sort();
   expect(adresses).toEqual(attendues);
 });
+
+// Audit SEO du 11/12/2026 : chaque page du sitemap porte une seule adresse canonique, la sienne ; ses données
+// structurées (JSON-LD) sont du JSON valide, avec des adresses du site seulement.
+test('canonical et données structurées : une adresse canonique par page du sitemap, JSON-LD valide', async ({ request }) => {
+  const xml = await (await request.get('sitemap.xml')).text();
+  const racine = site.origine + site.base;
+  for (const adresse of [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])) {
+    const html = fs.readFileSync(fichierDePage(adresse.slice(racine.length)), 'utf8');
+    const canoniques = [...html.matchAll(/<link rel="canonical" href="([^"]+)">/g)].map((m) => m[1]);
+    expect(canoniques, adresse).toEqual([adresse]);
+    for (const [, bloc] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      const donnees = JSON.parse(bloc);
+      expect(donnees['@context'], adresse).toBe('https://schema.org');
+      for (const url of JSON.stringify(donnees).match(/"(?:item|url)":"[^"]+"/g) || []) {
+        expect(url, adresse).toContain(`"${racine}`);
+      }
+    }
+  }
+});

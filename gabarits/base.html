@@ -6,6 +6,7 @@
 <title>{{ titre_document }}</title>
 <meta name="description" content="{{ description }}">
 {% if not site.indexable %}<meta name="robots" content="noindex, nofollow">{% elif hors_index %}<meta name="robots" content="noindex, follow">
+{% endif %}{% if ref is defined and ref %}{% from "_referencement.html" import referencement %}{{ referencement(ref, site) }}
 {% endif %}<link rel="icon" href="data:,">
 {#- Mode sombre (DESIGN § 2 bis) : choix enregistré appliqué avant l'affichage, sans flash ; sans cookie. -#}
 <script>try{var t=localStorage.getItem("ie-theme");if(t==="sombre"||t==="clair")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
