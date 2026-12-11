@@ -1,0 +1,33 @@
+{
+  "id": "levage-dechargement-sacs-linge",
+  "titre": "Levage et déchargement des sacs de linge — BTS MS 2013",
+  "presentation": "Étude d'un système industriel de manutention, dans une blanchisserie. Sujet complet : 5 parties, 5 h de travail conseillées, 39 questions notées (unités comprises) et 4 tracés sur documents réponses, avec les dossiers de présentation et technique intégrés.",
+  "fichier": "/medias/depots/levage-dechargement-sacs-linge.html",
+  "publics": [
+    "bts-ms"
+  ],
+  "lieu": "Nouvelle-Calédonie",
+  "specialite": "Avant 2021 · Ancienne épreuve, spécialité mécanique",
+  "theme": "mecanique",
+  "notions": [
+    "statique",
+    "dynamique",
+    "cinematique-graphique",
+    "roulements",
+    "liaisons"
+  ],
+  "duree_min": 300,
+  "origine": {
+    "diplome": "BTS MI (ancien BTS MS)",
+    "epreuve": "E4 – Analyse fonctionnelle et structurelle (ancienne épreuve, avant 2021) · Nouvelle-Calédonie",
+    "session": 2013
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/5111/5111-dossier-questionnaire-epreuve-e4-bts-mi-2013-metropole.docx",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-11"
+}
