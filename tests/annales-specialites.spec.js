@@ -100,25 +100,20 @@ test('filtre par lieu : Métropole d’abord, puis les autres lieux', async ({ p
   expect(await page.locator('[data-annales-liste] > li:visible .carte-titre').allTextContents()).toEqual(['Sujet AC']);
 });
 
-test('index : en-tête de filière (sigle, lien vers la page de la filière), carrousel à flèches, cartes de même taille', async ({ page }) => {
+test('index : vignettes des filières, une rangée par filière (titre, lien vers la page), flèches, cartes de même taille', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(`file://${path.join(site, 'annales', 'index.html')}`);
-  const tete = page.locator('a.filiere-tete[href$="annales/sti2d/"]');
-  await expect(tete.locator('.filiere-sigle')).toHaveText('STI2D');
-  const piste = page.locator('[data-carrousel-piste]').first();
-  const suivant = page.locator('[data-carrousel-suivant]').first();
-  const precedent = page.locator('[data-carrousel-precedent]').first();
-  await expect(suivant).toBeVisible();
-  await expect(precedent).toBeDisabled();
+  await expect(page.locator('#piste-filieres a.vignette[href$="annales/sti2d/"] .vignette-nom')).toContainText('STI2D');
+  const rangee = page.locator('section.rangee-cartes', { has: page.locator('h2', { hasText: 'STI2D' }) });
+  await expect(rangee.locator('a.rangee-tout')).toHaveAttribute('href', /annales\/sti2d\/$/);
+  const piste = rangee.locator('.piste');
+  const suivant = rangee.locator('.rangee-fleche-droite');
+  await page.setViewportSize({ width: 700, height: 900 }); // 3 cartes visibles : la rangée déborde
+  await expect(suivant).toBeEnabled();
   await suivant.click();
-  await expect.poll(() => piste.evaluate((el) => el.scrollLeft)).toBeGreaterThan(100);
-  await expect(precedent).toBeEnabled();
-  // Défilement horizontal natif (pavé tactile, molette horizontale) : la piste défile sans script.
-  await piste.evaluate((el) => { el.scrollLeft = 0; });
-  await piste.hover();
-  await page.mouse.wheel(400, 0);
-  await expect.poll(() => piste.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
-  const hauteurs = await page.locator('.carrousel-piste .carte').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)));
+  await expect.poll(() => piste.evaluate((el) => el.scrollLeft)).toBeGreaterThan(50);
+  const hauteurs = await rangee.locator('.carte-image, .carte-bandeau').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)));
   expect(new Set(hauteurs).size).toBe(1);
 });
 
@@ -126,7 +121,7 @@ test('index sans JavaScript : flèches masquées, toutes les cartes présentes',
   const contexte = await browser.newContext({ javaScriptEnabled: false });
   const page = await contexte.newPage();
   await page.goto(`file://${path.join(site, 'annales', 'index.html')}`);
-  await expect(page.locator('[data-carrousel-suivant]').first()).toBeHidden();
-  await expect(page.locator('.carrousel-piste .carte')).toHaveCount(ANNALES.length);
+  await expect(page.locator('.rangee-fleches').first()).toBeHidden();
+  await expect(page.locator('.rangee-cartes .piste .carte')).toHaveCount(ANNALES.length);
   await contexte.close();
 });

@@ -31,6 +31,9 @@ D est pour Sébastien. Ce `LISEZ-MOI.md` ne se charge pas non plus.
 - Le moteur du gabarit (bloc `<style>`, Grading, moteur applicatif) n'est pas modifié dans les fichiers produits :
   `proteger.py` le reconnaît à son empreinte et refuse un moteur modifié à la main. Après une modification du
   gabarit dans ce dépôt, les empreintes `MOTEURS` et `STYLES` de `proteger.py` sont mises à jour (un test le vérifie).
+- Thème sombre (11/12/2026) : le gabarit suit le réglage du site (repère `<meta name="ie-theme">`, script de thème,
+  jetons sombres). Quand `proteger.py` met à niveau un fichier ancien, il pose aussi le nouveau style et ce repère ; les
+  contenus déjà publiés ne repassent pas par l'outil sans demande de Sébastien.
 - Protection des réponses : un encodage, pas un chiffrement. Réponses « illisible à l'inspection, pas inviolable ».
 - Le format de la fiche intégrée (`<script type="application/json" id="fiche-industrie-education">`) est décrit
   par `FICHE-INTEGREE.md` (lots 1e et 1g ; inchangé au lot 2).

@@ -1,12 +1,12 @@
 {#- Rubrique Labo (puis Maquettes) dès qu'un contenu publié y est cité dans catalogue/a-venir.json : titre sur rail,
     promesse, nombre d'outils et cartes, dans l'ordre choisi. Les contenus gardent leur adresse dans le catalogue. -#}
 {% extends "base.html" %}
-{% from "_composants.html" import carte, bande %}
+{% from "_composants.html" import carte, bandeau_page %}
 {% block corps %}
-<main id="contenu">
-{{ bande(h1, lignes) }}
-<div class="conteneur atelier-corps">
-<ul class="cartes">
+<main id="contenu" class="page-large">
+{{ bandeau_page(h1, lignes, photo_page if photo_page is defined else none, racine) }}
+<div class="page-large-corps">
+<ul class="cartes grille-large">
 {% for c in contenus %}{{ carte(c, racine) }}
 {% endfor -%}
 </ul>

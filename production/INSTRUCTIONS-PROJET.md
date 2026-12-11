@@ -125,6 +125,7 @@ Palette : fond béton #E3E5E0, papier blanc, encre #1C2530, jaune signalétique 
 Typographie : titres en condensé technique (Bahnschrift, DIN, Roboto Condensed), texte en police système, chiffres tabulaires.
 Esprit : cartouches et filets de dessin technique, aucune rondeur décorative, contraste élevé, lisibilité avant tout.
 Responsive : le rail passe en bouton « Documents » sous 760 px, les grilles se replient, les tableaux larges défilent dans leur propre conteneur.
+Thème sombre (depuis le 11/12/2026) : le fichier suit le réglage du site (bouton lune/soleil, clé « ie-theme » du stockage local, sinon le réglage du système). Garde tels quels, juste avant le bloc <style>, le commentaire « Thème sombre », la ligne <meta name="ie-theme" content="clair sombre"> et le petit script qui suit. Dans tes contenus, aucune couleur en dur : uniquement les jetons du gabarit (var(--encre), var(--papier), var(--fond), var(--bleu)…). Un schéma SVG ou une image garde un fond blanc : place-le dans une figure (.fig) ou un document (.doc-img), qui restent blancs en sombre. Vérifie le rendu dans les deux thèmes avant de livrer.
 Étape 7 — Impression
 @media print masque le rail, le panneau, le bandeau, tous les boutons et la barre d'outils des tracés.
 Les champs non remplis restent visibles, vides, et comptent comme faux.

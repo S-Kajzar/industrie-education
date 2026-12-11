@@ -56,13 +56,18 @@ MOTEURS = {
 }
 STYLES = {
     "v1": "fd1ad8c6ba113cb85b2933444ee3ff8a7ae8c2ae848ba74260539bbcb50d570e",
-    "v2": "f07d4af279bc58cd38dacfdfda81a7d1286e0520fba452a37d20a6ebdcf91df3",
+    "v2": "f8f5ae9295b6b753b335e44e7535d4f3a5aa7d165cc5b39d7a2c3d7729c7ebf7",
+    # v2 du 11/12/2026 avant le thème sombre : style remplacé par celui du gabarit, repère « ie-theme » ajouté
+    "v2-2": "f07d4af279bc58cd38dacfdfda81a7d1286e0520fba452a37d20a6ebdcf91df3",
     # v2 du 10/12/2026 avant le centrage des images : style remplacé par celui du gabarit
     "v2-1": "969f5b8f32f8443908a9e0c03b25d9c6a9fc56aaaf6fc9e16c9f8d0749824fdc",
     # v2 d'avant le 10/12/2026 (textes limités en largeur, figures étirées) : style remplacé par celui du gabarit
     "v2-0": "896803a514e4f44be0dc0ff49fb0609ec6678834229eba35d217f55c6b0eec67",
 }
 M32 = 0xFFFFFFFF
+# Thème sombre (11/12/2026) : repère <meta name="ie-theme"> et script qui lit le réglage du site, avant le <style>.
+REPERE_THEME_DEBUT = "<!-- Thème sombre : ce fichier suit le réglage du site"
+RE_REPERE_THEME = re.compile(r'<meta\s+name="ie-theme"')
 
 
 class ErreurProtection(Exception):
@@ -366,8 +371,15 @@ def mettre_a_niveau(texte, gabarit=GABARIT):
                      (p["grading"]["debut_contenu"], p["grading"]["fin_contenu"], g["grading"]["contenu"])]
     notes = []
     style_v = next((v for v, e in STYLES.items() if e == empreinte_style(p["style"].group(1))), None)
-    if style_v in ("v1", "v2-0", "v2-1"):
+    if style_v in ("v1", "v2-0", "v2-1", "v2-2"):
         remplacements.append((p["style"].start(1), p["style"].end(1), g["style"].group(1)))
+        # Le style du gabarit porte le thème sombre (11/12/2026) : le fichier reçoit aussi le repère et le script qui
+        # lisent le réglage du site (clé « ie-theme »), placés juste avant le bloc <style>.
+        if not RE_REPERE_THEME.search(texte):
+            debut_theme = modele.find(REPERE_THEME_DEBUT)
+            fin_theme = g["style"].start(0)
+            if debut_theme >= 0:
+                remplacements.append((p["style"].start(0), p["style"].start(0), modele[debut_theme:fin_theme]))
     elif style_v is None:
         notes.append("style modifié à la main : conservé tel quel (non mis à niveau)")
     for debut, fin, remplacement in sorted(remplacements, reverse=True):

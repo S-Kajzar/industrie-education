@@ -46,6 +46,13 @@ concerne que les **pages du site** (corps `.vitrine` ou `.atelier`) : un fichier
 ses propres couleurs, en clair, avec son enveloppe, pour que les figures, les DT et les DR restent tels qu'ils ont été
 dessinés.
 
+- **Exercices produits à partir du 11/12/2026** (décision de Sébastien) : le gabarit
+  `production/gabarit-exercice-interactif.html` embarque le thème sombre. Il porte le repère
+  `<meta name="ie-theme" content="clair sombre">` et le même petit script que `base.html` (clé `ie-theme`), puis
+  redéfinit ses jetons avec les valeurs sombres ci-dessous ; figures, documents et fonds de tracé gardent un fond
+  blanc (`--fond-image`), comme sur papier. Quand l'enveloppe voit ce repère, son en-tête, sa fiche et son pied
+  passent aussi en sombre (`commun.css`). Les contenus déjà publiés ne changent pas (à transformer plus tard).
+
 - **Déclenchement** : réglage du système (`prefers-color-scheme: dark`, en CSS seul, sans JavaScript), sauf choix
   enregistré par le bouton « Mode sombre » de l'en-tête (`html[data-theme="sombre"|"clair"]`). Le choix est gardé dans
   `localStorage` (clé `ie-theme`), jamais dans un cookie ; un petit script en tête de `base.html` l'applique avant
@@ -229,5 +236,5 @@ Règles :
 - Une illustration n'est jamais colorisée en jaune ; le jaune reste réservé aux rails, boutons et surlignages.
 - Une seule illustration chargée par page en tête ; les autres en chargement différé (`loading="lazy"`).
 - Images de cartes (lot 1h) : pas d'image de banque sous licence propriétaire, sauf Pexels et Unsplash avec l'adresse
-  de la photo (licence `pexels` ou `unsplash`, crédit cité sur `/credits/`). Ni personne reconnaissable, ni marque ou
+  de la photo (licence `pexels`, `unsplash` ou `pixabay`, crédit saisi dans la fiche). Ni personne reconnaissable, ni marque ou
   logo visible.
