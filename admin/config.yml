@@ -157,7 +157,7 @@ collections:
             label: Licence de l'image
             widget: select
             required: false
-            hint: "Domaine public : œuvre ancienne libre de droits (Encyclopédie, brevets américains anciens…). CC0 : dédiée au domaine public par son auteur (musées en accès ouvert). Œuvre personnelle : votre photo ou dessin. Autorisation écrite : accord écrit du propriétaire, à référencer ci-dessous. Licence Pexels ou Unsplash : collez l'adresse de la page de la photo dans « Source » ; ni personne reconnaissable, ni marque ou logo visible. Jamais d'image générée par IA, ni d'autre banque d'images (Freepik, Adobe Stock, Shutterstock, Pixabay…)."
+            hint: "Domaine public : œuvre ancienne libre de droits (Encyclopédie, brevets américains anciens…). CC0 : dédiée au domaine public par son auteur (musées en accès ouvert). Œuvre personnelle : votre photo ou dessin. Autorisation écrite : accord écrit du propriétaire, à référencer ci-dessous. Licence Pexels, Unsplash ou Pixabay : collez l'adresse de la page de la photo dans « Source » ; aucune marque ou logo visible. Jamais d'image générée par IA, ni d'autre banque d'images (Freepik, Adobe Stock, Shutterstock…)."
             options:
               - { value: domaine-public, label: Domaine public }
               - { value: cc0, label: CC0 }
@@ -165,6 +165,7 @@ collections:
               - { value: autorisation-ecrite, label: Autorisation écrite }
               - { value: pexels, label: Licence Pexels }
               - { value: unsplash, label: Licence Unsplash }
+              - { value: pixabay, label: Licence Pixabay }
               - { value: cc-by-nc-sa-2.0-fr, label: "CC BY-NC-SA 2.0 FR (image tirée d'un sujet éduscol STI)" }
               - { value: etalab-2.0, label: "Licence ouverte Etalab 2.0 (image tirée d'une annale du bac)" }
           - &credit-source
@@ -172,7 +173,7 @@ collections:
             label: Source de l'image (adresse de la page d'origine)
             widget: string
             required: false
-            hint: "Obligatoire pour une photo Pexels ou Unsplash : l'adresse de sa page sur pexels.com ou unsplash.com."
+            hint: "Obligatoire pour une photo Pexels, Unsplash ou Pixabay : l'adresse de sa page sur pexels.com, unsplash.com ou pixabay.com."
             pattern: ['^$|^https?://\S+$', "Une adresse complète qui commence par https://, ou rien."]
           - &credit-auteur
             name: auteur
@@ -796,7 +797,7 @@ collections:
             widget: object
             required: false
             collapsed: false
-            hint: "Une visite sur deux, l'accueil tape au clavier une accroche de la période à la place du titre du moment. Courtes comme les titres : 60 caractères au plus, un retour à la ligne dans le champ = un retour à la ligne à l'écran. Liste vide : toujours le titre du moment."
+            hint: "Une visite sur deux, l'accueil tape au clavier une accroche de la période à la place du titre du moment. Courtes comme les titres : 60 caractères au plus, un retour à la ligne dans le champ = un retour à la ligne à l'écran. Liste vide : toujours le titre du moment. Pour une correction tapée, mettez les versions entre crochets, séparées par | : « On regarde comment ça [marche|fonctionne] » tape « marche », l'efface puis tape « fonctionne »."
             fields:
               - name: journee
                 label: "En semaine, 6 h – 18 h"

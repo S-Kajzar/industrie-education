@@ -256,9 +256,10 @@ test.describe('admin/config.yml', () => {
     expect(CONFIG.media_libraries.stock_assets).toBe(false);
     // Aucune bibliothèque de banque d'images (recherche intégrée : lot ultérieur, elle ajouterait des hôtes), aucune
     // transformation d'image ni traduction automatique. Lot 1h : « pexels » et « unsplash » ne sont que deux valeurs de
-    // la liste des licences ; les aides citent les banques interdites.
+    // la liste des licences ; les aides citent les banques interdites. 11/12/2026 : « pixabay » aussi (photos de l'accueil),
+    // seulement comme valeur de licence : aucune bibliothèque ni recherche intégrée.
     expect(JSON.stringify(CONFIG.media_libraries)).not.toMatch(/pexels|pixabay|unsplash/i);
-    expect(JSON.stringify(CONFIG, (cle, valeur) => (cle === 'hint' ? undefined : valeur))).not.toMatch(/transformations|pixabay|translator/i);
+    expect(JSON.stringify(CONFIG, (cle, valeur) => (cle === 'hint' || (cle === 'value' && valeur === 'pixabay') || (cle === 'label' && valeur === 'Licence Pixabay') ? undefined : valeur))).not.toMatch(/transformations|pixabay|translator/i);
     const fichier = champ(collection('annales').fields, 'fichier');
     expect(fichier).toMatchObject({ widget: 'file', choose_url: false, media_folder: '/medias/depots' });
     expect(fichier.accept.split(',')).toContain('.html');

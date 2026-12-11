@@ -193,6 +193,8 @@ test.describe('licences Pexels et Unsplash (lot 1h)', () => {
     ['pexels', 'https://www.pexels.com/photo/calculatrice-18826194/', 'Pexels'],
     ['pexels', 'https://pexels.com/photo/18826194/', 'Pexels'],
     ['unsplash', 'https://unsplash.com/photos/abc123', 'Unsplash'],
+    // 11/12/2026 : photos du bandeau de l'accueil, licence Pixabay.
+    ['pixabay', 'https://pixabay.com/photos/engineer-4941354/', 'Pixabay'],
   ];
   for (const [licence, source, banque] of COMPLETS) {
     test(`${licence}, adresse ${new URL(source).host} : crédit complet, publiée, ligne « Photo : …, ${banque} (licence ${banque}) »`, () => avecConstruction((ecrire) => {
@@ -424,66 +426,14 @@ test.describe('site factice illustré, dans le navigateur', () => {
     expect(fs.existsSync(path.join(racine, '_site', 'medias', 'cartes', 'photo.jpg'))).toBe(false);
   });
 
-  test('accueil avec planche : < 300 Ko au premier affichage', async ({ page }) => {
-    const mesures = [];
-    page.on('requestfinished', (r) => mesures.push(r.sizes().then((s) => s.responseBodySize + s.responseHeadersSize)));
-    await page.goto(serveur.adresse, { waitUntil: 'networkidle' });
-    await expect(page.locator('.illustration-accueil')).toBeVisible();
-    const total = (await Promise.all(mesures)).reduce((a, b) => a + b, 0);
-    console.log(`Accueil avec planche : ${(total / 1000).toFixed(1)} ko.`);
-    expect(total).toBeLessThan(300 * 1000);
-  });
-
-  test('titre d’accueil posé sur la planche : contraste d’au moins 4,5:1 sur toute sa surface', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto(serveur.adresse, { waitUntil: 'networkidle' });
-    const planche = page.locator('.illustration-accueil');
-    await expect(planche).toHaveJSProperty('complete', true);
-    // Fond réel sous le texte : on rend le texte transparent et on cherche le pixel le plus sombre sous le titre.
-    // La frappe du titre (copie masquée aux lecteurs d'écran, curseur compris) est rendue transparente elle aussi.
-    await page.addStyleTag({ content: '#titre-accueil,.accueil-titre-frappe{color:transparent!important}' });
-    const zone = await page.locator('#titre-accueil').boundingBox();
-    const capture = await page.screenshot({ clip: zone });
-    const plusSombre = await page.evaluate(async (donnees) => {
-      const img = new Image();
-      img.src = `data:image/png;base64,${donnees}`;
-      await img.decode();
-      const toile = new OffscreenCanvas(img.width, img.height);
-      const ctx = toile.getContext('2d');
-      ctx.drawImage(img, 0, 0);
-      const pixels = ctx.getImageData(0, 0, img.width, img.height).data;
-      const lin = (c) => { const v = c / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
-      let min = 1;
-      for (let i = 0; i < pixels.length; i += 4) {
-        min = Math.min(min, 0.2126 * lin(pixels[i]) + 0.7152 * lin(pixels[i + 1]) + 0.0722 * lin(pixels[i + 2]));
-      }
-      return min;
-    }, capture.toString('base64'));
-    const encre = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--encre').trim());
-    const lin = (c) => { const v = c / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
-    const [r, g, b] = encre.match(/[0-9a-f]{2}/gi).map((h) => parseInt(h, 16));
-    const lEncre = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
-    const contraste = (plusSombre + 0.05) / (lEncre + 0.05);
-    expect(plusSombre).toBeLessThan(1); // la planche est bien sous le titre
-    expect(contraste).toBeGreaterThanOrEqual(4.5);
-  });
-
-  test('planche d’accueil sur téléphone : bandeau de 120 px au-dessus du titre', async ({ page }) => {
-    await page.setViewportSize({ width: 360, height: 800 });
-    await page.goto(serveur.adresse);
-    const planche = await page.locator('.illustration-accueil').boundingBox();
-    const titre = await page.locator('#titre-accueil').boundingBox();
-    expect(Math.round(planche.height)).toBe(120);
-    expect(planche.y + planche.height).toBeLessThanOrEqual(titre.y + 1);
-  });
+  // Accueil immersif (11/12/2026) : la planche de l'accueil n'est plus affichée (photos du bandeau, catalogue/accueil.json) ;
+  // poids et contraste du bandeau sont vérifiés sur le site réel (tests/poids.spec.js, tests/titre.spec.js).
 
   test('planche de thème et vignette ; sans planche, rendu inchangé', async ({ page }) => {
     await page.goto(`${serveur.adresse}mecanique/`);
     await expect(page.locator('.bande .illustration-theme')).toBeVisible();
     await page.goto(`${serveur.adresse}energie/`);
     await expect(page.locator('.illustration-theme')).toHaveCount(0);
-    await page.goto(serveur.adresse);
-    await expect(page.locator('.index-themes .illustration-vignette')).toHaveCount(1);
   });
 
   test('page /credits/ complète (images et annales), liée depuis le pied de page', async ({ page }) => {

@@ -1,0 +1,180 @@
+{
+  "bandeau": [
+    {
+      "fichier": "medias/illustrations/bandeau-engineer-4941354.jpg",
+      "alt": "Trois techniciens discutent dans un atelier d'assemblage",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/engineer-4941354/",
+      "auteur": "this_is_engineering"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-repair-7632287.jpg",
+      "alt": "Un étudiant monte un petit robot roulant sur son bureau",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/repair-7632287/",
+      "auteur": "jatinderjeetu"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-engineer-4915799.jpg",
+      "alt": "Un ingénieur dessine un mécanisme en CAO",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/engineer-4915799/",
+      "auteur": "this_is_engineering"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-worker-5736096.jpg",
+      "alt": "Meulage d'une pièce métallique, gerbe d'étincelles",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/worker-5736096/",
+      "auteur": "jannonivergall"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-solar-8499901.jpg",
+      "alt": "Un technicien sur un toit couvert de panneaux solaires",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/solar-8499901/",
+      "auteur": "this_is_engineering"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-work-8772016.jpg",
+      "alt": "Un soudeur au travail sous son masque",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/work-8772016/",
+      "auteur": "simonreza09"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-solar-furnace-921116.jpg",
+      "alt": "Le grand four solaire et son miroir parabolique",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/solar-furnace-921116/",
+      "auteur": "makamuki0"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-park-wind-farm-3820819.jpg",
+      "alt": "Parc d'éoliennes sous un ciel nuageux",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/park-wind-farm-3820819/",
+      "auteur": "elg21"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-milling-444493.jpg",
+      "alt": "Outils de fraisage dans leurs porte-outils",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/milling-444493/",
+      "auteur": "blickpixel"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-wind-turbine-2218460.jpg",
+      "alt": "Nacelle et pales d'une éolienne",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/wind-turbine-2218460/",
+      "auteur": "teefarm"
+    }
+  ],
+  "vignettes": {
+    "mecanique": {
+      "fichier": "medias/illustrations/discipline-mecanique.jpg",
+      "alt": "Engrenages d'un mécanisme",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/gears-1236578/",
+      "auteur": "mustangjoe"
+    },
+    "energie": {
+      "fichier": "medias/illustrations/discipline-energie.jpg",
+      "alt": "Éoliennes en mer",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/wind-energy-9762992/",
+      "auteur": "sinousxl"
+    },
+    "numerique": {
+      "fichier": "medias/illustrations/discipline-numerique.jpg",
+      "alt": "Carte électronique et ses composants",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/circuit-board-1429589/",
+      "auteur": "webandi"
+    },
+    "systemes": {
+      "fichier": "medias/illustrations/discipline-systemes.jpg",
+      "alt": "Bras robotisé et son pupitre de commande",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/robot-2791670/",
+      "auteur": "jarmoluk"
+    },
+    "habitat": {
+      "fichier": "medias/illustrations/discipline-habitat.jpg",
+      "alt": "Grue sur un chantier de construction",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/construction-site-1892917/",
+      "auteur": "hpgruesen"
+    },
+    "annales": {
+      "fichier": "medias/illustrations/discipline-annales.jpg",
+      "alt": "Bureau avec un ordinateur portable et un carnet",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/desk-593327/",
+      "auteur": "startupstockphotos"
+    },
+    "labo": {
+      "fichier": "medias/illustrations/discipline-labo.jpg",
+      "alt": "Un technicien au microscope dans un laboratoire",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/engineer-4922430/",
+      "auteur": "this_is_engineering"
+    },
+    "maquettes": {
+      "fichier": "medias/illustrations/discipline-maquettes.jpg",
+      "alt": "Maquette de mécanisme et ses plans",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/modelling-7400870/",
+      "auteur": "matias_luge"
+    }
+  },
+  "rangees": [
+    {
+      "titre": "À la une",
+      "source": "a-la-une"
+    },
+    {
+      "titre": "Top 10 du moment",
+      "source": "liste",
+      "contenus": [],
+      "classement": true
+    },
+    {
+      "titre": "Les cours incontournables",
+      "source": "type",
+      "types": [
+        "cours"
+      ]
+    },
+    {
+      "titre": "Derniers contenus ajoutés",
+      "source": "recents"
+    },
+    {
+      "titre": "Exercices pour s’entraîner",
+      "source": "type",
+      "types": [
+        "exercice",
+        "qcm"
+      ]
+    },
+    {
+      "titre": "Annales",
+      "source": "annales"
+    },
+    {
+      "titre": "Ressources populaires",
+      "source": "liste",
+      "contenus": []
+    },
+    {
+      "titre": "Ça arrive bientôt",
+      "source": "a-venir"
+    },
+    {
+      "titre": "Notions à maîtriser",
+      "source": "notions"
+    }
+  ]
+}

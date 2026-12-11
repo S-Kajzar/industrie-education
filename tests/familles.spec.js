@@ -229,10 +229,10 @@ test.describe('site factice à familles', () => {
     expect(autres).toContain('Ancienne adresse « alpha/a-cours/ »');
   });
 
-  test('S2 : l’accueil annonce les familles et les contenus d’un thème présenté par familles', () => {
+  // Accueil immersif (11/12/2026) : la vignette du thème mène à sa page, qui présente les familles.
+  test('S2 : la vignette d’accueil d’un thème présenté par familles mène à sa page', () => {
     const accueil = lire(racine, '');
-    expect(accueil).toContain('<span class="index-familles">3 familles · 19 contenus</span>');
-    expect(accueil.match(/class="index-familles"/g)).toHaveLength(1);
+    expect(accueil).toMatch(/<a class="vignette" href="\.\/mecanique\/">/);
   });
 });
 

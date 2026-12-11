@@ -8,10 +8,10 @@
 {#- Carte de contenu ou d'annale : en tête, l'image de la carte si elle existe (16/9, dimensions fixées, chargement
     différé), sinon le bandeau typographique (thème + collection) ; puis badges, titre, collection.
     filtrable : ajoute les attributs lus par les filtres du catalogue (commun.js). -#}
-{% macro carte(c, racine, numero=none, avec_theme=true, avec_collection=true, filtrable=false, donnees=none) -%}
+{% macro carte(c, racine, numero=none, avec_theme=true, avec_collection=true, filtrable=false, donnees=none, rang=none) -%}
 {% set image = c.image_publiee -%}
-<li{% if filtrable %} data-theme="{{ c.theme.id }}" data-famille="{{ c.get('famille_filtre') or '' }}" data-type="{{ c.type }}" data-publics="{{ c.publics|map(attribute='id')|join(' ') }}" data-niveau="{{ c.niveau if c.niveau else '' }}" data-texte="{{ c.texte }}"{% endif %}{% if donnees %}{% for k, v in donnees.items() %} data-{{ k }}="{{ v }}"{% endfor %}{% endif %}>
-<a class="carte" href="{{ racine }}{{ c.chemin }}">
+<li{% if rang %} class="carte-classee"{% endif %}{% if filtrable %} data-theme="{{ c.theme.id }}" data-famille="{{ c.get('famille_filtre') or '' }}" data-type="{{ c.type }}" data-publics="{{ c.publics|map(attribute='id')|join(' ') }}" data-niveau="{{ c.niveau if c.niveau else '' }}" data-texte="{{ c.texte }}"{% endif %}{% if donnees %}{% for k, v in donnees.items() %} data-{{ k }}="{{ v }}"{% endfor %}{% endif %}>
+{% if rang %}<span class="carte-rang" aria-hidden="true">{{ rang }}</span>{% endif %}<a class="carte" href="{{ racine }}{{ c.chemin }}">{% if rang %}<span class="visuellement-cache">N° {{ rang }} : </span>{% endif %}
 {% if image -%}
 <span class="carte-image"><img src="{{ racine }}{{ image.variantes[0].chemin }}" srcset="{{ srcset(image, racine) }}" sizes="(max-width: 640px) calc(100vw - 32px), 360px" width="{{ image.largeur }}" height="{{ image.hauteur }}" alt="{{ image.alt }}" loading="lazy" decoding="async"></span>
 {%- else -%}
@@ -91,4 +91,15 @@
 {{ recherche_html }}
 </div>
 </div>
+{%- endmacro %}
+
+{#- Accueil immersif (11/12/2026) : icône « Partager la page via un QR-Code » (ouvre le calque Projeter ; révélée par
+    projeter.js, inutile sans JavaScript) et icône lune / soleil du mode sombre (révélée par commun.js). Tracés en
+    currentColor : aucune couleur ici. -#}
+{% macro bouton_qr() -%}
+<button type="button" class="icone" data-projeter aria-label="Partager la page via un QR-Code" data-attente><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm11-2h2v2h-2zm-3 0h2v4h-2zm3 3h2v2h-2zm2 2h3v2h-3zm-5 2h2v2h-2zm3 0h2v2h-2zm3-6h2v4h-2z"/></svg><span class="infobulle" aria-hidden="true">Partager la page via un QR-Code</span></button>
+{%- endmacro %}
+
+{% macro bouton_theme() -%}
+<button type="button" class="icone" data-theme-bascule aria-pressed="false" aria-label="Mode sombre" data-attente><svg class="icone-lune" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.5 14.4A8.5 8.5 0 0 1 9.6 3.5a8.5 8.5 0 1 0 10.9 10.9z"/></svg><svg class="icone-soleil" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg><span class="infobulle" aria-hidden="true">Mode sombre</span></button>
 {%- endmacro %}

@@ -51,7 +51,37 @@
 
   // Les étapes de la frappe : [texte affiché, attente avant l'étape suivante en ms]. Une faute de trois lettres,
   // trois effacements, puis la reprise, dans un mot d'au moins cinq lettres (jamais le premier).
+  // Corrections enchaînées (11/12/2026) : « comment ça [marche|fonctionne] » tape « marche », marque une pause,
+  // l'efface lettre par lettre, puis tape « fonctionne ». Plusieurs versions dans un crochet : autant de corrections ;
+  // la pause avant la dernière est plus longue. Pas de faute de frappe au hasard dans ces accroches.
+  function etapesCorrections(phrase) {
+    var etapes = [];
+    var ecrit = '';
+    var morceaux = phrase.split(/(\[[^\[\]]*\])/);
+    function taperTexte(texte) {
+      for (var i = 0; i < texte.length; i++) {
+        ecrit += texte.charAt(i);
+        etapes.push([ecrit, /[.,:;?!]/.test(texte.charAt(i)) ? 280 : 40 + auHasard(55)]);
+      }
+    }
+    morceaux.forEach(function (morceau) {
+      if (!/^\[.*\]$/.test(morceau)) { taperTexte(morceau); return; }
+      var versions = morceau.slice(1, -1).split('|');
+      versions.forEach(function (version, v) {
+        taperTexte(version);
+        if (v === versions.length - 1) return;
+        etapes[etapes.length - 1][1] = v === versions.length - 2 ? 1300 : 750;
+        for (var k = 0; k < version.length; k++) {
+          ecrit = ecrit.slice(0, -1);
+          etapes.push([ecrit, k === version.length - 1 ? 300 : 70]);
+        }
+      });
+    });
+    return etapes;
+  }
+
   function etapesFrappe(phrase) {
+    if (/\[[^\[\]]*\]/.test(phrase)) return etapesCorrections(phrase);
     var mots = [];
     var re = /[A-Za-zÀ-ÿœ]{5,}/g;
     var m;
@@ -97,7 +127,7 @@
     if (choisie !== variante) titre.setAttribute('data-accroche', periode);
     var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (calme || html.getAttribute('data-mode') === 'projection') return;
-    taper(titre, choisie.textContent);
+    taper(titre, choisie.getAttribute('data-frappe-texte') || choisie.textContent);
   }
 
   function taper(titre, phrase) {
@@ -121,6 +151,32 @@
       window.setTimeout(suivante, etapes[n++][1]);
     }
     window.setTimeout(suivante, 400);
+  }
+
+  /* ---------- accueil : rangées horizontales à flèches (11/12/2026) ---------- */
+  // Sans JavaScript, les rangées défilent au doigt ou à la molette ; les flèches font avancer d'un écran de cartes et
+  // se grisent aux extrémités.
+  function rangees() {
+    tous('[data-fleches]').forEach(function (fleches) {
+      var piste = document.getElementById(fleches.getAttribute('data-fleches'));
+      if (!piste) return;
+      var boutons = fleches.querySelectorAll('button');
+      function etat() {
+        var max = piste.scrollWidth - piste.clientWidth - 2;
+        boutons[0].disabled = piste.scrollLeft <= 2;
+        boutons[1].disabled = piste.scrollLeft >= max;
+        fleches.hidden = max <= 0;
+      }
+      Array.prototype.forEach.call(boutons, function (b) {
+        b.addEventListener('click', function () {
+          var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          piste.scrollBy({ left: Number(b.getAttribute('data-sens')) * piste.clientWidth * 0.85, behavior: calme ? 'auto' : 'smooth' });
+        });
+      });
+      piste.addEventListener('scroll', etat, { passive: true });
+      window.addEventListener('resize', etat);
+      etat();
+    });
   }
 
   /* ---------- catalogue : filtres et recherche, état dans l'adresse ---------- */
@@ -403,6 +459,7 @@
 
     boutons.forEach(function (b) {
       b.hidden = false;
+      b.removeAttribute('data-attente');
       b.addEventListener('click', function () {
         var choix = sombre() ? 'clair' : 'sombre';
         html.setAttribute('data-theme', choix);
@@ -570,6 +627,7 @@
 
   function demarrer() {
     titreEvolutif();
+    rangees();
     catalogue();
     annalesFiltres();
     carrousels();
