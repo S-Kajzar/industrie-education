@@ -206,14 +206,34 @@ test('indexable : robots.txt ouvert avec le sitemap, plus de noindex (sauf le ca
     const robots = fs.readFileSync(path.join(racine, '_site', 'robots.txt'), 'utf8');
     expect(robots).toMatch(/^Allow: \/$/m);
     // Seul le back-office reste interdit aux moteurs.
-    expect(robots.match(/^Disallow:.*$/gm)).toEqual([`Disallow: ${site.base}admin/`]);
-    expect(robots).toContain(`Sitemap: ${site.origine}${site.base}sitemap.xml`);
+    // Réglages du dépôt factice (base et origine propres), pas ceux du site réel.
+    const essai = lireEssai('site.json');
+    expect(robots.match(/^Disallow:.*$/gm)).toEqual([`Disallow: ${essai.base}admin/`]);
+    expect(robots).toContain(`Sitemap: ${essai.origine}${essai.base}sitemap.xml`);
     // Seul le catalogue (page des résultats de la recherche, 11/12/2026) reste hors index, liens suivis.
     const catalogue = path.join(racine, '_site', 'catalogue', 'index.html');
     expect(fs.readFileSync(catalogue, 'utf8')).toContain('<meta name="robots" content="noindex, follow">');
     for (const page of pagesHtml(path.join(racine, '_site')).filter((p) => p !== catalogue)) {
       expect(fs.readFileSync(page, 'utf8'), page).not.toContain('noindex');
     }
+  });
+});
+
+test('éditeur anonyme (LCEN art. 1-1, II) : indexable accepté sans éditeur ni contact, hébergeur exigé', () => {
+  avecDepot((ecrire) => {
+    ecrire('site.json', { ...lireEssai('site.json'), editeur: {}, contact: '', editeur_anonyme: true, indexable: true });
+  }, (resultat, racine) => {
+    expect(resultat.status, resultat.stderr).toBe(0);
+    const mentions = fs.readFileSync(path.join(racine, '_site', 'mentions-legales', 'index.html'), 'utf8');
+    expect(mentions).toContain('article 1-1, II, de la loi n° 2004-575');
+    expect(mentions).not.toContain('À compléter avant l’ouverture');
+  });
+  avecDepot((ecrire) => {
+    ecrire('site.json', { ...lireEssai('site.json'), editeur: {}, contact: '', editeur_anonyme: true, indexable: true,
+      hebergeur: { nom: '', adresse: '' } });
+  }, (resultat) => {
+    expect(resultat.status).toBe(1);
+    expect(resultat.stderr).toContain('« Nom de l\'hébergeur »');
   });
 });
 

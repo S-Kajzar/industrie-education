@@ -170,6 +170,13 @@ MENTIONS_OBLIGATOIRES = (
     (("editeur", "directeur_publication"), "Directeur de la publication"),
     (("contact",), "Adresse de contact"),
 )
+# Éditeur non professionnel anonyme (décision de Sébastien du 11/12/2026, LCEN art. 1-1, II, ex-art. 6, III, 2) : seuls
+# le nom et l'adresse de l'hébergeur sont exigés ; l'identité de l'éditeur est connue de l'hébergeur. Ne vaut plus dès
+# qu'une contrepartie économique apparaît (sponsors) : repasser « editeur_anonyme » à false et remplir l'éditeur.
+MENTIONS_OBLIGATOIRES_ANONYME = (
+    (("hebergeur", "nom"), "Nom de l'hébergeur"),
+    (("hebergeur", "adresse"), "Adresse de l'hébergeur"),
+)
 # Pages « à venir » (TRAME § 3 et § 6) : identifiant dans catalogue/a-venir.json = adresse de la page.
 A_VENIR = ("labo", "maquettes")
 # DESIGN.md § 7 : les six moments du titre d'accueil ; « cours » est le titre par défaut.
@@ -711,8 +718,12 @@ def charger_site(lecteur):
         )
     site["signalement"] = adresse.strip()
     # Mentions légales : à compléter avant l'ouverture aux moteurs de recherche.
+    if not isinstance(site.get("editeur_anonyme", False), bool):
+        raise ErreurConstruction("site.json : « editeur_anonyme » doit valoir true ou false.")
+    site["editeur_anonyme"] = site.get("editeur_anonyme", False)
     site["mentions_manquantes"] = [
-        libelle for chemin, libelle in MENTIONS_OBLIGATOIRES
+        libelle for chemin, libelle in (MENTIONS_OBLIGATOIRES_ANONYME if site["editeur_anonyme"]
+                                        else MENTIONS_OBLIGATOIRES)
         if not str((site[chemin[0]].get(chemin[1]) if len(chemin) > 1 else site[chemin[0]]) or "").strip()
     ]
     if site["indexable"] and site["mentions_manquantes"]:
@@ -2145,6 +2156,11 @@ class Constructeur:
             notions = set(annale["notions"])
             lies = [c for c in self.contenus if notions & set(c["notions"])]
             annale["contenus_lies"] = sorted(lies, key=lambda c: (c["type"] != "cours", cle_tri(c["titre"])))
+        # Et l'inverse (audit SEO du 11/12/2026) : d'un contenu vers les annales des mêmes notions, les plus récentes
+        # d'abord (ordre de self.annales), cinq au plus.
+        for contenu in self.contenus:
+            notions = set(contenu["notions"])
+            contenu["annales_liees"] = [a for a in self.annales if notions & set(a["notions"])][:5]
 
         # Images des pages publiées : crédit saisi dans la fiche, ou case de risque (classe Images). Les images des
         # brouillons sont seulement diagnostiquées, en avertissement.
@@ -2386,6 +2402,54 @@ class Constructeur:
     def url_absolue(self, chemin):
         return self.site["origine"] + self.site["base"] + chemin
 
+    def referencement(self, chemin, titre, description, ressource=None, fil=None):
+        """Audit SEO du 11/12/2026 : adresse canonique, aperçu de partage (Open Graph) et données structurées
+        (BreadcrumbList ; LearningResource pour un contenu ou une annale). Adresses absolues, construites depuis
+        site.json (origine + base) ; aucune requête vers un tiers. L'image de partage est la vignette de carte."""
+        url = self.url_absolue(chemin)
+        image = None
+        if ressource and ressource.get("image_publiee"):
+            image = self.url_absolue(max(ressource["image_publiee"]["variantes"], key=lambda v: v.get("largeur", 0))["chemin"])
+        graphe = []
+        if fil:
+            elements = [{"libelle": "Accueil", "chemin": ""}, *fil]
+            graphe.append({
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": i, "name": e["libelle"],
+                     **({"item": self.url_absolue(e["chemin"])} if e["chemin"] is not None else {})}
+                    for i, e in enumerate(elements, 1)
+                ],
+            })
+        if ressource:
+            objet = {
+                "@type": "LearningResource",
+                "name": ressource["titre"],
+                "description": couper(description, DESCRIPTION_PAGE_MAX),
+                "url": url,
+                "inLanguage": "fr",
+                "isAccessibleForFree": True,
+                "learningResourceType": ressource["type_nom"],
+                "educationalLevel": [p["nom"] for p in ressource["publics"]],
+                "publisher": {"@type": "Organization", "name": self.site["nom"],
+                              "url": self.url_absolue("")},
+            }
+            if image:
+                objet["image"] = image
+            credit = ressource.get("credit")
+            if credit and credit.get("url"):
+                objet["isBasedOn"] = credit["url"]
+            if ressource.get("mis_a_jour"):
+                objet["dateModified"] = str(ressource["mis_a_jour"])
+            graphe.append(objet)
+        donnees = ""
+        if graphe:
+            # « </ » échappé : le bloc ne peut pas fermer la balise <script> qui le contient.
+            donnees = json.dumps({"@context": "https://schema.org", "@graph": graphe}, ensure_ascii=False,
+                                 separators=(",", ":")).replace("</", "<\\/")
+        return {"url": url, "titre": titre, "description": couper(description, DESCRIPTION_PAGE_MAX),
+                "image": image, "type": "article" if ressource else "website", "donnees": donnees}
+
     def ecrire(self, chemin, texte):
         cible = self.sortie / (chemin if chemin.endswith(".html") else chemin + "index.html")
         cible.parent.mkdir(parents=True, exist_ok=True)
@@ -2406,6 +2470,8 @@ class Constructeur:
             avec_bande=contexte.pop("avec_bande", registre == "atelier"),
             rubrique=contexte.pop("rubrique", ""),
             hors_index=hors_index,
+            ref=None if chemin == "404.html" or hors_index else self.referencement(
+                chemin, titre, description, contexte.get("c"), contexte.get("fil") or (contexte.get("c") or {}).get("fil")),
             **contexte,
         )
         self.ecrire(chemin, page)
@@ -2693,9 +2759,12 @@ class Constructeur:
         else:
             module = self.env.get_template("_enveloppe.html").module
             racine = self.prefixe(chemin)
+            ref = None if contenu["module"] else self.referencement(
+                chemin, f"{contenu['titre']} — {contenu['collection']['titre']}", contenu["description"], contenu,
+                contenu["fil"])
             page = envelopper(
                 source, self.lecteur.rel(contenu["html"]),
-                str(module.tete(racine, self.site)),
+                str(module.tete(racine, self.site, ref)),
                 str(module.haut(contenu, racine, self.site)),
                 str(module.bas(contenu, racine, self.site, self.url_absolue(chemin))),
             )
@@ -2782,7 +2851,8 @@ class Constructeur:
         racine = self.prefixe(chemin)
         page = envelopper(
             source, self.lecteur.rel(annale["html"]),
-            str(module.tete(racine, self.site)),
+            str(module.tete(racine, self.site, self.referencement(
+                chemin, annale["titre"], annale["presentation"], annale, annale["fil"]))),
             str(module.haut(annale, racine, self.site, avec_fiche=True)),
             str(module.bas(annale, racine, self.site, self.url_absolue(chemin))),
             debut_tete=str(module.debut_tete(self.titre_annale(annale), couper(annale["presentation"],
@@ -2803,11 +2873,16 @@ class Constructeur:
             "annales.html", "annales/", "Annales interactives",
             "Annales de sciences industrielles, corrigées et interactives, classées par filière.",
             registre="vitrine", avec_bande=False, rubrique="annales", h1="Annales interactives", lignes=lignes, photo_page=self.accueil["pages_publiees"].get("annales"),
-            filiere=None, publics=self.publics, annales=self.annales,
+            filiere=None, publics=self.publics, annales=self.annales, sessions_filiere=[], session_page=None,
             photos_filieres=self.accueil["filieres_publiees"],
         )
         for public in self.publics:
             annales = [a for a in self.annales if public in a["publics"]]
+            # Audit SEO du 11/12/2026 : une page par session (/annales/<filière>/<année>/), liée sans JavaScript
+            # depuis la page de la filière. Seulement les sessions dont l'origine est affichée (session non nulle).
+            sessions = sorted({a["session"] for a in annales if a["session"]}, reverse=True)
+            photo_filiere = (self.accueil["filieres_publiees"].get(public["id"])
+                             and self.images.publier(self.accueil["filieres"][public["id"]], "bandeau"))
             self.rendre(
                 "annales.html", f"annales/{public['id']}/", f"Annales {public['nom']}",
                 f"Annales {public['nom']} de sciences industrielles, corrigées et interactives."
@@ -2815,9 +2890,27 @@ class Constructeur:
                 registre="vitrine", avec_bande=False, rubrique="annales", h1=f"Annales {public['nom']}", lignes=[pluriel(len(annales), "sujet") if annales else
                                                        "Premières annales en préparation."],
                 filiere=public, publics=self.publics, annales=annales, filtres=filtres_annales(annales),
-                photo_page=self.accueil["filieres_publiees"].get(public["id"]) and
-                self.images.publier(self.accueil["filieres"][public["id"]], "bandeau"),
+                sessions_filiere=sessions, session_page=None,
+                photo_page=photo_filiere,
             )
+            for session in sessions:
+                du_jour = [a for a in annales if a["session"] == session]
+                specialites = sorted({a["specialite_court"] for a in du_jour if a["specialite_court"]}, key=cle_tri)
+                self.rendre(
+                    "annales.html", f"annales/{public['id']}/{session}/",
+                    f"Annales {public['nom']} {session} : sujets corrigés et interactifs",
+                    f"Sujets du bac {public['nom']} {session} corrigés et interactifs"
+                    + (f" ({', '.join(specialites)})" if specialites else "")
+                    + " : entraînement question par question, gratuit et sans compte.",
+                    registre="vitrine", avec_bande=False, rubrique="annales",
+                    h1=f"Annales {public['nom']} {session}", lignes=[pluriel(len(du_jour), "sujet")],
+                    photo_page=photo_filiere,
+                    filiere=public, publics=self.publics, annales=du_jour, filtres=filtres_annales(du_jour),
+                    sessions_filiere=sessions, session_page=session,
+                    fil=[{"libelle": "Annales", "chemin": "annales/"},
+                         {"libelle": public["nom"], "chemin": f"annales/{public['id']}/"},
+                         {"libelle": str(session), "chemin": None}],
+                )
 
     def page_a_venir(self, section):
         """/labo/ et /maquettes/ tant qu'ils sont « à venir » : promesse, sans date ni formulaire (TRAME § 6)."""
@@ -3103,8 +3196,9 @@ class Constructeur:
         comptes = self.etat()["comptes"]
         if comptes["a_corriger"] > len(self.retenues):
             lignes.append(f"À corriger : {comptes['a_corriger']} signalements en tout (résumé, bandeau de /admin/).")
-        a_renseigner = [f"editeur.{k}" for k, v in self.site["editeur"].items() if not v]
-        if not self.site["contact"]:
+        a_renseigner = [] if self.site["editeur_anonyme"] else [
+            f"editeur.{k}" for k, v in self.site["editeur"].items() if not v]
+        if not self.site["contact"] and not self.site["editeur_anonyme"]:
             a_renseigner.append("contact")
         if a_renseigner:
             lignes.append("À renseigner dans site.json : " + ", ".join(a_renseigner) + ".")

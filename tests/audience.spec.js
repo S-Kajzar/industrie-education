@@ -11,6 +11,9 @@ const { spawnSync } = require('node:child_process');
 const { test, expect } = require('@playwright/test');
 const { CODE, depotFactice, construire } = require('./outils');
 
+// Base du site d'essai (site.json du dépôt factice) : les chemins GoatCounter la contiennent.
+const BASE = JSON.parse(fs.readFileSync(path.join(CODE, 'tests', 'donnees', 'depot-admin', 'site.json'), 'utf8')).base;
+
 const RANGEES = [
   { titre: 'À la une', source: 'a-la-une' },
   { titre: 'Top 10 du moment', source: 'audience', periode: '7', classement: true },
@@ -40,9 +43,9 @@ test.describe('Top 10 d’après l’audience GoatCounter', () => {
   test('classé par visites sur 7 jours ; adresse avec la base du site ; sous le seuil, carte écartée', () => {
     const { resultat, html } = accueil({
       periodes: {
-        7: { '/industrie-education/essai/deux/': 12, '/industrie-education/essai/un/': 5, '/industrie-education/essai/trois/': 3,
-          '/industrie-education/': 400, '/industrie-education/essai/inconnu/': 50 },
-        30: { '/industrie-education/essai/un/': 2 },
+        7: { [`${BASE}essai/deux/`]: 12, [`${BASE}essai/un/`]: 5, [`${BASE}essai/trois/`]: 3,
+          [`${BASE}`]: 400, [`${BASE}essai/inconnu/`]: 50 },
+        30: { [`${BASE}essai/un/`]: 2 },
       },
       lu_le: '2026-12-11',
     });
@@ -55,7 +58,7 @@ test.describe('Top 10 d’après l’audience GoatCounter', () => {
 
   test('trop peu de cartes au-dessus du seuil : rangée masquée, jamais un faux classement', () => {
     const { resultat, html } = accueil({
-      periodes: { 7: { '/industrie-education/essai/un/': 30, '/industrie-education/essai/deux/': 2 }, 30: {} },
+      periodes: { 7: { [`${BASE}essai/un/`]: 30, [`${BASE}essai/deux/`]: 2 }, 30: {} },
     });
     expect(resultat.status, resultat.stderr).toBe(0);
     expect(cartesDe(html, 'Top 10 du moment')).toBeNull();

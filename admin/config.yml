@@ -36,11 +36,10 @@ backend:
     deleteMedia: "Médias : suppression de {{path}}"
 
 app_title: Administration — industrie.education
-# Préproduction ; à changer avec site.json → origine et base à la bascule du domaine (un test les compare). Sveltia
-# ne garde que le domaine de site_url pour les liens « Afficher sur le site en ligne » : chaque preview_path commence
-# donc par la base (industrie-education/).
-site_url: https://s-kajzar.github.io/industrie-education/
-display_url: https://s-kajzar.github.io/industrie-education/
+# Domaine industrie.education (11/12/2026), servi à la racine : accordé à site.json → origine et base (un test les
+# compare). Sveltia ne garde que le domaine de site_url : chaque preview_path commence par la base (vide ici).
+site_url: https://industrie.education/
+display_url: https://industrie.education/
 
 # Médias : les mêmes dossiers qu'avec Pages CMS. Les originaux restent dans le dépôt, tels quels : Sveltia ne les
 # transforme pas (aucune option « transformations ») ; outils/illustrations.py produit les variantes à la
@@ -289,7 +288,7 @@ collections:
     slug: "{{fields.id}}"
     summary: "{{titre}} · {{statut}}"
     sortable_fields: [titre, mis_a_jour, statut]
-    preview_path: "industrie-education/annales/{{slug}}/"
+    preview_path: "annales/{{slug}}/"
     editor:
       preview: false
     fields:
@@ -486,7 +485,7 @@ collections:
     identifier_field: titre
     slug: "{{fields.id}}"
     summary: "{{titre}}"
-    preview_path: "industrie-education/{{dirname}}/"
+    preview_path: "{{dirname}}/"
     editor:
       preview: false
     fields:
@@ -756,6 +755,11 @@ collections:
               - { name: nom, label: Nom de l'éditeur, widget: string, required: false }
               - { name: adresse, label: Adresse, widget: string, required: false }
               - { name: directeur_publication, label: Directeur de la publication, widget: string, required: false }
+          - name: editeur_anonyme
+            label: Éditeur non professionnel anonyme
+            widget: boolean
+            required: false
+            hint: "Coché : le nom de l'éditeur n'est pas publié (LCEN art. 1-1, II) ; seul l'hébergeur est exigé. À décocher dès qu'il y a une contrepartie économique (sponsors, partenaires payants) : il faut alors remplir l'éditeur."
           - name: contact
             label: Adresse de contact
             widget: string
@@ -785,7 +789,7 @@ collections:
             label: Ouvert aux moteurs de recherche
             widget: boolean
             required: false
-            hint: "Décoché tant que le site est en préproduction. À cocher seulement à la bascule sur le domaine industrie.education. Refusé tant que le nom de l'éditeur, le directeur de la publication ou l'adresse de contact sont vides."
+            hint: "Décoché tant que le site est en préproduction. À cocher seulement à la bascule sur le domaine industrie.education. Refusé tant que le nom de l'éditeur, le directeur de la publication ou l'adresse de contact sont vides (sauf éditeur anonyme : seul l'hébergeur est exigé)."
           - name: titres_accueil
             label: Titre d'accueil selon le moment
             widget: object

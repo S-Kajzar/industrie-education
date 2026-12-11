@@ -1,5 +1,5 @@
 // Serveur de test : sert _site/ comme GitHub Pages le fera en préproduction.
-// - le site est publié sous la base de site.json (/industrie-education/) ;
+// - le site est publié sous la base de site.json (« / » depuis le domaine industrie.education) ;
 // - une adresse de dossier sans « / » final est redirigée vers l'adresse avec « / » ;
 // - une adresse inconnue reçoit 404.html avec le statut 404.
 // Aucun accès au réseau : écoute sur 127.0.0.1 seulement.

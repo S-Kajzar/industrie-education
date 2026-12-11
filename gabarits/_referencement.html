@@ -1,0 +1,14 @@
+{#- Audit SEO du 11/12/2026 : adresse canonique, aperçu de partage (Open Graph) et données structurées (schema.org).
+    ref vient de Constructeur.referencement() ; absent pour 404.html et les pages hors index (catalogue). -#}
+{% macro referencement(ref, site) -%}
+<link rel="canonical" href="{{ ref.url }}">
+<meta property="og:type" content="{{ ref.type }}">
+<meta property="og:site_name" content="{{ site.nom }}">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="{{ ref.titre }}">
+<meta property="og:description" content="{{ ref.description }}">
+<meta property="og:url" content="{{ ref.url }}">
+{% if ref.image %}<meta property="og:image" content="{{ ref.image }}">
+{% endif %}{% if ref.donnees %}<script type="application/ld+json">{{ ref.donnees|safe }}</script>
+{% endif %}
+{%- endmacro %}
