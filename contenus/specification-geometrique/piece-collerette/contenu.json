@@ -1,0 +1,9 @@
+{
+  "id": "piece-collerette",
+  "titre": "Analyse du dessin de définition d’une pièce à collerette",
+  "type": "exercice",
+  "description": "Exercice de cotation GPS, en mode entraînement ou examen : analyser le dessin de définition d'une pièce à collerette.",
+  "ancre": "ascenseur-entrainement",
+  "statut": "relu",
+  "mode": "repris"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "systeme-automatique",
+  "titre": "Décrire le fonctionnement d’un système automatique",
+  "type": "exercice",
+  "niveau": 1,
+  "description": "Six systèmes automatiques (arrosage, feu piéton, éclairage, passage à niveau…) : tableau événements/actions.",
+  "image": {
+    "fichier": "medias/cartes/algorithmie.webp",
+    "alt": "Barrière de parking, caméra et borne de paiement",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/algorithmie/",
+    "auteur": "industrie.education"
+  },
+  "ancre": "niv1",
+  "statut": "relu",
+  "mode": "repris"
+}

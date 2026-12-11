@@ -1,0 +1,10 @@
+{
+  "id": "moteur-asynchrone",
+  "titre": "Moteur asynchrone : montage du roulement",
+  "type": "exercice",
+  "niveau": 2,
+  "description": "Roulement monté avec jeu dans le flasque (Ø32 H7) et serré sur l'arbre (Ø12 k6) : écarts, jeux et serrages.",
+  "ex": "3",
+  "statut": "relu",
+  "mode": "repris"
+}

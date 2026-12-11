@@ -1,0 +1,10 @@
+{
+  "id": "cours-micrometre",
+  "titre": "Le micromètre",
+  "type": "cours",
+  "niveau": 1,
+  "description": "Constitution, principe de la vis micrométrique, douille et tambour, méthode de lecture, bons gestes, étalonnage, puis un QCM.",
+  "ex": "cours2",
+  "statut": "relu",
+  "mode": "repris"
+}

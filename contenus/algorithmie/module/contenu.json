@@ -1,5 +1,5 @@
 {
-  "id": "algorithmie",
+  "id": "module",
   "titre": "Décrire le fonctionnement d'un système automatique",
   "type": "exercice",
   "description": "Trois exercices progressifs sur les algorigrammes : tableau événements/actions, boucles d'attente, variables et compteurs, avec éditeur d'algorigramme intégré.",
@@ -12,5 +12,9 @@
   },
   "statut": "relu",
   "mode": "repris",
-  "source": "S-Kajzar/algorithmie : index.html"
+  "source": "S-Kajzar/algorithmie : index.html",
+  "module": true,
+  "anciennes_adresses": [
+    "algorithmie/algorithmie"
+  ]
 }

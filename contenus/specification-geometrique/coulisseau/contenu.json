@@ -1,0 +1,9 @@
+{
+  "id": "coulisseau",
+  "titre": "Spécification géométrique d’un coulisseau",
+  "type": "exercice",
+  "description": "Exercice de cotation GPS, en mode entraînement ou examen : spécifications géométriques d'un coulisseau.",
+  "ancre": "coulisseau-entrainement",
+  "statut": "relu",
+  "mode": "repris"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "lire-vernier",
+  "titre": "Lire un vernier",
+  "type": "exercice",
+  "niveau": 1,
+  "description": "Série tirée au hasard : verniers au 1/10, au 1/20 et au 1/50 mélangés ; on choisit le nombre de lectures.",
+  "ex": "1",
+  "statut": "relu",
+  "mode": "repris"
+}

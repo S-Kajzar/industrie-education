@@ -1,0 +1,10 @@
+{
+  "id": "variables-compteurs",
+  "titre": "Algorigrammes avec variables et compteurs",
+  "type": "exercice",
+  "niveau": 3,
+  "description": "Six algorigrammes avec variables et compteurs, dans l'éditeur intégré.",
+  "ancre": "niv3",
+  "statut": "relu",
+  "mode": "repris"
+}

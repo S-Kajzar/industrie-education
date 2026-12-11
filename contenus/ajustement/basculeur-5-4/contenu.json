@@ -1,0 +1,10 @@
+{
+  "id": "basculeur-5-4",
+  "titre": "Basculeur : pièces 5 et 4",
+  "type": "exercice",
+  "niveau": 2,
+  "description": "Ajustement Ø8 H9/e9 de l'axe 5 : écarts, cotes limites, jeux, intervalle de tolérance.",
+  "ex": "2.1",
+  "statut": "relu",
+  "mode": "repris"
+}

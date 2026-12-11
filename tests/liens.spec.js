@@ -8,7 +8,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { test, expect } = require('@playwright/test');
-const { pagesConstruites, pagesDeCorrespondance, fichierDePage, SITE, estAutonome, site } = require('./outils');
+const { pagesConstruites, pagesDeCorrespondance, pagesDeModule, fichierDePage, SITE, estAutonome, site } = require('./outils');
 
 const IGNORES = /^(mailto:|tel:|javascript:|data:|blob:)/i;
 
@@ -50,11 +50,15 @@ test('aucun lien interne cassé', async ({ browser, baseURL }) => {
     for (const m of source.matchAll(/@import url\("([^"]+)"\)/g)) liens.push(m[1]);
 
     const adressePage = page.url();
+    const modules = pagesDeModule();
     for (const brut of liens) {
       if (!brut || !brut.trim() || IGNORES.test(brut.trim())) continue;
       const adresse = new URL(brut.trim(), adressePage);
       if (adresse.origin !== origine) continue; // lien externe : hors du périmètre de ce test
-      const ancre = decodeURIComponent(adresse.hash.slice(1));
+      // 11/12/2026 : l'ancre d'une page de module (mini-site découpé, champ « ancre ») est lue par son script, qui
+      // ouvre l'exercice : elle ne désigne pas un élément de la page.
+      const versModule = modules.some((m) => adresse.pathname === `${site.base}${m}`);
+      const ancre = versModule ? '' : decodeURIComponent(adresse.hash.slice(1));
       adresse.hash = '';
       const resultat = await cible(adresse.href);
       if (resultat.statut !== 200) casses.push({ page: chemin, lien: brut, probleme: `statut ${resultat.statut}` });

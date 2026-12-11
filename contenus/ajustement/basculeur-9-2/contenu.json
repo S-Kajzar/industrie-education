@@ -1,0 +1,10 @@
+{
+  "id": "basculeur-9-2",
+  "titre": "Basculeur : pièces 9 et 2",
+  "type": "exercice",
+  "niveau": 2,
+  "description": "Ajustement Ø8 H8/f7 de l'axe 9 dans l'œil du vérin : écarts, cotes limites, jeux, intervalle de tolérance.",
+  "ex": "2.2",
+  "statut": "relu",
+  "mode": "repris"
+}

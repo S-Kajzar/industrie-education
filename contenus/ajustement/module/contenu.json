@@ -1,11 +1,12 @@
 {
-  "id": "ajustements",
+  "id": "module",
   "titre": "Ajustements",
   "type": "exercice",
   "description": "Exercice corrigé et interactif : Ajustements.",
   "anciennes_adresses": [
     "ajustement/ajustement",
-    "exercices/ajustements"
+    "exercices/ajustements",
+    "ajustement/ajustements"
   ],
   "image": {
     "fichier": "calculatrice-scientifique-sur-le-papier-de-cahier-18826194.webp",
@@ -16,5 +17,6 @@
   "source": {
     "editeur": "industrie.education",
     "licence": "oeuvre-personnelle"
-  }
+  },
+  "module": true
 }

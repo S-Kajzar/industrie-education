@@ -1,0 +1,10 @@
+{
+  "id": "tableau-ecarts",
+  "titre": "Lire le tableau des écarts",
+  "type": "exercice",
+  "niveau": 1,
+  "description": "Questions tirées au hasard dans tout le tableau des principaux écarts ; on choisit leur nombre, la série se renouvelle à volonté.",
+  "ex": "1",
+  "statut": "relu",
+  "mode": "repris"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "algorigrammes-quotidien",
+  "titre": "Algorigrammes de systèmes automatiques du quotidien",
+  "type": "exercice",
+  "niveau": 2,
+  "description": "Six systèmes du quotidien à décrire par un algorigramme, avec boucles d'attente, dans l'éditeur intégré.",
+  "ancre": "niv2",
+  "statut": "relu",
+  "mode": "repris"
+}

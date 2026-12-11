@@ -1,0 +1,10 @@
+{
+  "id": "lire-micrometre",
+  "titre": "Lire un micromètre",
+  "type": "exercice",
+  "niveau": 1,
+  "description": "Série tirée au hasard sur des micromètres de 0 à 100 mm, avec ou sans demi-millimètre ; on choisit le nombre de lectures.",
+  "ex": "2",
+  "statut": "relu",
+  "mode": "repris"
+}

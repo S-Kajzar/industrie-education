@@ -9,9 +9,13 @@
   ],
   "description": "Cours et exercices interactifs sur les ajustements : lecture du tableau des principaux écarts (ISO 286), cotes limites, intervalle de tolérance, jeux, serrages et ajustements usuels.",
   "ordre": [
-    "ajustement"
+    "cours",
+    "tableau-ecarts",
+    "basculeur-5-4",
+    "basculeur-9-2",
+    "moteur-asynchrone"
   ],
   "pages_d_origine": {
-    "index.html": "ajustement"
+    "index.html": "module"
   }
 }
