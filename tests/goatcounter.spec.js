@@ -55,7 +55,7 @@ test.describe('avec GoatCounter configuré', () => {
     expect(pages.length).toBeGreaterThan(20);
     for (const chemin of pages) {
       await page.goto(serveur.adresse + chemin, { waitUntil: 'networkidle' });
-      expect(await page.locator(`script[src$="_/mesure.js"][data-goatcounter="https://${HOTE}/count"]`).count(), chemin).toBe(1);
+      expect(await page.locator(`script[src*="_/mesure.js"][data-goatcounter="https://${HOTE}/count"]`).count(), chemin).toBe(1);
     }
     expect([...hotes]).toEqual([HOTE]);
     expect(envois.length).toBe(pages.length);

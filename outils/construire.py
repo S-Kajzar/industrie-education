@@ -47,6 +47,7 @@ Usage :
 import argparse
 import datetime
 import difflib
+import hashlib
 import json
 import os
 import posixpath
@@ -2061,6 +2062,10 @@ class Constructeur:
             keep_trailing_newline=True,
         )
         self.env.filters["pluriel"] = pluriel
+        # Version des fichiers de _/ dans leur adresse (« commun.css?v=<empreinte> ») : un navigateur qui garde
+        # l'ancienne feuille de style en cache charge la nouvelle dès qu'elle change (correctif du 11/12/2026).
+        self.versions_statique = {}
+        self.env.globals["v"] = lambda nom: f"?v={self.versions_statique[nom]}" if nom in self.versions_statique else ""
         self.env.filters["duree"] = duree
         self.env.filters["notion"] = lambda ident: self.notions[ident]
         self.env.filters["compte_cartes"] = compte_cartes
@@ -2401,6 +2406,8 @@ class Constructeur:
             statique = self.racine / "statique" if (self.racine / "statique").is_dir() else DEPOT / "statique"
             shutil.copytree(statique, self.sortie / "_")
             alleger_statique(self.sortie / "_")
+            self.versions_statique = {f.name: hashlib.sha256(f.read_bytes()).hexdigest()[:10]
+                                      for f in (self.sortie / "_").glob("*.*") if f.suffix in (".css", ".js")}
             self.preparer_images()
             self.page_accueil()
             self.page_catalogue()
@@ -2988,7 +2995,7 @@ class Constructeur:
         sortie = self.sortie
         page = (sortie / "index.html").read_text(encoding="utf-8")
         fichiers = {sortie / "index.html"}
-        for adresse in re.findall(r'(?:href|src)="\./(_/[^"]+\.(?:css|js))"', page):
+        for adresse in re.findall(r'(?:href|src)="\./(_/[^"?]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"', page):
             fichiers.add(sortie / adresse)
         css = (sortie / "_" / "commun.css").read_text(encoding="utf-8")
         fichiers |= {sortie / "_" / m for m in re.findall(r'url\("?([^")]+\.woff2)"?\)', css)}

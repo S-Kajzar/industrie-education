@@ -186,7 +186,7 @@ test('GoatCounter : mesure.js et adresse du compteur sur chaque page, contenus r
     expect(pages.length).toBeGreaterThan(20);
     for (const page of pages) {
       expect(fs.readFileSync(page, 'utf8'), page)
-        .toMatch(/<script src="[^"]*\/_\/mesure\.js" data-goatcounter="https:\/\/essai-ie\.goatcounter\.com\/count" defer><\/script>/);
+        .toMatch(/<script src="[^"]*\/_\/mesure\.js(\?v=[0-9a-f]+)?" data-goatcounter="https:\/\/essai-ie\.goatcounter\.com\/count" defer><\/script>/);
     }
     expect(fs.existsSync(path.join(racine, '_site', '_', 'mesure.js'))).toBe(true);
   });
@@ -237,7 +237,7 @@ test('goatcounter : code de compte seul exigé ; umami : ID du site seul exigé'
   }), (resultat, racine) => {
     expect(resultat.status, resultat.stderr).toBe(0);
     const accueil = fs.readFileSync(path.join(racine, '_site', 'index.html'), 'utf8');
-    expect(accueil).toMatch(/<script src="[^"]*\/_\/mesure\.js" data-umami="0f3c4b5a-1234-4cde-9abc-0123456789ab" defer><\/script>/);
+    expect(accueil).toMatch(/<script src="[^"]*\/_\/mesure\.js(\?v=[0-9a-f]+)?" data-umami="0f3c4b5a-1234-4cde-9abc-0123456789ab" defer><\/script>/);
     expect(accueil).not.toMatch(/goatcounter|script\.js/i);
   });
 });

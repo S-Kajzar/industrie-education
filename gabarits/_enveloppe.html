@@ -124,10 +124,10 @@
 {{ debut() }}
 {% if not site.indexable %}<meta name="robots" content="noindex, nofollow">
 {% endif %}<link rel="icon" href="data:,">
-<style>@import url("{{ racine }}_/commun.css") layer(site);</style>
-<script src="{{ racine }}_/commun.js" defer></script>
-<script src="{{ racine }}_/projeter.js" defer></script>
-{% if site.goatcounter or site.umami %}<script src="{{ racine }}_/mesure.js"{% if site.goatcounter %} data-goatcounter="{{ site.goatcounter_compteur }}"{% endif %}{% if site.umami %} data-umami="{{ site.umami }}"{% endif %} defer></script>
+<style>@import url("{{ racine }}_/commun.css{{ v('commun.css') }}") layer(site);</style>
+<script src="{{ racine }}_/commun.js{{ v('commun.js') }}" defer></script>
+<script src="{{ racine }}_/projeter.js{{ v('projeter.js') }}" defer></script>
+{% if site.goatcounter or site.umami %}<script src="{{ racine }}_/mesure.js{{ v('mesure.js') }}"{% if site.goatcounter %} data-goatcounter="{{ site.goatcounter_compteur }}"{% endif %}{% if site.umami %} data-umami="{{ site.umami }}"{% endif %} defer></script>
 {% endif %}{{ fin() }}
 {%- endmacro %}
 

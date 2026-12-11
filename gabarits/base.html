@@ -13,10 +13,10 @@
 <link rel="preload" href="{{ racine }}_/polices/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ racine }}_/polices/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 {% block tete %}{% endblock %}
-<link rel="stylesheet" href="{{ racine }}_/commun.css">
-<script src="{{ racine }}_/commun.js" defer></script>
-<script src="{{ racine }}_/projeter.js" defer></script>
-{% if site.goatcounter or site.umami %}<script src="{{ racine }}_/mesure.js"{% if site.goatcounter %} data-goatcounter="{{ site.goatcounter_compteur }}"{% endif %}{% if site.umami %} data-umami="{{ site.umami }}"{% endif %} defer></script>
+<link rel="stylesheet" href="{{ racine }}_/commun.css{{ v('commun.css') }}">
+<script src="{{ racine }}_/commun.js{{ v('commun.js') }}" defer></script>
+<script src="{{ racine }}_/projeter.js{{ v('projeter.js') }}" defer></script>
+{% if site.goatcounter or site.umami %}<script src="{{ racine }}_/mesure.js{{ v('mesure.js') }}"{% if site.goatcounter %} data-goatcounter="{{ site.goatcounter_compteur }}"{% endif %}{% if site.umami %} data-umami="{{ site.umami }}"{% endif %} defer></script>
 {% endif %}</head>
 <body class="{{ registre }}{% if avec_bande %} avec-bande{% endif %}" data-page="{{ chemin.rstrip('/') or 'accueil' }}">
 <a class="lien-evitement" href="#contenu">Aller au contenu</a>
