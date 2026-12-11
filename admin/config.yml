@@ -802,7 +802,7 @@ collections:
             widget: object
             required: false
             collapsed: false
-            hint: "Une visite sur deux, l'accueil tape au clavier une accroche de la période à la place du titre du moment. Courtes comme les titres : 60 caractères au plus, un retour à la ligne dans le champ = un retour à la ligne à l'écran. Liste vide : toujours le titre du moment. Pour une correction tapée, mettez les versions entre crochets, séparées par | : « On regarde comment ça [marche|fonctionne] » tape « marche », l'efface puis tape « fonctionne »."
+            hint: "Avec le titre du moment, les accroches de la période forment une liste que l'accueil tape au clavier une par visite, sans redite. Courtes comme les titres : 60 caractères au plus, un retour à la ligne dans le champ = un retour à la ligne à l'écran. Liste vide : toujours le titre du moment. Pour une correction tapée, mettez les versions entre crochets, séparées par | : « On regarde comment ça [marche|fonctionne] » tape « marche », l'efface puis tape « fonctionne »."
             fields:
               - name: journee
                 label: "En semaine, 6 h – 18 h"

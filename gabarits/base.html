@@ -9,6 +9,10 @@
 {% endif %}<link rel="icon" href="data:,">
 {#- Mode sombre (DESIGN § 2 bis) : choix enregistré appliqué avant l'affichage, sans flash ; sans cookie. -#}
 <script>try{var t=localStorage.getItem("ie-theme");if(t==="sombre"||t==="clair")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+{#- Polices des titres préchargées : elles arrivent avant le premier affichage, le texte ne saute pas (CLS). -#}
+<link rel="preload" href="{{ racine }}_/polices/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ racine }}_/polices/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+{% block tete %}{% endblock %}
 <link rel="stylesheet" href="{{ racine }}_/commun.css">
 <script src="{{ racine }}_/commun.js" defer></script>
 <script src="{{ racine }}_/projeter.js" defer></script>

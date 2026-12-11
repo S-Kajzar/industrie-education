@@ -1,74 +1,403 @@
 {
   "bandeau": [
     {
-      "fichier": "medias/illustrations/bandeau-engineer-4941354.jpg",
-      "alt": "Trois techniciens discutent dans un atelier d'assemblage",
+      "fichier": "medias/illustrations/bandeau-energy-4030427.jpg",
+      "alt": "",
       "licence": "pixabay",
-      "source": "https://pixabay.com/photos/engineer-4941354/",
-      "auteur": "this_is_engineering"
+      "source": "https://pixabay.com/photos/energy-4030427/",
+      "auteur": "11703009"
     },
     {
-      "fichier": "medias/illustrations/bandeau-repair-7632287.jpg",
-      "alt": "Un étudiant monte un petit robot roulant sur son bureau",
+      "fichier": "medias/illustrations/bandeau-submarine-168884.jpg",
+      "alt": "",
       "licence": "pixabay",
-      "source": "https://pixabay.com/photos/repair-7632287/",
-      "auteur": "jatinderjeetu"
+      "source": "https://pixabay.com/photos/submarine-168884/",
+      "auteur": "12019"
     },
     {
-      "fichier": "medias/illustrations/bandeau-engineer-4915799.jpg",
-      "alt": "Un ingénieur dessine un mécanisme en CAO",
+      "fichier": "medias/illustrations/bandeau-blood-moon-4168283.jpg",
+      "alt": "",
       "licence": "pixabay",
-      "source": "https://pixabay.com/photos/engineer-4915799/",
-      "auteur": "this_is_engineering"
+      "source": "https://pixabay.com/photos/blood-moon-4168283/",
+      "auteur": "12222786"
     },
     {
-      "fichier": "medias/illustrations/bandeau-worker-5736096.jpg",
-      "alt": "Meulage d'une pièce métallique, gerbe d'étincelles",
+      "fichier": "medias/illustrations/bandeau-germany-2805229.jpg",
+      "alt": "",
       "licence": "pixabay",
-      "source": "https://pixabay.com/photos/worker-5736096/",
-      "auteur": "jannonivergall"
+      "source": "https://pixabay.com/photos/germany-2805229/",
+      "auteur": "2427999"
     },
     {
-      "fichier": "medias/illustrations/bandeau-solar-8499901.jpg",
-      "alt": "Un technicien sur un toit couvert de panneaux solaires",
+      "fichier": "medias/illustrations/bandeau-architecture-4795667.jpg",
+      "alt": "",
       "licence": "pixabay",
-      "source": "https://pixabay.com/photos/solar-8499901/",
-      "auteur": "this_is_engineering"
+      "source": "https://pixabay.com/photos/architecture-4795667/",
+      "auteur": "652234"
     },
     {
-      "fichier": "medias/illustrations/bandeau-work-8772016.jpg",
-      "alt": "Un soudeur au travail sous son masque",
+      "fichier": "medias/illustrations/bandeau-electricity-4971002.jpg",
+      "alt": "",
       "licence": "pixabay",
-      "source": "https://pixabay.com/photos/work-8772016/",
-      "auteur": "simonreza09"
+      "source": "https://pixabay.com/photos/electricity-4971002/",
+      "auteur": "alexei_other"
     },
     {
-      "fichier": "medias/illustrations/bandeau-solar-furnace-921116.jpg",
-      "alt": "Le grand four solaire et son miroir parabolique",
+      "fichier": "medias/illustrations/bandeau-photovoltaic-2138992.jpg",
+      "alt": "",
       "licence": "pixabay",
-      "source": "https://pixabay.com/photos/solar-furnace-921116/",
-      "auteur": "makamuki0"
+      "source": "https://pixabay.com/photos/photovoltaic-2138992/",
+      "auteur": "andreas160578"
     },
     {
-      "fichier": "medias/illustrations/bandeau-park-wind-farm-3820819.jpg",
-      "alt": "Parc d'éoliennes sous un ciel nuageux",
+      "fichier": "medias/illustrations/bandeau-board-453758.jpg",
+      "alt": "",
       "licence": "pixabay",
-      "source": "https://pixabay.com/photos/park-wind-farm-3820819/",
-      "auteur": "elg21"
+      "source": "https://pixabay.com/photos/board-453758/",
+      "auteur": "blickpixel"
     },
     {
       "fichier": "medias/illustrations/bandeau-milling-444493.jpg",
-      "alt": "Outils de fraisage dans leurs porte-outils",
+      "alt": "",
       "licence": "pixabay",
       "source": "https://pixabay.com/photos/milling-444493/",
       "auteur": "blickpixel"
     },
     {
+      "fichier": "medias/illustrations/bandeau-tunnel-2316267.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/tunnel-2316267/",
+      "auteur": "broesis"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-technical-material-1198292.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/technical-material-1198292/",
+      "auteur": "claude05alleva"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-train-3714601.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/train-3714601/",
+      "auteur": "clickerhappy"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-porsche-2872152.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/porsche-2872152/",
+      "auteur": "contratempo"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-bridge-7997690.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/bridge-7997690/",
+      "auteur": "cskkkk"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-deutsche-bahn-3774986.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/deutsche-bahn-3774986/",
+      "auteur": "danielboos"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-nuclear-power-plant-3145445.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/nuclear-power-plant-3145445/",
+      "auteur": "distelapparath"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-park-wind-farm-3820819.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/park-wind-farm-3820819/",
+      "auteur": "elg21"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-park-wind-farm-3854092.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/park-wind-farm-3854092/",
+      "auteur": "elg21"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-wind-mills-6928590.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/wind-mills-6928590/",
+      "auteur": "elg21"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-helicopter-3013409.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/helicopter-3013409/",
+      "auteur": "gwenaeltoquet"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-ganges-10021683.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/ganges-10021683/",
+      "auteur": "howsla88"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-construction-site-1892917.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/construction-site-1892917/",
+      "auteur": "hpgruesen"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-worker-5736096.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/worker-5736096/",
+      "auteur": "jannonivergall"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-robot-2791670.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/robot-2791670/",
+      "auteur": "jarmoluk"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-robot-2791677.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/robot-2791677/",
+      "auteur": "jarmoluk"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-repair-7632287.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/repair-7632287/",
+      "auteur": "jatinderjeetu"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-com-city-1940691.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/com-city-1940691/",
+      "auteur": "jeshoots"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-worker-4395770.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/worker-4395770/",
+      "auteur": "jotoler"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-worker-4395772.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/worker-4395772/",
+      "auteur": "jotoler"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-geometry-5167943.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/geometry-5167943/",
+      "auteur": "julianestanczyk"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-motor-2828878.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/motor-2828878/",
+      "auteur": "k_jpg"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-crane-8400990.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/crane-8400990/",
+      "auteur": "kvnsbl"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-modelling-7400870.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/modelling-7400870/",
+      "auteur": "matias_luge"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-costa-rica-4932297.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/costa-rica-4932297/",
+      "auteur": "mfuente"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-solar-8244680.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/solar-8244680/",
+      "auteur": "michael_pointner"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-bridge-5201640.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/bridge-5201640/",
+      "auteur": "moritz320"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-photovoltaic-system-2742302.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/photovoltaic-system-2742302/",
+      "auteur": "mrganso"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-gears-1236578.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/gears-1236578/",
+      "auteur": "mustangjoe"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-technology-4739537.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/technology-4739537/",
+      "auteur": "padrinan"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-satellite-1820064.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/satellite-1820064/",
+      "auteur": "piro4d"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-industry-6498773.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/industry-6498773/",
+      "auteur": "richardfoulon"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-worker-9694118.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/worker-9694118/",
+      "auteur": "sergey2025"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-work-8772016.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/work-8772016/",
+      "auteur": "simonreza09"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-wind-energy-9762992.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/wind-energy-9762992/",
+      "auteur": "sinousxl"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-desk-593327.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/desk-593327/",
+      "auteur": "startupstockphotos"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-coding-924920.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/coding-924920/",
+      "auteur": "stocksnap"
+    },
+    {
       "fichier": "medias/illustrations/bandeau-wind-turbine-2218460.jpg",
-      "alt": "Nacelle et pales d'une éolienne",
+      "alt": "",
       "licence": "pixabay",
       "source": "https://pixabay.com/photos/wind-turbine-2218460/",
       "auteur": "teefarm"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-internet-8198761.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/internet-8198761/",
+      "auteur": "thedigitalartist"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-engineer-4915799.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/engineer-4915799/",
+      "auteur": "this_is_engineering"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-engineer-4922430.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/engineer-4922430/",
+      "auteur": "this_is_engineering"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-engineer-4941354.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/engineer-4941354/",
+      "auteur": "this_is_engineering"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-solar-8499901.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/solar-8499901/",
+      "auteur": "this_is_engineering"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-workshop-4863393.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/workshop-4863393/",
+      "auteur": "thmilherou"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-nissan-240z-2925432.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/nissan-240z-2925432/",
+      "auteur": "toby_parsons"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-circuit-board-1429589.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/circuit-board-1429589/",
+      "auteur": "webandi"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-satellite-67718.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/satellite-67718/",
+      "auteur": "wikiimages"
+    },
+    {
+      "fichier": "medias/illustrations/bandeau-computer-4795762.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/computer-4795762/",
+      "auteur": "yeiferr"
     }
   ],
   "vignettes": {
