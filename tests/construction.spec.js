@@ -197,7 +197,7 @@ const MENTIONS = {
   editeur: { nom: 'Éditeur d’essai', adresse: '', directeur_publication: 'Directeur d’essai' }, contact: 'contact@exemple.test',
 };
 
-test('indexable : robots.txt ouvert avec le sitemap, plus de noindex', () => {
+test('indexable : robots.txt ouvert avec le sitemap, plus de noindex (sauf le catalogue)', () => {
   avecDepot((ecrire) => {
     const site = lireEssai('site.json');
     ecrire('site.json', { ...site, ...MENTIONS, indexable: true });
@@ -208,7 +208,12 @@ test('indexable : robots.txt ouvert avec le sitemap, plus de noindex', () => {
     // Seul le back-office reste interdit aux moteurs.
     expect(robots.match(/^Disallow:.*$/gm)).toEqual([`Disallow: ${site.base}admin/`]);
     expect(robots).toContain(`Sitemap: ${site.origine}${site.base}sitemap.xml`);
-    for (const page of pagesHtml(path.join(racine, '_site'))) expect(fs.readFileSync(page, 'utf8'), page).not.toContain('noindex');
+    // Seul le catalogue (page des résultats de la recherche, 11/12/2026) reste hors index, liens suivis.
+    const catalogue = path.join(racine, '_site', 'catalogue', 'index.html');
+    expect(fs.readFileSync(catalogue, 'utf8')).toContain('<meta name="robots" content="noindex, follow">');
+    for (const page of pagesHtml(path.join(racine, '_site')).filter((p) => p !== catalogue)) {
+      expect(fs.readFileSync(page, 'utf8'), page).not.toContain('noindex');
+    }
   });
 });
 

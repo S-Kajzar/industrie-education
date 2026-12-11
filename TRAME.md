@@ -52,9 +52,9 @@ Adresses relatives à la racine du site (préfixe `/industrie-education/` en pr�
 | Page | URL | Gabarit |
 |---|---|---|
 | Accueil | `/` | `accueil` |
-| Catalogue | `/catalogue/` (filtres dans l'adresse : `?q=`, `public=`, `theme=`, `famille=` (lot 3a, avec son thème : `?theme=mecanique&famille=rdm`), `type=`, `niveau=`) | `catalogue` |
+| Catalogue | Hors du menu depuis le 11/12/2026 (un seul chemin : accueil, thème, famille, contenu) : page des résultats de la recherche, `noindex, follow`, hors du sitemap. `/catalogue/` (filtres dans l'adresse : `?q=`, `public=`, `theme=`, `famille=` (lot 3a, avec son thème : `?theme=mecanique&famille=rdm`), `type=`, `niveau=`) | `catalogue` |
 | Public | `/si/`, `/sti2d/`, `/bac-pro-mspc/`, `/bts-ms/` | `liste` |
-| Thème | `/mecanique/`, `/energie/`, `/numerique/`, `/systemes/`, `/habitat/` | `liste` ; `theme` (tuiles) au-delà de 15 contenus publiés, si le thème a des familles (lot 3a) |
+| Thème | `/mecanique/`, `/energie/`, `/numerique/`, `/systemes/`, `/habitat/` | `liste` ; `theme` (tuiles) si le thème a des familles (lot 3a ; plus de seuil depuis le 11/12/2026) |
 | Famille (lot 3a) | `/<theme>/<famille>/` (ex. `/mecanique/rdm/`, `/mecanique/autres/`) : seulement pour un thème présenté par familles, et une famille dont les contenus viennent de plusieurs collections (sinon sa tuile mène à la page de la collection) | `famille` |
 | Collection | `/<collection>/` (ex. `/statique/`) | `collection` |
 | Contenu | `/<collection>/<contenu>/` (ex. `/statique/cadre-velo/`) | `contenu` |
@@ -159,11 +159,13 @@ tests/
   `contenus/<collection>/`), rangée dans deux familles, ou un identifiant de famille invalide, en double ou `autres`
   (réservé) **arrêtent la construction**, avec la correction à faire. La famille d'un contenu est celle de sa
   collection dans son thème ; `contenu.json` → `famille` la surcharge (identifiant d'une famille de son thème, ou
-  `autres`) ; une famille inconnue est ignorée et signalée « à compléter ». Un thème de **plus de 15 contenus
-  publiés** qui a des familles est présenté par tuiles (une par famille, « Autres » pour les contenus sans famille) et
+  `autres`) ; une famille inconnue est ignorée et signalée « à compléter ». Un thème qui a des familles
+  est présenté par tuiles (décision du 11/12/2026 : plus de seuil de 15 contenus, une famille d'une seule ressource a sa tuile) (une par famille, « Autres » pour les contenus sans famille) et
   pages de famille ; sinon, la page du thème reste une liste par collection.
-- **Ordre** (lot 3a) d'une collection, d'une famille et de leurs pages : cours, formulaires, exercices et activités,
-  QCM, études de cas ; dans chaque type, par niveau croissant (sans niveau en dernier). `collection.json` → `ordre`
+- **Ordre** (lot 3a, revu le 11/12/2026 sur le modèle des sites STATIQUE et Modélisation) d'une collection, d'une
+  famille et de leurs pages : sections Cours, Formulaire, Exercices, Études de cas ; la section Exercices est découpée
+  en sous-parties : `contenu.json` → `partie` (facultatif, ex. « Statique graphique »), dans l'ordre d'apparition, puis
+  les exercices sans partie, puis « Entraînement » (activités et QCM). Pas de numérotation des cartes ; dans chaque type, par niveau croissant (sans niveau en dernier). `collection.json` → `ordre`
   (liste d'identifiants, écrite par la reprise : ordre d'origine du dépôt) ne fait plus que départager les contenus de
   même type et de même niveau ; dans une famille, ensuite, l'ordre des collections de la famille.
 - `anciennes_adresses` (lot 3a, facultatif) : adresses (`collection/identifiant`) des fiches que ce contenu remplace,
@@ -199,8 +201,8 @@ tests/
 | `catalogue` | Filtres Thème / Famille (lot 3a : pour un thème présenté par familles) / Type / Filière / Niveau ; cartes (image si elle existe, sinon bandeau) ; compteur ; fonctionne sans JavaScript | Canvas, « Catalogue — M1 × charte atelier » |
 | `liste` | Public ou thème : titre sur rail, illustration du thème, collections groupées, cartes | — |
 | `theme` | Lot 3a, thème présenté par familles : titre sur rail, illustration du thème, une tuile par famille (nom, nombre de contenus, répartition par type, trois titres d'exemple, illustration ou bandeau typographique ; toute la tuile est un lien), « Autres », tuile des annales du thème ; aucune carte de contenu | — |
-| `famille` | Lot 3a : fil d'Ariane (thème, famille), titre sur rail, sections Cours, Formulaires, Exercices et activités, QCM, Études de cas (§ 5, ordre) | — |
-| `collection` | Titre, description, contenus dans l'ordre (§ 5, ordre) | — |
+| `famille` | Lot 3a : fil d'Ariane (thème, famille), titre sur rail, sections Cours, Formulaire, Exercices (sous-parties, puis Entraînement), Études de cas (§ 5, ordre) | — |
+| `collection` | Titre, description, contenus par sections comme `famille` (§ 5, ordre), sans numérotation | — |
 | `contenu` | Enveloppe des contenus repris ; gabarit complet pour les contenus natifs ; bloc de maillage (§ 12) | Charte atelier existante |
 | `annales` | Index par filière, épreuve, session | — |
 | `annale` | Enveloppe du fichier autonome (fil d'Ariane, Signaler, annales voisines) + fiche compacte au-dessus du fichier (filières, durée, thème, notions, « Pour réviser », ligne de crédit) ; titre et description de la page générés depuis la fiche | Lot 1b, fiche compacte au lot 1c |

@@ -103,3 +103,26 @@
 {% macro bouton_theme() -%}
 <button type="button" class="icone" data-theme-bascule aria-pressed="false" aria-label="Mode sombre" data-attente><svg class="icone-lune" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.5 14.4A8.5 8.5 0 0 1 9.6 3.5a8.5 8.5 0 1 0 10.9 10.9z"/></svg><svg class="icone-soleil" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg><span class="infobulle" aria-hidden="true">Mode sombre</span></button>
 {%- endmacro %}
+
+{#- Sections d'une page de famille ou de collection (11/12/2026, modèle STATIQUE) : Cours, Formulaire, Exercices
+    (sous-parties : « partie » des contenus, puis Entraînement), Études de cas. Sans numérotation. -#}
+{% macro sections_contenus(sections, racine, avec_collection=true) -%}
+<div class="groupes">
+{% for s in sections -%}
+<section class="groupe" aria-labelledby="section-{{ s.id }}">
+<div class="groupe-tete">
+<h2 id="section-{{ s.id }}">{{ s.titre }}</h2>
+<span class="groupe-nb">{{ s.contenus|length|pluriel('contenu') }}</span>
+</div>
+{% for g in s.groupes -%}
+{% if g.titre %}<h3 class="groupe-partie">{{ g.titre }}</h3>
+{% endif -%}
+<ul class="cartes">
+{% for c in g.contenus %}{{ carte(c, racine, avec_theme=false, avec_collection=avec_collection) }}
+{% endfor -%}
+</ul>
+{% endfor -%}
+</section>
+{% endfor -%}
+</div>
+{%- endmacro %}

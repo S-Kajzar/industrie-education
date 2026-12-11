@@ -314,6 +314,9 @@ body:where(.vitrine,.atelier),.enveloppe-tete,.enveloppe-pied,.enveloppe-fiche,.
 :where(.vitrine,.atelier) .groupe-tete h2 a{text-decoration:none}
 :where(.vitrine,.atelier) .groupe-tete h2 a:hover{text-decoration:underline}
 :where(.vitrine,.atelier) .groupe-nb{font-size:.875rem; color:var(--encre-2)}
+:where(.vitrine,.atelier) .groupe-partie{margin:22px 0 10px; font:700 1.15rem/1.2 var(--f-titre); color:var(--encre)}
+:where(.vitrine,.atelier) .groupe-tete + .groupe-partie{margin-top:4px}
+:where(.vitrine,.atelier) .groupe .cartes + .groupe-partie{margin-top:26px}
 .atelier .index-themes a,.atelier .index-bientot{background:var(--papier)}
 .atelier .index-themes a:hover{background:var(--jaune-pale)}
 

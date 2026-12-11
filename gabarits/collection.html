@@ -1,6 +1,6 @@
-{#- Collection : titre, description, contenus dans l'ordre (cours puis exercices par niveau), cartes numérotées. -#}
+{#- Collection : titre, description, contenus dans l'ordre (cours puis exercices par niveau), rangés par sections comme une page de famille (sans numérotation). -#}
 {% extends "base.html" %}
-{% from "_composants.html" import carte %}
+{% from "_composants.html" import carte, sections_contenus %}
 {% block corps %}
 <main id="contenu">
 <div class="bande">
@@ -14,10 +14,7 @@
 </div>
 </div>
 <div class="conteneur atelier-corps">
-<ul class="cartes">
-{% for c in collection.contenus %}{{ carte(c, racine, numero=loop.index, avec_collection=false) }}
-{% endfor -%}
-</ul>
+{{ sections_contenus(sections, racine, avec_collection=false) }}
 </div>
 </main>
 {% endblock %}

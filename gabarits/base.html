@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ titre_document }}</title>
 <meta name="description" content="{{ description }}">
-{% if not site.indexable %}<meta name="robots" content="noindex, nofollow">
+{% if not site.indexable %}<meta name="robots" content="noindex, nofollow">{% elif hors_index %}<meta name="robots" content="noindex, follow">
 {% endif %}<link rel="icon" href="data:,">
 {#- Mode sombre (DESIGN § 2 bis) : choix enregistré appliqué avant l'affichage, sans flash ; sans cookie. -#}
 <script>try{var t=localStorage.getItem("ie-theme");if(t==="sombre"||t==="clair")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
@@ -21,7 +21,6 @@
 <a class="logo" href="{{ racine }}">{{ site.nom }}</a>
 <nav class="site-nav" aria-label="Navigation principale">
 <a href="{{ racine }}"{% if rubrique == 'accueil' %} aria-current="page"{% endif %}>Accueil</a>
-<a href="{{ racine }}catalogue/"{% if rubrique == 'catalogue' %} aria-current="page"{% endif %}>Catalogue</a>
 <a href="{{ racine }}annales/"{% if rubrique == 'annales' %} aria-current="page"{% endif %}>Annales</a>
 <a href="{{ racine }}labo/"{% if rubrique == 'labo' %} aria-current="page"{% endif %}>Labo</a>
 </nav>

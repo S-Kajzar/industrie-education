@@ -20,14 +20,15 @@ test('noindex partout et robots.txt fermé quand indexable vaut false', async ({
   }
 });
 
-test('sitemap.xml : toutes les pages publiées, sauf la 404 et les pages de module', async ({ request }) => {
+test('sitemap.xml : toutes les pages publiées, sauf la 404, les pages de module et le catalogue', async ({ request }) => {
   const reponse = await request.get('sitemap.xml');
   expect(reponse.status()).toBe(200);
   const xml = await reponse.text();
   expect(xml).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
   const adresses = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort();
   const modules = pagesDeModule();
-  const attendues = pagesConstruites().filter((c) => c !== '404.html' && !modules.includes(c))
+  // Catalogue (11/12/2026) : page des résultats de la recherche, hors du menu et du sitemap.
+  const attendues = pagesConstruites().filter((c) => c !== '404.html' && c !== 'catalogue/' && !modules.includes(c))
     .map((c) => site.origine + site.base + c).sort();
   expect(adresses).toEqual(attendues);
 });

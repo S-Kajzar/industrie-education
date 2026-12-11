@@ -4,7 +4,7 @@
     sa tuile mène à la page de la collection. -#}
 {% extends "base.html" %}
 {% import "_enveloppe.html" as enveloppe %}
-{% from "_composants.html" import carte, bande %}
+{% from "_composants.html" import carte, bande, sections_contenus %}
 {% block corps %}
 <div class="contenu-barre">
 <div class="conteneur">
@@ -14,20 +14,7 @@
 <main id="contenu">
 {{ bande(h1, [theme.nom ~ ' · ' ~ famille.nb|pluriel('contenu') ~ ' · ' ~ famille.repartition]) }}
 <div class="conteneur atelier-corps">
-<div class="groupes">
-{% for s in famille.sections -%}
-<section class="groupe" aria-labelledby="section-{{ s.id }}">
-<div class="groupe-tete">
-<h2 id="section-{{ s.id }}">{{ s.titre }}</h2>
-<span class="groupe-nb">{{ s.contenus|length|pluriel('contenu') }}</span>
-</div>
-<ul class="cartes">
-{% for c in s.contenus %}{{ carte(c, racine, avec_theme=false) }}
-{% endfor -%}
-</ul>
-</section>
-{% endfor -%}
-</div>
+{{ sections_contenus(famille.sections, racine) }}
 </div>
 </main>
 {% endblock %}
