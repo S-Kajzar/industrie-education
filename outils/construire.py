@@ -111,18 +111,21 @@ TYPE_ANNALE = ("annale", "Annale")
 # types) ; la répartition d'une tuile compte chaque type à part : (type, singulier, pluriel).
 RANG_TYPE = {"cours": 0, "formulaire": 1, "exercice": 2, "activite": 2, "qcm": 3, "etude": 4}
 SECTIONS_FAMILLE = (
+    # Décision de Sébastien (11/12/2026), modèle de ses sites STATIQUE et Modélisation : cours, formulaire, exercices
+    # (groupés par « partie », puis « Entraînement » pour les activités et QCM), études de cas. Pas de numérotation.
     ("cours", "Cours", ("cours",)),
-    ("formulaires", "Formulaires", ("formulaire",)),
-    ("exercices", "Exercices et activités", ("exercice", "activite")),
-    ("qcm", "QCM", ("qcm",)),
+    ("formulaires", "Formulaire", ("formulaire",)),
+    ("exercices", "Exercices", ("exercice", "activite", "qcm")),
     ("etudes", "Études de cas", ("etude",)),
 )
+ENTRAINEMENT = ("activite", "qcm")  # sous-partie « Entraînement » de la section Exercices
 REPARTITION = (("cours", "cours", "cours"), ("formulaire", "formulaire", "formulaires"),
                ("exercice", "exercice", "exercices"), ("activite", "activité", "activités"), ("qcm", "QCM", "QCM"),
                ("etude", "étude de cas", "études de cas"))
 # Lot 3a : un thème est présenté par familles (page à tuiles, pages de famille, filtre du catalogue) au-delà de ce
-# nombre de contenus publiés ; « autres » rassemble les collections sans famille.
-SEUIL_FAMILLES = 15
+# nombre de contenus publiés ; « autres » rassemble les collections sans famille. Décision de Sébastien (11/12/2026) :
+# plus de seuil, tout thème qui a des familles est présenté par tuiles, même une famille d'une seule ressource.
+SEUIL_FAMILLES = 0
 FAMILLE_AUTRES = ("autres", "Autres")
 NIVEAUX = (1, 2, 3)
 MODES = ("repris", "natif")
@@ -1385,6 +1388,7 @@ def charger_contenu(lecteur, organisation, chemin, collection, themes_par_id, pu
     if not description:
         description = f"{titre} : {TYPES[type_].lower()} corrigé et interactif de sciences industrielles."
     niveau = c.doux("niveau", niveau_valide, donnees, ou)
+    partie = donnees.get("partie").strip() if isinstance(donnees.get("partie"), str) and donnees.get("partie").strip() else None
     duree_min = c.doux("duree_min", entier_positif, donnees, "duree_min", ou)
     notions_contenu = lire_notions(donnees, ou, notions, c)
     if source_html and mode == "natif":
@@ -1416,6 +1420,7 @@ def charger_contenu(lecteur, organisation, chemin, collection, themes_par_id, pu
         "type": type_,
         "type_nom": TYPES[type_],
         "niveau": niveau,
+        "partie": partie,  # sous-partie des exercices sur les pages de famille et de collection (11/12/2026)
         "duree_min": duree_min,
         "mots_cles": mots_cles,
         "notions": notions_contenu,
@@ -1710,6 +1715,30 @@ def ordre_par_defaut(contenu, position=None):
     par titre."""
     rang = (position or {}).get(contenu["id"], len(position or {}))
     return (RANG_TYPE.get(contenu["type"], 2), contenu["niveau"] or 99, rang, cle_tri(contenu["titre"]))
+
+
+def sections_famille(contenus):
+    """Sections d'une page de famille ou de collection (SECTIONS_FAMILLE), dans l'ordre reçu. La section Exercices
+    est découpée en sous-parties : d'abord les « partie » de contenu.json (dans l'ordre d'apparition ; sans partie :
+    groupe sans titre), puis « Entraînement » (activités et QCM)."""
+    sections = []
+    for ident, titre, types in SECTIONS_FAMILLE:
+        liste = [c for c in contenus if c["type"] in types]
+        if not liste:
+            continue
+        groupes = []
+        if ident == "exercices":
+            exercices = [c for c in liste if c["type"] not in ENTRAINEMENT]
+            for partie in dict.fromkeys(c.get("partie") for c in exercices):
+                groupes.append({"titre": partie, "contenus": [c for c in exercices if c.get("partie") == partie]})
+            groupes.sort(key=lambda g: g["titre"] is None)
+            entrainement = [c for c in liste if c["type"] in ENTRAINEMENT]
+            if entrainement:
+                groupes.append({"titre": "Entraînement", "contenus": entrainement})
+        else:
+            groupes.append({"titre": None, "contenus": liste})
+        sections.append({"id": ident, "titre": titre, "contenus": liste, "groupes": groupes})
+    return sections
 
 
 def repartition(contenus):
@@ -2181,9 +2210,7 @@ class Constructeur:
                     "exemples": [c["titre"] for c in contenus[:3]],
                     "page": not une_seule,
                     "chemin": f"{collections[0]}/" if une_seule else f"{t['id']}/{f['id']}/",
-                    "sections": [{"id": ident, "titre": titre, "contenus": [c for c in contenus if c["type"] in types]}
-                                 for ident, titre, types in SECTIONS_FAMILLE
-                                 if any(c["type"] in types for c in contenus)],
+                    "sections": sections_famille(contenus),
                 })
                 t["tuiles"].append(f)
 
@@ -2327,7 +2354,8 @@ class Constructeur:
         cible.parent.mkdir(parents=True, exist_ok=True)
         cible.write_text(texte, encoding="utf-8")
 
-    def rendre(self, gabarit, chemin, titre, description, registre="atelier", **contexte):
+    def rendre(self, gabarit, chemin, titre, description, registre="atelier", hors_index=False, **contexte):
+        """hors_index : page noindex, hors du sitemap (catalogue, décision de Sébastien du 11/12/2026)."""
         page = self.env.get_template(gabarit).render(
             site=self.site,
             racine=self.prefixe(chemin),
@@ -2340,10 +2368,11 @@ class Constructeur:
             registre=registre,
             avec_bande=contexte.pop("avec_bande", registre == "atelier"),
             rubrique=contexte.pop("rubrique", ""),
+            hors_index=hors_index,
             **contexte,
         )
         self.ecrire(chemin, page)
-        if chemin != "404.html":
+        if chemin != "404.html" and not hors_index:
             self.pages.append(chemin)
 
     # --- pages ---
@@ -2485,6 +2514,9 @@ class Constructeur:
             "Tous les contenus de sciences industrielles : cours, exercices, activités, études de cas, QCM, "
             "formulaires et annales, à filtrer par thème, type, filière et niveau.",
             rubrique="catalogue", contenus=cartes, options=options, avec_annales=bool(self.annales),
+            # Décision de Sébastien (11/12/2026) : un seul chemin (accueil, thème, famille, contenu). Le catalogue sort
+            # du menu ; il reste la page des résultats de la recherche, non indexée et hors du sitemap.
+            hors_index=True,
         )
 
     def groupes(self, test):
@@ -2548,7 +2580,7 @@ class Constructeur:
     def page_collection(self, collection):
         self.rendre(
             "collection.html", f"{collection['id']}/", collection["titre"], collection["description"],
-            collection=collection,
+            collection=collection, sections=sections_famille(collection["contenus"]),
         )
 
     def page_contenu(self, contenu):

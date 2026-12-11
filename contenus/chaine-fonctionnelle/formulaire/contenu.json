@@ -1,7 +1,7 @@
 {
   "id": "formulaire",
   "titre": "Exercices : appliquer les formules",
-  "type": "formulaire",
+  "type": "exercice",
   "description": "Formulaire de la chaîne de puissance en carte mentale interactive, et exercices à valeurs aléatoires pour s’entraîner à appliquer les formules.",
   "image": {
     "fichier": "medias/cartes/chaine-fonctionnelle-formulaire.webp",

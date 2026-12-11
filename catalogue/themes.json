@@ -43,11 +43,17 @@
     ],
     "familles": [
       {
-        "id": "statique-actions",
-        "nom": "Statique et actions mécaniques",
+        "id": "modelisation",
+        "nom": "Modélisation des actions mécaniques",
         "collections": [
-          "statique",
           "modelisation-des-actions-mecanique"
+        ]
+      },
+      {
+        "id": "statique",
+        "nom": "Statique",
+        "collections": [
+          "statique"
         ]
       },
       {
@@ -260,6 +266,24 @@
       "maintenance",
       "cycle de vie",
       "ACV"
+    ],
+    "familles": [
+      {
+        "id": "chaine-fonctionnelle",
+        "nom": "Chaîne fonctionnelle",
+        "collections": [
+          "chaine-fonctionnelle",
+          "chaine-energie-information-diagramme",
+          "qcm-chaine-info-et-energie"
+        ]
+      },
+      {
+        "id": "eco-conception",
+        "nom": "Éco-conception et cycle de vie",
+        "collections": [
+          "acv-agroalimentaire"
+        ]
+      }
     ]
   },
   {
@@ -288,6 +312,23 @@
       "RE2020",
       "ouvrage",
       "pont"
+    ],
+    "familles": [
+      {
+        "id": "habitat-thermique",
+        "nom": "Habitat durable et thermique",
+        "collections": [
+          "habitat-durable",
+          "resitance-thermique-mur"
+        ]
+      },
+      {
+        "id": "structure",
+        "nom": "Structure et descente de charges",
+        "collections": [
+          "descente-de-charges"
+        ]
+      }
     ]
   }
 ]

@@ -54,7 +54,8 @@ function depotFamilles(modifier) {
     ecrireContenu(ecrire, 'alpha', 'a-cours', { type: 'cours', niveau: 2 });
     // beta : cinq exercices ; b5 passe dans « Autres » (surcharge).
     collection('beta');
-    for (const [i, niveau] of [[1, 3], [2, 1], [3, 2], [4, 1]]) ecrireContenu(ecrire, 'beta', `b${i}`, { niveau });
+    for (const [i, niveau] of [[1, 3], [2, 1], [4, 1]]) ecrireContenu(ecrire, 'beta', `b${i}`, { niveau });
+    ecrireContenu(ecrire, 'beta', 'b3', { niveau: 2, partie: 'Partie Z' }); // sous-partie des exercices
     ecrireContenu(ecrire, 'beta', 'b5', { niveau: 1, famille: 'autres' });
     // gamma : sans famille (« Autres ») ; g2 demande une famille inconnue (signalée, ignorée).
     collection('gamma');
@@ -77,7 +78,8 @@ function depotFamilles(modifier) {
 }
 
 // Ordre attendu dans alpha et dans la famille AB : cours, formulaire, exercices et activités par niveau, QCM, étude.
-const ORDRE_ALPHA = ['a-cours', 'a-form', 'a-act1', 'a-ex2', 'a-ex3', 'a-qcm', 'a-etude'];
+// 11/12/2026 : exercices, puis « Entraînement » (activités et QCM), puis études.
+const ORDRE_ALPHA = ['a-cours', 'a-form', 'a-ex2', 'a-ex3', 'a-act1', 'a-qcm', 'a-etude'];
 
 const lire = (racine, chemin) => fs.readFileSync(path.join(racine, '_site', chemin, 'index.html'), 'utf8');
 const lireEtat = (racine) => JSON.parse(fs.readFileSync(path.join(racine, '_site', 'admin', 'etat.json'), 'utf8'));
@@ -120,16 +122,16 @@ test.describe('site factice à familles', () => {
     expect(poids).toBeLessThan(300 * 1024);
   });
 
-  test('M2 : sans JavaScript, les tuiles s’affichent ; un thème sous le seuil garde sa liste', async ({ browser }) => {
+  test('M2 : sans JavaScript, les tuiles s’affichent ; un petit thème a aussi ses tuiles', async ({ browser }) => {
     const contexte = await browser.newContext({ javaScriptEnabled: false });
     const page = await contexte.newPage();
     await page.goto(`${serveur.adresse}mecanique/`);
     await expect(page.locator('.tuile')).toHaveCount(4);
     await expect(page.locator('.tuile').first()).toBeVisible();
-    // Énergie : une famille déclarée, mais 2 contenus : cartes groupées par collection, aucune tuile.
+    // Énergie : une famille déclarée et 2 contenus seulement : tuiles quand même (plus de seuil, 11/12/2026).
     await page.goto(`${serveur.adresse}energie/`);
-    await expect(page.locator('.tuile')).toHaveCount(0);
-    await expect(page.locator('main a.carte')).toHaveCount(2);
+    await expect(page.locator('.tuile')).toHaveCount(1);
+    await expect(page.locator('main a.carte')).toHaveCount(0);
     await contexte.close();
   });
 
@@ -139,11 +141,14 @@ test.describe('site factice à familles', () => {
     await expect(page.locator('.fil-ariane a')).toHaveText(['Mécanique']);
     await expect(page.locator('.fil-ariane a')).toHaveAttribute('href', '../../mecanique/');
     await expect(page.locator('.fil-ariane [aria-current="page"]')).toHaveText('Famille AB');
-    await expect(page.locator('.groupe-tete h2')).toHaveText(['Cours', 'Formulaires', 'Exercices et activités', 'QCM', 'Études de cas']);
+    await expect(page.locator('.groupe-tete h2')).toHaveText(['Cours', 'Formulaire', 'Exercices', 'Études de cas']);
+    // Exercices : d'abord les sous-parties nommées (« partie »), puis les autres, puis « Entraînement » (activités, QCM).
+    await expect(page.locator('.groupe-partie')).toHaveText(['Partie Z', 'Entraînement']);
     const titres = await page.locator('.carte-titre').allTextContents();
-    // Exercices et activités : alpha puis beta à niveau égal, chacun dans son ordre ; b5 est dans « Autres ».
-    expect(titres).toEqual(['Titre a-cours', 'Titre a-form', 'Titre a-act1', 'Titre b2', 'Titre b4', 'Titre a-ex2', 'Titre b3',
-      'Titre a-ex3', 'Titre b1', 'Titre a-qcm', 'Titre a-etude']);
+    // Par niveau, alpha puis beta à niveau égal ; b5 est dans « Autres ». Pas de numérotation.
+    expect(titres).toEqual(['Titre a-cours', 'Titre a-form', 'Titre b3', 'Titre b2', 'Titre b4', 'Titre a-ex2',
+      'Titre a-ex3', 'Titre b1', 'Titre a-act1', 'Titre a-qcm', 'Titre a-etude']);
+    await expect(page.locator('.carte-num')).toHaveCount(0);
     // S1 : page de la collection alpha.
     await page.goto(`${serveur.adresse}alpha/`);
     expect(await page.locator('.carte-titre').allTextContents()).toEqual(ORDRE_ALPHA.map((id) => `Titre ${id}`));
@@ -203,10 +208,10 @@ test.describe('site factice à familles', () => {
     await bloc.locator('button[data-valeur="autres"]').click();
     await expect(page).toHaveURL(/\?theme=mecanique&famille=autres$/);
     await expect(page.locator('[data-compteur] b')).toHaveText('3');
-    // Changer de thème retire la famille ; Énergie n'est pas présenté par familles : pas de bloc.
+    // Changer de thème retire la famille ; Énergie (2 contenus) est aussi présenté par familles (plus de seuil).
     await page.locator('button[data-filtre="theme"][data-valeur="energie"]').click();
     await expect(page).toHaveURL(/\?theme=energie$/);
-    await expect(bloc).toBeHidden();
+    await expect(bloc.locator('button:visible [data-libelle]')).toHaveText(['Toutes les familles', 'Famille Epsilon']);
     // Une famille sans son thème, ou d'un autre thème, est ignorée.
     await page.goto(`${serveur.adresse}catalogue/?famille=fam-ab`);
     await expect(bloc).toBeHidden();

@@ -513,6 +513,11 @@ collections:
           - { value: 1, label: Niveau 1 }
           - { value: 2, label: Niveau 2 }
           - { value: 3, label: Niveau 3 }
+      - name: partie
+        label: Partie (exercices)
+        widget: string
+        required: false
+        hint: "Sous-partie des exercices sur la page de la famille (ex. « Statique graphique »). Laisser vide sinon."
       - *duree
       - name: description
         label: Description
