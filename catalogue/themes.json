@@ -47,42 +47,84 @@
         "nom": "Modélisation des actions mécaniques",
         "collections": [
           "modelisation-des-actions-mecanique"
-        ]
+        ],
+        "illustration": {
+          "fichier": "medias/illustrations/bandeau-deutsche-bahn-3774986.jpg",
+          "alt": "Charge suspendue au crochet d'une grue, vue d'en dessous",
+          "licence": "pixabay",
+          "source": "https://pixabay.com/photos/deutsche-bahn-3774986/",
+          "auteur": "danielboos"
+        }
       },
       {
         "id": "statique",
         "nom": "Statique",
         "collections": [
           "statique"
-        ]
+        ],
+        "illustration": {
+          "fichier": "medias/illustrations/bandeau-bridge-5201640.jpg",
+          "alt": "Treillis métallique d'un pont",
+          "licence": "pixabay",
+          "source": "https://pixabay.com/photos/bridge-5201640/",
+          "auteur": "moritz320"
+        }
       },
       {
         "id": "rdm",
         "nom": "Résistance des matériaux",
         "collections": [
           "rdm"
-        ]
+        ],
+        "illustration": {
+          "fichier": "medias/illustrations/bandeau-bridge-7997690.jpg",
+          "alt": "Pont à poutres vu par en dessous",
+          "licence": "pixabay",
+          "source": "https://pixabay.com/photos/bridge-7997690/",
+          "auteur": "cskkkk"
+        }
       },
       {
         "id": "cinematique",
         "nom": "Cinématique",
         "collections": [
           "cinematique"
-        ]
+        ],
+        "illustration": {
+          "fichier": "medias/illustrations/bandeau-robot-2791670.jpg",
+          "alt": "Bras de robot industriel articulé",
+          "licence": "pixabay",
+          "source": "https://pixabay.com/photos/robot-2791670/",
+          "auteur": "jarmoluk"
+        }
       },
       {
         "id": "liaisons-schemas",
         "nom": "Liaisons et schémas cinématiques",
         "collections": [
           "schemacinematique"
-        ]
+        ],
+        "illustration": {
+          "fichier": "medias/illustrations/bandeau-engineer-4915799.jpg",
+          "alt": "Dessin d'un mécanisme sur un écran de CAO",
+          "licence": "pixabay",
+          "source": "https://pixabay.com/photos/engineer-4915799/",
+          "auteur": "this_is_engineering"
+        }
       },
       {
         "id": "frottement",
         "nom": "Frottement et roulement",
         "collections": [
           "frottement-et-roulement"
-        ]
+        ],
+        "illustration": {
+          "fichier": "medias/illustrations/bandeau-train-3714601.jpg",
+          "alt": "Train en gare, roues sur les rails",
+          "licence": "pixabay",
+          "source": "https://pixabay.com/photos/train-3714601/",
+          "auteur": "clickerhappy"
+        }
       },
       {
         "id": "cotation-metrologie",
@@ -91,7 +133,14 @@
           "ajustement",
           "specification-geometrique",
           "pied-a-coulisse-lecture-vernier"
-        ]
+        ],
+        "illustration": {
+          "fichier": "medias/illustrations/bandeau-geometry-5167943.jpg",
+          "alt": "Compas et crayon de dessin technique",
+          "licence": "pixabay",
+          "source": "https://pixabay.com/photos/geometry-5167943/",
+          "auteur": "julianestanczyk"
+        }
       },
       {
         "id": "mouvement",
@@ -99,14 +148,28 @@
         "collections": [
           "transmissiondemouvement",
           "transformationdemouvement"
-        ]
+        ],
+        "illustration": {
+          "fichier": "medias/illustrations/bandeau-gears-1236578.jpg",
+          "alt": "Engrenages d'un mécanisme",
+          "licence": "pixabay",
+          "source": "https://pixabay.com/photos/gears-1236578/",
+          "auteur": "mustangjoe"
+        }
       },
       {
         "id": "etudes-systemes",
         "nom": "Études de systèmes",
         "collections": [
           "etude-systeme-dechargement-et-levage-de-linge"
-        ]
+        ],
+        "illustration": {
+          "fichier": "medias/illustrations/bandeau-industry-6498773.jpg",
+          "alt": "Atelier de production industrielle",
+          "licence": "pixabay",
+          "source": "https://pixabay.com/photos/industry-6498773/",
+          "auteur": "richardfoulon"
+        }
       }
     ]
   },
@@ -152,7 +215,14 @@
         "nom": "Énergétique",
         "collections": [
           "energetique"
-        ]
+        ],
+        "illustration": {
+          "fichier": "medias/illustrations/bandeau-energy-4030427.jpg",
+          "alt": "Centrale électrique au crépuscule",
+          "licence": "pixabay",
+          "source": "https://pixabay.com/photos/energy-4030427/",
+          "auteur": "11703009"
+        }
       },
       {
         "id": "rendements-ressources",
@@ -162,7 +232,14 @@
           "ressources-energetique",
           "refrigirateur-efficacite-energetique",
           "math-conversion-puissancede10-pourcentage"
-        ]
+        ],
+        "illustration": {
+          "fichier": "medias/illustrations/bandeau-motor-2828878.jpg",
+          "alt": "Moteur thermique d'une voiture",
+          "licence": "pixabay",
+          "source": "https://pixabay.com/photos/motor-2828878/",
+          "auteur": "k_jpg"
+        }
       },
       {
         "id": "energie-electrique",
@@ -170,7 +247,14 @@
         "collections": [
           "chaine-energie-electricite",
           "solaire-pv"
-        ]
+        ],
+        "illustration": {
+          "fichier": "medias/illustrations/bandeau-electricity-4971002.jpg",
+          "alt": "Transformateur électrique sur un poteau",
+          "licence": "pixabay",
+          "source": "https://pixabay.com/photos/electricity-4971002/",
+          "auteur": "alexei_other"
+        }
       }
     ]
   },
@@ -219,7 +303,14 @@
         "collections": [
           "reseau-informatique",
           "binaire-hexa-ipv4-ipv6"
-        ]
+        ],
+        "illustration": {
+          "fichier": "medias/illustrations/bandeau-internet-8198761.jpg",
+          "alt": "Réseau de données au-dessus d'une ville",
+          "licence": "pixabay",
+          "source": "https://pixabay.com/photos/internet-8198761/",
+          "auteur": "thedigitalartist"
+        }
       },
       {
         "id": "capteurs-conversion",
@@ -228,7 +319,14 @@
           "capteurs",
           "can",
           "labo-tp-chaine-information"
-        ]
+        ],
+        "illustration": {
+          "fichier": "medias/illustrations/bandeau-circuit-board-1429589.jpg",
+          "alt": "Carte électronique et ses composants",
+          "licence": "pixabay",
+          "source": "https://pixabay.com/photos/circuit-board-1429589/",
+          "auteur": "webandi"
+        }
       },
       {
         "id": "logique-algorithmique",
@@ -236,7 +334,14 @@
         "collections": [
           "logique-combinatoire",
           "algorithmie"
-        ]
+        ],
+        "illustration": {
+          "fichier": "medias/illustrations/bandeau-coding-924920.jpg",
+          "alt": "Code sur l'écran d'un ordinateur portable",
+          "licence": "pixabay",
+          "source": "https://pixabay.com/photos/coding-924920/",
+          "auteur": "stocksnap"
+        }
       }
     ]
   },
@@ -275,14 +380,28 @@
           "chaine-fonctionnelle",
           "chaine-energie-information-diagramme",
           "qcm-chaine-info-et-energie"
-        ]
+        ],
+        "illustration": {
+          "fichier": "medias/illustrations/bandeau-worker-4395772.jpg",
+          "alt": "Technicien au poste de commande d'une machine",
+          "licence": "pixabay",
+          "source": "https://pixabay.com/photos/worker-4395772/",
+          "auteur": "jotoler"
+        }
       },
       {
         "id": "eco-conception",
         "nom": "Éco-conception et cycle de vie",
         "collections": [
           "acv-agroalimentaire"
-        ]
+        ],
+        "illustration": {
+          "fichier": "medias/illustrations/bandeau-wind-mills-6928590.jpg",
+          "alt": "Éoliennes dans un paysage de montagne",
+          "licence": "pixabay",
+          "source": "https://pixabay.com/photos/wind-mills-6928590/",
+          "auteur": "elg21"
+        }
       }
     ]
   },
@@ -320,14 +439,28 @@
         "collections": [
           "habitat-durable",
           "resitance-thermique-mur"
-        ]
+        ],
+        "illustration": {
+          "fichier": "medias/illustrations/bandeau-architecture-4795667.jpg",
+          "alt": "Immeubles d'habitation récents",
+          "licence": "pixabay",
+          "source": "https://pixabay.com/photos/architecture-4795667/",
+          "auteur": "652234"
+        }
       },
       {
         "id": "structure",
         "nom": "Structure et descente de charges",
         "collections": [
           "descente-de-charges"
-        ]
+        ],
+        "illustration": {
+          "fichier": "medias/illustrations/bandeau-construction-site-1892917.jpg",
+          "alt": "Pile de pont et grue sur un chantier",
+          "licence": "pixabay",
+          "source": "https://pixabay.com/photos/construction-site-1892917/",
+          "auteur": "hpgruesen"
+        }
       }
     ]
   }
