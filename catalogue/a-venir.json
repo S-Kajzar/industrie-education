@@ -1,7 +1,11 @@
 {
   "labo": {
     "titre": "Labo",
-    "promesse": "Des travaux pratiques guidés sur des systèmes réels : mesurer, régler, diagnostiquer."
+    "promesse": "Des outils de TP à ouvrir en classe ou à la maison : laboratoires virtuels et feuilles de tracé vierges.",
+    "contenus": [
+      "labo-tp-chaine-information",
+      "atelier-libre"
+    ]
   },
   "maquettes": {
     "titre": "Maquettes",

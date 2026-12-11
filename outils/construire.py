@@ -876,8 +876,20 @@ def charger_a_venir(lecteur):
             "illustration": image_declaree(section.get("illustration"), ou, f"Planche de la page « {titre} »",
                                            f"Accueil → Labo et Maquettes (à venir) → {titre} → Planche d'illustration"),
             "chemin": f"{ident}/",
+            # Chantier Labo (11/12/2026) : outils déjà en ligne regroupés dans la rubrique. Dès qu'un contenu publié
+            # y est cité, la page n'est plus « à venir » : elle liste ses cartes.
+            "ids_contenus": identifiants_section(section.get("contenus"), ou),
+            "contenus": [],
         })
     return sections
+
+
+def identifiants_section(valeur, ou):
+    if valeur is None:
+        return []
+    if not isinstance(valeur, list) or not all(isinstance(x, str) for x in valeur):
+        raise ErreurConstruction(f"{ou} : « contenus » doit être une liste d’identifiants de contenus.")
+    return [x.strip() for x in valeur if x.strip()]
 
 
 def theme_connu(valeur, themes_par_id, ou):
@@ -1666,6 +1678,23 @@ def ordonner(contenus, ordre, ou, alertes, connus=()):
     return sorted(contenus, key=lambda c: ordre_par_defaut(c, position))
 
 
+def choisir_contenus_section(section, contenus_par_id, alertes):
+    """Contenus d'une rubrique (catalogue/a-venir.json → <section> → contenus) : un contenu non publié n'est pas
+    affiché et il est signalé ; il n'empêche jamais la publication."""
+    objet = f"Accueil → Labo et Maquettes → {section['titre']}"
+    choisis = []
+    for ident in dict.fromkeys(section["ids_contenus"]):
+        cle = ident.strip("/").split("/")[-1]
+        contenu = contenus_par_id.get(cle)
+        if contenu is None or (ident.count("/") and contenu["chemin"] != ident.strip("/") + "/"):
+            alertes.append(alerte(objet, f"« {ident} » n’est pas un contenu publié (brouillon, fiche retenue ou "
+                                         f"identifiant inconnu) : il n’est pas affiché dans « {section['titre']} ».",
+                                  "Retirez-le de la rubrique, ou publiez le contenu."))
+            continue
+        choisis.append(contenu)
+    return choisis
+
+
 def choisir_a_la_une(identifiants, contenus_par_id, alertes):
     """Contenus à la une (catalogue/a-la-une.json) : un contenu non publié (brouillon, fiche retenue, inconnu) n'est
     pas affiché et il est signalé ; la une n'empêche jamais la publication."""
@@ -1948,6 +1977,8 @@ class Constructeur:
         self.sources_a_regulariser = annales["sources_a_regulariser"]
         self.alertes = contenus["alertes"]
         self.a_la_une = choisir_a_la_une(ids_une, self.contenus_par_id, self.alertes)
+        for section in self.a_venir:
+            section["contenus"] = choisir_contenus_section(section, self.contenus_par_id, self.alertes)
         self.verifier_back_office()
         # Fiche retenue alors qu'elle était en ligne : « retirée du site ».
         for signal in self.retenues:
@@ -2271,7 +2302,10 @@ class Constructeur:
             for annale in self.annales:
                 self.page_annale(annale)
             for section in self.a_venir:
-                self.page_a_venir(section)
+                if section["contenus"]:
+                    self.page_rubrique(section)
+                else:
+                    self.page_a_venir(section)
             self.pages_service()
             self.pages_des_anciennes_adresses()
             self.ecrire_admin()  # hors du sitemap : self.pages n'en garde pas trace
@@ -2292,7 +2326,7 @@ class Constructeur:
             titres=self.site["titres_accueil"], accroches=self.site["accroches_accueil"], nb_contenus=len(self.contenus),
             themes=self.themes, publics=self.publics, a_la_une=self.a_la_une,
             annales=self.annales[:ANNALES_ACCUEIL], nb_annales=len(self.annales),
-            planche=self.site["planche_accueil"], a_venir=self.a_venir,
+            planche=self.site["planche_accueil"], a_venir=[s for s in self.a_venir if not s["contenus"]],
         )
 
     def page_catalogue(self):
@@ -2532,6 +2566,15 @@ class Constructeur:
         self.rendre(
             "vitrine-section.html", section["chemin"], section["titre"], section["promesse"],
             registre="vitrine", avec_bande=False, section=section,
+        )
+
+    def page_rubrique(self, section):
+        """/labo/ (puis /maquettes/) dès qu'un contenu publié y est cité : promesse et cartes des outils."""
+        contenus = section["contenus"]
+        self.rendre(
+            "rubrique.html", section["chemin"], section["titre"], section["promesse"],
+            rubrique=section["id"], h1=section["titre"],
+            lignes=[section["promesse"], pluriel(len(contenus), "outil")], section=section, contenus=contenus,
         )
 
     def pages_service(self):

@@ -339,27 +339,47 @@ test.describe('source et licence des annales', () => {
 });
 
 // --------------------------------------------------------------------------------------------------------------
-test.describe('Labo et Maquettes « à venir »', () => {
+test.describe('Labo et Maquettes : rubrique ou « à venir »', () => {
   const A_VENIR = lireJSON('catalogue/a-venir.json');
+  // Chantier Labo (11/12/2026) : une section dont « contenus » cite des outils devient une rubrique (cartes, lien dans la
+  // navigation principale) ; sinon elle reste « à venir » (promesse, bloc « Bientôt » de l'accueil). Les tests suivent
+  // l'état de catalogue/a-venir.json au lieu de le figer.
+  const enLigne = (id) => (A_VENIR[id].contenus || []).length > 0;
 
   for (const id of ['labo', 'maquettes']) {
-    test(`/${id}/ : promesse dans un bloc « Bientôt », sans date ni formulaire, hors navigation principale`, async ({ page }) => {
+    test(`/${id}/ : rubrique avec ses cartes, ou promesse « Bientôt » sans date ni formulaire`, async ({ page }) => {
       await page.goto(`${id}/`);
       await expect(page.locator('h1')).toHaveText(A_VENIR[id].titre);
-      await expect(page.locator('.bientot-page .bientot-promesse')).toHaveText(A_VENIR[id].promesse);
       await expect(page.locator('main form, main input, main select, main textarea')).toHaveCount(0);
+      if (enLigne(id)) {
+        await expect(page.locator('main .cartes > li').first()).toBeVisible();
+        await expect(page.locator('.bientot-page')).toHaveCount(0);
+        return;
+      }
+      await expect(page.locator('.bientot-page .bientot-promesse')).toHaveText(A_VENIR[id].promesse);
       expect(await page.locator('main').innerText()).not.toMatch(/\b(19|20)\d\d\b|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre/i);
-      await expect(page.locator('.site-nav').getByRole('link', { name: A_VENIR[id].titre })).toHaveCount(0);
     });
   }
 
-  test('accueil : bloc « Bientôt » après « Annales », qui renvoie vers les deux pages', async ({ page }) => {
+  test('le Labo est dans la navigation principale, après Annales', async ({ page }) => {
     await page.goto('');
-    const titres = await page.locator('main h2').allTextContents();
-    expect(titres.indexOf('Bientôt')).toBe(titres.indexOf('Annales') + 1);
+    const liens = await page.locator('.site-nav a').allTextContents();
+    expect(liens.indexOf(A_VENIR.labo.titre)).toBe(liens.indexOf('Annales') + 1);
+    await expect(page.locator('.site-nav').getByRole('link', { name: A_VENIR.maquettes.titre })).toHaveCount(0);
+  });
+
+  test('accueil : bloc « Bientôt » après « Annales », seulement pour les sections encore à venir', async ({ page }) => {
+    await page.goto('');
     const bloc = page.locator('.bientot');
-    await expect(bloc.getByRole('link', { name: new RegExp(A_VENIR.labo.titre) })).toHaveAttribute('href', './labo/');
-    await expect(bloc.getByRole('link', { name: new RegExp(A_VENIR.maquettes.titre) })).toHaveAttribute('href', './maquettes/');
+    for (const id of ['labo', 'maquettes']) {
+      const lien = bloc.getByRole('link', { name: new RegExp(A_VENIR[id].titre) });
+      if (enLigne(id)) await expect(lien).toHaveCount(0);
+      else await expect(lien).toHaveAttribute('href', `./${id}/`);
+    }
+    if (!enLigne('labo') || !enLigne('maquettes')) {
+      const titres = await page.locator('main h2').allTextContents();
+      expect(titres.indexOf('Bientôt')).toBe(titres.indexOf('Annales') + 1);
+    }
   });
 });
 
