@@ -1,0 +1,9 @@
+{
+  "id": "interpretation",
+  "titre": "Interprétation de spécifications géométriques",
+  "type": "exercice",
+  "description": "Exercice de cotation GPS, en mode entraînement ou examen : interpréter des spécifications géométriques.",
+  "ancre": "interp-entrainement",
+  "statut": "relu",
+  "mode": "repris"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "cours-gps",
+  "titre": "La cotation GPS",
+  "type": "cours",
+  "description": "Pourquoi la cotation GPS, lire un cadre de tolérance, les 14 symboles, les zones de tolérance, la méthode du tableau d'analyse, le contrôle sur MMT.",
+  "image": {
+    "fichier": "medias/cartes/specification-geometrique.webp",
+    "alt": "Dessin de définition d'une pièce avec ses spécifications géométriques",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Specification-geometrique/",
+    "auteur": "industrie.education"
+  },
+  "ancre": "cours-lecture",
+  "statut": "relu",
+  "mode": "repris"
+}

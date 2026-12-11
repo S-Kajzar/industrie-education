@@ -1,0 +1,17 @@
+{
+  "id": "cours-pied-a-coulisse",
+  "titre": "Le pied à coulisse à vernier",
+  "type": "cours",
+  "niveau": 1,
+  "description": "Constitution, bonnes pratiques, principe du vernier, verniers au 1/10, au 1/20 et au 1/50, méthode de lecture, mesure intérieure, puis un QCM.",
+  "image": {
+    "fichier": "medias/cartes/pied-a-coulisse-lecture-vernier.webp",
+    "alt": "Pied à coulisse et ses éléments",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/pied-a-coulisse-lecture-vernier/",
+    "auteur": "industrie.education"
+  },
+  "ex": "cours1",
+  "statut": "relu",
+  "mode": "repris"
+}

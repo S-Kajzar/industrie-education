@@ -1,0 +1,17 @@
+{
+  "id": "cours",
+  "titre": "Ajustements : le cours",
+  "type": "cours",
+  "niveau": 1,
+  "description": "Cotation tolérancée, désignation ISO, jeux et serrages, système de l'alésage H, ajustements usuels, avec six applications à vérifier soi-même.",
+  "image": {
+    "fichier": "medias/cartes/ajustement.webp",
+    "alt": "Arbre coté Ø12 k6",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Ajustement/",
+    "auteur": "industrie.education"
+  },
+  "ex": "cours",
+  "statut": "relu",
+  "mode": "repris"
+}

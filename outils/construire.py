@@ -1362,6 +1362,16 @@ def charger_contenu(lecteur, organisation, chemin, collection, themes_par_id, pu
             ex = ex.strip()
     else:
         ex = None
+    # 11/12/2026 : variante pour les modules qui ouvrent un exercice par l'ancre (#niv1, #cours-lecture) au lieu de
+    # ?ex= : « ancre » remplace « ex » ; la carte mène à /<collection>/module/#<ancre>.
+    par_ancre = False
+    ancre = donnees.get("ancre")
+    if ex is None and not vide(ancre):
+        if isinstance(ancre, str) and IDENTIFIANT_EX.match(ancre.strip()):
+            ex, par_ancre = ancre.strip(), True
+        else:
+            c.noter("ex", f"Ancre invalide « {str(ancre)[:60]} » dans {ou} : lettres, chiffres, tirets, points ou "
+                          "soulignés.")
     if ex:
         if not vide(donnees.get("fichier")):
             c.noter("ex", f"{ou} : un exercice de module (« ex ») n'a pas de fichier HTML à lui.",
@@ -1432,7 +1442,8 @@ def charger_contenu(lecteur, organisation, chemin, collection, themes_par_id, pu
         "collection": collection,
         "famille": famille,
         "anciennes_adresses": anciennes,
-        "chemin": (f"{collection['id']}/{DOSSIER_MODULE}/?ex={ex}" if ex else f"{collection['id']}/{ident}/"),
+        "chemin": (f"{collection['id']}/{DOSSIER_MODULE}/{'#' if par_ancre else '?ex='}{ex}" if ex
+                   else f"{collection['id']}/{ident}/"),
         "html": source_html,
         "ressources": dossier_ressources if organisation == "dossier" else None,
         "dossier_ressources": dossier_ressources,
@@ -2641,7 +2652,9 @@ class Constructeur:
         remplacée n'est pas passée en brouillon) est laissée telle quelle et signalée."""
         gabarit = self.env.get_template("correspondance.html")
         ecrites = {}
-        for contenu in self.contenus:
+        # 11/12/2026 : une page de module (mini-site découpé) peut aussi remplacer d'anciennes adresses.
+        modules = [m for col in self.collections for m in col.get("modules", [])]
+        for contenu in [*self.contenus, *modules]:
             for chemin in contenu["anciennes_adresses"]:
                 fichier = self.sortie / chemin / "index.html"
                 if chemin in ecrites or fichier.exists():
