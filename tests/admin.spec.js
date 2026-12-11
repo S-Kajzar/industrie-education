@@ -473,7 +473,11 @@ test.describe('/admin/ dans le navigateur', () => {
       await page.getByRole('textbox', { name: 'Titre', exact: true }).fill('Pont roulant d’essai');
       await page.getByRole('textbox', { name: 'Présentation', exact: true }).fill('Sujet factice déposé depuis un téléphone.');
       await fichier.locator('input[type=file]').first().setInputFiles(sujet);
-      await (await reveler(page, page.getByText('BTS MS', { exact: true }).first())).click();
+      // Plus de cinq filières (11/12/2026) : Sveltia présente la liste en menu déroulant.
+      const filieres = page.locator('section[data-key-path="publics"]');
+      await filieres.scrollIntoViewIfNeeded();
+      await filieres.getByText('Sélectionnez une option…').click();
+      await page.getByRole('option', { name: 'BTS MS', exact: true }).click();
       await (await reveler(page, page.getByText('Mécanique et conception', { exact: true }).first())).click();
       // Lot 1g : rien d'autre à remplir. La source est facultative, et le motif de son adresse ne bloque pas un champ
       // laissé vide : l'enregistrement passe.

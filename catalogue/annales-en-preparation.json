@@ -1,0 +1,275 @@
+{
+ "_lisez_moi": "Sujets en stock dans S-Kajzar/annales-d-pot (inventaire.json, statut « stock »), pas encore convertis : une carte « Work in progress » par sujet sur les pages Annales. Retirer une ligne quand l'annale est publiée (la construction écarte aussi un titre déjà publié).",
+ "sujets": [
+  {
+   "filiere": "bts-ms",
+   "annee": 2025,
+   "titre": "Production d'eau glacée et traitement d'air d'un hôpital"
+  },
+  {
+   "filiere": "bts-ms",
+   "annee": 2025,
+   "titre": "Transstockeur d'entrepôt frigorifique automatisé"
+  },
+  {
+   "filiere": "bts-ms",
+   "annee": 2025,
+   "titre": "Élévateur à ciseaux pour personne à mobilité réduite"
+  },
+  {
+   "filiere": "bts-ms",
+   "annee": 2025,
+   "titre": "Éolienne terrestre de 2 MW : multiplicateur et réglage du pas des pales"
+  },
+  {
+   "filiere": "si",
+   "annee": 2026,
+   "titre": "Catamaran électrique à foils"
+  },
+  {
+   "filiere": "si",
+   "annee": 2026,
+   "titre": "Centre hospitalier en zone cyclonique et sismique"
+  },
+  {
+   "filiere": "si",
+   "annee": 2026,
+   "titre": "Contrôle automatique de suspension arrière de VTT"
+  },
+  {
+   "filiere": "si",
+   "annee": 2026,
+   "titre": "Photobioréacteur urbain à micro-algues captant le CO2"
+  },
+  {
+   "filiere": "si",
+   "annee": 2026,
+   "titre": "Pompe à insuline automatisée avec capteur de glycémie"
+  },
+  {
+   "filiere": "si",
+   "annee": 2026,
+   "titre": "Robot porte-charges suiveur autonome"
+  },
+  {
+   "filiere": "si",
+   "annee": 2026,
+   "titre": "Simulateur dynamique de pilotage automobile"
+  },
+  {
+   "filiere": "si",
+   "annee": 2026,
+   "titre": "Système d'autoguidage par volant motorisé pour tracteur agricole"
+  },
+  {
+   "filiere": "si",
+   "annee": 2025,
+   "titre": "Drone sous-marin de prise de vues"
+  },
+  {
+   "filiere": "si",
+   "annee": 2025,
+   "titre": "Orthèse robotisée de rééducation à la marche sur tapis roulant"
+  },
+  {
+   "filiere": "si",
+   "annee": 2025,
+   "titre": "Propulsion électrique adaptable sur fauteuil roulant manuel"
+  },
+  {
+   "filiere": "si",
+   "annee": 2025,
+   "titre": "Robot collaboratif modulaire de peinture"
+  },
+  {
+   "filiere": "si",
+   "annee": 2025,
+   "titre": "Robot humanoïde d'assistance"
+  },
+  {
+   "filiere": "si",
+   "annee": 2025,
+   "titre": "Robot humanoïde téléopéré sur base mobile"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2026,
+   "titre": "Bâtiment scolaire intergénérationnel à énergie positive et qualité de l'air"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2026,
+   "titre": "Campus d'école d'ingénieurs bas carbone et sa cloison mobile d'amphithéâtre"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2026,
+   "titre": "Campus d'écoles d'ingénieurs : centrale de traitement d'air et échangeur rotatif"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2026,
+   "titre": "Campus d'écoles d'ingénieurs : énergie, carbone, acoustique et lumière naturelle"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2026,
+   "titre": "Gare souterraine d'une ligne de métro automatique"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2026,
+   "titre": "Gare souterraine d'une ligne de métro automatique et ses portes palières"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2026,
+   "titre": "Gestion du CO2 et réseau de supervision d'un campus d'école d'ingénieurs"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2026,
+   "titre": "Hélistation d'un centre hospitalier"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2026,
+   "titre": "Hélistation d'un centre hospitalier et contrôle d'accès par badge RFID"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2026,
+   "titre": "Hélistation en toiture d'un hôpital"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2026,
+   "titre": "Hélistation hospitalière et système automatique de verrouillage des patins d'hélicoptère"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2026,
+   "titre": "Plateau d'essais sous-marins avec bassins et caisson hyperbare"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2026,
+   "titre": "Plateau technique d'essais en bassins avec pont roulant"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2026,
+   "titre": "Plateau technique d'essais sous-marins : bassins, pont roulant et caisson hyperbare"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2026,
+   "titre": "Plateau technique d'essais sous-marins et caisson hyperbare"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2026,
+   "titre": "Station hydro-éolienne d'autonomie énergétique d'une île"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2026,
+   "titre": "Station hydro-éolienne d'une île isolée et supervision du parc éolien"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2026,
+   "titre": "Station hydro-éolienne insulaire avec stockage par pompage"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2025,
+   "titre": "Attraction aquatique de parc de loisirs : canal, élévateur et fondations"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2025,
+   "titre": "Attraction aquatique de parc de loisirs : convoyeur, élévateur et dispositif anti-recul"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2025,
+   "titre": "Attraction aquatique de parc de loisirs : élévateur et ombrières photovoltaïques"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2025,
+   "titre": "Attraction aquatique à sensations d'un parc de loisirs"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2025,
+   "titre": "Centre aquatique à haute qualité environnementale"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2025,
+   "titre": "Centre aquatique éco-conçu"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2025,
+   "titre": "Centre aquatique éco-conçu et sa gestion technique centralisée"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2025,
+   "titre": "Centre aquatique éco-conçu et siège élévateur hydraulique pour personnes à mobilité réduite"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2025,
+   "titre": "Ferme de cinq éoliennes terrestres"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2025,
+   "titre": "Ferme éolienne terrestre de 12 MW"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2025,
+   "titre": "Ferme éolienne terrestre et supervision à distance de ses éoliennes"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2025,
+   "titre": "Navire collecteur et valorisateur de déchets plastiques marins"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2025,
+   "titre": "Navire de collecte des déchets plastiques marins et son unité de valorisation énergétique"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2025,
+   "titre": "Navire de collecte et de valorisation des déchets plastiques marins et sa grue de levage"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2025,
+   "titre": "Navire de collecte et valorisation des déchets plastiques en mer"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2025,
+   "titre": "Station de traitement des eaux usées avec méthanisation"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2025,
+   "titre": "Station de traitement des eaux usées avec méthanisation des boues"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2025,
+   "titre": "Station de traitement des eaux usées avec unité de méthanisation"
+  }
+ ]
+}

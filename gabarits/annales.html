@@ -3,7 +3,7 @@
     vaut true. Page d'une filière (10/12/2026) : liste unique, sessions les plus récentes d'abord, filtres par spécialité
     ou option (STI2D, BTS MS) et par session ; sans JavaScript, toute la liste, filtres masqués. -#}
 {% extends "base.html" %}
-{% from "_composants.html" import carte, bandeau_page, rangee_cartes, fleches, srcset %}
+{% from "_composants.html" import carte, carte_preparation, bandeau_page, rangee_cartes, fleches, srcset %}
 {% block corps %}
 <main id="contenu" class="page-large">
 {{ bandeau_page(h1, lignes, photo_page if photo_page is defined else none, racine) }}
@@ -44,10 +44,19 @@
 {% endfor -%}
 </ul>
 <p class="etat-vide" data-annales-vide hidden>Aucune annale ne correspond à ces filtres.</p>
-<p class="annales-retour"><a href="{{ racine }}annales/">Toutes les filières</a></p>
-{%- else -%}
-<p class="etat-vide">Premières annales en préparation. <a href="{{ racine }}annales/">Toutes les filières</a>.</p>
+{%- elif not preparation -%}
+<p class="etat-vide">Premières annales en préparation.</p>
 {%- endif %}
+{% if preparation -%}
+<section class="annales-preparation" aria-labelledby="titre-preparation">
+<h2 id="titre-preparation">En préparation</h2>
+<ul class="cartes grille-large">
+{% for s in preparation %}{{ carte_preparation(s) }}
+{% endfor -%}
+</ul>
+</section>
+{% endif -%}
+<p class="annales-retour"><a href="{{ racine }}annales/">Toutes les filières</a></p>
 </div>
 {%- else -%}
 {#- Filières en vignettes photo sous le bandeau, comme les disciplines de l'accueil (11/12/2026). -#}
@@ -57,16 +66,16 @@
 <ul class="piste" id="piste-filieres">
 {% for p in publics -%}
 {%- set photo = photos_filieres.get(p.id) -%}
-<li><a class="vignette" href="{{ racine }}annales/{{ p.id }}/">{% if photo %}<img src="{{ racine }}{{ photo.variantes[0].chemin }}" srcset="{{ srcset(photo, racine) }}" sizes="(max-width: 640px) 62vw, 360px" width="{{ photo.largeur }}" height="{{ photo.hauteur }}" alt="" loading="lazy" decoding="async">{% endif %}<span class="vignette-nom">{{ p.nom }}<span class="vignette-detail">{{ p.nb_annales|pluriel('sujet') if p.nb_annales else 'En préparation' }}</span></span></a></li>
+<li><a class="vignette" href="{{ racine }}annales/{{ p.id }}/">{% if photo %}<img src="{{ racine }}{{ photo.variantes[0].chemin }}" srcset="{{ srcset(photo, racine) }}" sizes="(max-width: 640px) 62vw, 360px" width="{{ photo.largeur }}" height="{{ photo.hauteur }}" alt="" loading="lazy" decoding="async">{% endif %}<span class="vignette-nom">{{ p.get('nom_annales') or p.nom }}</span></a></li>
 {% endfor -%}
 </ul>
 {{ fleches('piste-filieres') }}
 </div>
 </section>
-{% if annales -%}
-{% for p in publics if p.nb_annales -%}
+{% if annales or preparation.values()|select|list -%}
+{% for p in publics if p.nb_annales or preparation[p.id] -%}
 {%- set liste = [] -%}{%- for a in annales if p in a.publics %}{% set _ = liste.append(a) %}{% endfor -%}
-{{ rangee_cartes('annales-' ~ p.id, p.nom ~ (' · ' ~ p.nom_long if p.get('nom_long') else ''), liste, racine, racine ~ 'annales/' ~ p.id ~ '/', p.nb_annales|pluriel('sujet') ~ ' · trier et filtrer') }}
+{{ rangee_cartes('annales-' ~ p.id, (p.get('nom_annales') or p.nom) ~ (' · ' ~ p.nom_long if p.get('nom_long') else ''), liste, racine, racine ~ 'annales/' ~ p.id ~ '/', 'Trier et filtrer' if p.nb_annales else 'Voir la filière', preparation[p.id]) }}
 {% endfor -%}
 {%- else -%}
 <p class="etat-vide page-large-corps">Premières annales en préparation : les sujets seront classés par filière, épreuve et session.</p>

@@ -2797,24 +2797,49 @@ class Constructeur:
                     continue
                 (shutil.copytree if element.is_dir() else shutil.copy2)(element, cible / element.name)
 
+    def annales_en_preparation(self):
+        """Sujets en stock, pas encore convertis (catalogue/annales-en-preparation.json, tiré de l'inventaire du dépôt
+        des annales ; décision de Sébastien, 11/12/2026) : par filière, titre et année seulement, cartes « Work in
+        progress » sans lien. Un sujet déjà publié (même titre de système) est écarté. Fichier absent : rien."""
+        chemin = self.lecteur.racine / "catalogue" / "annales-en-preparation.json"
+        try:
+            donnees = json.loads(chemin.read_text(encoding="utf-8")) if chemin.exists() else {}
+        except ValueError:
+            self.alertes.append(alerte("catalogue/annales-en-preparation.json", "JSON invalide : fichier ignoré.",
+                                       "Corrigez le fichier sur GitHub."))
+            donnees = {}
+        sujets = donnees.get("sujets") if isinstance(donnees, dict) else None
+        publies = {cle_tri(a["titre"].split(" — ")[0]) for a in self.annales}
+        par_filiere = {p["id"]: [] for p in self.publics}
+        for s in sujets if isinstance(sujets, list) else []:
+            if not isinstance(s, dict) or s.get("filiere") not in par_filiere or vide(s.get("titre")):
+                continue
+            if cle_tri(s["titre"].strip()) in publies:
+                continue
+            par_filiere[s["filiere"]].append({"titre": s["titre"].strip(), "annee": s.get("annee") or ""})
+        return par_filiere
+
     def pages_annales(self):
         lignes = ["Sujets d’examen corrigés et interactifs, par filière."]
+        preparation = self.annales_en_preparation()
         self.rendre(
             "annales.html", "annales/", "Annales interactives",
             "Annales de sciences industrielles, corrigées et interactives, classées par filière.",
             registre="vitrine", avec_bande=False, rubrique="annales", h1="Annales interactives", lignes=lignes, photo_page=self.accueil["pages_publiees"].get("annales"),
-            filiere=None, publics=self.publics, annales=self.annales,
+            filiere=None, publics=self.publics, annales=self.annales, preparation=preparation,
             photos_filieres=self.accueil["filieres_publiees"],
         )
         for public in self.publics:
             annales = [a for a in self.annales if public in a["publics"]]
+            nom = public.get("nom_annales") or public["nom"]
             self.rendre(
-                "annales.html", f"annales/{public['id']}/", f"Annales {public['nom']}",
-                f"Annales {public['nom']} de sciences industrielles, corrigées et interactives."
-                if annales else f"Annales {public['nom']} de sciences industrielles : premières annales en préparation.",
-                registre="vitrine", avec_bande=False, rubrique="annales", h1=f"Annales {public['nom']}", lignes=[pluriel(len(annales), "sujet") if annales else
-                                                       "Premières annales en préparation."],
+                "annales.html", f"annales/{public['id']}/", f"Annales {nom}",
+                f"Annales {nom} de sciences industrielles, corrigées et interactives."
+                if annales else f"Annales {nom} de sciences industrielles : premières annales en préparation.",
+                registre="vitrine", avec_bande=False, rubrique="annales", h1=f"Annales {nom}",
+                lignes=[public.get("nom_long") or ("Annales interactives" if annales else "Premières annales en préparation.")],
                 filiere=public, publics=self.publics, annales=annales, filtres=filtres_annales(annales),
+                preparation=preparation[public["id"]],
                 photo_page=self.accueil["filieres_publiees"].get(public["id"]) and
                 self.images.publier(self.accueil["filieres"][public["id"]], "bandeau"),
             )
