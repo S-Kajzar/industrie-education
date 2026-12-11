@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="{{ racine }}_/commun.css">
 <script src="{{ racine }}_/commun.js" defer></script>
 <script src="{{ racine }}_/projeter.js" defer></script>
-{% if site.goatcounter %}<script src="{{ racine }}_/mesure.js" data-goatcounter="{{ site.goatcounter_compteur }}" defer></script>
+{% if site.goatcounter or site.umami %}<script src="{{ racine }}_/mesure.js"{% if site.goatcounter %} data-goatcounter="{{ site.goatcounter_compteur }}"{% endif %}{% if site.umami %} data-umami="{{ site.umami }}"{% endif %} defer></script>
 {% endif %}</head>
 <body class="{{ registre }}{% if avec_bande %} avec-bande{% endif %}" data-page="{{ chemin.rstrip('/') or 'accueil' }}">
 <a class="lien-evitement" href="#contenu">Aller au contenu</a>

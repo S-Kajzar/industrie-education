@@ -1,5 +1,9 @@
-/* industrie.education — mesure.js (lot 1i)
-   Mesure d'audience GoatCounter, sans cookie ni stockage. Chargé seulement quand site.json donne un code
+/* industrie.education — mesure.js (lot 1i, Umami ajouté le 11/12/2026)
+   Mesure d'audience GoatCounter et/ou Umami Cloud, sans cookie ni stockage. Umami : si la balise porte
+   data-umami="<ID du site>", chaque page vue et chaque événement part aussi en POST vers
+   https://cloud.umami.is/api/send (interface documentée https://umami.is/docs/api/sending-stats), avec les mêmes
+   données réduites (chemin sans paramètres, titre, provenance sans paramètres, écran, langue). Pas de script.js d'Umami.
+   GoatCounter : Chargé seulement quand site.json donne un code
    « goatcounter » : la balise porte l'adresse du compteur (data-goatcounter="https://<code>.goatcounter.com/count").
    Écrit pour le site au lieu de charger count.js depuis gc.zgo.at : aucun programme tiers, et le seul hôte extérieur
    contacté est celui du compteur. Il suit l'interface /count documentée par GoatCounter
@@ -17,6 +21,8 @@
   var reglages = window.goatcounter = window.goatcounter || {};
   if (typeof reglages.count === 'function') return; // déjà chargé
   var compteur = reglages.endpoint || (balise && balise.getAttribute('data-goatcounter')) || '';
+  var umami = (balise && balise.getAttribute('data-umami')) || '';
+  var UMAMI = 'https://cloud.umami.is/api/send';
 
   function local() {
     var h = window.location.hostname;
@@ -49,19 +55,45 @@
     image.src = compteur + '?' + p.join('&');
   }
 
+  function envoyerUmami(vars, evenement, chemin, provenance) {
+    if (!umami || typeof window.fetch !== 'function') return;
+    var donnees = {
+      website: umami,
+      hostname: window.location.hostname,
+      language: navigator.language || '',
+      screen: window.screen.width + 'x' + window.screen.height,
+      title: vars.title != null ? vars.title : document.title,
+      url: evenement ? (window.location.pathname || '/') : chemin,
+      referrer: provenance
+    };
+    if (evenement) donnees.name = String(vars.path || '');
+    try {
+      window.fetch(UMAMI, {
+        method: 'POST', keepalive: true, credentials: 'omit',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'event', payload: donnees })
+      }).catch(function () {});
+    } catch (erreur) { /* la mesure d'audience ne doit jamais gêner la page */ }
+  }
+
   // vars : { path, title, event } comme count.js. Un événement porte son nom dans « path ».
   function count(vars) {
     vars = vars || {};
-    if (!compteur || (local() && !reglages.allow_local)) return;
+    if ((!compteur && !umami) || (local() && !reglages.allow_local)) return;
     if (document.visibilityState === 'prerender') return;
     var evenement = Boolean(vars.event);
+    var chemin = sansParametres(vars.path || window.location.pathname || '/');
+    var provenance = evenement ? '' : (vars.referrer != null ? vars.referrer : sansParametres(document.referrer));
+    var b = robot();
+    if (!b) envoyerUmami(vars, evenement, chemin, provenance);
+    if (!compteur) return;
     envoyer({
-      p: evenement ? String(vars.path || '') : (vars.path || window.location.pathname || '/'),
+      p: evenement ? String(vars.path || '') : chemin,
       t: vars.title != null ? vars.title : document.title,
-      r: evenement ? '' : (vars.referrer != null ? vars.referrer : sansParametres(document.referrer)),
+      r: provenance,
       e: evenement ? 'true' : '',
       s: [window.screen.width, window.screen.height, window.devicePixelRatio || 1].join(','),
-      b: robot(),
+      b: b,
       rnd: Math.random().toString(36).slice(2)
     });
   }

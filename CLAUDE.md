@@ -23,8 +23,10 @@ la note de livraison du lot (`livraisons/<lot>.md`) ; on ne la tranche pas seul.
 - **Public mineur** : aucun cookie, aucune donnée personnelle, aucune requête vers un tiers. Seule exception :
   le compteur GoatCounter (lot 1i), et seulement si `site.json` → `goatcounter` contient un code : `_/mesure.js`,
   servi par le site, envoie une image 1×1 à `https://<code>.goatcounter.com/count` (chemin sans paramètres, titre,
-  provenance sans paramètres, taille d'écran ; événements : nom et identifiant de page). Jamais de script tiers
-  (`gc.zgo.at`), jamais de cookie ni de bandeau, jamais Google Analytics. Lot 3s : le formulaire « Signaler une erreur »
+  provenance sans paramètres, taille d'écran ; événements : nom et identifiant de page). Même exception pour Umami Cloud
+  si `site.json` → `umami` contient l'ID du site : le même `mesure.js` envoie les mêmes données en POST à
+  `https://cloud.umami.is/api/send` (plus la langue). Jamais de script tiers (`cloud.umami.is/script.js`,
+  `gc.zgo.at`), jamais de cookie ni de bandeau, jamais Google Analytics. Lot 3s : le formulaire « Signaler une erreur »
   envoie, au seul clic sur « Envoyer », la page, le type, l'endroit et le message à l'adresse de `site.json` →
   `signalement` (service `signalement/`), et rien d'autre ; aucune requête au chargement. Pas de Google Fonts, pas de CDN : les
   polices et bibliothèques sont copiées dans le dépôt. Le back-office `/admin/` (Sveltia CMS) est une exception

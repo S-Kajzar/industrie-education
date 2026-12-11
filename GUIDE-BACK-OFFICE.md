@@ -380,7 +380,7 @@ nouvelle page. Tant que l'ancienne fiche est publiée, rien n'est redirigé, et 
 
 ---
 
-## 7. Mesure d'audience (GoatCounter)
+## 7. Mesure d'audience (GoatCounter + Umami)
 
 GoatCounter compte les visites **sans cookie**, sans bandeau et sans donnée personnelle ; les données sont hébergées
 dans l'Union européenne et gardées sans limite de durée. Le programme d'envoi (`_/mesure.js`) est servi par le site
@@ -408,6 +408,19 @@ des pages vues, le site compte cinq actions, avec le seul identifiant de la page
 
 Changement d'hébergement ou de domaine (bascule vers `industrie.education`, passage à Cloudflare Pages) : **rien à
 refaire**. Le même code continue de compter, quel que soit l'hébergeur.
+
+**Umami Cloud, en parallèle (depuis le 11/12/2026)** : même mesure, envoyée aussi à Umami (gratuit, 6 mois
+d'historique, tableau de bord plus lisible). Toujours sans cookie ni bandeau, et sans le script d'Umami : `_/mesure.js`
+envoie lui-même chaque page vue et chaque action à `https://cloud.umami.is/api/send`, avec les mêmes données réduites
+(chemin sans paramètres, titre, provenance, écran, langue). Toutes les pages du site sont comptées.
+
+1. Sur <https://cloud.umami.is>, créez le compte, puis *Settings* → *Websites* → *Add website* (domaine
+   `industrie.education`).
+2. Ne collez **pas** le code `<script … src="https://cloud.umami.is/script.js">` dans le site. Copiez seulement le
+   **Website ID** (36 caractères, ex. `48645d12-…`).
+3. Back-office, **Réglages du site** : **ID du site Umami** = cet ID. Vide = Umami désactivé.
+4. Historique limité à 6 mois : exportez les données chaque trimestre si vous voulez les garder ; GoatCounter reste la
+   source d'historique complet.
 
 **Les 6 chiffres à regarder une fois par mois** :
 

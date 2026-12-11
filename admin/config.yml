@@ -719,7 +719,7 @@ collections:
   # --------------------------------------------------------------------------------------------------------------
   - name: reglages
     label: Réglages du site
-    description: "Mentions légales (éditeur, contact), mesure d'audience GoatCounter, ouverture aux moteurs de recherche, titres et planche de l'accueil."
+    description: "Mentions légales (éditeur, contact), mesure d'audience GoatCounter et Umami, ouverture aux moteurs de recherche, titres et planche de l'accueil."
     icon: settings
     editor:
       preview: false
@@ -752,6 +752,12 @@ collections:
             required: false
             hint: "Vide : aucune mesure d'audience. Renseigné : chaque page compte sa visite sur GoatCounter, sans cookie. C'est le début de l'adresse du compte : « industrie-education » pour industrie-education.goatcounter.com."
             pattern: ['^$|^[a-z0-9](?:[a-z0-9-]{0,48}[a-z0-9])?$', "Le code du compte GoatCounter : minuscules, chiffres et tirets (ex. : industrie-education)."]
+          - name: umami
+            label: ID du site Umami (mesure d'audience, en plus de GoatCounter)
+            widget: string
+            required: false
+            hint: "Vide : Umami désactivé. Renseigné : chaque page compte aussi sa visite sur Umami Cloud, sans cookie. C'est le « Website ID » d'Umami (Settings → Websites → Edit), 36 caractères."
+            pattern: ['^$|^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$', "L'ID du site Umami : 36 caractères, ex. 0f3c4b5a-1234-4cde-9abc-0123456789ab."]
           - name: signalement
             label: Adresse du service de signalement
             widget: string

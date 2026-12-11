@@ -16,9 +16,9 @@
 {{ ligne('Hébergeur', site.hebergeur.nom) }}{{ ligne('Adresse', site.hebergeur.adresse) }}</dl>
 
 <h2 id="donnees">Données personnelles et cookies</h2>
-<p>Le site ne dépose aucun cookie et ne collecte aucune donnée personnelle : pas de compte, {% if site.signalement %}aucun formulaire qui demande un nom ou une adresse{% else %}pas de formulaire{% endif %}, pas de traceur. Aucune police, image ou programme n’est chargé depuis un autre site{% if site.goatcounter %}, et la seule requête vers un autre site est celle de la mesure d’audience{% endif %}.</p>
-{% if site.goatcounter -%}
-<p>La fréquentation est mesurée avec GoatCounter (goatcounter.com), sans cookie ni bandeau : le programme d’envoi est servi par ce site, et GoatCounter, hébergé dans l’Union européenne, ne conserve que des statistiques globales et anonymes (pages vues, navigateur, taille d’écran, pays, site d’où l’on arrive). Le texte d’une recherche et les paramètres d’adresse ne sont pas transmis.</p>
+<p>Le site ne dépose aucun cookie et ne collecte aucune donnée personnelle : pas de compte, {% if site.signalement %}aucun formulaire qui demande un nom ou une adresse{% else %}pas de formulaire{% endif %}, pas de traceur. Aucune police, image ou programme n’est chargé depuis un autre site{% if site.goatcounter or site.umami %}, et les seules requêtes vers un autre site sont celles de la mesure d’audience{% endif %}.</p>
+{% if site.goatcounter or site.umami -%}
+<p>La fréquentation est mesurée avec {% if site.goatcounter %}GoatCounter (goatcounter.com){% endif %}{% if site.goatcounter and site.umami %} et {% endif %}{% if site.umami %}Umami (umami.is){% endif %}, sans cookie ni bandeau : le programme d’envoi est servi par ce site, et {% if site.goatcounter and site.umami %}ces services ne conservent{% else %}ce service ne conserve{% endif %} que des statistiques globales et anonymes (pages vues, navigateur, langue, taille d’écran, pays, site d’où l’on arrive). Le texte d’une recherche et les paramètres d’adresse ne sont pas transmis.</p>
 <p>Quelques actions sont aussi comptées, de façon anonyme : commencer une annale en entraînement ou en examen, faire corriger sa copie, l’imprimer, projeter une page. Seul l’identifiant de la page est transmis, jamais une réponse saisie ni une information sur la personne.</p>
 {%- else -%}
 <p>Aucune mesure d’audience n’est active.</p>
