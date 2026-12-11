@@ -46,7 +46,7 @@ test('le fichier publié est l’original, plus les seuls ajouts de l’envelopp
   const body = publie.match(/<body[^>]*>/)[0];
   expect(publie.indexOf(body) + body.length).toBe(publie.indexOf(haut));
   expect(publie.indexOf(bas) + bas.length).toBe(publie.lastIndexOf('</body>'));
-  expect(tete).toContain('@import url("../../_/commun.css") layer(site);');
+  expect(tete).toMatch(/@import url\("\.\.\/\.\.\/_\/commun\.css(\?v=[0-9a-f]+)?"\) layer\(site\);/);
 });
 
 test('commun.css n’écrase aucun style du contenu', async ({ browser, baseURL }) => {
