@@ -1,0 +1,11 @@
+{
+  "id": "cric-hydraulique",
+  "titre": "Cric hydraulique roulant",
+  "type": "exercice",
+  "description": "Statique graphique : isolements successifs d'un cric hydraulique, actions mutuelles, deux dynamiques des forces, effort du vérin.",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/STATIQUE : cric-hydraulique.html",
+  "niveau": 1,
+  "partie": "Statique graphique"
+}

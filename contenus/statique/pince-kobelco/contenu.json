@@ -1,0 +1,11 @@
+{
+  "id": "pince-kobelco",
+  "titre": "Pince de démolition",
+  "type": "exercice",
+  "description": "Statique graphique : solide soumis à deux et à trois forces, dynamique à l'échelle, comparaison de deux configurations d'une pince de démolition.",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/STATIQUE : pince-kobelco.html",
+  "niveau": 1,
+  "partie": "Statique graphique"
+}

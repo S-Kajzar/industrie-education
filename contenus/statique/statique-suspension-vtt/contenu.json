@@ -1,0 +1,11 @@
+{
+  "id": "statique-suspension-vtt",
+  "titre": "Suspension arrière de VTT",
+  "type": "exercice",
+  "description": "Statique graphique : isolements successifs d'une suspension de VTT, actions mutuelles, deux dynamiques, effort dans l'amortisseur.",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/STATIQUE : suspension-vtt.html",
+  "niveau": 1,
+  "partie": "Statique graphique"
+}

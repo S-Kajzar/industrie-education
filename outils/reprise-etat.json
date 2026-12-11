@@ -536,7 +536,14 @@
     "STATIQUE": {
       "brouillons": [],
       "collection": "statique",
-      "crees": [],
+      "crees": [
+        "cours-statique-graphique",
+        "cric-hydraulique",
+        "deplacer-torseur",
+        "panneau-solaire",
+        "pince-kobelco",
+        "statique-suspension-vtt"
+      ],
       "depot": "STATIQUE",
       "fichiers_gardes": [],
       "gardes": {
@@ -561,7 +568,7 @@
       ],
       "notions": [],
       "notions_ecartees": [],
-      "octets": 2711110,
+      "octets": 5019401,
       "retenus": [],
       "supprimes": [],
       "tiers": []
@@ -3625,7 +3632,7 @@
         "statut": "relu"
       },
       "cree_par_reprise": false,
-      "index": "cd70958efc1b2756a8713b931558d1d4c08c965b295157b3c348858db6bd9d4d"
+      "index": "dbfaa5d45e8b24ed997f872c1f24387715a89089f04310a535d6a74a4d08ed2c"
     },
     "contenus/statique/coffre-fort/contenu.json": {
       "champs": {
@@ -3638,7 +3645,7 @@
         "type": "exercice"
       },
       "cree_par_reprise": true,
-      "index": "f1c4ff665e4865d2f481b7c1dbfb99ba9b2852897605510db1cec6bfd3822462"
+      "index": "e45be516ebb083b2adf0bc64ff37c0cc4ff5292e74d3059a5746d1e0367dbd62"
     },
     "contenus/statique/collection.json": {
       "champs": {
@@ -3646,9 +3653,15 @@
           "cadre-velo.html": "cadre-velo",
           "coffre-fort.html": "coffre-fort",
           "cours-statique-analytique.html": "cours-statique-analytique",
+          "cours-statique-graphique.html": "cours-statique-graphique",
+          "cric-hydraulique.html": "cric-hydraulique",
+          "deplacer-torseur.html": "deplacer-torseur",
           "echelle-pompier.html": "echelle-pompier",
           "index.html": "",
-          "potence.html": "potence"
+          "panneau-solaire.html": "panneau-solaire",
+          "pince-kobelco.html": "pince-kobelco",
+          "potence.html": "potence",
+          "suspension-vtt.html": "statique-suspension-vtt"
         }
       },
       "cree_par_reprise": false
@@ -3667,11 +3680,53 @@
         "type": "cours"
       },
       "cree_par_reprise": true,
-      "index": "6442269e7ceadee225a88e66a67e6f591e77251bc59a8354a3b2bddfeafd15c0"
+      "index": "eb80ba856a544ca37dead1d26174dee88aefe18d56da29503d6c1538b1ef71d8"
+    },
+    "contenus/statique/cours-statique-graphique/contenu.json": {
+      "champs": {
+        "description": "Cours interactif de statique graphique (niveau 1) : isoler un solide, PFS, solide soumis à deux et à trois forces, point de concours, dynamique des forces, quiz.",
+        "id": "cours-statique-graphique",
+        "mode": "repris",
+        "notions": [
+          "statique"
+        ],
+        "source": "S-Kajzar/STATIQUE : cours-statique-graphique.html",
+        "statut": "relu",
+        "titre": "Statique graphique",
+        "type": "cours"
+      },
+      "cree_par_reprise": true,
+      "index": "f3013482b753704a9b37ef3432314317ab663a670f8a00fbc522f882402b5c8f"
+    },
+    "contenus/statique/cric-hydraulique/contenu.json": {
+      "champs": {
+        "description": "Statique graphique : isolements successifs d'un cric hydraulique, actions mutuelles, deux dynamiques des forces, effort du vérin.",
+        "id": "cric-hydraulique",
+        "mode": "repris",
+        "source": "S-Kajzar/STATIQUE : cric-hydraulique.html",
+        "statut": "relu",
+        "titre": "Cric hydraulique roulant",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "9a2fba42d9719c389dab88fc367235db71e65d90b1b0657b00407e2063600fdf"
+    },
+    "contenus/statique/deplacer-torseur/contenu.json": {
+      "champs": {
+        "description": "Entraînement à valeurs aléatoires (niveau 2) : séries de 5 à 20 questions pour transporter un torseur d'un point A à un point B, dans le plan et dans l'espace, avec correction pas à pas et note sur 20.",
+        "id": "deplacer-torseur",
+        "mode": "repris",
+        "source": "S-Kajzar/STATIQUE : deplacer-torseur.html",
+        "statut": "relu",
+        "titre": "Déplacer un torseur",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "084f5449c1f446cec845da7354e7921aa0ab92230420b60afb4019dbb5aa4a4c"
     },
     "contenus/statique/echelle-pompier/contenu.json": {
       "champs": {
-        "description": "Statique analytique : solide soumis à deux forces, PFS dans le plan appliqué à une échelle de pompier, pression d'alimentation d'un vérin.",
+        "description": "Statique : solide soumis à deux puis à trois forces, résolution graphique et calculée d'une échelle de pompier, capacité d'un vérin double effet en poussant et en tirant.",
         "id": "echelle-pompier",
         "mode": "repris",
         "source": "S-Kajzar/STATIQUE : echelle-pompier.html",
@@ -3680,7 +3735,33 @@
         "type": "exercice"
       },
       "cree_par_reprise": true,
-      "index": "e4b10a778dbc6a24a14917980f0e39fa2c287df1d510ce606b49e714cb5eb0e1"
+      "index": "8a30f771071d22346a054407def524c10287a5513534a1d5731624d8e56a9ffb"
+    },
+    "contenus/statique/panneau-solaire/contenu.json": {
+      "champs": {
+        "description": "Statique graphique : poids, solide soumis à deux puis à trois forces, point de concours et dynamique des forces pour un panneau solaire.",
+        "id": "panneau-solaire",
+        "mode": "repris",
+        "source": "S-Kajzar/STATIQUE : panneau-solaire.html",
+        "statut": "relu",
+        "titre": "Panneau solaire",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "4167b6bf3fd7389d9737b43825cf33f0108207fa5349e3c81c325a2e8a570630"
+    },
+    "contenus/statique/pince-kobelco/contenu.json": {
+      "champs": {
+        "description": "Statique graphique : solide soumis à deux et à trois forces, dynamique à l'échelle, comparaison de deux configurations d'une pince de démolition.",
+        "id": "pince-kobelco",
+        "mode": "repris",
+        "source": "S-Kajzar/STATIQUE : pince-kobelco.html",
+        "statut": "relu",
+        "titre": "Pince de démolition",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "0d561499e1a281671749eeb118d0d8f1a768b75d8e1c0f28be75d76549a0a306"
     },
     "contenus/statique/potence/contenu.json": {
       "champs": {
@@ -3693,7 +3774,20 @@
         "type": "exercice"
       },
       "cree_par_reprise": true,
-      "index": "480ab5f82dab3f38180186a12917c67abff66adbab6748687de5f758f8cd9db8"
+      "index": "a320aa380f79d88aa5cb00e17193f3d4ab59d605ccc767b03235d2631a7ef994"
+    },
+    "contenus/statique/statique-suspension-vtt/contenu.json": {
+      "champs": {
+        "description": "Statique graphique : isolements successifs d'une suspension de VTT, actions mutuelles, deux dynamiques, effort dans l'amortisseur.",
+        "id": "statique-suspension-vtt",
+        "mode": "repris",
+        "source": "S-Kajzar/STATIQUE : suspension-vtt.html",
+        "statut": "relu",
+        "titre": "Suspension arrière de VTT",
+        "type": "exercice"
+      },
+      "cree_par_reprise": true,
+      "index": "b726ee7fb48d95a48f64e594a1ec51af81f7ba6cf7cd9b0028023cd09cbacdf6"
     },
     "contenus/transformationdemouvement/collection.json": {
       "champs": {
