@@ -74,3 +74,53 @@ for (const largeur of [360, 1280]) {
     }
   });
 }
+
+// Accueil immersif (11/12/2026) : titre et phrase en blanc sur la photo du bandeau, sous un voile sombre côté texte.
+// Pour chaque photo proposée (une est tirée au hasard à chaque visite), le pixel le plus clair sous le texte garde un
+// contraste d'au moins 3:1 sous le grand titre (texte de grande taille, WCAG 1.4.3) et 4,5:1 sous la phrase.
+for (const largeur of [360, 1280]) {
+  test(`bandeau à ${largeur} px : texte lisible sur chaque photo`, async ({ page }) => {
+    await page.setViewportSize({ width: largeur, height: 800 });
+    await page.addInitScript(() => { Math.random = () => 0.99; });
+    await page.goto('', { waitUntil: 'networkidle' });
+    const photo = page.locator('#bandeau-photo');
+    test.skip(await photo.count() === 0, 'accueil sans photo de bandeau');
+    const choix = await page.evaluate(() => {
+      const script = document.querySelector('.bandeau-photo script').textContent;
+      return JSON.parse(script.match(/var c=(\[.*?\]),/)[1]);
+    });
+    await page.addStyleTag({ content: '.bandeau-texte *{color:transparent!important;-webkit-text-stroke:0!important}.accueil-titre-frappe::after{display:none}.recherche{visibility:hidden}' });
+    const plusClair = async (selecteur) => {
+      // Zone du texte lui-même (le bloc peut être plus large que ses lignes).
+      const zone = await page.locator(selecteur).evaluate((e) => {
+        const r = document.createRange();
+        r.selectNodeContents(e);
+        const b = r.getBoundingClientRect();
+        return { x: b.x, y: b.y, width: b.width, height: b.height };
+      });
+      const capture = await page.screenshot({ clip: zone });
+      return page.evaluate(async (donnees) => {
+        const img = new Image();
+        img.src = `data:image/png;base64,${donnees}`;
+        await img.decode();
+        const toile = new OffscreenCanvas(img.width, img.height);
+        const ctx = toile.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        const p = ctx.getImageData(0, 0, img.width, img.height).data;
+        const lin = (c) => { const v = c / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+        const lum = [];
+        for (let i = 0; i < p.length; i += 4) lum.push(0.2126 * lin(p[i]) + 0.7152 * lin(p[i + 1]) + 0.0722 * lin(p[i + 2]));
+        lum.sort((a, b) => a - b);
+        return lum[Math.floor(lum.length * 0.995)]; // on écarte les 0,5 % de pixels isolés (reflets)
+      }, capture.toString('base64'));
+    };
+    for (const srcset of choix) {
+      await photo.evaluate((img, s) => new Promise((ok) => { img.onload = ok; img.srcset = s; img.src = s.split(' ')[0]; if (img.complete) ok(); }), srcset);
+      await page.waitForFunction(() => document.getElementById('bandeau-photo').complete);
+      const titre = 1.05 / ((await plusClair('#titre-accueil')) + 0.05);
+      const phrase = 1.05 / ((await plusClair('.accueil-accroche')) + 0.05);
+      expect(titre, `${srcset.split(' ')[0]} : titre`).toBeGreaterThanOrEqual(3);
+      expect(phrase, `${srcset.split(' ')[0]} : phrase`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+}

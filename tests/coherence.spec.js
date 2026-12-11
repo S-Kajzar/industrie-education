@@ -148,12 +148,11 @@ test.describe('thèmes sans contenu publié', () => {
     }
   });
 
-  test('accueil : « Bientôt » à la place du nombre, sans lien ; catalogue : filtre « bientôt » désactivé', async ({ page }) => {
+  // Accueil immersif (11/12/2026) : un thème sans contenu n'a pas de vignette sous le bandeau.
+  test('accueil : pas de vignette pour un thème vide ; catalogue : filtre « bientôt » désactivé', async ({ page }) => {
     await page.goto(serveur.adresse);
     for (const t of vides) {
-      const ligne = page.locator('.index-themes li').filter({ hasText: t.nom });
-      await expect(ligne.locator('.index-nb')).toHaveText('Bientôt');
-      await expect(ligne.locator('a')).toHaveCount(0);
+      await expect(page.locator('.rangee-disciplines .vignette').filter({ hasText: t.nom })).toHaveCount(0);
     }
     await page.goto(`${serveur.adresse}catalogue/`);
     for (const t of vides) {
@@ -368,9 +367,10 @@ test.describe('Labo et Maquettes : rubrique ou « à venir »', () => {
     await expect(page.locator('.site-nav').getByRole('link', { name: A_VENIR.maquettes.titre })).toHaveCount(0);
   });
 
-  test('accueil : bloc « Bientôt » après « Annales », seulement pour les sections encore à venir', async ({ page }) => {
+  // Accueil immersif (11/12/2026) : rangée « Ça arrive bientôt », après « Annales ».
+  test('accueil : rangée « Ça arrive bientôt » après « Annales », seulement pour les sections encore à venir', async ({ page }) => {
     await page.goto('');
-    const bloc = page.locator('.bientot');
+    const bloc = page.locator('.rangee-a-venir');
     for (const id of ['labo', 'maquettes']) {
       const lien = bloc.getByRole('link', { name: new RegExp(A_VENIR[id].titre) });
       if (enLigne(id)) await expect(lien).toHaveCount(0);
@@ -378,7 +378,7 @@ test.describe('Labo et Maquettes : rubrique ou « à venir »', () => {
     }
     if (!enLigne('labo') || !enLigne('maquettes')) {
       const titres = await page.locator('main h2').allTextContents();
-      expect(titres.indexOf('Bientôt')).toBe(titres.indexOf('Annales') + 1);
+      expect(titres.indexOf('Ça arrive bientôt')).toBe(titres.indexOf('Annales') + 1);
     }
   });
 });

@@ -1,28 +1,46 @@
-{#- Accueil (vitrine) — maquette « Accueil retenue — M1 × charte atelier » : titre évolutif tapé au clavier, recherche,
-    index des 5 thèmes (un thème sans contenu publié est « Bientôt », sans lien), 4 publics, contenus à la une,
-    Annales, bloc « Bientôt » (Labo et Maquettes), bloc Enseignants. -#}
+{#- Accueil immersif (11/12/2026, maquette A retenue par Sébastien) : bandeau principal pleine largeur (photo tirée au
+    hasard parmi celles de catalogue/accueil.json, voile sombre côté texte, titre tapé au clavier, phrase, recherche),
+    rangée de vignettes des disciplines, puis rangées horizontales de cartes avec flèches (DESIGN.md § 5 et § 7). -#}
 {% extends "base.html" %}
-{% from "_composants.html" import carte, recherche, illustration %}
+{% from "_composants.html" import carte, recherche, srcset %}
+
+{%- macro fleches(cible) -%}
+<span class="rangee-fleches" data-fleches="{{ cible }}" hidden><button type="button" data-sens="-1" aria-label="Précédents" aria-controls="{{ cible }}">‹</button><button type="button" data-sens="1" aria-label="Suivants" aria-controls="{{ cible }}">›</button></span>
+{%- endmacro -%}
+
+{%- macro photo_carte(image, racine) -%}
+<span class="carte-image"><img src="{{ racine }}{{ image.variantes[0].chemin }}" srcset="{{ srcset(image, racine) }}" sizes="(max-width: 640px) 62vw, 360px" width="{{ image.largeur }}" height="{{ image.hauteur }}" alt="" loading="lazy" decoding="async"></span>
+{%- endmacro -%}
+
 {% block corps %}
-<main id="contenu">
-<section class="conteneur grille accueil-tete" aria-labelledby="titre-accueil">
+<main id="contenu" class="accueil">
+<section class="bandeau-accueil{% if photos %} avec-photo{% endif %}" aria-labelledby="titre-accueil">
+{% if photos -%}
+{#- Une photo tirée au hasard à chaque visite, choisie avant son chargement (une seule photo téléchargée) ; sans
+    JavaScript, la première. -#}
+<div class="bandeau-photo">
+<img id="bandeau-photo" alt="" width="{{ photos[0].largeur }}" height="{{ photos[0].hauteur }}" sizes="100vw" fetchpriority="high" decoding="async">
+{% set choix %}[{% for p in photos %}"{{ srcset(p, racine) }}"{{ "," if not loop.last }}{% endfor %}]{% endset -%}
+<script>(function(){var c={{ choix }},i=document.getElementById("bandeau-photo"),s=c[Math.floor(Math.random()*c.length)];i.srcset=s;i.src=s.split(" ")[0]})()</script>
+<noscript><img src="{{ racine }}{{ photos[0].variantes[0].chemin }}" srcset="{{ srcset(photos[0], racine) }}" sizes="100vw" width="{{ photos[0].largeur }}" height="{{ photos[0].hauteur }}" alt=""></noscript>
+</div>
+{% endif -%}
+<div class="bandeau-texte">
 <p class="accueil-moment" data-moment-texte></p>
 <div class="accueil-titre">
 <div class="accueil-titre-pile">
-{% if planche %}{{ illustration(planche, racine, 'illustration-fond illustration-accueil', '(max-width: 640px) 100vw, 50vw', 'eager') }}
-{% endif -%}
 <h1 id="titre-accueil" data-titre-evolutif data-moment="cours">{{ titres['cours'] }}</h1>
 {% for moment, texte in titres.items() -%}
 <span class="accueil-titre-variante" aria-hidden="true" data-moment="{{ moment }}">{{ texte }}</span>
 {% endfor -%}
-{#- Accroches (DESIGN.md § 7) : une visite sur deux, commun.js tape l'une d'elles à la place du titre du moment,
-    prise dans la liste de la période (journée en semaine de 6 h à 18 h, sinon soir). Empilées, masquées, comme les
-    titres : la hauteur réservée est celle du plus haut. -#}
+{#- Accroches (DESIGN.md § 7) : une visite sur deux, commun.js tape l'une d'elles à la place du titre du moment, prise
+    dans la liste de la période. Texte final affiché ; data-frappe : la version avec corrections enchaînées. -#}
 {% for periode, liste in accroches.items() -%}
 {% for a in liste -%}
-<span class="accueil-titre-variante" aria-hidden="true" data-accroche="{{ periode }}">{{ a }}</span>
+<span class="accueil-titre-variante" aria-hidden="true" data-accroche="{{ periode }}"{% if a.frappe != a.texte %} data-frappe-texte="{{ a.frappe }}"{% endif %}>{{ a.texte }}</span>
 {% endfor -%}
 {% endfor -%}
+</div>
 </div>
 <div class="accueil-suite">
 <p class="accueil-accroche">{{ nb_contenus }} cours, exercices et études de cas, corrigés automatiquement. Gratuits, sans compte.</p>
@@ -31,63 +49,34 @@
 </div>
 </section>
 
-<section class="conteneur" aria-labelledby="titre-themes">
-<h2 class="visuellement-cache" id="titre-themes">Thèmes</h2>
-<ul class="index-themes">
-{% for t in themes -%}
-{% set interieur %}<span class="index-num" aria-hidden="true">{{ loop.index }}</span><span class="index-nom">{% if t.vignette %}{{ illustration(t.vignette, racine, 'illustration-vignette', '64px') }}{% endif %}{{ t.nom }}</span><span class="index-ex">{{ t.exemples|join(', ') }}{% if t.avec_familles %}<span class="index-familles">{{ (t.tuiles|rejectattr('autres')|list|length)|pluriel('famille') }} · {{ t.nb|pluriel('contenu') }}</span>{% endif %}</span>{% endset -%}
-<li>{% if t.actif %}<a href="{{ racine }}{{ t.id }}/">{{ interieur }}<span class="index-nb"><span aria-hidden="true">{{ t.nb + t.nb_annales }}</span><span class="visuellement-cache">{{ t.nb|compte_cartes(t.nb_annales) }}</span></span></a>{% else %}<span class="index-bientot">{{ interieur }}<span class="index-nb">Bientôt</span></span>{% endif %}</li>
+<section class="rangee rangee-disciplines" aria-labelledby="titre-disciplines">
+<div class="rangee-tete"><h2 class="visuellement-cache" id="titre-disciplines">Disciplines</h2>{{ fleches('piste-disciplines') }}</div>
+<ul class="piste" id="piste-disciplines">
+{% for d in disciplines -%}
+<li><a class="vignette" href="{{ racine }}{{ d.chemin }}">{% if d.photo %}<img src="{{ racine }}{{ d.photo.variantes[0].chemin }}" srcset="{{ srcset(d.photo, racine) }}" sizes="(max-width: 640px) 62vw, 360px" width="{{ d.photo.largeur }}" height="{{ d.photo.hauteur }}" alt="" loading="lazy" decoding="async">{% endif %}<span class="vignette-nom">{{ d.nom }}</span>{% if d.nb %}<span class="visuellement-cache"> : {{ d.nb }} ressources</span>{% endif %}</a></li>
 {% endfor -%}
 </ul>
 </section>
 
-<section class="conteneur grille rangee" aria-labelledby="titre-filieres">
-<h2 class="rangee-etiquette" id="titre-filieres">Filières</h2>
-<ul class="rangee-corps publics">
-{% for p in publics -%}
-<li>{% if p.actif %}<a class="public" href="{{ racine }}{{ p.id }}/"><span class="public-nom">{{ p.nom }}</span><span class="public-nb">{{ p.nb|compte_cartes(p.nb_annales) }}</span></a>{% else %}<span class="public public-bientot"><span class="public-nom">{{ p.nom }}</span><span class="public-nb">Bientôt</span></span>{% endif %}</li>
+{% for r in rangees -%}
+<section class="rangee{% if r.classement %} rangee-classement{% endif %} rangee-{{ r.genre }}" aria-labelledby="titre-{{ r.id }}">
+<div class="rangee-tete"><h2 id="titre-{{ r.id }}">{{ r.titre }}</h2>{% if r.genre == 'cartes' %}<a class="rangee-tout" href="{{ racine }}{{ 'annales/' if r.elements[0].type == 'annale' else 'catalogue/' }}">Tout voir</a>{% endif %}{{ fleches('piste-' ~ r.id) }}</div>
+<ul class="piste cartes-rangee" id="piste-{{ r.id }}">
+{% if r.genre == 'cartes' -%}
+{% for c in r.elements %}{{ carte(c, racine, avec_theme=true, avec_collection=true, rang=loop.index if r.classement else none) }}
 {% endfor -%}
-</ul>
-</section>
-
-{% if a_la_une -%}
-<section class="conteneur grille rangee" aria-labelledby="titre-une">
-<h2 class="rangee-etiquette" id="titre-une">À la une</h2>
-<ul class="rangee-corps cartes">
-{% for c in a_la_une %}{{ carte(c, racine, avec_theme=false, avec_collection=false) }}
+{% elif r.genre == 'a-venir' -%}
+{% for s in r.elements -%}
+<li><a class="carte" href="{{ racine }}{{ s.chemin }}">{% if s.photo %}{{ photo_carte(s.photo, racine) }}{% else %}<span class="carte-bandeau" aria-hidden="true"><span class="theme">Bientôt</span><span class="collection">{{ s.titre }}</span></span>{% endif %}
+<span class="carte-corps"><span class="carte-badges"><span class="badge">Bientôt</span></span><span class="carte-titre">{{ s.titre }}</span><span class="carte-collection">{{ s.promesse }}</span></span></a></li>
 {% endfor -%}
-</ul>
-</section>
+{% else -%}
+{% for n in r.elements -%}
+<li><a class="notion" href="{{ racine }}catalogue/?q={{ n.nom|urlencode }}"><span class="notion-nom">{{ n.nom }}</span><span class="notion-nb">{{ n.nb }} ressource{{ 's' if n.nb > 1 }}</span></a></li>
+{% endfor -%}
 {% endif -%}
-
-<section class="conteneur grille rangee" aria-labelledby="titre-annales">
-<h2 class="rangee-etiquette" id="titre-annales">Annales</h2>
-{% if annales -%}
-<div class="rangee-corps">
-<ul class="cartes cartes-annales">
-{% for a in annales %}{{ carte(a, racine, avec_theme=false) }}
-{% endfor -%}
-</ul>
-<p class="renvoi renvoi-annales"><span>Annales corrigées et interactives, avec leurs documents : {{ nb_annales|pluriel('sujet') }} en ligne.</span> <a class="btn-contour" href="{{ racine }}annales/">Toutes les annales</a></p>
-</div>
-{%- else -%}
-<div class="rangee-corps renvoi">
-<p>Les sujets d’examen par filière, épreuve et session, avec leurs documents. Premières annales en préparation.</p>
-<a class="btn-contour" href="{{ racine }}annales/">Voir les annales</a>
-</div>
-{%- endif %}
-</section>
-
-{% if a_venir -%}
-<section class="conteneur grille rangee" aria-labelledby="titre-bientot">
-<h2 class="rangee-etiquette" id="titre-bientot">Bientôt</h2>
-<ul class="rangee-corps bientot">
-{% for s in a_venir -%}
-<li><a class="bientot-lien" href="{{ racine }}{{ s.chemin }}">{% if s.vignette %}{{ illustration(s.vignette, racine, 'illustration-vignette', '64px') }}{% endif %}<span class="bientot-texte"><span class="bientot-titre">{{ s.titre }}</span><span class="bientot-promesse">{{ s.promesse }}</span></span></a></li>
-{% endfor -%}
 </ul>
 </section>
-{% endif -%}
-
+{% endfor -%}
 </main>
 {% endblock %}

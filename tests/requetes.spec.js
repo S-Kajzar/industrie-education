@@ -32,7 +32,7 @@ test.describe('aucune requête vers un autre hôte', () => {
   test('Projeter et catalogue filtré', async ({ page, baseURL }) => {
     const autres = surveiller(page, baseURL);
     await page.goto('', { waitUntil: 'networkidle' });
-    await page.getByRole('link', { name: 'Projeter' }).click();
+    await page.getByRole('button', { name: 'Partager la page via un QR-Code' }).click();
     await expect(page.locator('.projeter-qr svg')).toBeVisible();
     await page.goto('catalogue/?theme=mecanique&q=velo', { waitUntil: 'networkidle' });
     expect(autres).toEqual([]);

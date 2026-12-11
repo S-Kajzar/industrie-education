@@ -262,7 +262,8 @@ image posée à côté de son titre.
 donc dans **Source** l'adresse de la **page de la photo** (`https://www.pexels.com/photo/…` ou
 `https://unsplash.com/photos/…`) : sans elle, ou avec une adresse d'un autre site, le crédit est incomplet (la case
 de risque s'applique). Choisissez une photo **sans personne reconnaissable**, **sans marque ni logo visible**, et
-jamais une image générée par IA.
+jamais une image générée par IA. **Pixabay** (depuis le 11/12/2026) : même règle, adresse de la page de la photo
+(`https://pixabay.com/photos/…`).
 
 **Minute 5 — vérifier.** Le bandeau passe à « En ligne depuis… » (environ 3 minutes) ; la carte affiche l'image,
 recadrée au format 16/9 et allégée, et la page **Crédits** la cite.
@@ -359,6 +360,20 @@ l'ancienne, sous la forme `collection/identifiant` (`ajustement/ajustement`). L'
 nouvelle page. Tant que l'ancienne fiche est publiée, rien n'est redirigé, et c'est signalé.
 
 ---
+
+### Accueil immersif (11/12/2026)
+
+Les photos du bandeau (une tirée au hasard à chaque visite), les vignettes des disciplines et l'ordre des rangées de
+cartes sont dans le fichier `catalogue/accueil.json` du dépôt (pas encore dans `/admin/`) :
+- `bandeau` : photos du grand bandeau, avec leur crédit (licence, adresse de la page, auteur) ;
+- `vignettes` : une photo par thème (`mecanique`, `energie`…), plus `annales`, `labo` et `maquettes` ;
+- `rangees` : titre et source de chaque rangée. Sources : `a-la-une`, `type` (avec `types`, ex. `["cours"]`),
+  `recents` (premier ajout dans l'historique du dépôt), `annales`, `a-venir`, `notions`, `liste` (avec `contenus`, une
+  liste d'identifiants ; `classement: true` affiche les grands chiffres du Top 10). Une rangée vide n'est pas affichée :
+  « Top 10 du moment » et « Ressources populaires » attendent leur liste.
+
+**Accroches avec corrections** (Réglages du site → Accroches) : mettez les versions entre crochets, séparées par `|`.
+« On regarde comment ça [marche|fonctionne] » tape « marche », l'efface, puis tape « fonctionne ».
 
 ## 6. Réglages du site
 

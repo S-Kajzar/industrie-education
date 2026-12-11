@@ -8,8 +8,10 @@ const { test, expect } = require('@playwright/test');
 const { site } = require('./outils');
 
 // Accroches par période (journée : en semaine de 6 h à 18 h ; soir : le reste). Ancien format : une seule liste.
+// Corrections enchaînées (11/12/2026) : « [marche|fonctionne] » s'affiche « fonctionne ».
+const finale = (a) => a.replace(/\[([^\[\]]*)\]/g, (m, v) => v.split('|').pop());
 const normaliser = (liste) => (liste || [])
-  .map((a) => a.trim().split(/\r?\n/).map((l) => l.split(/\s+/).filter(Boolean).join(' ')).filter(Boolean).join('\n'))
+  .map((a) => finale(a).trim().split(/\r?\n/).map((l) => l.split(/\s+/).filter(Boolean).join(' ')).filter(Boolean).join('\n'))
   .filter(Boolean);
 const brutes = site.accroches_accueil || {};
 const PAR_PERIODE = Array.isArray(brutes)

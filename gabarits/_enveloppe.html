@@ -14,11 +14,12 @@
 </ol></nav>
 {%- endmacro %}
 
-{#- Interrupteur du mode projection (révélé par commun.js) et bouton Projeter (lien de secours sans JavaScript). -#}
+{#- Interrupteur du mode projection (révélé par commun.js) et icône « Partager la page via un QR-Code » (révélée par
+    projeter.js). -#}
 {% macro outils(racine, projeter=true) -%}
-<div class="contenu-outils">
+{% from "_composants.html" import bouton_qr %}<div class="contenu-outils">
 <button type="button" class="interrupteur" data-projection aria-pressed="false" aria-keyshortcuts="P" title="Raccourci : touche P" hidden>Mode projection</button>
-{% if projeter %}<a class="btn-jaune" href="{{ racine }}a-propos/#partager" data-projeter>Projeter</a>
+{% if projeter %}{{ bouton_qr() }}
 {% endif %}</div>
 {%- endmacro %}
 

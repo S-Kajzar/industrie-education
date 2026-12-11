@@ -11,8 +11,8 @@
   intellectuelle » (décision du 10/12 : droits réservés, usage libre en classe), sources et licences, et les
   **crédits** (images, annales, polices et programmes) repris de l'ancienne page : l'attribution exigée par les
   licences CC BY-NC-SA et Licence Ouverte reste publiée. Mesure d'audience GoatCounter + Umami : texte déjà présent.
-- `commun.css` : sans JavaScript, la place du bouton « Mode sombre » est réservée (invisible) dans l'en-tête, pour que
-  la tête garde la même hauteur quand le script le révèle (sans le lien Enseignants, elle sautait de 61 px à 360 px).
+- Partage sans JavaScript : la section « Partager une page en classe » d'À propos remplace la rubrique Projeter
+  d'Enseignants (depuis la PR #41, l'icône QR est masquée sans JavaScript).
 
 ## Testé
 - `npm test` : tests mis à jour (adresses des crédits, Projeter sans JavaScript, liste des pages de service ; les

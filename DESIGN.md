@@ -70,6 +70,8 @@ dessinés.
 | `--bleu`, `--vert`, `--rouge`, `--orange` | charte | `#3DD6FF`, `#39FF88`, `#FF5C7A`, `#FF9F1C` | Mêmes sens, versions néon |
 | `--sur-aplat` / `--sur-jaune` / `--sur-vert` | `#FFFFFF` / `#1C2530` / `#FFFFFF` | `#FFFFFF` / `#0B0D10` / `#0B0D10` | Texte posé sur aplat, rose ou vert |
 | `--ombre` | encre | rose | Ombre portée au survol d'une carte |
+| `--contour-carte`, `--lueur-carte` | `--trait-fin`, aucune | cyan `#3DD6FF`, halo cyan | Contour des images de carte et des vignettes de l'accueil |
+| `--voile-bandeau`, `--voile-bandeau-2`, `--sur-photo` | noir à 86 % et 55 %, blanc | mêmes valeurs | Voile et texte du bandeau d'accueil |
 | `--lueur`, `--lueur-texte` | aucune | halo rose ; halo vert | Rail du logo, bouton principal, carte survolée ; chiffres |
 | `--planche-fusion` / `--planche-filtre` | `multiply` / aucun | `screen` / `invert(1)` | Planche de fond : traits clairs sur noir |
 
@@ -116,10 +118,13 @@ Règles :
 
 | Composant | Description | Classe |
 |---|---|---|
-| En-tête du site | Bande blanche, bordure basse 2 px. Logo : rail jaune + « industrie.education » en titre 800. Liens Catalogue, Annales, interrupteur « Mode sombre » (§ 2 bis), bouton « Projeter » | `.site-tete` |
+| En-tête du site | Bande blanche pleine largeur, bordure basse 2 px. Logo : rail jaune + « industrie.education » en titre 800. Liens en titre 700 majuscules : Accueil, Catalogue, Annales, Labo (rubrique en cours soulignée de jaune). À droite, deux icônes de 44 px en `--encre-2` : QR code (ouvre le calque Projeter, info-bulle « Partager la page via un QR-Code ») et lune / soleil (mode sombre, § 2 bis, info-bulle « Mode sombre »). Sans JavaScript, les icônes gardent leur place, invisibles. Sur téléphone, les liens passent sur une seconde ligne | `.site-tete`, `.site-outils`, `.icone`, `.infobulle` |
 | Pied de page | Liens de service, mention « gratuit, sans compte, sans cookie » | `.site-pied` |
-| Titre d'accueil | Grand titre sur rail jaune de 10 px, change selon le moment ou laisse place à une accroche, tapé au clavier (voir § 7) | `.accueil-titre` |
-| Index des thèmes | Lignes bordées de noir : carré encre à chiffre jaune, nom du thème, exemples, nombre de contenus et d'annales. Un thème sans contenu publié : carré `--trait-fin` à chiffre `--encre-2`, texte `--encre-2`, « Bientôt » à la place du nombre, sans lien | `.index-themes`, `.index-bientot` |
+| Bandeau d'accueil | (11/12/2026, maquette A) Pleine largeur, 420 à 640 px de haut (68 % de l'écran). Photo de fond tirée au hasard à chaque visite parmi celles de `catalogue/accueil.json` → `bandeau` (une seule téléchargée ; sans JavaScript, la première), voile sombre dégradé de gauche à droite (`--voile-bandeau` → `--voile-bandeau-2` → transparent ; sur téléphone, de bas en haut). À gauche, en `--sur-photo` : moment, grand titre tapé (§ 7, `clamp(2.75rem, 5.6vw, 5.75rem)`), phrase, recherche. Contraste vérifié sur chaque photo : 3:1 sous le titre, 4,5:1 sous la phrase | `.bandeau-accueil` |
+| Vignettes des disciplines | Sous le bandeau : une vignette photo 16/9 par thème actif, puis Annales et Labo ; nom en titre 800 majuscules sur dégradé sombre, coins arrondis de 6 px, agrandie de 4 % au survol. Un thème sans contenu publié n'a pas de vignette | `.rangee-disciplines`, `.vignette` |
+| Rangée de cartes | Accueil : titre de rangée (titre 800, 1,625 rem), lien « Tout voir », flèches de 44 px (révélées par JavaScript, grisées aux extrémités, masquées sur téléphone). Cartes en ligne, défilement horizontal au doigt, aimanté ; 6 cartes visibles au-delà de 1600 px, 5, 4, 3, puis 1,6 sur téléphone. Toute la largeur de l'écran, marge latérale `--marge`. Rangées et sources dans `catalogue/accueil.json` → `rangees` ; une rangée vide n'est pas affichée | `.rangee`, `.piste`, `.rangee-fleches` |
+| Carte d'une rangée | Sans cadre : image ou bandeau typographique à bord fin `--contour-carte` et coins de 4 px, puis badges (type, niveau, discipline), titre sur 2 lignes. Au survol : agrandie de 5 %, collection affichée. En sombre, contour néon cyan `#3DD6FF` et halo (`--lueur-carte`) : les images à fond blanc ne tranchent plus sur le noir. Top 10 : grand chiffre détouré devant la carte | `.accueil .piste .carte`, `.carte-rang` |
+| Notion à maîtriser | Case bordée 2 px à rail jaune en haut : nom de la notion, nombre de ressources ; mène à la recherche du catalogue | `.notion` |
 | Titre de page | H1 sur rail jaune, sous-titre en `--encre-2` | `.page-titre` |
 | Recherche | Champ bordé 2 px + bouton jaune collé | `.recherche` |
 | Bloc de filtres | En-tête encre à texte jaune, options en lignes de 44 px min., sélection en `--jaune-pale` + gras | `.filtre` |
@@ -133,9 +138,9 @@ Règles :
 | Calque Projeter | Plein écran, QR code d'au moins 60 % de la hauteur, adresse, « Copier le lien », Échap | `.projeter` |
 | Bouton « Signaler une erreur » | Lien discret en bas de chaque contenu. Lot 3s, si `site.json` → `signalement` est renseigné : le lien ouvre un formulaire replié (`<details>`), cadre encre 2 px sur fond papier, 36 rem au plus, champs de 44 px de haut, avertissement « ni nom ni adresse » en `--encre-2`, état d'envoi à filet vert (ou rouge en cas d'erreur). Ouvert d'office dans À propos. Masqué en projection | `.signaler`, `.signaler-boite`, `.signaler-formulaire` |
 | Illustration de fond | Planche technique traitée (§ 9) derrière le titre d'accueil ou d'une page de thème | `.illustration-fond` |
-| Bloc « Bientôt » | Accueil, rangée après « Annales » (grille M1 : étiquette sur 2 colonnes, corps sur 10) : Labo et Maquettes à venir, deux cases bordées de 2 px, chacune avec sa vignette de planche si elle existe, son titre et sa promesse en une phrase, toute la case est le lien. Pages `/labo/` et `/maquettes/` : la promesse en grand titre dans un cadre à rail jaune, surmontée de « Bientôt » ; aucune date, aucun formulaire | `.bientot`, `.bientot-page` |
+| Bloc « Bientôt » | Accueil : rangée « Ça arrive bientôt » (cartes, photo de `catalogue/accueil.json` → `vignettes`) pour les sections encore à venir. Pages `/labo/` et `/maquettes/` : la promesse en grand titre dans un cadre à rail jaune, surmontée de « Bientôt » ; aucune date, aucun formulaire | `.bientot`, `.bientot-page` |
 | Fiche d'annale | Bandeau compact au-dessus du fichier autonome, dans l'enveloppe : fond papier, rail jaune de 10 px, texte 0,875 rem. Surtitre en petites capitales `--encre-2` (« Annale corrigée et interactive · filières »), puis en ligne : durée, filières, thème, notions (libellé et valeur en gras), « Pour réviser » (liens bleus), ligne de crédit. Pas de titre ni de présentation : ceux du fichier suivent juste en dessous. Sur téléphone : interligne 1,35, marges de 8 px, surtitre en 0,75 rem ; au plus 300 px de haut à 360 px, même avec une police de repli large (DejaVu Sans). À 1280 × 800, le titre du sujet reste au premier écran. Masquée en projection et à l'impression | `.enveloppe-fiche` |
-| Ligne de crédit | Dernière ligne de la fiche d'annale, 0,75 rem, `--encre-2`, lien bleu sur le nom de l'éditeur ; toujours affichée, quel que soit `afficher_origine`. Reprise dans les crédits des mentions légales | `.enveloppe-fiche-credit`, `.credit-ligne` |
+| Ligne de crédit | Dernière ligne de la fiche d'annale, 0,75 rem, `--encre-2`, lien bleu sur le nom de l'éditeur ; toujours affichée, quel que soit `afficher_origine`. Reprise sur la page Crédits | `.enveloppe-fiche-credit`, `.credit-ligne` |
 | Avis « sans JavaScript » | Dans l'en-tête de l'enveloppe d'un fichier autonome (contenu repris, annale), affiché seulement si JavaScript est désactivé (`<noscript>`) : une ligne pleine largeur, texte encre en gras, filet jaune de 2 px au-dessus. « Cette ressource est interactive : activez JavaScript dans le navigateur pour l'afficher. » | `.enveloppe-sans-js` |
 
 ## 6. Comportements
@@ -182,6 +187,12 @@ pendant la frappe ; la frappe est une copie `aria-hidden` dans la même case. Le
 avec les six titres : la hauteur réservée est celle du plus haut, rien ne bouge. Sans JavaScript : le titre par
 défaut. Mouvement réduit ou mode projection : titre affiché d'un coup. Aucun stockage.
 
+**Corrections enchaînées** (11/12/2026). Dans une accroche, des versions entre crochets séparées par `|` sont tapées
+l'une après l'autre : « On regarde comment ça [marche|fonctionne] » tape « marche », marque une pause, l'efface lettre
+à lettre puis tape « fonctionne ». Plusieurs versions donnent plusieurs corrections (« on vise le
+[15|16.5|19.99 !!|20 !!] ») ; la pause avant la dernière correction est plus longue (1,3 s, sinon 0,75 s). Le h1 et
+les lecteurs d'écran n'ont que la version finale. Pas de faute de frappe au hasard dans ces accroches.
+
 ## 8. Ce qu'on ne fait pas
 
 - Pas d'image de carte sans licence déclarée (TRAME § 10) ; pas de scan de manuel.
@@ -205,7 +216,6 @@ de la charte. Sources et circuit : TRAME § 10.
 |---|---|---|
 | Accueil, derrière le titre | Niveaux de gris, fond blanc, opacité 0,18 à 0,25 ou fusion `multiply` | Moitié droite du bandeau, débordant sous le titre ; jamais sous la recherche |
 | Page de thème | Idem, opacité 0,25 | En tête, à droite du titre sur rail |
-| Index des thèmes (accueil) | Vignette carrée 64 px, encre pleine | Dans la ligne, après le carré numéroté |
 | Labo, Maquettes (à venir) | Encre pleine, cadre noir 2 px | Bloc « Bientôt » de l'accueil et pages de section |
 | Articles | Encre pleine, légende avec crédit | Dans le corps |
 
@@ -215,5 +225,5 @@ Règles :
 - Une illustration n'est jamais colorisée en jaune ; le jaune reste réservé aux rails, boutons et surlignages.
 - Une seule illustration chargée par page en tête ; les autres en chargement différé (`loading="lazy"`).
 - Images de cartes (lot 1h) : pas d'image de banque sous licence propriétaire, sauf Pexels et Unsplash avec l'adresse
-  de la photo (licence `pexels` ou `unsplash`, crédit cité dans les crédits de `/mentions-legales/`). Ni personne reconnaissable, ni marque ou
+  de la photo (licence `pexels` ou `unsplash`, crédit cité sur `/credits/`). Ni personne reconnaissable, ni marque ou
   logo visible.

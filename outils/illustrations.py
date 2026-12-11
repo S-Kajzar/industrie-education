@@ -37,6 +37,10 @@ PROFILS = {
     "accueil": {"largeurs": [(640, 70_000), (1280, 150_000)], "format": None, "planche": True},
     "theme": {"largeurs": [(480, 30_000), (960, 60_000)], "format": None, "planche": True},
     "vignette": {"largeurs": [(128, 12_000)], "format": 1.0, "planche": True},
+    # Photo du bandeau de l'accueil (11/12/2026) : pleine largeur, en couleur, format d'origine.
+    "bandeau": {"largeurs": [(640, 20_000), (1280, 38_000), (1920, 80_000)], "format": None, "planche": False},
+    # Vignette photo d'une discipline sous le bandeau : légère, l'accueil reste sous 300 Ko (TRAME § 8).
+    "vignette-photo": {"largeurs": [(400, 7_500), (800, 24_000)], "format": 16 / 9, "planche": False},
 }
 QUALITES = (82, 76, 70, 64, 58, 52, 46, 40, 34, 28, 22, 16, 10)
 

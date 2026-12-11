@@ -135,6 +135,8 @@ LICENCES = {
     "autorisation-ecrite": "Autorisation écrite",
     "pexels": "Licence Pexels",
     "unsplash": "Licence Unsplash",
+    # Photos du bandeau et des vignettes de l'accueil fournies par Sébastien (décision du 11/12/2026).
+    "pixabay": "Licence Pixabay",
     # Image de carte d'une annale, tirée du sujet lui-même (décision de Sébastien, 10/12/2026) : même licence que le
     # sujet ; le crédit n'est complet qu'avec l'adresse du document d'origine.
     "cc-by-nc-sa-2.0-fr": "CC BY-NC-SA 2.0 FR (sujet éduscol)",
@@ -144,7 +146,8 @@ LICENCES_SUJET = ("cc-by-nc-sa-2.0-fr", "etalab-2.0")
 # Lot 1h : deux banques d'images acceptées, sous leur propre licence (usage commercial et modification permis, sans
 # attribution obligatoire ; le site crédite quand même). Leur crédit n'est complet qu'avec l'adresse de la page de la
 # photo, sur l'hôte de la banque (sous-domaines compris). Toute autre banque reste interdite.
-BANQUES_IMAGES = {"pexels": ("Pexels", "pexels.com"), "unsplash": ("Unsplash", "unsplash.com")}
+BANQUES_IMAGES = {"pexels": ("Pexels", "pexels.com"), "unsplash": ("Unsplash", "unsplash.com"),
+                  "pixabay": ("Pixabay", "pixabay.com")}
 
 
 def adresse_de_banque(adresse, licence):
@@ -173,6 +176,10 @@ ACCROCHE_MAX = 60
 PERIODES_ACCROCHE = ("journee", "soir")
 A_LA_UNE_MIN, A_LA_UNE_MAX = 3, 6
 ANNALES_ACCUEIL = 3
+# Accueil immersif (11/12/2026, catalogue/accueil.json) : photos du bandeau, vignettes des rubriques, rangées de cartes.
+SOURCES_RANGEE = ("a-la-une", "liste", "type", "recents", "annales", "a-venir", "notions")
+CARTES_RANGEE = 8
+VIGNETTES_RUBRIQUES = (("annales", "Annales", "annales/"), ("labo", "Labo", "labo/"))
 
 IDENTIFIANT = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 CHEMIN_IMAGE = re.compile(r"^medias/(cartes|illustrations)/[^/]+\.(jpe?g|png|webp)$", re.IGNORECASE)
@@ -623,6 +630,11 @@ def chemins_images(valeur, dossier=None):
 # Lecture et vérification des données
 # ---------------------------------------------------------------------------
 
+def texte_final_accroche(accroche):
+    """Texte final d'une accroche à corrections enchaînées : chaque « [a|b|c] » devient « c »."""
+    return re.sub(r"\[([^\[\]]*)\]", lambda m: m.group(1).split("|")[-1], accroche)
+
+
 def charger_site(lecteur):
     site = lecteur.json(lecteur.racine / "site.json", dict)
     ou = "site.json"
@@ -713,7 +725,10 @@ def charger_site(lecteur):
             raise ErreurConstruction(f"site.json : « accroches_accueil » → « {periode} » doit être une liste de phrases.")
         liste = ["\n".join(" ".join(ligne.split()) for ligne in a.strip().splitlines() if ligne.strip())
                  for a in liste if a.strip()]
-        trop_longues = [a for a in liste if len(a) > ACCROCHE_MAX]
+        # Corrections enchaînées (11/12/2026) : « comment ça [marche|fonctionne] » est tapé « marche », effacé, puis
+        # « fonctionne » ; le texte affiché (h1, lecteurs d'écran) garde la dernière version de chaque crochet.
+        liste = [{"frappe": a, "texte": texte_final_accroche(a)} for a in liste]
+        trop_longues = [a["texte"] for a in liste if len(a["texte"]) > ACCROCHE_MAX]
         if trop_longues:
             raise ErreurConstruction(
                 f"site.json : une accroche de l'accueil tient en {ACCROCHE_MAX} caractères au plus. Trop longue : "
@@ -858,6 +873,59 @@ def charger_notions(lecteur):
             raise ErreurConstruction(f"Notion déclarée deux fois dans catalogue/notions.json : « {ident} ».")
         resultat[ident] = texte_requis(n, "nom", ou)
     return resultat
+
+
+def charger_accueil(lecteur, themes):
+    """catalogue/accueil.json (11/12/2026) : photos du bandeau principal (une tirée au hasard à chaque visite),
+    vignettes des thèmes et des rubriques, rangées de cartes. Fichier absent : accueil sans photo, rangées par défaut.
+    Une image ne retient jamais l'accueil : sans crédit complet, elle n'est pas publiée (Images)."""
+    chemin = lecteur.racine / "catalogue" / "accueil.json"
+    donnees = lecteur.json(chemin, dict) if chemin.is_file() else {}
+    ou = "catalogue/accueil.json"
+    bandeau = [image_declaree(v, ou, "Photo du bandeau de l’accueil", "Accueil → Photos du bandeau")
+               for v in (donnees.get("bandeau") or []) if isinstance(v, dict)]
+    vignettes_brutes = donnees.get("vignettes") if isinstance(donnees.get("vignettes"), dict) else {}
+    noms = {t["id"]: t["nom"] for t in themes} | {k: n for k, n, _ in VIGNETTES_RUBRIQUES} | {"maquettes": "Maquettes"}
+    vignettes = {k: image_declaree(v, ou, f"Vignette « {noms.get(k, k)} » de l’accueil", "Accueil → Vignettes")
+                 for k, v in vignettes_brutes.items()}
+    rangees = []
+    for i, r in enumerate(donnees.get("rangees") or RANGEES_DEFAUT, 1):
+        if not isinstance(r, dict) or r.get("source") not in SOURCES_RANGEE or vide(r.get("titre")):
+            raise ErreurConstruction(f"{ou} (rangée n° {i}) : un objet {{\"titre\", \"source\"}} est attendu ; "
+                                     f"sources possibles : {', '.join(SOURCES_RANGEE)}.")
+        rangees.append({"titre": r["titre"].strip(), "source": r["source"],
+                        "types": [t for t in r.get("types") or [] if isinstance(t, str)],
+                        "contenus": [x for x in r.get("contenus") or [] if isinstance(x, str) and x.strip()],
+                        "classement": r.get("classement") is True})
+    return {"bandeau": [b for b in bandeau if b], "vignettes": {k: v for k, v in vignettes.items() if v},
+            "rangees": rangees}
+
+
+RANGEES_DEFAUT = [
+    {"titre": "À la une", "source": "a-la-une"},
+    {"titre": "Derniers contenus ajoutés", "source": "recents"},
+    {"titre": "Annales", "source": "annales"},
+    {"titre": "Ça arrive bientôt", "source": "a-venir"},
+]
+
+
+def dates_ajout(racine):
+    """Date du premier commit de chaque fiche (contenus/, annales/) : « Derniers contenus ajoutés ». Sans historique
+    git (copie sans .git, clone superficiel), dictionnaire vide ou partiel : la rangée s'appuie alors sur la date de
+    mise à jour, quand la fiche en donne une."""
+    import subprocess
+    try:
+        sortie = subprocess.run(["git", "-C", str(racine), "log", "--diff-filter=A", "--format=@%cs", "--name-only",
+                                 "--", "contenus", "annales"], capture_output=True, text=True, timeout=60).stdout
+    except (OSError, subprocess.SubprocessError):
+        return {}
+    dates, courante = {}, ""
+    for ligne in sortie.splitlines():
+        if ligne.startswith("@"):
+            courante = ligne[1:]
+        elif ligne.strip():
+            dates[ligne.strip()] = courante  # du plus récent au plus ancien : la dernière vue est la première ajoutée
+    return dates
 
 
 def charger_a_venir(lecteur):
@@ -1824,7 +1892,7 @@ class Images:
         if licence and licence not in LICENCES:
             return ("non-publiee", f"Licence non acceptée « {licence} » pour {fichier}.",
                     "Choisissez une licence de la liste (domaine public, CC0, œuvre personnelle, autorisation écrite, "
-                    "licence Pexels ou Unsplash, licence du sujet pour une annale) ou retirez l'image : la case de risque ne couvre pas une licence "
+                    "licence Pexels, Unsplash ou Pixabay, licence du sujet pour une annale) ou retirez l'image : la case de risque ne couvre pas une licence "
                     "refusée.")
         if not licence:
             manque = "licence manquante"
@@ -1960,6 +2028,7 @@ class Constructeur:
         verifier_familles(self.lecteur, self.themes)
         self.notions = charger_notions(self.lecteur)
         self.a_venir = charger_a_venir(self.lecteur)
+        self.accueil = charger_accueil(self.lecteur, self.themes)
         reserves = set(NOMS_RESERVES) | {t["id"] for t in self.themes} | {p["id"] for p in self.publics}
         # Thème de repli d'une fiche sans thème (lot 1g) : celui des valeurs par défaut du dépôt rapide.
         par_id = {t["id"]: t for t in self.themes}
@@ -2019,6 +2088,7 @@ class Constructeur:
         # Images des pages publiées : crédit saisi dans la fiche, ou case de risque (classe Images). Les images des
         # brouillons sont seulement diagnostiquées, en avertissement.
         self.images = Images(self.lecteur)
+        self.dates_ajout = None
         for objet in [*self.contenus, *self.annales]:
             self.images.evaluer(objet["image"])
         for theme in self.themes:
@@ -2028,6 +2098,8 @@ class Constructeur:
         for section in self.a_venir:
             self.images.evaluer(section["illustration"])
         self.images.evaluer(self.site["illustration_accueil"])
+        for image in [*self.accueil["bandeau"], *self.accueil["vignettes"].values()]:
+            self.images.evaluer(image)
         for signal in self.brouillons:
             if signal.get("image"):
                 etat, message, correction = self.images.diagnostic(signal["image"])
@@ -2039,7 +2111,8 @@ class Constructeur:
         citees = contenus["images_citees"] | annales["images_citees"] | {
             i["fichier"] for i in [*(t["illustration"] for t in self.themes), *(s["illustration"] for s in self.a_venir),
                                    *(f["illustration"] for t in self.themes for f in t["familles"]),
-                                   self.site["illustration_accueil"]] if i}
+                                   self.site["illustration_accueil"], *self.accueil["bandeau"],
+                                   *self.accueil["vignettes"].values()] if i}
         self.orphelines = []
         for dossier in DOSSIERS_IMAGES:
             if (self.racine / dossier).is_dir():
@@ -2207,6 +2280,9 @@ class Constructeur:
             section["planche"] = self.images.publier(section["illustration"], "theme")
             section["vignette"] = self.images.publier(section["illustration"], "vignette")
         self.site["planche_accueil"] = self.images.publier(self.site["illustration_accueil"], "accueil")
+        self.accueil["photos"] = [p for p in (self.images.publier(b, "bandeau") for b in self.accueil["bandeau"]) if p]
+        self.accueil["vignettes_publiees"] = {k: self.images.publier(v, "vignette-photo")
+                                              for k, v in self.accueil["vignettes"].items()}
 
     # --- écriture ---
 
@@ -2323,12 +2399,62 @@ class Constructeur:
             f"{self.site['nom']} — cours et exercices de sciences industrielles",
             "Cours, exercices interactifs, études de cas et annales en sciences industrielles : SI, STI2D, "
             "Bac Pro MSPC, BTS MS. Gratuit, sans compte, sans cookie.",
-            registre="vitrine", avec_bande=False,
+            registre="vitrine", avec_bande=False, rubrique="accueil",
             titres=self.site["titres_accueil"], accroches=self.site["accroches_accueil"], nb_contenus=len(self.contenus),
-            themes=self.themes, publics=self.publics, a_la_une=self.a_la_une,
-            annales=self.annales[:ANNALES_ACCUEIL], nb_annales=len(self.annales),
-            planche=self.site["planche_accueil"], a_venir=[s for s in self.a_venir if not s["contenus"]],
+            photos=self.accueil["photos"], disciplines=self.disciplines_accueil(), rangees=self.rangees_accueil(),
         )
+
+    def disciplines_accueil(self):
+        """Vignettes sous le bandeau : un thème actif par vignette, puis Annales et Labo (photo, sinon bandeau
+        typographique)."""
+        photos = self.accueil["vignettes_publiees"]
+        liste = [{"nom": t["nom"], "chemin": f"{t['id']}/", "photo": photos.get(t["id"]), "nb": t["nb"] + t["nb_annales"]}
+                 for t in self.themes if t["actif"]]
+        if self.annales:
+            liste.append({"nom": "Annales", "chemin": "annales/", "photo": photos.get("annales"), "nb": len(self.annales)})
+        liste.append({"nom": "Labo", "chemin": "labo/", "photo": photos.get("labo"), "nb": None})
+        return liste
+
+    def rangees_accueil(self):
+        """Rangées de cartes de l'accueil, dans l'ordre de catalogue/accueil.json ; une rangée vide n'est pas affichée
+        (« Top 10 » et « Ressources populaires » restent vides tant qu'aucun classement n'est saisi)."""
+        cartes = [c for c in [*self.contenus, *self.annales] if not c.get("module")]
+        par_id = {c["id"]: c for c in cartes}
+        resultat = []
+        for r in self.accueil["rangees"]:
+            elements, genre = [], "cartes"
+            if r["source"] == "a-la-une":
+                elements = list(self.a_la_une)
+            elif r["source"] == "liste":
+                elements = [par_id[i.strip("/").split("/")[-1]] for i in r["contenus"]
+                            if i.strip("/").split("/")[-1] in par_id][:10 if r["classement"] else CARTES_RANGEE]
+            elif r["source"] == "type":
+                elements = [c for c in self.contenus if c["type"] in r["types"] and not c.get("module")]
+                elements = sorted(elements, key=lambda c: (c["image_publiee"] is None,))[:CARTES_RANGEE]
+            elif r["source"] == "recents":
+                if self.dates_ajout is None:
+                    self.dates_ajout = dates_ajout(self.racine)
+                datees = [(self.dates_ajout.get(c["source"]) or c.get("mis_a_jour") or "", c) for c in cartes]
+                elements = [c for d, c in sorted((x for x in datees if x[0]), key=lambda x: x[0], reverse=True)]
+                elements = elements[:CARTES_RANGEE]
+            elif r["source"] == "annales":
+                elements = self.annales[:CARTES_RANGEE]
+            elif r["source"] == "a-venir":
+                genre = "a-venir"
+                photos = self.accueil["vignettes_publiees"]
+                elements = [{**s, "photo": photos.get(s["id"])} for s in self.a_venir if not s.get("contenus")]
+            elif r["source"] == "notions":
+                genre = "notions"
+                compte = {}
+                for c in cartes:
+                    for n in c.get("notions") or []:
+                        compte[n] = compte.get(n, 0) + 1
+                elements = [{"nom": self.notions[n], "nb": nb} for n, nb in
+                            sorted(compte.items(), key=lambda x: -x[1]) if n in self.notions][:CARTES_RANGEE]
+            if elements:
+                resultat.append({"titre": r["titre"], "genre": genre, "classement": r["classement"],
+                                 "elements": elements, "id": f"rangee-{len(resultat) + 1}"})
+        return resultat
 
     def page_catalogue(self):
         cartes = [*self.contenus, *self.annales]

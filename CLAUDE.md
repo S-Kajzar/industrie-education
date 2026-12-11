@@ -42,10 +42,11 @@ la note de livraison du lot (`livraisons/<lot>.md`) ; on ne la tranche pas seul.
 - Pas de nouvelle dépendance sans la justifier dans la note de livraison.
 - **Images** (lot 1e) : chaque image porte son crédit dans la fiche qui l'utilise, sous la liste fermée de
   licences : domaine public, CC0, œuvre personnelle de Sébastien, autorisation écrite (avec sa référence), ou, depuis
-  le lot 1h, licence Pexels ou Unsplash (avec l'adresse de la page de la photo sur pexels.com ou unsplash.com). À
+  le lot 1h, licence Pexels ou Unsplash (avec l'adresse de la page de la photo sur pexels.com ou unsplash.com), et depuis
+  le 11/12/2026 licence Pixabay (adresse sur pixabay.com ; photos de l'accueil fournies par Sébastien). À
   défaut, Sébastien peut cocher la case « J'accepte le risque : image publiée sans crédit » : l'image est publiée et
   listée « à régulariser ». La case ne couvre que l'absence de crédit : jamais d'image générée par IA, ni d'autre
-  banque d'images que Pexels et Unsplash (Freepik, Adobe Stock, Shutterstock, Pixabay…), ni de copie Gallica. Claude
+  banque d'images que Pexels, Unsplash et Pixabay (Freepik, Adobe Stock, Shutterstock…), ni de copie Gallica. Claude
   n'ajoute aucune image lui-même et ne coche jamais cette case. Une image ne retient jamais sa fiche : sans crédit ni
   case cochée, elle n'est pas publiée (bandeau typographique).
   Exception (décision de Sébastien, 10/12/2026) : l'image de carte d'une annale est tirée du sujet lui-même (photo ou

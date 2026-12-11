@@ -346,7 +346,8 @@ l'échec se répète, transmettre le résumé à une session Claude Code). Les f
   modification permis, sans attribution obligatoire ; le site crédite quand même. Pour ces deux licences, le crédit
   n'est complet qu'avec l'**adresse de la page de la photo** (champ « source »), sur `pexels.com` ou `unsplash.com`
   (sous-domaines compris) ; l'auteur est recommandé. Sans adresse valable, le crédit est incomplet et la case de
-  risque s'applique. Ligne de `/credits/` : « Photo : <auteur>, Pexels (licence Pexels) », avec un lien vers la page
+  risque s'applique. Depuis le 11/12/2026 (décision de Sébastien, photos du bandeau et des vignettes de l'accueil),
+  `pixabay` (« Licence Pixabay ») aussi, même règle, adresse sur `pixabay.com`. Ligne de `/credits/` : « Photo : <auteur>, Pexels (licence Pexels) », avec un lien vers la page
   de la photo. Ni personne reconnaissable, ni marque ou logo visible. Toute autre banque d'images reste interdite
   (Freepik, Adobe Stock, Shutterstock, Pixabay…). Les anciennes vignettes du site ne sont reprises qu'une fois leur
   licence vérifiée et déclarée.
@@ -363,7 +364,7 @@ l'échec se répète, transmettre le résumé à une session Claude Code). Les f
 - **Sources des planches** : œuvres du domaine public (planches de l'Encyclopédie de Diderot et d'Alembert via
   Wikimedia Commons, dessins de brevets américains sans mention de droit d'auteur, gravures techniques anciennes)
   et fichiers sous CC0 (Smithsonian Open Access, autres musées en accès ouvert). **Interdits** : images générées par
-  IA, banques d'images à licence propriétaire (sauf Pexels et Unsplash pour les images de cartes, voir plus haut),
+  IA, banques d'images à licence propriétaire (sauf Pexels, Unsplash et Pixabay, voir plus haut),
   copies Gallica (réutilisation commerciale payante, incompatible avec une monétisation future).
 - **Traitement** (`outils/illustrations.py`, à partir de l'original de `medias/illustrations/`) : niveaux de gris,
   contraste renforcé, fond rendu blanc pur, recadrage, export WebP en plusieurs largeurs (`srcset`). Budgets : 150 Ko
