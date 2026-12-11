@@ -126,3 +126,38 @@
 {% endfor -%}
 </div>
 {%- endmacro %}
+
+{#- Flèches d'une rangée défilante (accueil, annales, labo) : posées sur les bords, révélées par commun.js. -#}
+{%- macro fleches(cible) -%}
+<span class="rangee-fleches" data-fleches="{{ cible }}" hidden><button type="button" class="rangee-fleche rangee-fleche-gauche" data-sens="-1" aria-label="Précédents" aria-controls="{{ cible }}"><span aria-hidden="true">‹</span></button><button type="button" class="rangee-fleche rangee-fleche-droite" data-sens="1" aria-label="Suivants" aria-controls="{{ cible }}"><span aria-hidden="true">›</span></button></span>
+{%- endmacro -%}
+
+{#- Bandeau photo d'une page (11/12/2026, harmonisé avec l'accueil) : photo pleine largeur, voile sombre côté texte,
+    titre et lignes en blanc. Sans photo publiée : fond --aplat. -#}
+{% macro bandeau_page(h1, lignes, photo, racine, apres='') -%}
+<section class="bandeau-accueil bandeau-page" aria-labelledby="titre-page">
+{% if photo -%}
+<div class="bandeau-photo"><img src="{{ racine }}{{ photo.variantes[1].chemin if photo.variantes|length > 1 else photo.variantes[0].chemin }}" srcset="{{ srcset(photo, racine) }}" sizes="100vw" width="{{ photo.largeur }}" height="{{ photo.hauteur }}" alt="" fetchpriority="high" decoding="async"></div>
+{% endif -%}
+<div class="bandeau-texte">
+<h1 id="titre-page" class="bandeau-page-titre">{{ h1 }}</h1>
+{% for ligne in lignes %}<p class="bandeau-page-ligne">{{ ligne }}</p>
+{% endfor -%}
+{{ apres }}
+</div>
+</section>
+{%- endmacro %}
+
+{#- Rangée de cartes défilante, comme à l'accueil. -#}
+{% macro rangee_cartes(id, titre, elements, racine, lien='', lien_texte='Tout voir') -%}
+<section class="rangee rangee-defilante rangee-cartes" aria-labelledby="titre-{{ id }}">
+<div class="rangee-tete"><h2 id="titre-{{ id }}">{{ titre }}</h2>{% if lien %}<a class="rangee-tout" href="{{ lien }}">{{ lien_texte }}</a>{% endif %}</div>
+<div class="rangee-defile">
+<ul class="piste cartes-rangee" id="piste-{{ id }}">
+{% for c in elements %}{{ carte(c, racine, avec_theme=true, avec_collection=true) }}
+{% endfor -%}
+</ul>
+{{ fleches('piste-' ~ id) }}
+</div>
+</section>
+{%- endmacro %}

@@ -2,11 +2,9 @@
     hasard parmi celles de catalogue/accueil.json, voile sombre côté texte, titre tapé au clavier, phrase, recherche),
     rangée de vignettes des disciplines, puis rangées horizontales de cartes avec flèches (DESIGN.md § 5 et § 7). -#}
 {% extends "base.html" %}
-{% from "_composants.html" import carte, recherche, srcset %}
+{% from "_composants.html" import carte, recherche, srcset, fleches %}
 
-{%- macro fleches(cible) -%}
-<span class="rangee-fleches" data-fleches="{{ cible }}" hidden><button type="button" class="rangee-fleche rangee-fleche-gauche" data-sens="-1" aria-label="Précédents" aria-controls="{{ cible }}"><span aria-hidden="true">‹</span></button><button type="button" class="rangee-fleche rangee-fleche-droite" data-sens="1" aria-label="Suivants" aria-controls="{{ cible }}"><span aria-hidden="true">›</span></button></span>
-{%- endmacro -%}
+
 
 {%- macro photo_carte(image, racine) -%}
 <span class="carte-image"><img src="{{ racine }}{{ image.variantes[0].chemin }}" srcset="{{ srcset(image, racine) }}" sizes="(max-width: 640px) 62vw, 360px" width="{{ image.largeur }}" height="{{ image.hauteur }}" alt="" loading="lazy" decoding="async"></span>
@@ -57,7 +55,7 @@
 </div>
 </section>
 
-<section class="rangee rangee-disciplines" aria-labelledby="titre-disciplines">
+<section class="rangee rangee-defilante rangee-disciplines" aria-labelledby="titre-disciplines">
 <h2 class="visuellement-cache" id="titre-disciplines">Disciplines</h2>
 <div class="rangee-defile">
 <ul class="piste" id="piste-disciplines">
@@ -70,7 +68,7 @@
 </section>
 
 {% for r in rangees -%}
-<section class="rangee{% if r.classement %} rangee-classement{% endif %} rangee-{{ r.genre }}" aria-labelledby="titre-{{ r.id }}">
+<section class="rangee rangee-defilante{% if r.classement %} rangee-classement{% endif %} rangee-{{ r.genre }}" aria-labelledby="titre-{{ r.id }}">
 <div class="rangee-tete"><h2 id="titre-{{ r.id }}">{{ r.titre }}</h2>{% if r.genre == 'cartes' %}<a class="rangee-tout" href="{{ racine }}{{ 'annales/' if r.elements[0].type == 'annale' else 'catalogue/' }}">Tout voir</a>{% endif %}</div>
 <div class="rangee-defile">
 <ul class="piste cartes-rangee" id="piste-{{ r.id }}">

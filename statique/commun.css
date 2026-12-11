@@ -577,7 +577,7 @@ html.projeter-ouvert{overflow:hidden}
 :where(.vitrine,.atelier) .bandeau-accueil .recherche{margin-top:18px; max-width:560px}
 :where(.vitrine,.atelier) .bandeau-accueil .accueil-suite{margin-top:0; display:block}
 
-:where(.vitrine,.atelier) .accueil .rangee{display:block; padding:28px 0 4px}
+:where(.vitrine,.atelier) .rangee-defilante{display:block; padding:28px 0 4px}
 :where(.vitrine,.atelier) .rangee-tete{display:flex; align-items:baseline; gap:8px 18px; padding:0 var(--marge) 10px}
 :where(.vitrine,.atelier) .rangee-tete h2{margin:0; font:800 1.625rem/1.1 var(--f-titre)}
 :where(.vitrine,.atelier) .rangee-tout{font-size:.875rem; color:var(--encre-2)}
@@ -612,20 +612,20 @@ html.projeter-ouvert{overflow:hidden}
 :where(.vitrine,.atelier) .vignette-nom{position:absolute; inset:auto 0 0 0; padding:40px 14px 12px; font:800 clamp(1.25rem,1.9vw,1.875rem)/1 var(--f-titre); text-transform:uppercase; background:linear-gradient(0deg,var(--voile-bandeau),transparent)}
 :where(.vitrine,.atelier) .vignette:hover img,:where(.vitrine,.atelier) .vignette:focus-visible img{transform:scale(1.06)}
 
-:where(.vitrine,.atelier) .accueil .piste .carte{flex:1; border:0; background:none}
-:where(.vitrine,.atelier) .accueil .piste .carte-image,:where(.vitrine,.atelier) .accueil .piste .carte-bandeau{border:var(--trait-fort) solid var(--contour-carte); border-radius:4px; box-shadow:var(--lueur-carte); transition:border-color .2s ease}
-:where(.vitrine,.atelier) .accueil .piste .carte-image{background:var(--fond-image-carte)}
-:where(.vitrine,.atelier) .accueil .piste .carte-image img{mix-blend-mode:multiply; transition:transform .3s ease}
-:where(.vitrine,.atelier) .accueil .piste .carte-bandeau .collection{font-size:1.375rem}
-:where(.vitrine,.atelier) .accueil .piste .carte-corps{padding:10px 2px 0; gap:6px}
-:where(.vitrine,.atelier) .accueil .piste .carte-titre{font-size:1.25rem; -webkit-line-clamp:2; line-clamp:2}
-:where(.vitrine,.atelier) .accueil .piste .carte-collection{margin-top:0; max-height:0; opacity:0; transition:max-height .2s ease, opacity .2s ease}
+:where(.vitrine,.atelier) :is(.piste,.grille-large) .carte{flex:1; border:0; background:none}
+:where(.vitrine,.atelier) :is(.piste,.grille-large) .carte-image,:where(.vitrine,.atelier) :is(.piste,.grille-large) .carte-bandeau{border:var(--trait-fort) solid var(--contour-carte); border-radius:4px; box-shadow:var(--lueur-carte); transition:border-color .2s ease}
+:where(.vitrine,.atelier) :is(.piste,.grille-large) .carte-image{background:var(--fond-image-carte)}
+:where(.vitrine,.atelier) :is(.piste,.grille-large) .carte-image img{mix-blend-mode:multiply; transition:transform .3s ease}
+:where(.vitrine,.atelier) :is(.piste,.grille-large) .carte-bandeau .collection{font-size:1.375rem}
+:where(.vitrine,.atelier) :is(.piste,.grille-large) .carte-corps{padding:10px 2px 0; gap:6px}
+:where(.vitrine,.atelier) :is(.piste,.grille-large) .carte-titre{font-size:1.25rem; -webkit-line-clamp:2; line-clamp:2}
+:where(.vitrine,.atelier) :is(.piste,.grille-large) .carte-collection{margin-top:0; max-height:0; opacity:0; transition:max-height .2s ease, opacity .2s ease}
 /* Survol : l'image grossit dans son cadre et le cadre se renforce ; la carte garde sa taille (rien n'est coupé). */
-:where(.vitrine,.atelier) .accueil .piste .carte:hover,:where(.vitrine,.atelier) .accueil .piste .carte:focus-visible{transform:none; box-shadow:none}
-:where(.vitrine,.atelier) .accueil .piste .carte:hover .carte-image img,:where(.vitrine,.atelier) .accueil .piste .carte:focus-visible .carte-image img{transform:scale(1.08)}
-:where(.vitrine,.atelier) .accueil .piste .carte:hover :is(.carte-image,.carte-bandeau),:where(.vitrine,.atelier) .accueil .piste .carte:focus-visible :is(.carte-image,.carte-bandeau){border-color:var(--jaune)}
-:where(.vitrine,.atelier) .accueil .piste .carte:hover .carte-collection,:where(.vitrine,.atelier) .accueil .piste .carte:focus-visible .carte-collection{max-height:3em; opacity:1}
-@media (hover:none){:where(.vitrine,.atelier) .accueil .piste .carte-collection{max-height:3em; opacity:1}}
+:where(.vitrine,.atelier) :is(.piste,.grille-large) .carte:hover,:where(.vitrine,.atelier) :is(.piste,.grille-large) .carte:focus-visible{transform:none; box-shadow:none}
+:where(.vitrine,.atelier) :is(.piste,.grille-large) .carte:hover .carte-image img,:where(.vitrine,.atelier) :is(.piste,.grille-large) .carte:focus-visible .carte-image img{transform:scale(1.08)}
+:where(.vitrine,.atelier) :is(.piste,.grille-large) .carte:hover :is(.carte-image,.carte-bandeau),:where(.vitrine,.atelier) :is(.piste,.grille-large) .carte:focus-visible :is(.carte-image,.carte-bandeau){border-color:var(--jaune)}
+:where(.vitrine,.atelier) :is(.piste,.grille-large) .carte:hover .carte-collection,:where(.vitrine,.atelier) :is(.piste,.grille-large) .carte:focus-visible .carte-collection{max-height:3em; opacity:1}
+@media (hover:none){:where(.vitrine,.atelier) :is(.piste,.grille-large) .carte-collection{max-height:3em; opacity:1}}
 /* Top 10 : grand chiffre détouré devant la carte. */
 :where(.vitrine,.atelier) .rangee-classement .piste>li{flex-basis:calc((100% - 2 * var(--marge) - (var(--visibles) - 1) * var(--ecart)) / var(--visibles) + 48px)}
 :where(.vitrine,.atelier) .carte-rang{flex:none; align-self:flex-start; margin:18px -10px 0 0; z-index:1; font:800 7rem/.8 var(--f-titre); color:var(--papier); -webkit-text-stroke:3px var(--encre); text-shadow:var(--lueur-texte)}
@@ -648,6 +648,22 @@ html[data-theme="sombre"] .carte-rang{-webkit-text-stroke-color:var(--chiffre)}
   :where(.vitrine,.atelier) .carte-rang{font-size:5rem}
 }
 html[data-mode="projection"] :where(.vitrine,.atelier) .bandeau-accueil{color:var(--encre)}
+
+/* Pages harmonisées avec l'accueil (11/12/2026) : Annales, Labo, À propos, Mentions légales. Bandeau photo moins
+   haut que celui de l'accueil, corps pleine largeur (marge --marge), cartes comme dans les rangées de l'accueil. */
+:where(.vitrine,.atelier) .bandeau-page{min-height:clamp(220px,34vh,340px)}
+:where(.vitrine,.atelier) .bandeau-page .bandeau-texte{padding-top:28px; padding-bottom:32px}
+:where(.vitrine,.atelier) .bandeau-page-titre{margin:0; font:800 clamp(2.25rem,4vw,4rem)/.95 var(--f-affiche); color:var(--sur-photo)}
+:where(.vitrine,.atelier) .bandeau-page-ligne{margin:10px 0 0; max-width:60ch; font-size:1.0625rem; line-height:1.5; color:var(--sur-photo)}
+:where(.vitrine,.atelier) .page-large-corps{padding:28px var(--marge) 0}
+:where(.vitrine,.atelier) .site-pied .conteneur{max-width:none}
+:where(.vitrine,.atelier) .grille-large{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:24px 16px}
+:where(.vitrine,.atelier) .grille-large>li{display:flex; min-width:0}
+:where(.vitrine,.atelier) .page-large .service-corps{max-width:none}
+:where(.vitrine,.atelier) .page-large .service-corps>*:not(.credits){max-width:72ch}
+:where(.vitrine,.atelier) .page-large .credits{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+:where(.vitrine,.atelier) .vignette-detail{display:block; margin-top:6px; font:600 .875rem/1.2 var(--f-texte); text-transform:none; opacity:.9}
+@media (max-width:640px){:where(.vitrine,.atelier) .bandeau-page{min-height:200px; align-items:flex-end}}
 
 /* ---------- mode projection : agit sur toute la page, contenus repris compris ---------- */
 html[data-mode="projection"] body{background:#fff!important; font-size:20px!important}

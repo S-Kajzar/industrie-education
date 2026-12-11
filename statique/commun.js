@@ -203,7 +203,43 @@
       piste.addEventListener('scroll', etat, { passive: true });
       window.addEventListener('resize', etat);
       etat();
+      defilementAuto(piste, rang++);
     });
+  }
+
+  // Défilement automatique lent (11/12/2026, pour inciter à parcourir) : une carte toutes les 4 s, retour au début
+  // en fin de rangée. Seulement quand la rangée est à l'écran et l'onglet visible ; pause au survol et au focus ;
+  // arrêt définitif dès que le visiteur fait défiler lui-même (doigt, molette, flèche). Jamais en mouvement réduit
+  // ni en mode projection. Les rangées démarrent en décalé.
+  var rang = 0;
+  function defilementAuto(piste, n) {
+    var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calme || html.getAttribute('data-mode') === 'projection' || !window.IntersectionObserver) return;
+    var visible = false;
+    var survol = false;
+    var arrete = false;
+    new IntersectionObserver(function (entrees) { visible = entrees[0].isIntersecting; }, { threshold: 0.5 }).observe(piste);
+    piste.addEventListener('mouseenter', function () { survol = true; });
+    piste.addEventListener('mouseleave', function () { survol = false; });
+    piste.addEventListener('focusin', function () { survol = true; });
+    piste.addEventListener('focusout', function () { survol = false; });
+    ['touchstart', 'wheel', 'pointerdown'].forEach(function (type) {
+      piste.addEventListener(type, function () { arrete = true; }, { passive: true });
+    });
+    var rangee = piste.parentNode;
+    if (rangee) rangee.addEventListener('click', function (e) { if (e.target.closest('.rangee-fleche')) arrete = true; });
+    setTimeout(function () {
+      var minuterie = setInterval(function () {
+        if (arrete) { clearInterval(minuterie); return; }
+        if (!visible || survol || document.hidden) return;
+        var max = piste.scrollWidth - piste.clientWidth - 2;
+        if (max <= 0) return;
+        var carte = piste.firstElementChild;
+        var pas = carte ? carte.getBoundingClientRect().width + parseFloat(getComputedStyle(piste).columnGap || 0) : piste.clientWidth / 4;
+        if (piste.scrollLeft >= max) piste.scrollTo({ left: 0, behavior: 'smooth' });
+        else piste.scrollBy({ left: pas, behavior: 'smooth' });
+      }, 4000);
+    }, 1500 + n * 900);
   }
 
   /* ---------- catalogue : filtres et recherche, état dans l'adresse ---------- */
@@ -649,7 +685,43 @@
       piste.addEventListener('scroll', etat, { passive: true });
       window.addEventListener('resize', etat);
       etat();
+      defilementAuto(piste, rang++);
     });
+  }
+
+  // Défilement automatique lent (11/12/2026, pour inciter à parcourir) : une carte toutes les 4 s, retour au début
+  // en fin de rangée. Seulement quand la rangée est à l'écran et l'onglet visible ; pause au survol et au focus ;
+  // arrêt définitif dès que le visiteur fait défiler lui-même (doigt, molette, flèche). Jamais en mouvement réduit
+  // ni en mode projection. Les rangées démarrent en décalé.
+  var rang = 0;
+  function defilementAuto(piste, n) {
+    var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calme || html.getAttribute('data-mode') === 'projection' || !window.IntersectionObserver) return;
+    var visible = false;
+    var survol = false;
+    var arrete = false;
+    new IntersectionObserver(function (entrees) { visible = entrees[0].isIntersecting; }, { threshold: 0.5 }).observe(piste);
+    piste.addEventListener('mouseenter', function () { survol = true; });
+    piste.addEventListener('mouseleave', function () { survol = false; });
+    piste.addEventListener('focusin', function () { survol = true; });
+    piste.addEventListener('focusout', function () { survol = false; });
+    ['touchstart', 'wheel', 'pointerdown'].forEach(function (type) {
+      piste.addEventListener(type, function () { arrete = true; }, { passive: true });
+    });
+    var rangee = piste.parentNode;
+    if (rangee) rangee.addEventListener('click', function (e) { if (e.target.closest('.rangee-fleche')) arrete = true; });
+    setTimeout(function () {
+      var minuterie = setInterval(function () {
+        if (arrete) { clearInterval(minuterie); return; }
+        if (!visible || survol || document.hidden) return;
+        var max = piste.scrollWidth - piste.clientWidth - 2;
+        if (max <= 0) return;
+        var carte = piste.firstElementChild;
+        var pas = carte ? carte.getBoundingClientRect().width + parseFloat(getComputedStyle(piste).columnGap || 0) : piste.clientWidth / 4;
+        if (piste.scrollLeft >= max) piste.scrollTo({ left: 0, behavior: 'smooth' });
+        else piste.scrollBy({ left: pas, behavior: 'smooth' });
+      }, 4000);
+    }, 1500 + n * 900);
   }
 
   function demarrer() {

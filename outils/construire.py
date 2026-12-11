@@ -908,6 +908,14 @@ def charger_accueil(lecteur, themes):
     noms = {t["id"]: t["nom"] for t in themes} | {k: n for k, n, _ in VIGNETTES_RUBRIQUES} | {"maquettes": "Maquettes"}
     vignettes = {k: image_declaree(v, ou, f"Vignette « {noms.get(k, k)} » de l’accueil", "Accueil → Vignettes")
                  for k, v in vignettes_brutes.items()}
+    # Pages harmonisées avec l'accueil (11/12/2026) : photo du bandeau de chaque page (Annales, Labo, À propos,
+    # Mentions légales) et vignette de chaque filière (carrousel de la page Annales).
+    def images_de(cle, quoi):
+        brutes = donnees.get(cle) if isinstance(donnees.get(cle), dict) else {}
+        return {k: i for k, i in ((k, image_declaree(v, ou, f"{quoi} « {k} »", "Accueil → Photos des pages"))
+                                  for k, v in brutes.items()) if i}
+    pages = images_de("pages", "Photo du bandeau de la page")
+    filieres = images_de("filieres", "Vignette de la filière")
     rangees = []
     for i, r in enumerate(donnees.get("rangees") or RANGEES_DEFAUT, 1):
         if not isinstance(r, dict) or r.get("source") not in SOURCES_RANGEE or vide(r.get("titre")):
@@ -918,7 +926,7 @@ def charger_accueil(lecteur, themes):
                         "contenus": [x for x in r.get("contenus") or [] if isinstance(x, str) and x.strip()],
                         "classement": r.get("classement") is True})
     return {"bandeau": [b for b in bandeau if b], "vignettes": {k: v for k, v in vignettes.items() if v},
-            "rangees": rangees}
+            "rangees": rangees, "pages": pages, "filieres": filieres}
 
 
 RANGEES_DEFAUT = [
@@ -2090,6 +2098,7 @@ class Constructeur:
         self.notions = charger_notions(self.lecteur)
         self.a_venir = charger_a_venir(self.lecteur)
         self.accueil = charger_accueil(self.lecteur, self.themes)
+        self.notes_images = {}
         reserves = set(NOMS_RESERVES) | {t["id"] for t in self.themes} | {p["id"] for p in self.publics}
         # Thème de repli d'une fiche sans thème (lot 1g) : celui des valeurs par défaut du dépôt rapide.
         par_id = {t["id"]: t for t in self.themes}
@@ -2159,7 +2168,8 @@ class Constructeur:
         for section in self.a_venir:
             self.images.evaluer(section["illustration"])
         self.images.evaluer(self.site["illustration_accueil"])
-        for image in [*self.accueil["bandeau"], *self.accueil["vignettes"].values()]:
+        for image in [*self.accueil["bandeau"], *self.accueil["vignettes"].values(),
+                      *self.accueil["pages"].values(), *self.accueil["filieres"].values()]:
             self.images.evaluer(image)
         for signal in self.brouillons:
             if signal.get("image"):
@@ -2173,7 +2183,8 @@ class Constructeur:
             i["fichier"] for i in [*(t["illustration"] for t in self.themes), *(s["illustration"] for s in self.a_venir),
                                    *(f["illustration"] for t in self.themes for f in t["familles"]),
                                    self.site["illustration_accueil"], *self.accueil["bandeau"],
-                                   *self.accueil["vignettes"].values()] if i}
+                                   *self.accueil["vignettes"].values(), *self.accueil["pages"].values(),
+                                   *self.accueil["filieres"].values()] if i}
         self.orphelines = []
         for dossier in DOSSIERS_IMAGES:
             if (self.racine / dossier).is_dir():
@@ -2342,6 +2353,9 @@ class Constructeur:
         self.accueil["photos"] = [p for p in (self.images.publier(b, "bandeau") for b in self.accueil["bandeau"]) if p]
         self.accueil["vignettes_publiees"] = {k: self.images.publier(v, "vignette-photo")
                                               for k, v in self.accueil["vignettes"].items()}
+        self.accueil["pages_publiees"] = {k: self.images.publier(v, "bandeau") for k, v in self.accueil["pages"].items()}
+        self.accueil["filieres_publiees"] = {k: self.images.publier(v, "vignette-photo")
+                                             for k, v in self.accueil["filieres"].items()}
 
     # --- écriture ---
 
@@ -2479,6 +2493,32 @@ class Constructeur:
         liste.append({"nom": "Labo", "chemin": "labo/", "photo": photos.get("labo"), "nb": None})
         return liste
 
+    def note_illustration(self, carte):
+        """Note de 0 à 1 de l'image d'une carte (11/12/2026, en attendant le chantier des illustrations) : part de
+        pixels colorés et de pixels non blancs. Photo ou rendu 3D en couleur : note haute ; schéma au trait sur fond
+        blanc : note basse ; carte sans image (bandeau) : -1. Sert à mettre en avant à l'accueil les mieux illustrées."""
+        image = carte.get("image_publiee")
+        if not image:
+            return -1.0
+        cle = image["variantes"][0]["chemin"]
+        if cle not in self.notes_images:
+            from PIL import Image
+            try:
+                with Image.open(self.sortie / cle) as ouverte:
+                    petite = ouverte.convert("RGB").resize((64, 36))
+            except OSError:
+                self.notes_images[cle] = 0.0
+                return 0.0
+            pixels = list(petite.getdata())
+            colores = sum(1 for r, v, b in pixels if max(r, v, b) - min(r, v, b) > 40) / len(pixels)
+            pleins = sum(1 for r, v, b in pixels if (r + v + b) / 3 < 215) / len(pixels)
+            self.notes_images[cle] = round(0.6 * colores + 0.4 * pleins, 3)
+        return self.notes_images[cle]
+
+    def mieux_illustrees(self, cartes):
+        """Les cartes les mieux illustrées d'abord (tri stable : à note égale, l'ordre d'origine est gardé)."""
+        return sorted(cartes, key=lambda c: -self.note_illustration(c))
+
     def rangees_accueil(self):
         """Rangées de cartes de l'accueil, dans l'ordre de catalogue/accueil.json ; une rangée vide n'est pas affichée
         (« Top 10 » et « Ressources populaires » restent vides tant qu'aucun classement n'est saisi)."""
@@ -2488,21 +2528,22 @@ class Constructeur:
         for r in self.accueil["rangees"]:
             elements, genre = [], "cartes"
             if r["source"] == "a-la-une":
-                elements = list(self.a_la_une)
+                elements = self.mieux_illustrees(list(self.a_la_une))
             elif r["source"] == "liste":
                 elements = [par_id[i.strip("/").split("/")[-1]] for i in r["contenus"]
                             if i.strip("/").split("/")[-1] in par_id][:10 if r["classement"] else CARTES_RANGEE]
             elif r["source"] == "type":
                 elements = [c for c in self.contenus if c["type"] in r["types"] and not c.get("module")]
-                elements = sorted(elements, key=lambda c: (c["image_publiee"] is None,))[:CARTES_RANGEE]
+                elements = self.mieux_illustrees(elements)[:CARTES_RANGEE]
             elif r["source"] == "recents":
                 if self.dates_ajout is None:
                     self.dates_ajout = dates_ajout(self.racine)
                 datees = [(self.dates_ajout.get(c["source"]) or c.get("mis_a_jour") or "", c) for c in cartes]
                 elements = [c for d, c in sorted((x for x in datees if x[0]), key=lambda x: x[0], reverse=True)]
-                elements = elements[:CARTES_RANGEE]
+                # Seulement les cartes illustrées (11/12/2026), les plus récentes d'abord.
+                elements = [c for c in elements if c.get("image_publiee")][:CARTES_RANGEE]
             elif r["source"] == "annales":
-                elements = self.annales[:CARTES_RANGEE]
+                elements = self.mieux_illustrees(self.annales)[:CARTES_RANGEE]
             elif r["source"] == "a-venir":
                 genre = "a-venir"
                 photos = self.accueil["vignettes_publiees"]
@@ -2743,8 +2784,9 @@ class Constructeur:
         self.rendre(
             "annales.html", "annales/", "Annales",
             "Annales de sciences industrielles, corrigées et interactives, classées par filière.",
-            rubrique="annales", h1="Annales", lignes=lignes,
+            registre="vitrine", avec_bande=False, rubrique="annales", h1="Annales", lignes=lignes, photo_page=self.accueil["pages_publiees"].get("annales"),
             filiere=None, publics=self.publics, annales=self.annales,
+            photos_filieres=self.accueil["filieres_publiees"],
         )
         for public in self.publics:
             annales = [a for a in self.annales if public in a["publics"]]
@@ -2752,9 +2794,11 @@ class Constructeur:
                 "annales.html", f"annales/{public['id']}/", f"Annales {public['nom']}",
                 f"Annales {public['nom']} de sciences industrielles, corrigées et interactives."
                 if annales else f"Annales {public['nom']} de sciences industrielles : premières annales en préparation.",
-                h1=f"Annales {public['nom']}", lignes=[pluriel(len(annales), "sujet") if annales else
+                registre="vitrine", avec_bande=False, rubrique="annales", h1=f"Annales {public['nom']}", lignes=[pluriel(len(annales), "sujet") if annales else
                                                        "Premières annales en préparation."],
                 filiere=public, publics=self.publics, annales=annales, filtres=filtres_annales(annales),
+                photo_page=self.accueil["filieres_publiees"].get(public["id"]) and
+                self.images.publier(self.accueil["filieres"][public["id"]], "bandeau"),
             )
 
     def page_a_venir(self, section):
@@ -2769,7 +2813,7 @@ class Constructeur:
         contenus = section["contenus"]
         self.rendre(
             "rubrique.html", section["chemin"], section["titre"], section["promesse"],
-            rubrique=section["id"], h1=section["titre"],
+            registre="vitrine", avec_bande=False, rubrique=section["id"], h1=section["titre"], photo_page=self.accueil["pages_publiees"].get(section["id"]),
             lignes=[section["promesse"], pluriel(len(contenus), "outil")], section=section, contenus=contenus,
         )
 
@@ -2780,6 +2824,7 @@ class Constructeur:
             self.rendre(
                 "service.html", chemin, titre, description, registre="vitrine", avec_bande=False,
                 h1=titre, sous_titre="", page=page, credits=credits, annales=annales,
+                photo_page=self.accueil["pages_publiees"].get(chemin.strip("/")),
             )
         self.rendre(
             "service.html", "404.html", "Page introuvable", "Cette page n’existe pas ou a changé d’adresse.",

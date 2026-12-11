@@ -505,5 +505,65 @@
       "titre": "Notions à maîtriser",
       "source": "notions"
     }
-  ]
+  ],
+  "pages": {
+    "annales": {
+      "fichier": "medias/illustrations/bandeau-desk-593327.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/desk-593327/",
+      "auteur": "startupstockphotos"
+    },
+    "labo": {
+      "fichier": "medias/illustrations/bandeau-engineer-4922430.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/engineer-4922430/",
+      "auteur": "this_is_engineering"
+    },
+    "a-propos": {
+      "fichier": "medias/illustrations/bandeau-engineer-4941354.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/engineer-4941354/",
+      "auteur": "this_is_engineering"
+    },
+    "mentions-legales": {
+      "fichier": "medias/illustrations/bandeau-geometry-5167943.jpg",
+      "alt": "",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/geometry-5167943/",
+      "auteur": "julianestanczyk"
+    }
+  },
+  "filieres": {
+    "si": {
+      "fichier": "medias/illustrations/bandeau-repair-7632287.jpg",
+      "alt": "Élève qui assemble un petit robot",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/repair-7632287/",
+      "auteur": "jatinderjeetu"
+    },
+    "sti2d": {
+      "fichier": "medias/illustrations/bandeau-photovoltaic-2138992.jpg",
+      "alt": "Panneaux photovoltaïques",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/photovoltaic-2138992/",
+      "auteur": "andreas160578"
+    },
+    "bac-pro-mspc": {
+      "fichier": "medias/illustrations/bandeau-worker-4395772.jpg",
+      "alt": "Technicien de maintenance sur une machine",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/worker-4395772/",
+      "auteur": "jotoler"
+    },
+    "bts-ms": {
+      "fichier": "medias/illustrations/bandeau-worker-4395770.jpg",
+      "alt": "Technicien qui règle une machine industrielle",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/worker-4395770/",
+      "auteur": "jotoler"
+    }
+  }
 }
