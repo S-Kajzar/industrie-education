@@ -1,11 +1,23 @@
-<p>{{ site.nom }} rassemble des cours, des exercices interactifs, des études de cas et des annales en sciences industrielles : spécialité SI, série STI2D, Bac Pro MSPC et BTS MS. Les contenus s’utilisent librement, en classe comme à la maison.</p>
+<p>{{ site.nom }} rassemble des cours, des exercices interactifs, des études de cas et des annales en sciences industrielles : spécialité SI, série STI2D, Bac Pro et BTS. Les ressources sont conçues et testées en classe par un enseignant de la discipline.</p>
 
-<h2 id="principes">Principes</h2>
+<h2 id="pourquoi">Pourquoi ce site</h2>
+<p>Comprendre comment fonctionne une machine ne devrait dépendre ni du lycée où l’on étudie, ni des moyens de sa famille. L’élève qui révise seul, le soir, sur un téléphone et avec une connexion faible, doit trouver la même explication, le même exercice et la même correction que celui qui peut se payer des cours particuliers.</p>
+<p>C’est la raison d’être de {{ site.nom }} : apporter la connaissance à tous les élèves, sans distinction et sans barrière financière. L’accès des élèves aux ressources est et restera gratuit : ni abonnement, ni compte, ni version réservée.</p>
+
+<h2 id="principes">Ce que cela implique</h2>
 <ul>
+<li>Les mêmes contenus pour tous : rien ne dépend de qui consulte la page.</li>
 <li>Gratuit, sans compte, sans cookie.</li>
 <li>Aucune donnée personnelle collectée, aucune ressource chargée depuis un autre site{% if site.goatcounter or site.umami %}, à l’exception de la mesure d’audience ({% if site.goatcounter %}GoatCounter{% endif %}{% if site.goatcounter and site.umami %} et {% endif %}{% if site.umami %}Umami{% endif %}), sans cookie, qui compte de façon anonyme les pages vues et quelques actions (annales commencées, copies corrigées, projections){% endif %}.</li>
-<li>Utilisable sur ordinateur, tablette et téléphone, et au vidéoprojecteur.</li>
+<li>Des pages légères, utilisables sur ordinateur, tablette et téléphone, et au vidéoprojecteur.</li>
 </ul>
+
+<h2 id="financement">Comment le site est financé</h2>
+<p>Le site est écrit et entretenu par une seule personne. Des entreprises industrielles pourront le soutenir pour se faire connaître des futurs techniciens et ingénieurs. Leur présence sera toujours signalée comme telle et séparée des contenus pédagogiques, sans ciblage : aucune information sur les élèves ou les enseignants n’est collectée, ni transmise à un partenaire.
+{% if site.contact %}Pour soutenir le site dans ces conditions, écrivez à <a href="mailto:{{ site.contact }}?subject={{ 'Soutenir le site'|urlencode }}">{{ site.contact }}</a>.{% endif %}</p>
+
+<h2 id="partager">Partager une page en classe</h2>
+<p>Le bouton <strong>Projeter</strong>, en haut de chaque page, affiche en plein écran le QR code et l’adresse de la page : les élèves la scannent pour l’ouvrir sur leur appareil. Sur un contenu, la touche <kbd>P</kbd> agrandit le texte pour une lecture à quelques mètres de l’écran. Chaque contenu a sa propre adresse, à coller dans Pronote ; aucun compte n’est demandé aux élèves. Ces fonctions ont besoin de JavaScript.</p>
 
 <h2 id="signaler">Signaler une erreur</h2>
 <p>Une erreur dans un énoncé, une correction ou une page ?
@@ -15,4 +27,4 @@
 {% else %}L’adresse de contact sera indiquée ici. <span class="a-renseigner">Adresse de contact à renseigner.</span></p>
 {% endif %}
 <h2 id="editeur">Éditeur</h2>
-<p>Les informations sur l’éditeur et l’hébergeur du site figurent dans les <a href="{{ racine }}mentions-legales/">mentions légales</a>, la source et la licence des annales et des images dans les <a href="{{ racine }}credits/">crédits</a>.</p>
+<p>L’éditeur, l’hébergeur, ainsi que la source et la licence des annales et des images figurent dans les <a href="{{ racine }}mentions-legales/">mentions légales</a>.</p>

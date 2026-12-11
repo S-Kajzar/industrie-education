@@ -216,7 +216,7 @@ test.describe('mentions légales', () => {
     const vides = [editeur.nom, editeur.adresse, editeur.directeur_publication, site.contact].filter((v) => !v).length;
     await expect(page.locator('.a-renseigner', { hasText: 'À compléter avant l’ouverture' })).toHaveCount(vides);
     await expect(page.getByRole('heading', { name: 'Sources et licences' })).toBeVisible();
-    await expect(page.locator('#sources-et-licences + p').getByRole('link', { name: 'crédits' })).toHaveAttribute('href', '../credits/');
+    await expect(page.locator('#sources-et-licences + p').getByRole('link', { name: 'crédits' })).toHaveAttribute('href', '#credits');
   });
 });
 
@@ -248,7 +248,7 @@ test.describe('source et licence des annales', () => {
         const page = fs.readFileSync(path.join(racine, '_site', 'annales', id, 'index.html'), 'utf8');
         expect(page).not.toContain('enveloppe-fiche-credit');
         expect(fs.readFileSync(path.join(racine, '_site', 'annales', 'voisine', 'index.html'), 'utf8')).toContain('enveloppe-fiche-credit');
-        const credits = fs.readFileSync(path.join(racine, '_site', 'credits', 'index.html'), 'utf8');
+        const credits = fs.readFileSync(path.join(racine, '_site', 'mentions-legales', 'index.html'), 'utf8');
         expect(credits).toContain('Annale voisine');
         expect(credits).not.toContain(`Annale ${id}<`);
       });
@@ -300,7 +300,7 @@ test.describe('source et licence des annales', () => {
       await expect(ligne).not.toBeEmpty();
       if (a.source.url) await expect(ligne.getByRole('link', { name: a.source.editeur })).toHaveAttribute('href', a.source.url);
     }
-    await page.goto('credits/');
+    await page.goto('mentions-legales/');
     const entrees = page.locator('#annales + .credits > .credit');
     await expect(entrees).toHaveCount(publiees.length);
     for (const a of publiees) {

@@ -109,9 +109,9 @@ test.afterAll(() => { if (IMAGES) fs.rmSync(IMAGES, { recursive: true, force: tr
 test.describe('images : crédit complet, case de risque, ni l’un ni l’autre', () => {
   const carte = (site) => fs.readFileSync(path.join(site, 'catalogue', 'index.html'), 'utf8')
     .match(/<a class="carte[^"]*" href="\.\.\/essai\/un\/"[\s\S]*?<\/a>/)[0];
-  const credits = (site) => fs.readFileSync(path.join(site, 'credits', 'index.html'), 'utf8');
+  const credits = (site) => fs.readFileSync(path.join(site, 'mentions-legales', 'index.html'), 'utf8');
 
-  test('crédit complet : image publiée, citée sur /credits/, aucun signalement ; fiche publiée', () => avecConstruction(null, (resultat, site) => {
+  test('crédit complet : image publiée, citée dans les crédits (mentions légales), aucun signalement ; fiche publiée', () => avecConstruction(null, (resultat, site) => {
     expect(resultat.status, resultat.stderr).toBe(0);
     expect(carte(site)).toMatch(/<img src="\.\.\/medias\/cartes\/photo-480\.webp"/);
     expect(credits(site)).toContain('Carte du contenu « Contenu un »');
@@ -120,7 +120,7 @@ test.describe('images : crédit complet, case de risque, ni l’un ni l’autre'
     expect(etat.a_corriger.images_non_publiees).toEqual([]);
   }));
 
-  test('crédit absent, case cochée : image publiée, absente de /credits/, « à régulariser » ; fiche publiée', () => avecConstruction((ecrire) => {
+  test('crédit absent, case cochée : image publiée, absente des crédits, « à régulariser » ; fiche publiée', () => avecConstruction((ecrire) => {
     ecrire('contenus/essai/un/contenu.json', contenuUn({ fichier: '/medias/cartes/photo.jpg', alt: 'Photo', risque_accepte: true }));
   }, (resultat, site) => {
     expect(resultat.status, resultat.stderr).toBe(0);
@@ -188,7 +188,7 @@ test.describe('images : crédit complet, case de risque, ni l’un ni l’autre'
 test.describe('licences Pexels et Unsplash (lot 1h)', () => {
   const carte = (site) => fs.readFileSync(path.join(site, 'catalogue', 'index.html'), 'utf8')
     .match(/<a class="carte[^"]*" href="\.\.\/essai\/un\/"[\s\S]*?<\/a>/)[0];
-  const credits = (site) => fs.readFileSync(path.join(site, 'credits', 'index.html'), 'utf8');
+  const credits = (site) => fs.readFileSync(path.join(site, 'mentions-legales', 'index.html'), 'utf8');
   const COMPLETS = [
     ['pexels', 'https://www.pexels.com/photo/calculatrice-18826194/', 'Pexels'],
     ['pexels', 'https://pexels.com/photo/18826194/', 'Pexels'],
@@ -255,14 +255,14 @@ test.describe('image rangée dans le dossier de sa fiche (lot 1h)', () => {
 
   for (const [cas, fichier] of [['nom seul', 'calculatrice-18826194.jpg'], ['chemin relatif', './calculatrice-18826194.jpg'],
     ['chemin depuis la racine', '/contenus/essai/un/calculatrice-18826194.jpg']]) {
-    test(`crédit complet (${cas}) : image publiée comme une image de carte, citée sur /credits/, pas orpheline`, () => avecConstruction((ecrire, racine) => {
+    test(`crédit complet (${cas}) : image publiée comme une image de carte, citée dans les crédits (mentions légales), pas orpheline`, () => avecConstruction((ecrire, racine) => {
       ranger(racine);
       ecrire('contenus/essai/un/contenu.json', contenuUn(image(fichier, 'Calculatrice', { licence: 'oeuvre-personnelle', source: '' })));
     }, (resultat, site) => {
       expect(resultat.status, resultat.stderr).toBe(0);
       expect(carte(site)).toMatch(/<img src="\.\.\/medias\/fiches\/contenus\/essai\/un\/calculatrice-18826194-480\.webp"[^>]* alt="Calculatrice"/);
       expect(fs.existsSync(path.join(site, 'medias', 'fiches', 'contenus', 'essai', 'un', 'calculatrice-18826194-480.webp'))).toBe(true);
-      expect(fs.readFileSync(path.join(site, 'credits', 'index.html'), 'utf8')).toContain('Carte du contenu « Contenu un »');
+      expect(fs.readFileSync(path.join(site, 'mentions-legales', 'index.html'), 'utf8')).toContain('Carte du contenu « Contenu un »');
       const etat = lireEtat(site);
       expect(etat.a_corriger.images_non_publiees).toEqual([]);
       // medias/cartes/photo.jpg n'est plus citée : seule orpheline.
@@ -486,10 +486,11 @@ test.describe('site factice illustré, dans le navigateur', () => {
     await expect(page.locator('.index-themes .illustration-vignette')).toHaveCount(1);
   });
 
-  test('page /credits/ complète (images et annales), liée depuis le pied de page', async ({ page }) => {
+  test('crédits complets (images et annales) dans les mentions légales, liées depuis le pied de page', async ({ page }) => {
     await page.goto(serveur.adresse);
-    await page.locator('.site-pied').getByRole('link', { name: 'Crédits' }).click();
-    await expect(page.locator('h1')).toHaveText('Crédits');
+    await page.locator('.site-pied').getByRole('link', { name: 'Mentions légales' }).click();
+    await expect(page.locator('h1')).toHaveText('Mentions légales');
+    await expect(page.locator('#credits')).toHaveText('Crédits');
     // Section « Annales » : les annales publiées seulement, avec titre, éditeur, lien source, licence, ligne de crédit.
     const annales = page.locator('#annales + .credits > .credit');
     await expect(annales).toHaveCount(1);

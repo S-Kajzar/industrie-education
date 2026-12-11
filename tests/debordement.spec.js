@@ -54,7 +54,7 @@ const test = base.extend({
 });
 
 const PAGES = ['', 'catalogue/', 'mecanique/', 'si/', 'essai/', 'essai/un/', 'annales/', 'annales/si/', 'annales/extreme/',
-  'annales/sans-rien/', 'labo/', 'credits/', 'mentions-legales/', 'a-propos/', 'enseignants/', '404.html'];
+  'annales/sans-rien/', 'labo/', 'mentions-legales/', 'a-propos/', '404.html'];
 
 test('rien n’est retenu : la fiche extrême et l’annale sans source ni filière sont publiées, et signalées', ({ essai }) => {
   expect(essai.etat.a_corriger.fiches_retenues).toEqual([]);

@@ -116,7 +116,7 @@ Règles :
 
 | Composant | Description | Classe |
 |---|---|---|
-| En-tête du site | Bande blanche, bordure basse 2 px. Logo : rail jaune + « industrie.education » en titre 800. Liens Catalogue, Annales, Enseignants, interrupteur « Mode sombre » (§ 2 bis), bouton « Projeter » | `.site-tete` |
+| En-tête du site | Bande blanche, bordure basse 2 px. Logo : rail jaune + « industrie.education » en titre 800. Liens Catalogue, Annales, interrupteur « Mode sombre » (§ 2 bis), bouton « Projeter » | `.site-tete` |
 | Pied de page | Liens de service, mention « gratuit, sans compte, sans cookie » | `.site-pied` |
 | Titre d'accueil | Grand titre sur rail jaune de 10 px, change selon le moment ou laisse place à une accroche, tapé au clavier (voir § 7) | `.accueil-titre` |
 | Index des thèmes | Lignes bordées de noir : carré encre à chiffre jaune, nom du thème, exemples, nombre de contenus et d'annales. Un thème sans contenu publié : carré `--trait-fin` à chiffre `--encre-2`, texte `--encre-2`, « Bientôt » à la place du nombre, sans lien | `.index-themes`, `.index-bientot` |
@@ -135,7 +135,7 @@ Règles :
 | Illustration de fond | Planche technique traitée (§ 9) derrière le titre d'accueil ou d'une page de thème | `.illustration-fond` |
 | Bloc « Bientôt » | Accueil, rangée après « Annales » (grille M1 : étiquette sur 2 colonnes, corps sur 10) : Labo et Maquettes à venir, deux cases bordées de 2 px, chacune avec sa vignette de planche si elle existe, son titre et sa promesse en une phrase, toute la case est le lien. Pages `/labo/` et `/maquettes/` : la promesse en grand titre dans un cadre à rail jaune, surmontée de « Bientôt » ; aucune date, aucun formulaire | `.bientot`, `.bientot-page` |
 | Fiche d'annale | Bandeau compact au-dessus du fichier autonome, dans l'enveloppe : fond papier, rail jaune de 10 px, texte 0,875 rem. Surtitre en petites capitales `--encre-2` (« Annale corrigée et interactive · filières »), puis en ligne : durée, filières, thème, notions (libellé et valeur en gras), « Pour réviser » (liens bleus), ligne de crédit. Pas de titre ni de présentation : ceux du fichier suivent juste en dessous. Sur téléphone : interligne 1,35, marges de 8 px, surtitre en 0,75 rem ; au plus 300 px de haut à 360 px, même avec une police de repli large (DejaVu Sans). À 1280 × 800, le titre du sujet reste au premier écran. Masquée en projection et à l'impression | `.enveloppe-fiche` |
-| Ligne de crédit | Dernière ligne de la fiche d'annale, 0,75 rem, `--encre-2`, lien bleu sur le nom de l'éditeur ; toujours affichée, quel que soit `afficher_origine`. Reprise sur la page Crédits | `.enveloppe-fiche-credit`, `.credit-ligne` |
+| Ligne de crédit | Dernière ligne de la fiche d'annale, 0,75 rem, `--encre-2`, lien bleu sur le nom de l'éditeur ; toujours affichée, quel que soit `afficher_origine`. Reprise dans les crédits des mentions légales | `.enveloppe-fiche-credit`, `.credit-ligne` |
 | Avis « sans JavaScript » | Dans l'en-tête de l'enveloppe d'un fichier autonome (contenu repris, annale), affiché seulement si JavaScript est désactivé (`<noscript>`) : une ligne pleine largeur, texte encre en gras, filet jaune de 2 px au-dessus. « Cette ressource est interactive : activez JavaScript dans le navigateur pour l'afficher. » | `.enveloppe-sans-js` |
 
 ## 6. Comportements
@@ -215,5 +215,5 @@ Règles :
 - Une illustration n'est jamais colorisée en jaune ; le jaune reste réservé aux rails, boutons et surlignages.
 - Une seule illustration chargée par page en tête ; les autres en chargement différé (`loading="lazy"`).
 - Images de cartes (lot 1h) : pas d'image de banque sous licence propriétaire, sauf Pexels et Unsplash avec l'adresse
-  de la photo (licence `pexels` ou `unsplash`, crédit cité sur `/credits/`). Ni personne reconnaissable, ni marque ou
+  de la photo (licence `pexels` ou `unsplash`, crédit cité dans les crédits de `/mentions-legales/`). Ni personne reconnaissable, ni marque ou
   logo visible.

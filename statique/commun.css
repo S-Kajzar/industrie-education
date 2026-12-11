@@ -106,6 +106,7 @@ body:where(.vitrine,.atelier),.enveloppe-tete,.enveloppe-pied,.enveloppe-fiche,.
 :where(.vitrine,.atelier) .site-nav{display:flex; gap:24px; flex-wrap:wrap; align-items:center; font-weight:600}
 :where(.vitrine,.atelier) .site-nav a{text-decoration:none; padding:6px 0}
 :where(.vitrine,.atelier) .site-nav a[aria-current="page"]{border-bottom:4px solid var(--jaune)}
+:where(.vitrine,.atelier) .site-nav [data-theme-bascule][hidden]{display:inline-flex!important; visibility:hidden} /* place réservée sans JavaScript : la tête garde sa hauteur quand commun.js révèle le bouton */
 :where(.vitrine,.atelier) .site-pied{border-top:var(--trait-fort) solid var(--bordure); margin-top:56px; background:var(--papier)}
 :where(.vitrine,.atelier) .site-pied .conteneur{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-top:24px; padding-bottom:24px; font-size:.875rem; color:var(--encre-2)}
 

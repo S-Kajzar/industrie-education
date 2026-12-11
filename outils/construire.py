@@ -28,7 +28,7 @@ Rien n'est publié au statut « brouillon ». Deux sortes d'erreurs (lot 1e) :
     (JSON invalide) est ignorée et signalée. Le reste du site se construit, sans lien vers les fiches retenues ;
   - erreur de structure ou de code (site.json, catalogue/, gabarit, paquet du back-office…) : la construction s'arrête
     et rien n'est publié.
-Une image ne retient jamais sa fiche : crédit complet, elle est publiée et citée sur /credits/ ; crédit incomplet et
+Une image ne retient jamais sa fiche : crédit complet, elle est publiée et citée sur /mentions-legales/#credits ; crédit incomplet et
 case « J'accepte le risque » cochée, elle est publiée et listée « à régulariser » ; sinon, elle n'est pas publiée (le
 bandeau typographique la remplace) et elle est signalée « à corriger ».
 
@@ -188,19 +188,20 @@ TEXTE_MIN, PRESENTATION_MAX = 20, 300
 
 # Pages de service : (adresse, gabarit de texte, titre, description).
 SERVICE = (
-    ("enseignants/", "enseignants", "Enseignants",
-     "Utiliser industrie.education en classe : projeter une page avec son QR code, la partager dans Pronote, "
-     "l’imprimer."),
-    ("partenaires/", "partenaires", "Partenaires",
-     "Les principes d’un partenariat avec industrie.education : encarts toujours signalés, aucun ciblage, "
-     "aucune donnée personnelle."),
     ("a-propos/", "a-propos", "À propos",
-     "industrie.education : cours, exercices et annales de sciences industrielles, gratuits, sans compte, "
-     "sans cookie."),
+     "industrie.education : la connaissance en sciences industrielles pour tous les élèves, sans distinction ni "
+     "barrière financière. Gratuit, sans compte, sans cookie."),
     ("mentions-legales/", "mentions-legales", "Mentions légales",
-     "Mentions légales d’industrie.education : éditeur, hébergeur, données personnelles et crédits."),
-    ("credits/", "credits", "Crédits",
-     "Source et licence de chaque image et de chaque annale publiées sur industrie.education."),
+     "Mentions légales d’industrie.education : éditeur, hébergeur, données personnelles, source et licence de "
+     "chaque image et de chaque annale."),
+)
+
+# Pages de service retirées le 11/12/2026 : (ancienne adresse, nouvelle adresse, titre de la page visée). Une page de
+# correspondance noindex garde chaque adresse publiée valable (CLAUDE.md : aucune URL publiée ne change).
+SERVICE_RETIRES = (
+    ("enseignants/", "a-propos/#partager", "À propos"),
+    ("partenaires/", "a-propos/#financement", "À propos"),
+    ("credits/", "mentions-legales/#credits", "Mentions légales"),
 )
 
 
@@ -1768,8 +1769,8 @@ class Images:
     """Images des pages publiées (TRAME § 10, lot 1e). Chacune est jugée sur son crédit, saisi dans la fiche, et sur
     la case « J'accepte le risque » :
       - crédit complet (licence de la liste fermée, et référence pour une autorisation écrite) : publiée, citée sur
-        /credits/ ;
-      - crédit absent ou incomplet, case cochée : publiée, absente de /credits/, listée « à régulariser » ;
+        /mentions-legales/ (section Crédits) ;
+      - crédit absent ou incomplet, case cochée : publiée, absente des crédits, listée « à régulariser » ;
       - sinon, ou licence hors liste, fichier introuvable ou illisible : non publiée (bandeau typographique),
         signalée « à corriger ».
     Une image ne retient jamais sa fiche. Texte alternatif vide : image décorative (alt="")."""
@@ -1860,7 +1861,7 @@ class Images:
                 "hauteur": sorties[0]["hauteur"]}
 
     def credits(self):
-        """Entrées de la page /credits/ : images publiées avec un crédit complet, une par fichier."""
+        """Entrées des crédits (/mentions-legales/#credits) : images publiées avec un crédit complet, une par fichier."""
         par_fichier = {}
         for image in self.evaluees:
             if image["etat"] != "publiee":
@@ -2540,7 +2541,6 @@ class Constructeur:
         for chemin, page, titre, description in SERVICE:
             self.rendre(
                 "service.html", chemin, titre, description, registre="vitrine", avec_bande=False,
-                rubrique="enseignants" if page == "enseignants" else "",
                 h1=titre, sous_titre="", page=page, credits=credits, annales=annales,
             )
         self.rendre(
@@ -2548,6 +2548,13 @@ class Constructeur:
             registre="vitrine", avec_bande=False, h1="Page introuvable", sous_titre="", page="404", credits=credits,
             annales=annales,
         )
+        gabarit = self.env.get_template("correspondance.html")
+        for ancien, cible, titre in SERVICE_RETIRES:
+            racine = self.prefixe(ancien)
+            fichier = self.sortie / ancien / "index.html"
+            fichier.parent.mkdir(parents=True, exist_ok=True)
+            fichier.write_text(gabarit.render(site=self.site, racine=racine, cible=f"{racine}{cible}", titre=titre,
+                                              ancien=f"/{ancien}"), encoding="utf-8")
 
     def ecrire_sitemap_robots(self):
         lignes = ['<?xml version="1.0" encoding="UTF-8"?>',

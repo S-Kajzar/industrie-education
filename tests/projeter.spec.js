@@ -77,10 +77,10 @@ test.describe('au vidéoprojecteur (1280 × 720)', () => {
 test.describe('sans JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('« Projeter » mène à la rubrique Projeter de la page Enseignants', async ({ page }) => {
+  test('« Projeter » mène à la rubrique « Partager une page en classe » d’À propos', async ({ page }) => {
     await page.goto('');
     await page.locator('.site-tete [data-projeter]').click();
-    await expect(page).toHaveURL(/\/enseignants\/#projeter$/);
-    await expect(page.locator('#projeter')).toBeVisible();
+    await expect(page).toHaveURL(/\/a-propos\/#partager$/);
+    await expect(page.locator('#partager')).toBeVisible();
   });
 });
