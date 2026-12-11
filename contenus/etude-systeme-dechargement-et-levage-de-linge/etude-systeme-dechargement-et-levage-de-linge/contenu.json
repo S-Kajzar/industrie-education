@@ -3,6 +3,13 @@
   "titre": "Système de levage et de déchargement des sacs de linge",
   "type": "exercice",
   "description": "Exercice interactif d'analyse fonctionnelle et structurelle : statique, dynamique, cinématique graphique, durée de vie de roulements et conception de liaisons, avec correction autonome et dossier technique intégré.",
+  "image": {
+    "fichier": "medias/cartes/etude-systeme-dechargement-et-levage-de-linge.webp",
+    "alt": "Perspective de l'installation de transport du linge",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/etude-systeme-dechargement-et-levage-de-linge/",
+    "auteur": "industrie.education"
+  },
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/etude-systeme-dechargement-et-levage-de-linge : index.html"

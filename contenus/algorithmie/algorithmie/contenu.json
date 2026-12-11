@@ -3,6 +3,13 @@
   "titre": "Décrire le fonctionnement d'un système automatique",
   "type": "exercice",
   "description": "Trois exercices progressifs sur les algorigrammes : tableau événements/actions, boucles d'attente, variables et compteurs, avec éditeur d'algorigramme intégré.",
+  "image": {
+    "fichier": "medias/cartes/algorithmie.webp",
+    "alt": "Barrière de parking, caméra et borne de paiement",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/algorithmie/",
+    "auteur": "industrie.education"
+  },
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/algorithmie : index.html"

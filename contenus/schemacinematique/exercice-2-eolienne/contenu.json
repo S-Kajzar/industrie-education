@@ -3,6 +3,13 @@
   "titre": "L'éolienne : étude de toutes ses liaisons",
   "type": "exercice",
   "description": "Exercice interactif : toutes les liaisons — l'éolienne.",
+  "image": {
+    "fichier": "medias/cartes/schemacinematique-exercice-2-eolienne.webp",
+    "alt": "Éolienne : pales, nacelle, générateur, mât",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/SchemaCinematique/exercice-2-eolienne.html",
+    "auteur": "industrie.education"
+  },
   "notions": [
     "liaisons"
   ],

@@ -3,6 +3,13 @@
   "titre": "Clé à excentrique",
   "type": "activite",
   "description": "Activité corrigée et interactive : Clé à excentrique.",
+  "image": {
+    "fichier": "medias/cartes/frottement-et-roulement-cle-excentrique.webp",
+    "alt": "Clé à excentrique",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Frottement-et-roulement/?ex=cle-excentrique",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Glissement en A",
     "Équilibre du manche",

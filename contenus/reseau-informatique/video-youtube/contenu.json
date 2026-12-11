@@ -4,6 +4,13 @@
   "type": "exercice",
   "niveau": 1,
   "description": "Exercice corrigé et interactif : Le voyage d'une vidéo YouTube.",
+  "image": {
+    "fichier": "medias/cartes/reseau-informatique-video-youtube.webp",
+    "alt": "Chemin d'une vidéo, du centre de données au smartphone",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Reseau-informatique/?ex=video-youtube",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Streaming",
     "Câble sous-marin",

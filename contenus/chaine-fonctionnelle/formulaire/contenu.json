@@ -3,6 +3,13 @@
   "titre": "Exercices : appliquer les formules",
   "type": "formulaire",
   "description": "Formulaire de la chaîne de puissance en carte mentale interactive, et exercices à valeurs aléatoires pour s’entraîner à appliquer les formules.",
+  "image": {
+    "fichier": "medias/cartes/chaine-fonctionnelle-formulaire.webp",
+    "alt": "Carte mentale du formulaire de la chaîne de puissance",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Chaine-Fonctionnelle/formulaire.html",
+    "auteur": "industrie.education"
+  },
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/Chaine-Fonctionnelle : formulaire.html"

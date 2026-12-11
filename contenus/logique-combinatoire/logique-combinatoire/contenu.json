@@ -3,6 +3,13 @@
   "titre": "Logique combinatoire : portes de base et circuits",
   "type": "exercice",
   "description": "Portes logiques OU, NON-OU, OU exclusif et ET ; tables de vérité, équations, logigrammes et chronogrammes ; analyse de deux circuits combinatoires dont un additionneur.",
+  "image": {
+    "fichier": "medias/cartes/logique-combinatoire.webp",
+    "alt": "Logigramme à portes logiques",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/logique-combinatoire/",
+    "auteur": "industrie.education"
+  },
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/logique-combinatoire : index.html"

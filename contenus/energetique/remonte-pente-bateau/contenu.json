@@ -4,6 +4,13 @@
   "type": "activite",
   "niveau": 1,
   "description": "Activité corrigée et interactive : Remonte-pente et bateau.",
+  "image": {
+    "fichier": "medias/cartes/energetique-remonte-pente-bateau.webp",
+    "alt": "Skieurs en vol au-dessus du tremplin",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Energetique/?ex=remonte-pente-bateau",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Puissance moyenne",
     "Rendement",

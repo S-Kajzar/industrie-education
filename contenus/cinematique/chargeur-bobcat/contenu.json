@@ -3,6 +3,13 @@
   "titre": "Chargeur Bobcat S185",
   "type": "activite",
   "description": "Activité corrigée et interactive : Chargeur Bobcat S185.",
+  "image": {
+    "fichier": "medias/cartes/cinematique-chargeur-bobcat.webp",
+    "alt": "Schéma cinématique d'un chargeur compact",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/CINEMATIQUE/?ex=chargeur-bobcat",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "CIR",
     "Composition",

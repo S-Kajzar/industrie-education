@@ -4,6 +4,13 @@
   "type": "etude",
   "niveau": 2,
   "description": "Étude de cas corrigée et interactive : Le réseau d'une médiathèque.",
+  "image": {
+    "fichier": "medias/cartes/reseau-informatique-etude-mediatheque.webp",
+    "alt": "Plan du réseau d'une médiathèque",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Reseau-informatique/?ex=etude-mediatheque",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Deux réseaux",
     "Plan d'adressage",

@@ -3,6 +3,13 @@
   "titre": "Degrés de liberté",
   "type": "exercice",
   "description": "Exercice interactif sur les degrés de liberté : trois séries.",
+  "image": {
+    "fichier": "medias/cartes/schemacinematique-exercice-1-degres-de-liberte.webp",
+    "alt": "Extracteur à griffes et ses axes",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/SchemaCinematique/exercice-1-degres-de-liberte.html",
+    "auteur": "industrie.education"
+  },
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/SchemaCinematique : exercice-1-degres-de-liberte.html"

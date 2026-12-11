@@ -136,6 +136,7 @@ Préparer :
 Convertir chaque document source en PDF (LibreOffice) et en images (pdftoppm), puis les examiner visuellement page par page.
 Extraire les images utiles depuis le .docx (word/media) ; préférer l'image d'origine au rendu de page quand elle est nette, sinon recadrer le rendu.
 Optimiser avant d'intégrer : PNG quantifié pour les traits et les schémas, JPEG pour les photos et les scans, largeur plafonnée. Viser moins de 1,5 Mo d'images pour l'ensemble du fichier.
+Image de carte : chaque exercice contient au moins un dessin ou schéma représentatif du système ou de la notion étudiée (sans marque ni logo lisible, sans personne reconnaissable, jamais une photo d'auteur inconnu ni une image générée par IA). Le site en tire l'image de la carte du catalogue.
 Produire le HTML en une seule passe reproductible (script de génération) plutôt qu'à la main : contenu d'un côté, gabarit de l'autre.
 
 Puis, dans cet ordre :

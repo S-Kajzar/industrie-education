@@ -3,6 +3,13 @@
   "titre": "Numériser un signal : le convertisseur analogique/numérique",
   "type": "exercice",
   "description": "Échantillonnage, quantification, résolution d'un convertisseur analogique/numérique et taille mémoire d'un signal numérisé.",
+  "image": {
+    "fichier": "medias/cartes/can.webp",
+    "alt": "Signal échantillonné et valeurs binaires",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/CAN/",
+    "auteur": "industrie.education"
+  },
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/CAN : index.html"

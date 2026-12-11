@@ -3,6 +3,13 @@
   "titre": "Degrés de liberté — série 3 : évaluation",
   "type": "exercice",
   "description": "Exercice interactif : degrés de liberté, série 3.",
+  "image": {
+    "fichier": "medias/cartes/schemacinematique-exercice-1-degres-de-liberte-serie-3.webp",
+    "alt": "Siège sur son rail de guidage",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/SchemaCinematique/exercice-1-degres-de-liberte-serie-3.html",
+    "auteur": "industrie.education"
+  },
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/SchemaCinematique : exercice-1-degres-de-liberte-serie-3.html"

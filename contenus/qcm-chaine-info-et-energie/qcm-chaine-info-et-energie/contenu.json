@@ -3,6 +3,13 @@
   "titre": "Chaînes d'information et d'énergie",
   "type": "qcm",
   "description": "QCM corrigé et interactif : Chaînes d'information et d'énergie.",
+  "image": {
+    "fichier": "medias/cartes/qcm-chaine-info-et-energie.webp",
+    "alt": "Schéma moteur, réducteur, tambour et charge",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/qcm-chaine-info-et-energie/",
+    "auteur": "industrie.education"
+  },
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/qcm-chaine-info-et-energie : index.html"

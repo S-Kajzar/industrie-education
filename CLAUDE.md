@@ -52,6 +52,14 @@ la note de livraison du lot (`livraisons/<lot>.md`) ; on ne la tranche pas seul.
   rendu 3D en couleur d'une partie technique du système, sans logo, marque lisible ni personne reconnaissable). Claude
   la choisit et la pose, sous la licence du sujet (`cc-by-nc-sa-2.0-fr` ou `etalab-2.0`), avec l'adresse du sujet
   d'origine en source.
+  Règle des cartes (décision de Sébastien, 11/12/2026, PR #35 puis lot « illustrations-toutes-cartes ») : toute carte
+  de contenu, existante ou à venir, porte une image tirée de l'exercice natif (son fichier HTML ou l'ancien site
+  d'origine), représentative du système ou de la notion étudiée : de préférence la vignette de carte de l'ancien
+  site, sinon le dessin ou schéma principal de l'exercice. Claude la choisit et la pose (`medias/cartes/<collection>-<id>.webp`,
+  complétée en blanc au format 16/9), licence `oeuvre-personnelle`, auteur « industrie.education », source = page de
+  l'ancien site. Sont écartées : photos de produits ou d'ouvrages réels (auteur inconnu), images avec marque ou logo
+  lisible, personnes reconnaissables, graphiques repris d'un organisme tiers. Sans image conforme, la carte garde son
+  bandeau. Chaque ajout est listé dans la PR pour que Sébastien retire ce qui ne serait pas de lui.
 - **Annales, tant que le site n'est pas ouvert** (`site.json` : `indexable` vaut `false` ; décision de Sébastien,
   10/12/2026) : une annale produite depuis S-Kajzar/annales-d-pot qui passe les contrôles et le 20/20 est publiée
   directement. Claude la verse sur `main` (fiche au statut `relu`, ou dépôt avec « Déjà relus et testés » coché),

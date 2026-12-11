@@ -3,6 +3,13 @@
   "titre": "Vanne d'admission d'air",
   "type": "activite",
   "description": "Activité corrigée et interactive : Vanne d'admission d'air.",
+  "image": {
+    "fichier": "medias/cartes/cinematique-vanne-admission.webp",
+    "alt": "Schéma d'une vanne d'admission d'air",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/CINEMATIQUE/?ex=vanne-admission",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "MRU",
     "MRUV",

@@ -3,6 +3,13 @@
   "titre": "Énergétique : travail, énergies, puissance",
   "type": "cours",
   "description": "Cours interactif : Énergétique : travail, énergies, puissance.",
+  "image": {
+    "fichier": "medias/cartes/energetique-cours-energetique.webp",
+    "alt": "Skieur sur un tremplin",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Energetique/?ex=cours-energetique",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Travail",
     "Énergies",

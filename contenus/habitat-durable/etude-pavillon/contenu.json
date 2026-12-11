@@ -4,6 +4,13 @@
   "type": "etude",
   "niveau": 2,
   "description": "Étude de cas corrigée et interactive : Le pavillon face à la RE2020.",
+  "image": {
+    "fichier": "medias/cartes/habitat-durable-etude-pavillon.webp",
+    "alt": "Façade ouest du pavillon",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Habitat-durable/?ex=etude-pavillon",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Bioclimatique",
     "Compacité",

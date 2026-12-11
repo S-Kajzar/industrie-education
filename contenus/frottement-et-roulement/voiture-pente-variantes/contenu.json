@@ -3,6 +3,13 @@
   "titre": "Voiture en pente : trois variantes",
   "type": "activite",
   "description": "Activité corrigée et interactive : Voiture en pente : trois variantes.",
+  "image": {
+    "fichier": "medias/cartes/frottement-et-roulement-voiture-pente-variantes.webp",
+    "alt": "Voiture dans une pente",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Frottement-et-roulement/?ex=voiture-pente-variantes",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Position limite",
     "Frein arrière",

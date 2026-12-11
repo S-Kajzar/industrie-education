@@ -4,6 +4,13 @@
   "type": "exercice",
   "niveau": 2,
   "description": "Exercice corrigé et interactif : ITI ou ITE : choisir son isolation.",
+  "image": {
+    "fichier": "medias/cartes/habitat-durable-iti-ite.webp",
+    "alt": "Mur isolé par l'extérieur, couche par couche",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Habitat-durable/?ex=iti-ite",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "ITI / ITE",
     "Ponts thermiques",

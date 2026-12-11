@@ -4,6 +4,13 @@
   "type": "qcm",
   "niveau": 1,
   "description": "QCM corrigé et interactif : La maison RE2020.",
+  "image": {
+    "fichier": "medias/cartes/habitat-durable-qcm-re2020.webp",
+    "alt": "Capteurs solaires thermiques et ballon",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Habitat-durable/?ex=qcm-re2020",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Révision",
     "Bioclimatique",

@@ -4,6 +4,13 @@
   "type": "exercice",
   "niveau": 2,
   "description": "Exercice corrigé et interactif : Suivre une requête à travers le réseau.",
+  "image": {
+    "fichier": "medias/cartes/reseau-informatique-requete-http.webp",
+    "alt": "Une trame et ses en-têtes",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Reseau-informatique/?ex=requete-http",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "HTTP",
     "Encapsulation",

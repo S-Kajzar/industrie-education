@@ -3,6 +3,13 @@
   "titre": "Les liaisons mécaniques",
   "type": "cours",
   "description": "Cours interactif : degrés de liberté, liaisons élémentaires et les 11 liaisons normalisées, avec schémas animés, jeu et quiz.",
+  "image": {
+    "fichier": "medias/cartes/schemacinematique-cours-1-1-liaisons-mecaniques.webp",
+    "alt": "Liaison mécanique en perspective et ses axes",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/SchemaCinematique/cours-1-1-liaisons-mecaniques.html",
+    "auteur": "industrie.education"
+  },
   "notions": [
     "liaisons"
   ],
