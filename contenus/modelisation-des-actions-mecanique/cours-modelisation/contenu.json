@@ -3,6 +3,13 @@
   "titre": "Modélisation des actions mécaniques",
   "type": "cours",
   "description": "Cours interactif : vecteur-force, composantes et coordonnées d'une force, poids, actions de contact concentrées ou réparties, pression, avec des simulateurs, des jeux et un quiz.",
+  "image": {
+    "fichier": "medias/cartes/modelisation-cours-modelisation.webp",
+    "alt": "Action d'un câble sur une chape fixée au mur",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Modelisation-des-actions-mecanique/cours-modelisation.html",
+    "auteur": "industrie.education"
+  },
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/Modelisation-des-actions-mecanique : cours-modelisation.html"

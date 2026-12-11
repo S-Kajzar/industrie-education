@@ -4,6 +4,13 @@
   "type": "etude",
   "niveau": 2,
   "description": "Étude de cas corrigée et interactive : Futuroscope : sièges basculants.",
+  "image": {
+    "fichier": "medias/cartes/rdm-etude-futuroscope.webp",
+    "alt": "Plateforme de sièges basculants et ses axes de rotation",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/RDM/?ex=etude-futuroscope",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Statique graphique",
     "Compression",

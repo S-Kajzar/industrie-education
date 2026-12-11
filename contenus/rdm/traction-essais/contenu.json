@@ -4,6 +4,13 @@
   "type": "exercice",
   "niveau": 2,
   "description": "Exercice corrigé et interactif : Traction (exercice 2.3).",
+  "image": {
+    "fichier": "medias/cartes/rdm-traction-essais.webp",
+    "alt": "Maillon de chaîne en traction, cotes en millimètres",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/RDM/?ex=traction-essais",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Essai de traction",
     "Chaîne",

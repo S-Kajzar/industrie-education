@@ -4,6 +4,13 @@
   "type": "exercice",
   "niveau": 2,
   "description": "Exercice corrigé et interactif : Cisaillement (exercice 2.2).",
+  "image": {
+    "fichier": "medias/cartes/rdm-cisaillement.webp",
+    "alt": "Pince et sa goupille, sous l'effort de serrage",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/RDM/?ex=cisaillement",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Goupilles",
     "Boulons",

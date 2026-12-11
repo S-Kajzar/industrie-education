@@ -4,6 +4,13 @@
   "type": "exercice",
   "niveau": 2,
   "description": "Exercice corrigé et interactif : Traction et compression.",
+  "image": {
+    "fichier": "medias/cartes/rdm-traction.webp",
+    "alt": "Siège suspendu par un fil à une poutre fixée au mur",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/RDM/?ex=traction",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Effort normal",
     "Loi de Hooke",

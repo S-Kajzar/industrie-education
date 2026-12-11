@@ -3,6 +3,13 @@
   "titre": "Projection d'une force",
   "type": "cours",
   "description": "Cours interactif : coordonnées d'un vecteur, norme, relations trigonométriques et projection d'une force sur les axes d'un repère, avec simulateurs et quiz.",
+  "image": {
+    "fichier": "medias/cartes/modelisation-cours-projection.webp",
+    "alt": "Projection d'une force sur les axes x et y",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Modelisation-des-actions-mecanique/cours-projection.html",
+    "auteur": "industrie.education"
+  },
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/Modelisation-des-actions-mecanique : cours-projection.html"

@@ -3,6 +3,13 @@
   "titre": "Projections : les quatre quadrants",
   "type": "exercice",
   "description": "Entraînement à valeurs aléatoires (niveau 1) : séries de 5 à 20 questions pour projeter une force sur les axes x et y dans les quatre quadrants, vecteur écrit en colonne, correction pas à pas et note sur 20.",
+  "image": {
+    "fichier": "medias/cartes/modelisation-exercice-quadrants.webp",
+    "alt": "Forces dans les quatre quadrants d'un repère",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Modelisation-des-actions-mecanique/exercice-quadrants.html",
+    "auteur": "industrie.education"
+  },
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/Modelisation-des-actions-mecanique : exercice-quadrants.html"

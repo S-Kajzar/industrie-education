@@ -4,6 +4,13 @@
   "type": "exercice",
   "niveau": 1,
   "description": "Exercice corrigé et interactif : Traction (exercice 1.1).",
+  "image": {
+    "fichier": "medias/cartes/rdm-traction-n1.webp",
+    "alt": "Maillon de chaîne coté, avec ses deux sections étudiées",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/RDM/?ex=traction-n1",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Câble",
     "Section",
