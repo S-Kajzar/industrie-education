@@ -42,7 +42,7 @@ mesure d'audience GoatCounter (sans cookie, programme servi par le site).
 | Référencement | Socle technique dès le lot 1 ; contenus lisibles par les moteurs et les IA ; articles Méthodes relus, publiés à date programmée (§ 12) |
 | Mesure d'audience | **GoatCounter** (goatcounter.com, décision du 10/12/2026, lot 1i, à la place d'Umami Cloud et de ses 6 mois d'historique) : gratuit, sans cookie ni bandeau, hébergé dans l'UE, historique sans limite. Code du compte réglable dans `site.json` (`goatcounter`, vide = aucune mesure). Programme d'envoi `statique/mesure.js` servi par le site (pas de `count.js` chargé depuis `gc.zgo.at`) ; seule requête extérieure : `https://<code>.goatcounter.com/count`, avec le chemin sans paramètres, le titre, la provenance sans paramètres et la taille d'écran ; rien depuis `localhost`. Cinq actions comptées comme événements, avec le seul identifiant de la page en titre : annale commencée en entraînement ou en examen, copie corrigée, impression, projection. Export CSV trimestriel par Sébastien. Google Search Console et Bing Webmaster Tools à la bascule. Jamais Google Analytics |
 | Comptes élève / prof | Hors périmètre (V2 ultérieure) |
-| Monétisation, encarts partenaires | Hors périmètre. La page Partenaires existe en version « sans partenaire » |
+| Monétisation, encarts partenaires | Hors périmètre. Principes du financement dans À propos (`#financement`) ; page Partenaires retirée le 11/12/2026 |
 
 ## 3. Arborescence et URL
 
@@ -63,7 +63,7 @@ Adresses relatives à la racine du site (préfixe `/industrie-education/` en pr�
 | Labo | `/labo/`, puis `/labo/<tp>/` | `vitrine-section`, puis `labo` |
 | Maquettes | `/maquettes/`, puis `/maquettes/<maquette>/` | `vitrine-section`, puis `maquette` |
 | Méthodes | `/methodes/`, `/methodes/<article>/` | `methodes`, `article` |
-| Service | `/enseignants/`, `/partenaires/`, `/a-propos/`, `/mentions-legales/`, `/credits/` | `service` |
+| Service | `/a-propos/`, `/mentions-legales/` (crédits compris). Retirées le 11/12/2026, adresses redirigées : `/enseignants/` → `/a-propos/#partager`, `/partenaires/` → `/a-propos/#financement`, `/credits/` → `/mentions-legales/#credits` | `service` |
 | Back-office (hors du site public) | `/admin/` | `admin` (Sveltia CMS) |
 | Erreur | `/404.html` | `service` |
 
@@ -195,7 +195,7 @@ tests/
 
 | Gabarit | Contenu | Maquette |
 |---|---|---|
-| `accueil` | Titre évolutif tapé au clavier (ou accroche) sur illustration (DESIGN § 7 et § 9), recherche, index des 5 thèmes (lot 3a : nombre de familles et de contenus d'un thème présenté par familles), 4 publics, contenus à la une, Annales, bloc « Bientôt : Labo et Maquettes », bloc Enseignants | Canvas, « Accueil retenue — M1 × charte atelier » |
+| `accueil` | Titre évolutif tapé au clavier (ou accroche) sur illustration (DESIGN § 7 et § 9), recherche, index des 5 thèmes (lot 3a : nombre de familles et de contenus d'un thème présenté par familles), 4 publics, contenus à la une, Annales, bloc « Bientôt : Labo et Maquettes » | Canvas, « Accueil retenue — M1 × charte atelier » |
 | `catalogue` | Filtres Thème / Famille (lot 3a : pour un thème présenté par familles) / Type / Filière / Niveau ; cartes (image si elle existe, sinon bandeau) ; compteur ; fonctionne sans JavaScript | Canvas, « Catalogue — M1 × charte atelier » |
 | `liste` | Public ou thème : titre sur rail, illustration du thème, collections groupées, cartes | — |
 | `theme` | Lot 3a, thème présenté par familles : titre sur rail, illustration du thème, une tuile par famille (nom, nombre de contenus, répartition par type, trois titres d'exemple, illustration ou bandeau typographique ; toute la tuile est un lien), « Autres », tuile des annales du thème ; aucune carte de contenu | — |
@@ -207,7 +207,7 @@ tests/
 | `vitrine-section` | Labo et Maquettes tant qu'ils sont « à venir » : planche facultative, promesse de `a-venir.json` dans un bloc « Bientôt », sans date ni formulaire | Lot 1c |
 | `labo`, `maquette` | TP virtuel ; maquette numérique 3D | Lot 6 |
 | `methodes`, `article` | Liste des articles ; article (auteur, date, sommaire, contenus liés) | Lot 4 |
-| `service` | Enseignants, Partenaires, À propos (auteur), Mentions légales, Crédits, 404 | — |
+| `service` | À propos (raison d’être : la connaissance pour tous les élèves), Mentions légales (avec les crédits), 404 | — |
 
 ## 7. Lots
 

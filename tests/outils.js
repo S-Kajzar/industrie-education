@@ -95,7 +95,7 @@ function pagesAttendues() {
   for (const p of publics) pages.push([`annales/${p.id}/`, 'annales']);
   for (const a of annales()) pages.push([a.chemin, 'annale']);
   for (const s of ['labo/', 'maquettes/']) pages.push([s, 'vitrine-section']);
-  for (const s of ['enseignants/', 'partenaires/', 'a-propos/', 'mentions-legales/', 'credits/', '404.html']) pages.push([s, 'service']);
+  for (const s of ['a-propos/', 'mentions-legales/', '404.html']) pages.push([s, 'service']);
   return pages;
 }
 

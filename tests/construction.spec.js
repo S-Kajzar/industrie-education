@@ -16,10 +16,12 @@ const contenu = (id, autres = {}) => ({ id, titre: `Contenu ${id}`, type: 'cours
 const REPRIS = '<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<title>Repris</title>\n'
   + '<meta name="description" content="Contenu repris factice.">\n</head>\n<body>\n<h1>Repris</h1>\n</body>\n</html>\n';
 
-// Pages du site public (le back-office /admin/ en est exclu : ni GoatCounter, ni règles du site public).
+// Pages du site public (le back-office /admin/ en est exclu : ni GoatCounter, ni règles du site public ; les pages de
+// correspondance aussi : redirections noindex, sans mesure d'audience).
 function pagesHtml(dossier) {
   return fs.readdirSync(dossier, { recursive: true }).filter((f) => f.endsWith('.html') && !f.startsWith(`admin${path.sep}`))
-    .map((f) => path.join(dossier, f));
+    .map((f) => path.join(dossier, f))
+    .filter((f) => !/<html[^>]*\sdata-correspondance[\s>]/.test(fs.readFileSync(f, 'utf8').slice(0, 400)));
 }
 
 function avecDepot(modifier, verifier, env) {
