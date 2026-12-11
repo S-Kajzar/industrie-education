@@ -1,7 +1,8 @@
 {
   "nom": "industrie.education",
-  "base": "/industrie-education/",
-  "origine": "https://s-kajzar.github.io",
+  "base": "/",
+  "origine": "https://industrie.education",
+  "editeur_anonyme": false,
   "hebergeur": {
     "nom": "GitHub, Inc.",
     "adresse": "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis"

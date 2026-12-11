@@ -8,8 +8,15 @@
 {%- endmacro -%}
 
 <h2 id="editeur">Éditeur</h2>
+{% if site.editeur_anonyme -%}
+<p>Ce site est édité à titre non professionnel par une personne physique qui a choisi de ne pas rendre public son nom, comme le permet l’article 1-1, II, de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l’économie numérique. Ses éléments d’identification ont été communiqués à l’hébergeur ci-dessous.</p>
+{% if site.contact %}<dl class="fiche">
+{{ ligne('Contact', site.contact, 'mailto:' ~ site.contact) }}</dl>
+{% endif -%}
+{%- else -%}
 <dl class="fiche">
 {{ ligne('Éditeur', site.editeur.nom) }}{{ ligne('Adresse', site.editeur.adresse) }}{{ ligne('Directeur de la publication', site.editeur.directeur_publication) }}{{ ligne('Contact', site.contact, 'mailto:' ~ site.contact) }}</dl>
+{%- endif %}
 
 <h2 id="hebergeur">Hébergeur</h2>
 <dl class="fiche">
