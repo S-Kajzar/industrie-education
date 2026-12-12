@@ -3032,6 +3032,10 @@ class Constructeur:
             robots = ("# Préproduction : indexation interdite (site.json, « indexable » : false).\nUser-agent: *\n"
                       f"Disallow: /\n# Back-office, hors du site public.\nDisallow: {admin}\n")
         (self.sortie / "robots.txt").write_text(robots, encoding="utf-8")
+        # Favicon à la racine : certains navigateurs et lecteurs de flux demandent /favicon.ico sans lire la page.
+        icone = self.sortie / "_" / "icones" / "favicon.ico"
+        if icone.is_file():
+            shutil.copy2(icone, self.sortie / "favicon.ico")
         if self.site["indexable"] and self.site["indexnow"]:
             # Fichier de clé IndexNow, et empreinte de chaque page du sitemap (version en ligne : outils/indexnow.py
             # compare pour ne signaler que les pages modifiées). Les paramètres de version (?v=) sont ignorés.

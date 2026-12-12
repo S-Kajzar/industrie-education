@@ -7,7 +7,7 @@
 //   - mentions légales : indexable refusé tant qu'elles sont incomplètes ; « À compléter avant l'ouverture » ;
 //   - source des annales : obligatoire au statut « relu » (sinon la fiche est retenue, lot 1e), avertissement en
 //     brouillon, ligne de crédit sur chaque annale, section des crédits ;
-//   - pages Labo et Maquettes « à venir », bloc « Bientôt » de l'accueil ; icône vide (pas de requête favicon.ico) ;
+//   - pages Labo et Maquettes « à venir », bloc « Bientôt » de l'accueil ; favicon servi par le site ;
 //   - résumé de publication (--resume) pour le récapitulatif de l'Action, qui commence par « À corriger ».
 'use strict';
 
@@ -372,10 +372,16 @@ test.describe('Labo et Maquettes : rubrique ou « à venir »', () => {
 });
 
 // --------------------------------------------------------------------------------------------------------------
-test('chaque page déclare une icône vide : pas de requête /favicon.ico (erreur 404 en console)', () => {
+test('chaque page déclare le favicon, servi par le site (SVG, ICO, apple-touch-icon, manifeste) ; favicon.ico à la racine', () => {
   for (const chemin of pagesConstruites()) {
-    expect(lire(chemin), chemin).toContain('<link rel="icon" href="data:,">');
+    const html = lire(chemin);
+    for (const fichier of ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'manifeste.webmanifest']) {
+      const m = html.match(new RegExp(`href="([^"]*_/icones/${fichier.replace('.', '\\.')})"`));
+      expect(m, `${chemin} : ${fichier}`).not.toBeNull();
+      expect(fs.existsSync(path.join(path.dirname(fichierDePage(chemin)), m[1])), `${chemin} : ${m[1]}`).toBe(true);
+    }
   }
+  expect(fs.existsSync(path.join(DEPOT, '_site', 'favicon.ico'))).toBe(true);
 });
 
 // --------------------------------------------------------------------------------------------------------------

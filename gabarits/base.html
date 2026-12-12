@@ -7,7 +7,10 @@
 <meta name="description" content="{{ description }}">
 {% if not site.indexable %}<meta name="robots" content="noindex, nofollow">{% elif hors_index %}<meta name="robots" content="noindex, follow">
 {% endif %}{% if ref is defined and ref %}{% from "_referencement.html" import referencement %}{{ referencement(ref, site) }}
-{% endif %}<link rel="icon" href="data:,">
+{% endif %}<link rel="icon" href="{{ racine }}_/icones/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="{{ racine }}_/icones/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ racine }}_/icones/apple-touch-icon.png">
+<link rel="manifest" href="{{ racine }}_/icones/manifeste.webmanifest">
 {#- Mode sombre (DESIGN § 2 bis) : choix enregistré appliqué avant l'affichage, sans flash ; sans cookie. -#}
 <script>try{var t=localStorage.getItem("ie-theme");if(t==="sombre"||t==="clair")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 {#- Polices des titres préchargées : elles arrivent avant le premier affichage, le texte ne saute pas (CLS). -#}
