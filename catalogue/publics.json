@@ -1,6 +1,9 @@
 [
-  { "id": "si", "nom": "SI", "nom_long": "Sciences de l’ingénieur", "actif": true },
-  { "id": "sti2d", "nom": "STI2D", "nom_long": "Sciences et technologies de l’industrie et du développement durable", "actif": true },
+  { "id": "si", "nom": "SI", "nom_long": "Sciences de l’ingénieur", "actif": true, "nom_annales": "Bac SI" },
+  { "id": "sti2d", "nom": "STI2D", "nom_long": "Sciences et technologies de l’industrie et du développement durable", "actif": true, "nom_annales": "Bac STI2D" },
   { "id": "bac-pro-mspc", "nom": "Bac Pro MSPC", "nom_long": "Maintenance des systèmes de production connectés", "actif": false },
-  { "id": "bts-ms", "nom": "BTS MS", "nom_long": "Maintenance des systèmes", "actif": true }
+  { "id": "bts-ms", "nom": "BTS MS", "nom_long": "Maintenance des systèmes", "actif": true },
+  { "id": "bts-cpi", "nom": "BTS CPI", "nom_long": "Conception des produits industriels", "actif": false },
+  { "id": "bts-cprp", "nom": "BTS CPRP", "nom_long": "Conception des processus de réalisation de produits", "actif": false },
+  { "id": "bts-electrotechnique", "nom": "BTS Électrotechnique", "nom_long": "Électrotechnique", "actif": false }
 ]

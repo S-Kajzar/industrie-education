@@ -149,12 +149,26 @@
 {%- endmacro %}
 
 {#- Rangée de cartes défilante, comme à l'accueil. -#}
-{% macro rangee_cartes(id, titre, elements, racine, lien='', lien_texte='Tout voir') -%}
+{#- Sujet en stock, pas encore converti (11/12/2026) : titre et année, « Work in progress » à la place de l'image,
+    sans lien (aucune page n'existe encore). -#}
+{% macro carte_preparation(s) -%}
+<li class="carte-preparation"><div class="carte carte-wip">
+<span class="carte-bandeau carte-wip-bandeau"><span class="carte-wip-mention">Work in progress</span></span>
+<span class="carte-corps">
+<span class="carte-badges">{% if s.annee %}<span class="badge">{{ s.annee }}</span>{% endif %}</span>
+<span class="carte-titre">{{ s.titre }}</span>
+</span>
+</div></li>
+{%- endmacro %}
+
+{% macro rangee_cartes(id, titre, elements, racine, lien='', lien_texte='Tout voir', preparation=[]) -%}
 <section class="rangee rangee-defilante rangee-cartes" aria-labelledby="titre-{{ id }}">
 <div class="rangee-tete"><h2 id="titre-{{ id }}">{{ titre }}</h2>{% if lien %}<a class="rangee-tout" href="{{ lien }}">{{ lien_texte }}</a>{% endif %}</div>
 <div class="rangee-defile">
 <ul class="piste cartes-rangee" id="piste-{{ id }}">
 {% for c in elements %}{{ carte(c, racine, avec_theme=true, avec_collection=true) }}
+{% endfor -%}
+{% for s in preparation %}{{ carte_preparation(s) }}
 {% endfor -%}
 </ul>
 {{ fleches('piste-' ~ id) }}

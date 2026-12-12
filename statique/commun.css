@@ -682,7 +682,12 @@ html[data-mode="projection"] :where(.vitrine,.atelier) .bandeau-accueil{color:va
 :where(.vitrine,.atelier) .page-large .service-corps>:not(.service-bloc){grid-column:1/-1}
 :where(.vitrine,.atelier) .page-large .service-corps p,:where(.vitrine,.atelier) .page-large .service-corps li{max-width:none}
 :where(.vitrine,.atelier) 
-:where(.vitrine,.atelier) .vignette-detail{display:block; margin-top:6px; font:600 .875rem/1.2 var(--f-texte); text-transform:none; opacity:.9}
+/* Sujets en stock (11/12/2026) : carte sans lien, « Work in progress » à la place de l'image. */
+:where(.vitrine,.atelier) .carte-wip{cursor:default}
+:where(.vitrine,.atelier) .carte-wip-bandeau{justify-content:center; align-items:center; text-align:center}
+:where(.vitrine,.atelier) .carte-wip-mention{font:800 clamp(1.25rem,2vw,1.6rem)/1.1 var(--f-affiche); text-transform:uppercase; letter-spacing:.04em; color:var(--titre-bandeau)}
+:where(.vitrine,.atelier) .annales-preparation{margin-top:40px}
+:where(.vitrine,.atelier) .annales-preparation h2{margin:0 0 16px; font:700 1.45rem/1.15 var(--f-titre)}
 @media (max-width:640px){:where(.vitrine,.atelier) .bandeau-page{min-height:200px; align-items:flex-end}}
 
 /* ---------- mode projection : agit sur toute la page, contenus repris compris ---------- */

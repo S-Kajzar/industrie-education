@@ -564,6 +564,27 @@
       "licence": "pixabay",
       "source": "https://pixabay.com/photos/worker-4395770/",
       "auteur": "jotoler"
+    },
+    "bts-cpi": {
+      "fichier": "medias/illustrations/bandeau-modelling-7400870.jpg",
+      "alt": "Modélisation 3D d’une pièce",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/modelling-7400870/",
+      "auteur": "matias_luge"
+    },
+    "bts-cprp": {
+      "fichier": "medias/illustrations/bandeau-milling-444493.jpg",
+      "alt": "Fraisage d’une pièce",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/milling-444493/",
+      "auteur": "blickpixel"
+    },
+    "bts-electrotechnique": {
+      "fichier": "medias/illustrations/bandeau-electricity-4971002.jpg",
+      "alt": "Installation électrique",
+      "licence": "pixabay",
+      "source": "https://pixabay.com/photos/electricity-4971002/",
+      "auteur": "alexei_other"
     }
   }
 }

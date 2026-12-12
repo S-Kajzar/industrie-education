@@ -34,6 +34,12 @@ test.beforeAll(() => {
     }
     const publics = JSON.parse(fs.readFileSync(path.join(dossier, 'catalogue', 'publics.json'), 'utf8'));
     ecrire('catalogue/publics.json', publics.map((p) => (p.id === 'sti2d' ? { ...p, actif: true } : p)));
+    // Sujets en stock (11/12/2026) : « Sujet AC » est déjà publié, il est écarté.
+    ecrire('catalogue/annales-en-preparation.json', { sujets: [
+      { filiere: 'sti2d', annee: 2026, titre: 'Pont élévateur en stock' },
+      { filiere: 'sti2d', annee: 2025, titre: 'Sujet AC' },
+      { filiere: 'inconnue', annee: 2025, titre: 'Filière inconnue' },
+    ] });
   });
   resultat = construire(racine);
   site = path.join(racine, '_site');
@@ -43,11 +49,28 @@ const lire = (chemin) => fs.readFileSync(path.join(site, chemin), 'utf8');
 
 test('page de la filière : liste unique, session la plus récente d’abord, sans annale perdue', () => {
   expect(resultat.status, resultat.stderr).toBe(0);
-  const page = lire('annales/sti2d/index.html');
+  const page = lire('annales/sti2d/index.html').match(/data-annales-liste>([\s\S]*?)<\/ul>/)[1];
   const titres = [...page.matchAll(/<span class="carte-titre">([^<]+)<\/span>/g)].map((m) => m[1]);
   expect(titres).toHaveLength(ANNALES.length);
   expect(titres.indexOf('Sujet ITEC récent')).toBeLessThan(titres.indexOf('Sujet ITEC ancien'));
   expect(titres.at(-1)).toBe('Sujet à spécialité trop longue'); // session 2024
+});
+
+test('sujets en stock : cartes « Work in progress » sans lien (titre, année), hors des filtres ; déjà publié écarté', () => {
+  expect(resultat.status, resultat.stderr).toBe(0);
+  for (const page of [lire('annales/sti2d/index.html'), lire('annales/index.html')]) {
+    const wip = [...page.matchAll(/<li class="carte-preparation">([\s\S]*?)<\/li>/g)].map((m) => m[1]);
+    expect(wip).toHaveLength(1);
+    expect(wip[0]).toContain('Work in progress');
+    expect(wip[0]).toContain('<span class="badge">2026</span>');
+    expect(wip[0]).toContain('<span class="carte-titre">Pont élévateur en stock</span>');
+    expect(wip[0]).not.toContain('<a ');
+    expect(page).not.toContain('Filière inconnue');
+  }
+  // La liste filtrable ne contient que les annales publiées ; aucun nombre de sujets dans les vignettes.
+  const liste = lire('annales/sti2d/index.html').match(/<ul class="cartes grille-large" data-annales-liste>([\s\S]*?)<\/ul>/)[1];
+  expect(liste).not.toContain('carte-preparation');
+  expect(lire('annales/index.html')).not.toMatch(/class="vignette-nom">[^<]*sujets?</i);
 });
 
 test('filtres : spécialités (AC, ITEC) et sessions (2026, 2025, 2024), masqués sans JavaScript', () => {
@@ -122,6 +145,6 @@ test('index sans JavaScript : flèches masquées, toutes les cartes présentes',
   const page = await contexte.newPage();
   await page.goto(`file://${path.join(site, 'annales', 'index.html')}`);
   await expect(page.locator('.rangee-fleches').first()).toBeHidden();
-  await expect(page.locator('.rangee-cartes .piste .carte')).toHaveCount(ANNALES.length);
+  await expect(page.locator('.rangee-cartes .piste .carte:not(.carte-wip)')).toHaveCount(ANNALES.length);
   await contexte.close();
 });

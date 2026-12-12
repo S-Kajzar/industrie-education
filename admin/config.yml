@@ -215,6 +215,9 @@ collections:
           - { value: sti2d, label: STI2D }
           - { value: bac-pro-mspc, label: Bac Pro MSPC }
           - { value: bts-ms, label: BTS MS }
+          - { value: bts-cpi, label: BTS CPI }
+          - { value: bts-cprp, label: BTS CPRP }
+          - { value: bts-electrotechnique, label: BTS Électrotechnique }
       - &theme
         name: theme
         label: Thème (facultatif)
