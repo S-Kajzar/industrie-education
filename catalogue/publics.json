@@ -6,5 +6,5 @@
   {"id": "bts-ms", "nom": "BTS MS", "nom_long": "Maintenance des systèmes", "actif": true},
   {"id": "bts-cpi", "nom": "BTS CPI", "nom_long": "Conception des produits industriels", "actif": false},
   {"id": "bts-cprp", "nom": "BTS CPRP", "nom_long": "Conception des processus de réalisation de produits", "actif": false},
-  {"id": "bts-electrotechnique", "nom": "BTS Électrotechnique", "nom_long": "Électrotechnique", "actif": false}
+  {"id": "bts-electrotechnique", "nom": "BTS Électrotechnique", "nom_long": "Électrotechnique", "actif": true}
 ]

@@ -41,6 +41,9 @@ Dans le `<head>` du fichier, une seule fois, sous cette forme exacte :
 | `duree_min` | non | Durée conseillée en minutes, nombre entier (`300`). Absente : la somme des parties du gabarit. |
 | `niveau` | non | Exercice : `1`, `2` ou `3` |
 | `origine` | non | Annale : `{"diplome": "BTS Maintenance industrielle", "epreuve": "E4", "session": 2013}` : classement interne, jamais affiché tant que Sébastien ne le décide pas |
+| `specialite` | **oui** (annale STI2D ou BTS MS) | Bulle de la carte et section de la page de filière : `"EE"` (AC, EE, ITEC, SIN) ou `"Option A · Systèmes de production"`, 60 caractères au plus. Absente : tirée d'`origine.epreuve` pour AC, EE, ITEC, SIN. |
+| `lieu` | **oui** (annale) | Filtre de la page de filière : `"Polynésie"`, `"Métropole"`…, 40 caractères au plus. Absent : tiré d'`origine.epreuve`. |
+| `afficher_origine` | non | Annale : `true` affiche l'origine (décision de Sébastien du 10/12/2026 pour les annales d'annales-d-pot) ; absent : `false`. |
 | `source` | **conseillé** (annale) | `{"editeur": "éduscol STI", "url": "https://…", "licence": "cc-by-nc-sa-2.0-fr", "reference_autorisation": ""}`. **Le projet Claude la remplit** pour tout sujet adapté d'éduscol : l'attribution y est obligatoire (licence). Absente : la source choisie au dépôt, sinon celle des Réglages ; une annale sans source complète est publiée sans ligne de crédit et listée « source à régulariser ». |
 | `requetes` | conseillé | 3 à 5 recherches qu'un élève taperait pour trouver ce sujet (`"annale corrigée levage bts ms"`) |
 | `pistes_image` | non | 2 ou 3 idées d'illustration, en texte (`"Planche de brevet d'un palan"`) ; jamais d'image générée par IA |
@@ -142,7 +145,7 @@ existante. Sans `id` dans le bloc, un fichier au même titre crée une nouvelle 
 ## Ce que le bloc ne change pas
 
 - L'intérieur du fichier n'est jamais réécrit par le site.
-- La valeur d'`afficher_origine` reste une décision de Sébastien, dans le back-office.
+- `afficher_origine` vient de la fiche intégrée (absent : `false`) ; Sébastien peut le changer dans le back-office.
 - Annales produites depuis S-Kajzar/annales-d-pot, tant que le site n'est pas ouvert (décision du 10/12/2026, voir
   CLAUDE.md) : le titre finit par « — <filière> <année> » (Bac SI, Bac STI2D, BTS MS, Bac Pro MSPC ; 60 caractères
   au plus), l'image de la carte est tirée du sujet (licence du sujet, adresse du sujet en source) et l'annale est

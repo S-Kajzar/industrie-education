@@ -96,6 +96,26 @@ DEFAUTS = {"type": "exercice", "collection": "exercices",
 AUTEUR = ("github-actions[bot]", "41898282+github-actions[bot]@users.noreply.github.com")
 
 
+
+SPECIALITES_STI2D = ("AC", "EE", "ITEC", "SIN")
+LIEUX = ("Métropole", "Polynésie", "Nouvelle-Calédonie", "Centres étrangers", "Antilles-Guyane", "La Réunion",
+         "Asie", "Amérique du Nord", "Amérique du Sud", "Mayotte", "Liban", "Inde", "Afrique")
+
+
+def specialite_lieu(bloc):
+    """Spécialité et lieu d'une annale : champs de la fiche intégrée, sinon segments de origine.epreuve."""
+    specialite = bloc.get("specialite") if isinstance(bloc.get("specialite"), str) else ""
+    lieu = bloc.get("lieu") if isinstance(bloc.get("lieu"), str) else ""
+    epreuve = (bloc.get("origine") or {}).get("epreuve") if isinstance(bloc.get("origine"), dict) else ""
+    for segment in (epreuve or "").split(" · ") if isinstance(epreuve, str) else []:
+        segment = segment.strip()
+        if not specialite and segment in SPECIALITES_STI2D:
+            specialite = segment
+        if not lieu and segment in LIEUX:
+            lieu = segment
+    return specialite.strip()[:60], lieu.strip()[:40]
+
+
 def pluriel(nombre, mot, mot_pluriel=None):
     return f"{nombre} {mot if nombre <= 1 else (mot_pluriel or mot + 's')}"
 
@@ -698,7 +718,15 @@ class Importeur:
             if origine:
                 fiche["origine"] = origine
         if annale:
-            fiche["afficher_origine"] = False
+            # Décision de Sébastien (10/12/2026) : l'origine s'affiche si la fiche intégrée le demande.
+            fiche["afficher_origine"] = bloc.get("afficher_origine") is True
+            # Spécialité (bulle de la carte) et lieu (filtre) : pris dans la fiche intégrée, sinon tirés de
+            # origine.epreuve (« EE · Polynésie », « E8 – … · option A, … · Métropole »).
+            specialite, lieu = specialite_lieu(bloc)
+            if specialite:
+                fiche["specialite"] = specialite
+            if lieu:
+                fiche["lieu"] = lieu
         source, origine_source = valeur_depot("source", *sources)
         source = source if isinstance(source, dict) else {}
         source = {k: espaces(source.get(k) or "") for k in ("editeur", "url", "licence", "reference_autorisation")

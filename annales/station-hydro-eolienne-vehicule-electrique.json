@@ -14,6 +14,8 @@
   "publics": [
     "sti2d"
   ],
+  "lieu": "Polynésie",
+  "specialite": "EE",
   "theme": "energie",
   "notions": [
     "statique"
@@ -71,7 +73,7 @@
     "epreuve": "EE · Polynésie",
     "session": 2026
   },
-  "afficher_origine": false,
+  "afficher_origine": true,
   "source": {
     "editeur": "éduscol STI",
     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19487/19487-26-2d2ideepo1-127817.pdf",
