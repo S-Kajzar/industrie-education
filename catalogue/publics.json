@@ -1,9 +1,10 @@
 [
-  { "id": "si", "nom": "SI", "nom_long": "Sciences de l’ingénieur", "actif": true, "nom_annales": "Bac SI" },
-  { "id": "sti2d", "nom": "STI2D", "nom_long": "Sciences et technologies de l’industrie et du développement durable", "actif": true, "nom_annales": "Bac STI2D" },
-  { "id": "bac-pro-mspc", "nom": "Bac Pro MSPC", "nom_long": "Maintenance des systèmes de production connectés", "actif": false },
-  { "id": "bts-ms", "nom": "BTS MS", "nom_long": "Maintenance des systèmes", "actif": true },
-  { "id": "bts-cpi", "nom": "BTS CPI", "nom_long": "Conception des produits industriels", "actif": false },
-  { "id": "bts-cprp", "nom": "BTS CPRP", "nom_long": "Conception des processus de réalisation de produits", "actif": false },
-  { "id": "bts-electrotechnique", "nom": "BTS Électrotechnique", "nom_long": "Électrotechnique", "actif": false }
+  {"id": "si", "nom": "SI", "nom_long": "Sciences de l’ingénieur", "actif": true, "nom_annales": "Bac SI"},
+  {"id": "sti2d", "nom": "STI2D", "nom_long": "Sciences et technologies de l’industrie et du développement durable", "actif": true, "nom_annales": "Bac STI2D"},
+  {"id": "bac-pro-mspc", "nom": "Bac Pro MSPC", "nom_long": "Maintenance des systèmes de production connectés", "actif": false, "mot_eleves": {"titre": "Pourquoi n’y a-t-il pas d’annales récentes dans ma filière ?", "texte": "En 2021, une réforme de ta filière a eu lieu (première session du nouveau bac en 2024) : ton épreuve certificative est maintenant un CCF. Néanmoins, les épreuves de l’ancien diplôme (Bac Pro MEI, maintenance des équipements industriels) restent d’actualité et une grande partie des compétences à valider est commune. Tu peux t’entraîner pour tes CCF en faisant un maximum d’épreuves."}},
+  {"id": "bac-pro-trpm", "nom": "Bac Pro TRPM", "nom_long": "Technicien en réalisation de produits mécaniques", "actif": false, "mot_eleves": {"titre": "Pourquoi n’y a-t-il pas d’annales récentes dans ma filière ?", "texte": "En 2021, une réforme de ta filière a eu lieu (première session du nouveau bac en 2024) : ton épreuve certificative est maintenant un CCF. Néanmoins, les épreuves de l’ancien diplôme (Bac Pro TU, technicien d’usinage) restent d’actualité et une grande partie des compétences à valider est commune. Tu peux t’entraîner pour tes CCF en faisant un maximum d’épreuves."}},
+  {"id": "bts-ms", "nom": "BTS MS", "nom_long": "Maintenance des systèmes", "actif": true},
+  {"id": "bts-cpi", "nom": "BTS CPI", "nom_long": "Conception des produits industriels", "actif": false},
+  {"id": "bts-cprp", "nom": "BTS CPRP", "nom_long": "Conception des processus de réalisation de produits", "actif": false},
+  {"id": "bts-electrotechnique", "nom": "BTS Électrotechnique", "nom_long": "Électrotechnique", "actif": false}
 ]
