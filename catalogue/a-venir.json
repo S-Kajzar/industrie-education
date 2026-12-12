@@ -1,9 +1,16 @@
 {
   "labo": {
     "titre": "Labo",
-    "promesse": "Des outils de TP à ouvrir en classe ou à la maison : laboratoires virtuels et feuilles de tracé vierges.",
+    "promesse": "Des outils de TP à ouvrir en classe ou à la maison : convertisseur binaire, hexadécimal et ASCII, laboratoires virtuels CAN et CNA, feuilles de tracé vierges.",
     "contenus": [
-      "labo-tp-chaine-information",
+      "binaire-hexadecimal-ascii",
+      "can-adc8",
+      "echantillonnage-son",
+      "roue-codeuse",
+      "cna-dac8",
+      "cna-moteur",
+      "maquette-r2r",
+      "circuit-dac08",
       "atelier-libre"
     ]
   },

@@ -1,0 +1,23 @@
+{
+  "id": "maquette-r2r",
+  "titre": "Maquette CNA à réseau R/2R",
+  "type": "activite",
+  "description": "Basculer les interrupteurs D7 à D0 de la maquette R/2R et lire la tension au multimètre virtuel, schéma interne à la demande.",
+  "image": {
+    "fichier": "medias/cartes/labo-tp-chaine-information-maquette-r2r.webp",
+    "alt": "Maquette d'un convertisseur à réseau R/2R et multimètre",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/LABO-TP-chaine-information/#r2r",
+    "auteur": "industrie.education"
+  },
+  "mots_cles": [
+    "CNA",
+    "Réseau R/2R",
+    "Multimètre",
+    "Maquette"
+  ],
+  "ancre": "r2r",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/LABO-TP-chaine-information : index.html#r2r"
+}

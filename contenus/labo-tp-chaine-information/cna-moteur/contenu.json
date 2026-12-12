@@ -1,0 +1,23 @@
+{
+  "id": "cna-moteur",
+  "titre": "CNA alimentant un moteur",
+  "type": "activite",
+  "description": "Faire varier la vitesse d'un moteur avec le mot numérique envoyé au convertisseur DAC_8. Remplace le montage Proteus dac_8 version 2.",
+  "image": {
+    "fichier": "medias/cartes/labo-tp-chaine-information-cna-moteur.webp",
+    "alt": "Convertisseur DAC_8 alimentant un moteur avec tachymètre",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/LABO-TP-chaine-information/#moteur",
+    "auteur": "industrie.education"
+  },
+  "mots_cles": [
+    "CNA",
+    "Moteur",
+    "Vitesse de rotation",
+    "Proteus"
+  ],
+  "ancre": "moteur",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/LABO-TP-chaine-information : index.html#moteur"
+}

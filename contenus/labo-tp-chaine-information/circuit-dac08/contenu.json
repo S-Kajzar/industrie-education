@@ -1,0 +1,23 @@
+{
+  "id": "circuit-dac08",
+  "titre": "Circuit intégré DAC08",
+  "type": "activite",
+  "description": "Explorer le brochage et le fonctionnement du DAC08 : entrées B1 à B8, courant de référence et tension de sortie.",
+  "image": {
+    "fichier": "medias/cartes/labo-tp-chaine-information-circuit-dac08.webp",
+    "alt": "Schéma de câblage du circuit intégré DAC08",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/LABO-TP-chaine-information/#dac08",
+    "auteur": "industrie.education"
+  },
+  "mots_cles": [
+    "DAC08",
+    "CNA",
+    "Circuit intégré",
+    "Courant de référence"
+  ],
+  "ancre": "dac08",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/LABO-TP-chaine-information : index.html#dac08"
+}

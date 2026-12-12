@@ -1,0 +1,14 @@
+{
+  "titre": "Convertisseur binaire, hexadécimal et ASCII",
+  "theme": "numerique",
+  "publics": [
+    "si",
+    "sti2d",
+    "bts-ms",
+    "bac-pro-mspc"
+  ],
+  "description": "Convertir un octet entre décimal, binaire, hexadécimal et ASCII, lire des octets little-endian et consulter la table ASCII.",
+  "ordre": [
+    "binaire-hexadecimal-ascii"
+  ]
+}

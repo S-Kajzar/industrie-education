@@ -1,0 +1,24 @@
+{
+  "id": "cna-dac8",
+  "titre": "CNA DAC_8 : convertisseur numérique-analogique",
+  "type": "activite",
+  "description": "Composer un mot de 8 bits avec deux roues codeuses et mesurer la tension de sortie du DAC_8 (référence 12 V). Remplace le montage Proteus dac_8.",
+  "image": {
+    "fichier": "medias/cartes/labo-tp-chaine-information-cna-dac8.webp",
+    "alt": "Schéma du convertisseur numérique-analogique DAC_8 avec deux roues codeuses",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/LABO-TP-chaine-information/#cna",
+    "auteur": "industrie.education"
+  },
+  "mots_cles": [
+    "CNA",
+    "DAC",
+    "Quantum",
+    "Tension de référence",
+    "Proteus"
+  ],
+  "ancre": "cna",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/LABO-TP-chaine-information : index.html#cna"
+}
