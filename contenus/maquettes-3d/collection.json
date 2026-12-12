@@ -1,0 +1,15 @@
+{
+  "titre": "Maquettes 3D animées",
+  "theme": "energie",
+  "publics": [
+    "si",
+    "sti2d",
+    "bac-pro-mspc",
+    "bts-ms"
+  ],
+  "description": "Maquettes 3D interactives de systèmes : ralentir, avancer phase par phase, tourner la vue, lire les grandeurs.",
+  "ordre": [
+    "moteur-4-temps",
+    "pompe-a-velo"
+  ]
+}

@@ -355,6 +355,14 @@ test.describe('Labo et Maquettes : rubrique ou « à venir »', () => {
     await expect(page.locator('.site-nav').getByRole('link', { name: A_VENIR.maquettes.titre })).toHaveCount(0);
   });
 
+  // Atelier (12/12/2026) : maquettes 3D animées, lien juste après le Labo.
+  test('l’Atelier est dans la navigation principale, après le Labo', async ({ page }) => {
+    test.skip(!A_VENIR.atelier, 'pas de section « atelier » dans catalogue/a-venir.json');
+    await page.goto('');
+    const liens = await page.locator('.site-nav a').allTextContents();
+    expect(liens.indexOf('Atelier')).toBe(liens.indexOf(A_VENIR.labo.titre) + 1);
+  });
+
   // Accueil immersif (11/12/2026) : rangée « Ça arrive bientôt », après « Annales ».
   test('accueil : rangée « Ça arrive bientôt » après « Annales », seulement pour les sections encore à venir', async ({ page }) => {
     await page.goto('');

@@ -14,6 +14,14 @@
       "atelier-libre"
     ]
   },
+  "atelier": {
+    "titre": "Atelier",
+    "promesse": "Des maquettes 3D animées de systèmes : ralentir, avancer phase par phase, tourner la vue, lire les grandeurs.",
+    "contenus": [
+      "moteur-4-temps",
+      "pompe-a-velo"
+    ]
+  },
   "maquettes": {
     "titre": "Maquettes",
     "promesse": "Des maquettes numériques à manipuler : démonter, animer, mesurer."

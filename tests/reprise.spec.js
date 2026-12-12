@@ -69,7 +69,7 @@ function anciensDepots() {
     + `<ul class="cv-mots"><li>Contrainte</li></ul><a class="btn" href="?ex=${ex}">Ouvrir</a></article>`;
   ecrire('Etiquettes/index.html', page({ titre: 'Module étiqueté', corps: `<h2>Tout</h2>${etiquetee('cours-traction', 'Cours 1', 'g', 'Traction')}`
     + `${etiquetee('exo-traction', 'Exercice 2.3', 'n2', 'Traction')}${etiquetee('qcm-rdm', 'QCM 1.1', '', 'Questions de cours')}`
-    + `${etiquetee('atelier', 'Atelier', '', 'Atelier libre')}` }));
+    + `${etiquetee('poste', 'Atelier', '', 'Atelier libre')}` }));
   ecrire('Pages-Meta/index.html', page({ titre: 'Menu', corps: '<p>Menu des pages du dépôt factice des descriptions.</p>' }));
   ecrire('Pages-Meta/cours-a.html', page({ titre: 'Cours A',
     tete: '<meta name="description" content="Description de la balise meta, écrite pour les moteurs de recherche.">\n',
@@ -323,7 +323,7 @@ test('cartes étiquetées : type et niveau lus sur la carte, titres en double di
   expect(fiche('etiquettes/cours-traction').niveau).toBeUndefined();
   expect(fiche('etiquettes/exo-traction')).toMatchObject({ titre: 'Traction (exercice 2.3)', type: 'exercice', niveau: 2 });
   expect(fiche('etiquettes/qcm-rdm')).toMatchObject({ titre: 'Questions de cours', type: 'qcm' });
-  expect(fiche('etiquettes/atelier').type).toBe('activite');
+  expect(fiche('etiquettes/poste').type).toBe('activite');
   expect(lireJSON(racine, 'contenus/etiquettes/collection.json').titre).toBe('Module étiqueté');
   // Meta description d'abord, jamais un fil d'Ariane ; page d'attente : brouillon, signalée dans le rapport.
   expect(fiche('pages-meta/cours-a').description).toBe('Description de la balise meta, écrite pour les moteurs de recherche.');

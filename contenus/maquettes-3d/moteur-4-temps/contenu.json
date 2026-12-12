@@ -1,0 +1,16 @@
+{
+  "id": "moteur-4-temps",
+  "titre": "Moteur 4 temps : maquette 3D animée",
+  "type": "activite",
+  "description": "Faire tourner un moteur 4 cylindres en coupe : admission, compression, combustion-détente, échappement, ralenti, cycle pression-volume et ordre d'allumage.",
+  "mots_cles": [
+    "Moteur thermique",
+    "Cycle 4 temps",
+    "Bielle-manivelle",
+    "Distribution",
+    "Diagramme pression-volume"
+  ],
+  "statut": "brouillon",
+  "mode": "repris",
+  "source": "Atelier industrie.education, moteur de maquettes adapté d'Inkworks (licence MIT)"
+}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ie-theme" content="clair sombre">
+<script>try{var t=localStorage.getItem("ie-theme");if(t==="sombre"||t==="clair")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>Moteur 4 temps : maquette 3D animée</title>
+<meta name="description" content="Faire tourner un moteur 4 cylindres en coupe : admission, compression, combustion-détente, échappement, ralenti, cycle pression-volume et ordre d'allumage.">
+<style>
+/* Atelier : titre court puis la maquette en plein cadre (servie par le site, /_/atelier/). Couleurs : jetons de commun.css. */
+html,body{margin:0}
+body{background:var(--beton);color:var(--encre);font-family:var(--f-texte)}
+.maquette-tete{max-width:var(--largeur,1200px);margin:0 auto;padding:12px var(--marge,16px) 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.maquette-tete h1{font-family:var(--f-titre);font-size:clamp(1.3rem,2.4vw,1.8rem);margin:0;line-height:1.1}
+.maquette-tete p{margin:0;color:var(--encre-2,var(--encre));font-size:.95rem}
+.maquette-cadre{display:block;width:100%;height:calc(100dvh - 120px);min-height:560px;border:0;border-top:1px solid var(--bordure,var(--trait-fin))}
+</style>
+</head>
+<body class="atelier">
+<header class="maquette-tete">
+<h1>Moteur 4 temps en 3D</h1>
+<p>Lecture, pause, phase par phase, ralenti ; glisser pour tourner la vue.</p>
+</header>
+<iframe class="maquette-cadre" src="/_/atelier/maquette.html?m=moteur" title="Moteur 4 temps : maquette 3D animée" loading="eager" allow="fullscreen"></iframe>
+</body>
+</html>

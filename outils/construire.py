@@ -93,7 +93,7 @@ MODULES_ADMIN = {
 
 # TRAME § 3 : adresses prises par les pages du site. Les identifiants des thèmes et des publics s'y ajoutent.
 NOMS_RESERVES = (
-    "catalogue", "annales", "labo", "maquettes", "methodes", "si", "sti2d", "bac-pro-mspc", "bts-ms", "mecanique",
+    "catalogue", "annales", "labo", "atelier", "maquettes", "methodes", "si", "sti2d", "bac-pro-mspc", "bts-ms", "mecanique",
     "energie", "numerique", "systemes", "habitat", "automatisme", "enseignants", "partenaires", "a-propos", "mentions-legales",
     "credits", "medias", "_", "admin", "classe", "compte",
 )
@@ -182,7 +182,9 @@ MENTIONS_OBLIGATOIRES_ANONYME = (
     (("hebergeur", "adresse"), "Adresse de l'hébergeur"),
 )
 # Pages « à venir » (TRAME § 3 et § 6) : identifiant dans catalogue/a-venir.json = adresse de la page.
-A_VENIR = ("labo", "maquettes")
+A_VENIR = ("labo", "atelier", "maquettes")
+# Atelier (12/12/2026) : maquettes 3D animées ; section facultative dans catalogue/a-venir.json.
+A_VENIR_FACULTATIFS = ("atelier",)
 # DESIGN.md § 7 : les six moments du titre d'accueil ; « cours » est le titre par défaut.
 MOMENTS = ("cours", "matin", "midi", "soir", "nuit", "week-end")
 # Accroches de l'accueil, tapées à la place du titre du moment une visite sur deux (DESIGN.md § 7) : courtes.
@@ -991,6 +993,8 @@ def charger_a_venir(lecteur):
     for ident in A_VENIR:
         ou = f"catalogue/a-venir.json ({ident})"
         section = donnees.get(ident)
+        if section is None and ident in A_VENIR_FACULTATIFS:
+            continue
         if not isinstance(section, dict):
             raise ErreurConstruction(f"{ou} : un objet {{\"titre\", \"promesse\"}} est attendu.")
         titre = texte_requis(section, "titre", ou)
@@ -2148,6 +2152,8 @@ class Constructeur:
         verifier_familles(self.lecteur, self.themes)
         self.notions = charger_notions(self.lecteur)
         self.a_venir = charger_a_venir(self.lecteur)
+        # Lien « Atelier » de la navigation : seulement si la section existe dans catalogue/a-venir.json.
+        self.env.globals["avec_atelier"] = any(s["id"] == "atelier" for s in self.a_venir)
         self.accueil = charger_accueil(self.lecteur, self.themes)
         self.notes_images = {}
         reserves = set(NOMS_RESERVES) | {t["id"] for t in self.themes} | {p["id"] for p in self.publics}
@@ -3050,14 +3056,14 @@ class Constructeur:
                 )
 
     def page_a_venir(self, section):
-        """/labo/ et /maquettes/ tant qu'ils sont « à venir » : promesse, sans date ni formulaire (TRAME § 6)."""
+        """/labo/, /atelier/ et /maquettes/ tant qu'ils sont « à venir » : promesse, sans date ni formulaire (TRAME § 6)."""
         self.rendre(
             "vitrine-section.html", section["chemin"], section["titre"], section["promesse"],
             registre="vitrine", avec_bande=False, section=section,
         )
 
     def page_rubrique(self, section):
-        """/labo/ (puis /maquettes/) dès qu'un contenu publié y est cité : promesse et cartes des outils."""
+        """/labo/, /atelier/ (puis /maquettes/) dès qu'un contenu publié y est cité : promesse et cartes des outils."""
         contenus = section["contenus"]
         self.rendre(
             "rubrique.html", section["chemin"], section["titre"], section["promesse"],

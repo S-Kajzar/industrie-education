@@ -613,7 +613,7 @@ collections:
           - name: labo
             label: Labo
             widget: object
-            hint: "Textes du bloc « Bientôt » de l'accueil et des pages /labo/ et /maquettes/. Une phrase de promesse, sans date."
+            hint: "Textes du bloc « Bientôt » de l'accueil et des pages /labo/, /atelier/ et /maquettes/. Une phrase de promesse, sans date."
             fields: &champs-a-venir
               - { name: titre, label: Titre, widget: string }
               - { name: promesse, label: "Promesse (une phrase, sans date)", widget: text }
@@ -649,6 +649,11 @@ collections:
                   - *credit-auteur
                   - *credit-reference
                   - *credit-risque
+          - name: atelier
+            label: Atelier
+            widget: object
+            required: false
+            fields: *champs-a-venir
           - name: maquettes
             label: Maquettes
             widget: object
