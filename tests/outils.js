@@ -211,7 +211,7 @@ function construire(racine, env = {}) {
 }
 
 // Annales (audit SEO du 11/12/2026) : outils/construire.py (externaliser_images) sort de la page chaque <img> intégrée
-// en base64 de 4 Ko au moins (hors <script>) vers i/<empreinte>.<ext>, avec loading="lazy" dès la troisième image.
+// en base64 de 4 Ko au moins (hors <script>) vers i/<empreinte>.<ext>, avec loading="lazy" dès la troisième image, sauf les fonds de tracé (« sk-bg »).
 // Même transformation sur le fichier d'origine, pour comparer « original + enveloppe » au fichier publié.
 function commeExternalise(source) {
   const crypto = require('node:crypto');
@@ -225,7 +225,8 @@ function commeExternalise(source) {
       const nom = `${crypto.createHash('sha256').update(donnees).digest('hex').slice(0, 12)}.${ext}`;
       if (!ecrites.has(nom)) ecrites.set(nom, ecrites.size);
       let balise = `${avant}i/${nom}${apres}`;
-      if (ecrites.get(nom) >= 2 && !/\sloading=/i.test(avant)) balise = balise.replace('<img', '<img loading="lazy" decoding="async"');
+      const cachee = /\shidden\b|class="[^"]*\bsk-/i.test(tout);  // fond de tracé : jamais différé
+      if (ecrites.get(nom) >= 2 && !cachee && !/\sloading=/i.test(avant)) balise = balise.replace('<img', '<img loading="lazy" decoding="async"');
       return balise;
     }))).join('');
 }

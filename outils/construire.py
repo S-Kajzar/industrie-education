@@ -1955,7 +1955,11 @@ def externaliser_images(source, dossier):
             (dossier / "i" / nom).write_bytes(donnees)
             ecrites[nom] = len(ecrites)
         balise = f"{m.group(1)}i/{nom}{m.group(4)}"
-        if ecrites[nom] >= IMAGES_IMMEDIATES and not re.search(r"\sloading=", m.group(1), re.IGNORECASE):
+        # Une image cachée (fond de tracé « sk-bg », lu par le moteur du gabarit) ne se charge jamais en « lazy » :
+        # elle reste chargée tout de suite, sinon la zone de tracé reste blanche.
+        cachee = re.search(r"\shidden\b|class=\"[^\"]*\bsk-", m.group(0), re.IGNORECASE)
+        if (ecrites[nom] >= IMAGES_IMMEDIATES and not cachee
+                and not re.search(r"\sloading=", m.group(1), re.IGNORECASE)):
             balise = balise.replace("<img", '<img loading="lazy" decoding="async"', 1)
         return balise
 
