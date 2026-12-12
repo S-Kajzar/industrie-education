@@ -3,6 +3,13 @@
   "titre": "Pompe à vélo : maquette 3D animée",
   "type": "activite",
   "description": "Observer une pompe à pied en coupe : joint coupelle, clapet anti-retour, compression de l'air et montée de la pression du pneu, coup après coup.",
+  "image": {
+    "fichier": "medias/cartes/maquettes-3d-pompe-a-velo.webp",
+    "alt": "Maquette 3D d'une pompe à vélo reliée à une roue, pièces repérées",
+    "licence": "mit",
+    "source": "https://github.com/Moh4696/inkworks-skill",
+    "auteur": "industrie.education, d'après Inkworks (exploraX)"
+  },
   "mots_cles": [
     "Pompe",
     "Clapet anti-retour",

@@ -20,9 +20,14 @@
 
 ## À faire par Sébastien
 - Passer les deux fiches en Relu.
-- Cartes sans image (bandeau typographique) : une capture de la maquette serait l'image naturelle, mais la licence
-  (code MIT d'un tiers) n'est pas dans la liste fermée. À trancher.
+
+## Décisions de Sébastien (12/12/2026)
+- Image de carte = capture de la maquette (`medias/cartes/maquettes-3d-<id>.webp`, fond blanc, 16/9), sous une
+  nouvelle licence `mit` ajoutée à la liste fermée (construction et back-office), source = dépôt Inkworks.
+- La rubrique « Maquettes » est fusionnée dans l'Atelier : section retirée de `catalogue/a-venir.json` et du
+  back-office ; `/maquettes/` devient une page de correspondance vers `/atelier/` (URL publiée conservée) ; la vignette
+  « maquettes » de l'accueil devient la vignette « atelier », affichée après Labo.
 
 ## Écarts / à signaler
-- La rubrique « Maquettes » (à venir, hors navigation) a une promesse proche de l'Atelier : risque de doublon. À fusionner ou à redéfinir.
+- CLAUDE.md (règle Images) ne cite pas encore la licence `mit` : à ajouter si la décision est confirmée.
 - Le chargement de la maquette demande JavaScript (rendu 3D) ; sans JavaScript, l'enveloppe affiche son message habituel.

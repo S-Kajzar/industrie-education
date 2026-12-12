@@ -167,6 +167,7 @@ collections:
               - { value: pixabay, label: Licence Pixabay }
               - { value: cc-by-nc-sa-2.0-fr, label: "CC BY-NC-SA 2.0 FR (image tirée d'un sujet éduscol STI)" }
               - { value: etalab-2.0, label: "Licence ouverte Etalab 2.0 (image tirée d'une annale du bac)" }
+              - { value: mit, label: "Licence MIT (capture d'une maquette 3D de l'Atelier)" }
           - &credit-source
             name: source
             label: Source de l'image (adresse de la page d'origine)
@@ -613,7 +614,7 @@ collections:
           - name: labo
             label: Labo
             widget: object
-            hint: "Textes du bloc « Bientôt » de l'accueil et des pages /labo/, /atelier/ et /maquettes/. Une phrase de promesse, sans date."
+            hint: "Textes du bloc « Bientôt » de l'accueil et des pages /labo/ et /atelier/. Une phrase de promesse, sans date."
             fields: &champs-a-venir
               - { name: titre, label: Titre, widget: string }
               - { name: promesse, label: "Promesse (une phrase, sans date)", widget: text }
@@ -653,10 +654,6 @@ collections:
             label: Atelier
             widget: object
             required: false
-            fields: *champs-a-venir
-          - name: maquettes
-            label: Maquettes
-            widget: object
             fields: *champs-a-venir
 
   # --------------------------------------------------------------------------------------------------------------
