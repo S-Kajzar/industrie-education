@@ -83,6 +83,9 @@ jobs:
         run: |
           adresse=$(python3 -c "import json; s = json.load(open('site.json')); print(s['origine'] + s['base'] + 'admin/etat.json')")
           curl -fsSL "$adresse" -o .cache/etat-en-ligne.json || echo "Pas d'état en ligne (première publication du lot 1e)."
+          # IndexNow : empreintes des pages de la version en ligne, pour ne signaler ensuite que les pages modifiées.
+          adresse=$(python3 -c "import json; s = json.load(open('site.json')); print(s['origine'] + s['base'] + 'indexnow.json')")
+          curl -fsSL "$adresse" -o .cache/indexnow-precedent.json || echo "Pas d'empreintes IndexNow en ligne."
 
       # Top 10 de l'accueil : vraies visites GoatCounter (7 et 30 jours), lues avec le jeton de lecture rangé dans
       # les secrets du dépôt. Sans jeton ou en cas d'erreur : rien n'est écrit, les rangées restent masquées.
@@ -128,6 +131,18 @@ jobs:
         with:
           path: _site
 
+      # IndexNow (audit SEO du 11/12/2026) : empreintes avant et après, reprises par le job « Signaler aux moteurs ».
+      - name: Garder les empreintes IndexNow
+        run: |
+          mkdir -p .cache/indexnow
+          cp _site/indexnow.json .cache/indexnow/ 2>/dev/null || echo '{}' > .cache/indexnow/indexnow.json
+          cp .cache/indexnow-precedent.json .cache/indexnow/precedent.json 2>/dev/null || echo '{}' > .cache/indexnow/precedent.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: indexnow
+          path: .cache/indexnow
+          retention-days: 1
+
   publier:
     name: Mettre en ligne
     needs: construire
@@ -142,3 +157,21 @@ jobs:
       - name: Déployer sur GitHub Pages
         id: deploiement
         uses: actions/deploy-pages@v4
+
+  # Après la mise en ligne : pages créées ou modifiées signalées à Bing (IndexNow). Jamais bloquant.
+  signaler:
+    name: Signaler aux moteurs (IndexNow)
+    needs: publier
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: indexnow
+          path: .cache/indexnow
+      - name: Signaler les pages modifiées
+        run: python3 outils/indexnow.py --site .cache/indexnow --precedent .cache/indexnow/precedent.json

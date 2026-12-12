@@ -219,6 +219,31 @@ test('indexable : robots.txt ouvert avec le sitemap, plus de noindex (sauf le ca
   });
 });
 
+test('IndexNow : fichier de clé et empreintes des pages seulement si indexable et clé renseignée', () => {
+  const CLE = '0123456789abcdef0123456789abcdef';
+  avecDepot((ecrire) => {
+    ecrire('site.json', { ...lireEssai('site.json'), ...MENTIONS, indexable: true, indexnow: CLE });
+  }, (resultat, racine) => {
+    expect(resultat.status, resultat.stderr).toBe(0);
+    expect(fs.readFileSync(path.join(racine, '_site', `${CLE}.txt`), 'utf8')).toBe(CLE);
+    const empreintes = JSON.parse(fs.readFileSync(path.join(racine, '_site', 'indexnow.json'), 'utf8'));
+    const sitemap = fs.readFileSync(path.join(racine, '_site', 'sitemap.xml'), 'utf8');
+    expect(Object.keys(empreintes).sort()).toEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort());
+  });
+  avecDepot((ecrire) => {
+    ecrire('site.json', { ...lireEssai('site.json'), indexnow: CLE });
+  }, (resultat, racine) => {
+    expect(resultat.status, resultat.stderr).toBe(0);
+    expect(fs.existsSync(path.join(racine, '_site', `${CLE}.txt`))).toBe(false);
+  });
+  avecDepot((ecrire) => {
+    ecrire('site.json', { ...lireEssai('site.json'), indexnow: 'pas-une-cle' });
+  }, (resultat) => {
+    expect(resultat.status).toBe(1);
+    expect(resultat.stderr).toContain('« indexnow »');
+  });
+});
+
 test('éditeur anonyme (LCEN art. 1-1, II) : indexable accepté sans éditeur ni contact, hébergeur exigé', () => {
   avecDepot((ecrire) => {
     ecrire('site.json', { ...lireEssai('site.json'), editeur: {}, contact: '', editeur_anonyme: true, indexable: true });

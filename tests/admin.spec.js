@@ -55,7 +55,7 @@ const CONSTANTES = JSON.parse(spawnSync('python3', ['-c', [
 const TECHNIQUES = {
   annales: ['nouvelle_version'],
   contenus: ['nouvelle_version', 'mode', 'source', 'ex', 'ancre', 'module'],
-  reglages: ['nom', 'base', 'origine', 'hebergeur'],
+  reglages: ['nom', 'base', 'origine', 'indexnow', 'hebergeur'],
 };
 
 // --------------------------------------------------------------------------------------------------------------

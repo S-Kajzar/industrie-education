@@ -210,8 +210,28 @@ function construire(racine, env = {}) {
     '--sortie', path.join(racine, '_site')], { encoding: 'utf8', env: { ...process.env, ...env } });
 }
 
+// Annales (audit SEO du 11/12/2026) : outils/construire.py (externaliser_images) sort de la page chaque <img> intégrée
+// en base64 de 4 Ko au moins (hors <script>) vers i/<empreinte>.<ext>, avec loading="lazy" dès la troisième image.
+// Même transformation sur le fichier d'origine, pour comparer « original + enveloppe » au fichier publié.
+function commeExternalise(source) {
+  const crypto = require('node:crypto');
+  const ecrites = new Map();
+  return source.split(/(<script\b[\s\S]*?<\/script>)/i).map((morceau, i) => (i % 2 ? morceau : morceau.replace(
+    /(<img\b[^>]*?\ssrc=")data:image\/(png|jpeg|jpg|webp|gif);base64,([A-Za-z0-9+/=\s]+)(")/gi,
+    (tout, avant, type, b64, apres) => {
+      const donnees = Buffer.from(b64.replace(/\s/g, ''), 'base64');
+      if (donnees.length < 4096) return tout;
+      const ext = type.toLowerCase() === 'jpeg' || type.toLowerCase() === 'jpg' ? 'jpg' : type.toLowerCase();
+      const nom = `${crypto.createHash('sha256').update(donnees).digest('hex').slice(0, 12)}.${ext}`;
+      if (!ecrites.has(nom)) ecrites.set(nom, ecrites.size);
+      let balise = `${avant}i/${nom}${apres}`;
+      if (ecrites.get(nom) >= 2 && !/\sloading=/i.test(avant)) balise = balise.replace('<img', '<img loading="lazy" decoding="async"');
+      return balise;
+    }))).join('');
+}
+
 module.exports = {
   CODE, DEPOT, SITE, ANNALE_REFERENCE, site, themes, publics, collections, contenus, annales, etat, cartesCatalogue, themeActif, themesActifs, pagesAttendues,
   pagesConstruites, pagesDeCorrespondance, pagesDeModule, fichiersHtml, fichierDePage, estRepris, estAutonome, depotFactice, construire, servirSite, stylesDuCorps, lireJSON,
-  DONNEES_ESSAI, lireEssai,
+  DONNEES_ESSAI, lireEssai, commeExternalise,
 };
