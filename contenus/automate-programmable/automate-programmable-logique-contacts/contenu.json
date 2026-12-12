@@ -1,0 +1,26 @@
+{
+  "id": "automate-programmable-logique-contacts",
+  "titre": "L'automate programmable et la logique à contacts",
+  "type": "cours",
+  "duree_min": 70,
+  "description": "Découvrir comment un automate programmable lit ses entrées, exécute son programme et commande ses sorties, puis écrire ses premiers réseaux en schéma à contacts : marche-arrêt, bascules et fronts. 4 parties, 15 questions corrigées.",
+  "theme": "automatisme",
+  "publics": [
+    "sti2d",
+    "bac-pro-mspc",
+    "bts-ms"
+  ],
+  "image": {
+    "fichier": "medias/cartes/automate-programmable-automate-programmable-logique-contacts.webp",
+    "alt": "Schéma à contacts d'une marche-arrêt de moteur avec auto-maintien",
+    "licence": "oeuvre-personnelle",
+    "auteur": "industrie.education",
+    "source": ""
+  },
+  "fichier": "/medias/depots/automate-programmable-logique-contacts.html",
+  "statut": "brouillon",
+  "source": {
+    "editeur": "industrie.education",
+    "licence": "oeuvre-personnelle"
+  }
+}

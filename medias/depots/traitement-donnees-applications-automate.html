@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ===================================================================
+     GABARIT v2 (29/11/2026) — exercice interactif autonome (aucune dépendance
+     externe). Source unique : production/ du dépôt industrie-education.
+     À FAIRE pour un nouveau sujet :
+       1. remplacer les textes entre crochets et le contenu de démonstration ;
+       2. intégrer les images (documents, figures, fonds de DR) en data URI ;
+       3. décrire chaque question dans __QCFG__ et chaque tracé dans __SKCFG__ ;
+       4. décrire les parties et leurs durées dans __PARTS__ (la durée fixe
+          la pondération) ;
+       5. ajouter une entrée DECOR et DR_NAMES par fond de tracé ;
+       6. remplir la fiche intégrée (bloc fiche-industrie-education, juste
+          avant </head>, format de FICHE-INTEGREE.md) et la ligne de crédit
+          en bas de l'accueil ;
+       7. EN DERNIÈRE ÉTAPE : python3 proteger.py brut.html final.html. Les
+          correcteurs et corrections passent dans une charge encodée, que le
+          moteur ne décode qu'à la validation (entraînement) ou à la remise
+          (examen) : réponses illisibles à l'inspection, pas inviolables.
+     Le fichier écrit ici reste « en clair » : le moteur v2 l'accepte aussi
+     (travail et tests), mais le site signale sa publication.
+     NE PAS MODIFIER : le bloc <style>, le moteur Grading et le moteur
+     applicatif — ils portent la charte graphique et toute la mécanique
+     (modes, chronomètre, notation pondérée, impression, tracés, protection,
+     envoi des résultats).
+     =================================================================== -->
+<title>Traiter des données et piloter des actionneurs — cours interactif</title>
+<meta name="description" content="Cours interactif : comparaisons, calculs, division entière, LIMIT, SEL, conversions et arrondis, mise à l&#x27;échelle d&#x27;une entrée analogique, EN/ENO, sauts, logique sur mots, inverseur de sens, étoile-triangle, télérupteur, régulation à hystérésis et dépannage.">
+<!-- Thème sombre : ce fichier suit le réglage du site (ne pas retirer ces deux lignes ; l'enveloppe du site passe
+     aussi en sombre quand elle voit ce repère). -->
+<meta name="ie-theme" content="clair sombre">
+<script>try{var t=localStorage.getItem("ie-theme");if(t==="sombre"||t==="clair")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>:root{
+  --beton:#E3E5E0; --papier:#FFFFFF; --encre:#1C2530; --encre-2:#46525C;
+  --trait:#A5ADAA; --trait-fin:#D3D8D5;
+  --jaune:#F2B705; --jaune-pale:#FFF3C4;
+  --bleu:#1F5FA8; --bleu-pale:#E6EEF8;
+  --vert:#1B7A43; --vert-pale:#E2F1E7; --rouge:#B42318; --rouge-pale:#FBE6E4;
+  --orange:#B26A00; --orange-pale:#FCEFD8;
+  /* Surfaces et textes sur aplat : jetons pour que le thème sombre n'ait qu'à les redéfinir (11/12/2026). */
+  --fond:#FFFFFF; --fond-image:#FFFFFF; --fond-donnees:#FBFBF9; --fond-attenue:#F4F5F2; --fond-expl:#F6F7F4;
+  --fond-inactif:#F2F3F1; --fond-th:#EEF0EC; --fond-outils:#EEF1F4; --fond-docs:#E9EBE7;
+  --fond-bandeau:#1C2530; --sur-encre:#FFFFFF; --sur-jaune:#1C2530; --sur-bleu:#FFFFFF;
+  --encre-survol:#2E3B47; --bleu-survol:#17508F;
+  --f-titre:"Bahnschrift","DIN Alternate","DIN Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  --f-texte:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --rail:58px; --panel:min(900px, 47vw); --banner:58px;
+}
+/* ---------- thème sombre (11/12/2026, DESIGN § 2 bis) ----------
+   Suit le réglage du site : clé « ie-theme » du stockage local (bouton lune/soleil du site), lue par le script en tête
+   de page, sinon le réglage du système. Mêmes valeurs que le mode sombre du site. Jamais à l'impression ni en mode
+   projection. Les figures, documents et fonds de tracé gardent un fond blanc (--fond-image), comme sur papier.
+   Les deux blocs portent les mêmes valeurs. */
+@media screen and (prefers-color-scheme:dark){
+  html:not([data-theme="clair"]):not([data-mode="projection"]){
+    --beton:#07080B; --papier:#12151B; --encre:#ECEFF3; --encre-2:#A9B4BE;
+    --trait:#6B7682; --trait-fin:#262C35;
+    --jaune:#FF4FA3; --jaune-pale:#2A1020;
+    --bleu:#3DD6FF; --bleu-pale:#06303B;
+    --vert:#39FF88; --vert-pale:#062A17; --rouge:#FF5C7A; --rouge-pale:#3A0A14;
+    --orange:#FF9F1C; --orange-pale:#301E00;
+    --fond:#12151B; --fond-image:#FFFFFF; --fond-donnees:#171B22; --fond-attenue:#1C212A; --fond-expl:#171B22;
+    --fond-inactif:#20262F; --fond-th:#20262F; --fond-outils:#1C212A; --fond-docs:#07080B;
+    --fond-bandeau:#1C212A; --sur-encre:#0B0D10; --sur-jaune:#0B0D10; --sur-bleu:#0B0D10;
+    --encre-survol:#C9D1D8; --bleu-survol:#8BE8FF;
+    color-scheme:dark;
+  }
+}
+@media screen{
+  html[data-theme="sombre"]:not([data-mode="projection"]){
+    --beton:#07080B; --papier:#12151B; --encre:#ECEFF3; --encre-2:#A9B4BE;
+    --trait:#6B7682; --trait-fin:#262C35;
+    --jaune:#FF4FA3; --jaune-pale:#2A1020;
+    --bleu:#3DD6FF; --bleu-pale:#06303B;
+    --vert:#39FF88; --vert-pale:#062A17; --rouge:#FF5C7A; --rouge-pale:#3A0A14;
+    --orange:#FF9F1C; --orange-pale:#301E00;
+    --fond:#12151B; --fond-image:#FFFFFF; --fond-donnees:#171B22; --fond-attenue:#1C212A; --fond-expl:#171B22;
+    --fond-inactif:#20262F; --fond-th:#20262F; --fond-outils:#1C212A; --fond-docs:#07080B;
+    --fond-bandeau:#1C212A; --sur-encre:#0B0D10; --sur-jaune:#0B0D10; --sur-bleu:#0B0D10;
+    --encre-survol:#C9D1D8; --bleu-survol:#8BE8FF;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:16px; scroll-padding-bottom:calc(var(--banner) + 16px)}
+body{margin:0; background:var(--beton); color:var(--encre); font:16px/1.55 var(--f-texte);
+  font-variant-numeric:tabular-nums; padding-bottom:calc(var(--banner) + 40px)}
+img{max-width:100%; height:auto}
+sub,sup{line-height:0}
+button,input{font:inherit; color:inherit}
+:focus-visible{outline:3px solid var(--bleu); outline-offset:2px}
+.small{font-size:.9rem; color:var(--encre-2)}
+.print-only{display:none}
+
+/* ---------- mise en page ---------- */
+.page{max-width:900px; margin:0 auto; padding:28px 22px 0; transition:margin .25s ease}
+body.panel-open .page{margin-right:calc(var(--panel) + var(--rail) + 24px); margin-left:24px}
+@media (max-width:1180px){ body.panel-open .page{margin:0 auto} }
+
+/* ---------- cartouche ---------- */
+.cartouche{background:var(--papier); border:2px solid var(--encre); display:grid;
+  grid-template-columns:1fr; margin-bottom:26px}
+.cartouche>div{border-right:1px solid var(--encre); border-bottom:1px solid var(--encre); padding:8px 12px}
+.cartouche>div:nth-child(3n){border-right:0}
+.cartouche .k{display:block; font:600 .72rem/1.2 var(--f-titre); letter-spacing:.02em; color:var(--encre-2)}
+.cartouche .v{font:600 1rem/1.3 var(--f-titre)}
+.cartouche .title{grid-column:1/-1; border-right:0; padding:18px 16px 16px}
+.cartouche h1{margin-top:0}
+.cartouche h1{font:700 clamp(1.6rem,3.6vw,2.35rem)/1.08 var(--f-titre); margin:2px 0 6px; letter-spacing:-.01em}
+.cartouche .title p{margin:0; color:var(--encre-2)}
+.cartouche .nom{grid-column:1/-1; border-bottom:0; display:flex; gap:10px; align-items:center}
+.cartouche .nom label{font:600 .9rem var(--f-titre)}
+.cartouche .nom input{flex:1; border:0; border-bottom:1px dashed var(--trait); padding:4px 2px; background:transparent}
+
+
+.consignes{background:var(--papier); border-left:6px solid var(--jaune); padding:12px 16px; margin:0 0 30px}
+.consignes p{margin:.2rem 0}
+
+/* ---------- parties ---------- */
+.part{background:var(--papier); margin:0 0 34px; padding:0 0 22px; border:1px solid var(--trait-fin)}
+.part-head{display:grid; grid-template-columns:64px 1fr; border-bottom:2px solid var(--encre)}
+.part-num{background:var(--fond-bandeau); color:var(--jaune); font:700 2.3rem/1 var(--f-titre);
+  display:flex; align-items:center; justify-content:center}
+.part-head h2{font:700 1.45rem/1.15 var(--f-titre); margin:0; padding:12px 16px 2px}
+.part-head .duree{padding:0 16px 10px; font-size:.9rem; color:var(--encre-2)}
+.part-body{padding:4px 22px 0}
+.part-body>p,.part-body>ul{max-width:none}
+h4.sub{font:700 1.1rem var(--f-titre); margin:26px 0 6px; padding-top:10px; border-top:1px dashed var(--trait)}
+
+/* barre de question (reprend l'en-tête du questionnaire) */
+.qbar{display:grid; grid-template-columns:auto 1fr auto; align-items:stretch; margin:30px 0 10px;
+  border:1.5px solid var(--encre); font:500 .95rem/1.2 var(--f-titre)}
+.qbar>*{padding:7px 10px; display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.qbar .qb-num{background:var(--jaune); color:var(--sur-jaune); font-weight:700; font-size:1.1rem; border-right:1.5px solid var(--encre); min-width:64px; justify-content:center}
+.qbar .qb-ans{border-left:1.5px solid var(--encre)}
+.qbar .qb-title{grid-column:1/-1; border-top:1px solid var(--encre); font-weight:700; font-style:italic}
+@media (max-width:640px){ .qbar{grid-template-columns:auto 1fr} .qbar .qb-ans{grid-column:1/-1; border-left:0; border-top:1px solid var(--encre)} }
+.doc-chip{border:1.5px solid var(--encre); background:var(--papier); padding:2px 8px; font:700 .88rem var(--f-titre);
+  cursor:pointer; border-radius:2px}
+.doc-chip:hover{background:var(--jaune-pale)}
+.doc-chip[aria-pressed="true"]{background:var(--jaune); color:var(--sur-jaune)}
+
+/* données */
+.data{border:1px solid var(--encre); padding:8px 14px; margin:12px 0; background:var(--fond-donnees)}
+.data p{margin:.25rem 0}
+.data .data-title{font:700 .95rem var(--f-titre); text-decoration:underline; text-underline-offset:3px}
+.data ul{margin:.2rem 0; padding-left:1.1rem}
+.data ul.cols{columns:2; column-gap:28px}
+@media (max-width:560px){ .data ul.cols{columns:1} }
+
+figure{margin:14px 0}
+.fig img,.fig svg{display:block; width:100%; height:auto; border:1px solid var(--trait-fin); background:var(--fond-image)}
+/* Image nette (consigne du 10/12/2026) : une image n'est jamais affichée plus large que ses pixels. Le générateur
+   peut poser style="width:100%;max-width:<px>" ; sinon, l'image garde sa taille native, réduite si la colonne est étroite. */
+.fig img{width:auto; max-width:100%}
+/* Images centrées (consigne du 10/12/2026), légende comprise. */
+.fig img,.fig svg{margin-left:auto; margin-right:auto}
+.fig figcaption{text-align:center}
+figcaption{font-size:.85rem; color:var(--encre-2); margin-top:4px}
+.fig1 .lead line{stroke:#6B7580; stroke-width:1}
+.fig1 .lab text{font:600 15px var(--f-titre); fill:var(--encre)}
+.fig1 .dir{stroke:var(--encre); stroke-width:3; fill:none}
+.fig1 .dirhead{fill:var(--encre)}
+.split{display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap}
+.small-fig{width:220px; margin:0}
+
+.chain{display:flex; align-items:center; flex-wrap:wrap; gap:0; margin:18px 0 8px}
+.chain-box{border:2px solid var(--encre); padding:8px 10px; min-width:130px; text-align:center; background:var(--fond)}
+.chain-box span{display:block; font-size:.9rem}
+.chain-box b{font:700 .95rem var(--f-titre)}
+.chain-arrow{width:34px; height:2px; background:var(--encre); position:relative; margin:0 2px}
+.chain-arrow::after{content:""; position:absolute; right:-1px; top:-5px; border:6px solid transparent; border-left:9px solid var(--encre); border-right:0}
+.chain figcaption{flex-basis:100%}
+
+table.t{border-collapse:collapse; margin:10px 0; font-size:.93rem; width:100%}
+table.t th,table.t td{border:1px solid var(--trait); padding:4px 8px; text-align:left; vertical-align:top}
+table.t th{background:var(--fond-th); font:600 .88rem var(--f-titre)}
+table.nomencl{width:auto; min-width:210px}
+table.nomencl td:first-child{font-weight:700; text-align:center}
+
+.vec{position:relative; display:inline-block; font-style:italic}
+.vec::before{content:""; position:absolute; left:0; right:-1px; top:-.12em; height:1.2px; background:currentColor}
+.vec::after{content:""; position:absolute; right:-3px; top:-.32em; border:.2em solid transparent; border-left:.36em solid currentColor; border-right:0}
+
+/* ---------- questions ---------- */
+.q{margin:14px 0 6px; padding:10px 0 12px 14px; border-left:3px solid var(--trait-fin)}
+.q.is-ok{border-left-color:var(--vert)} .q.is-ko{border-left-color:var(--rouge)} .q.is-half{border-left-color:var(--orange)}
+.q-stem{margin:0 0 3px}
+.q-num{display:inline-block; font:700 .92rem var(--f-titre); background:var(--encre); color:var(--sur-encre); padding:1px 7px; margin-right:6px; border-radius:2px}
+.q-hint{margin:0 0 8px; font-size:.88rem; color:var(--encre-2)}
+.q-row{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.q-input{flex:1 1 240px; max-width:420px; border:1.5px solid var(--encre-2); background:var(--fond); padding:7px 10px; border-radius:2px}
+.q-input:disabled{background:var(--fond-inactif); color:var(--encre); -webkit-text-fill-color:var(--encre)}
+.is-ok .q-input{border-color:var(--vert); background:var(--vert-pale)}
+.is-half .q-input{border-color:var(--orange); background:var(--orange-pale)}
+.is-ko .q-input{border-color:var(--rouge); background:var(--rouge-pale)}
+.btn{border:1.5px solid var(--encre); background:var(--encre); color:var(--sur-encre); padding:7px 14px; border-radius:2px; cursor:pointer; font-weight:600}
+.btn:hover{background:var(--encre-survol)}
+.btn:disabled{background:#9AA2A8; border-color:#9AA2A8; cursor:not-allowed}
+.btn.ghost{background:var(--fond); color:var(--encre)}
+.btn.ghost:hover{background:var(--jaune-pale)}
+.q-status{font-weight:700; font-size:.95rem}
+.is-ok .q-status{color:var(--vert)} .is-ko .q-status{color:var(--rouge)} .is-half .q-status{color:var(--orange)}
+.q-msg{margin:4px 0 0; font-size:.88rem; color:var(--rouge); min-height:0}
+.q-msg:empty{display:none}
+.q-expl{margin-top:10px; background:var(--fond-expl); border:1px solid var(--trait-fin); padding:8px 14px}
+.is-ok .q-expl{border-top:3px solid var(--vert)} .is-ko .q-expl{border-top:3px solid var(--rouge)} .is-half .q-expl{border-top:3px solid var(--orange)}
+.q-unit-msg{margin:.1rem 0 .4rem; font-weight:600; color:var(--orange)}
+.q-unit-msg[hidden]{display:none}
+.q-expl p{margin:.35rem 0}
+.q-expected span,.q-yours span.lab{font:700 .9rem var(--f-titre)}
+.q-expl ul,.q-expl ol{padding-left:1.2rem; margin:.3rem 0}
+.q-expl li{margin:.2rem 0}
+.cor-imgs{display:flex; gap:14px; flex-wrap:wrap; margin-top:8px}
+.cor-imgs figure{margin:0; flex:1 1 260px}
+.cor-imgs img{border:1px solid var(--trait-fin); background:var(--fond-image); display:block; max-width:100%; margin:0 auto}
+.reveal{animation:reveal .35s ease-out}
+@keyframes reveal{from{opacity:0; transform:translateY(-4px)}to{opacity:1; transform:none}}
+
+/* ---------- FAST ---------- */
+.fast-wrap{overflow-x:auto; padding:6px 0 4px}
+.fast{display:grid; min-width:720px; grid-template-columns:138px 24px 112px 24px minmax(180px,1fr) 18px 178px; grid-auto-rows:minmax(64px,auto);
+  font-size:.84rem; line-height:1.25}
+.fast .box{border:1.5px solid var(--encre); background:var(--fond); padding:6px 8px; align-self:center}
+.fast .fp{grid-column:1; grid-row:1/9; font-weight:700}
+.fast .ft{grid-column:3}
+.fast .ft2{grid-column:5}
+.fast .sol{grid-column:7; align-self:center}
+.fast .sol input{width:100%; border:1.5px dashed var(--encre-2); padding:9px 8px; background:var(--fond); border-radius:0; font-size:.9rem}
+.fast .sol.is-ok input{border:2px solid var(--vert); background:var(--vert-pale)}
+.fast .sol.is-ko input{border:2px solid var(--rouge); background:var(--rouge-pale)}
+.fast .sol .mark{display:block; font-size:.78rem; font-weight:700; margin-top:2px; min-height:1em}
+.fast .sol.is-ok .mark{color:var(--vert)} .fast .sol.is-ko .mark{color:var(--rouge)}
+.fast .cn{position:relative}
+.fast .cn::before{content:""; position:absolute; left:0; right:0; top:50%; border-top:1.5px solid var(--encre)}
+.fast .bus{position:relative}
+.fast .bus::before{content:""; position:absolute; left:0; right:0; top:50%; border-top:1.5px solid var(--encre)}
+.fast .bus::after{content:""; position:absolute; left:0; top:0; bottom:0; border-left:1.5px solid var(--encre)}
+.fast .bus.first::after{top:50%} .fast .bus.last::after{bottom:50%}
+.fast .bus.mid::before{display:none}
+.fast .ft.grp{position:relative}
+.fast .ft.grp::before{content:""; position:absolute; right:100%; width:24px; top:50%; border-top:1.5px solid var(--encre)}
+.fast .dash::before{border-top-style:dashed}
+.fast .note{grid-column:5/8; align-self:center; color:var(--encre-2); font-style:italic; padding-left:8px}
+.fast-foot{display:flex; gap:10px; align-items:center; margin-top:10px; flex-wrap:wrap}
+
+/* ---------- tracés ---------- */
+.sketch{margin:14px 0 6px; padding:10px 0 12px 14px; border-left:3px dashed var(--bleu)}
+.sk-layout{display:flex; flex-direction:column-reverse; gap:8px}
+.sk-main{min-width:0}
+.sk-side{max-width:none}
+.sk-side p,.sk-side ul{margin:.2rem 0}
+.nomencl-grid{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); border:1px solid var(--trait); font-size:.85rem; margin:2px 0 4px}
+.nomencl-grid span{padding:3px 8px; border-right:1px solid var(--trait-fin); border-bottom:1px solid var(--trait-fin)}
+.nomencl-grid b{font-family:var(--f-titre); margin-right:6px}
+@media (max-width:640px){ .nomencl-grid{grid-template-columns:repeat(2, minmax(0,1fr))} }
+.sk-toolbar{display:flex; flex-wrap:wrap; gap:4px; align-items:center; background:var(--fond-outils); border:1px solid var(--trait); border-bottom:0; padding:5px}
+.sk-toolbar button{border:1px solid var(--trait); background:var(--fond); padding:4px 9px; font-size:.86rem; cursor:pointer; border-radius:2px; line-height:1.2}
+.sk-toolbar button[aria-pressed="true"]{background:var(--bleu); color:var(--sur-bleu); border-color:var(--bleu)}
+.sk-toolbar button:disabled{opacity:.45; cursor:not-allowed}
+.sk-toolbar .sep{width:1px; align-self:stretch; background:var(--trait); margin:0 4px}
+.sk-toolbar .tb-group{display:inline-flex; align-items:center; gap:4px; white-space:nowrap}
+.sk-toolbar .tb-lab{font:600 .78rem var(--f-titre); color:var(--encre-2); padding:0 2px}
+.sk-toolbar .zoom-val{font:600 .82rem var(--f-titre); min-width:3.6em; text-align:center}
+.sk-toolbar .btn-drprint{font-weight:600; border-color:var(--encre)}
+.sk-toolbar .btn-drprint:hover{background:var(--jaune-pale)}
+.sk-toolbar .sw{width:24px; height:24px; padding:0; border-radius:50%; border:2px solid #fff; outline:1px solid var(--trait)}
+.sk-toolbar .sw[aria-pressed="true"]{outline:2px solid var(--encre)}
+.sk-toolbar .spacer{flex:1}
+.sk-stage{position:relative; border:1px solid var(--trait); background:var(--fond-image); line-height:0; overflow:hidden}
+.sk-stage.zoomed{overflow:auto; max-height:min(72vh,640px)}
+/* au zoom, seule la largeur pilote la taille : la hauteur suit, sinon l'image est écrasée */
+.sk-stage.zoomed canvas{max-width:none!important; max-height:none!important; height:auto!important}
+.sk-stage canvas{display:block; width:100%; height:auto; touch-action:none; cursor:crosshair}
+.sketch.locked .sk-stage canvas{cursor:default; touch-action:auto}
+.sketch.tool-erase .sk-stage canvas{cursor:cell}
+.sk-toolbar button[data-tool="erase"][aria-pressed="true"]{background:var(--rouge); border-color:var(--rouge)}
+.sk-text{position:absolute; line-height:1.2; font:600 15px var(--f-texte); border:1.5px solid var(--bleu); padding:1px 4px; min-width:90px; background:var(--fond-image); z-index:2}
+.sk-foot{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:8px}
+.sk-meas{font-size:.85rem; color:var(--bleu); font-weight:600}
+.sk-corr-toggle{display:none; align-items:center; gap:6px; font-size:.92rem; cursor:pointer}
+.sketch.revealed .sk-corr-toggle{display:inline-flex}
+.sk-note{font-size:.86rem; color:var(--encre-2)}
+.sketch.is-full{position:fixed; inset:0; z-index:60; background:var(--beton); margin:0; padding:10px; border:0; overflow:auto; display:flex; flex-direction:column}
+.sketch.is-full .sk-side,.sketch.is-full .q-stem,.sketch.is-full .q-expl,.sketch.is-full .sk-note-wrap{display:none}
+.sketch.is-full .sk-layout{flex:1; min-height:0}
+.sketch.is-full .sk-main{display:flex; flex-direction:column; align-items:center; height:100%}
+.sketch.is-full .sk-toolbar{width:100%}
+.sketch.is-full .sk-stage{max-width:100%}
+.sketch.is-full .sk-stage.zoomed{max-height:calc(100vh - 150px); width:100%; align-self:stretch}
+.sketch.is-full .sk-stage canvas{width:auto; max-width:100%; max-height:calc(100vh - 120px)}
+body.sk-full-open{overflow:hidden}
+body.sk-full-open .banner,body.sk-full-open .rail{display:none}
+
+/* ---------- rail d'onglets ---------- */
+.rail{position:fixed; right:0; top:0; bottom:var(--banner); width:var(--rail); z-index:40; display:flex; flex-direction:column;
+  justify-content:center; gap:3px; padding:8px 0}
+.rail .grp{height:14px}
+.tab{display:block; width:100%; border:1.5px solid var(--encre); border-right:0; background:var(--papier); color:var(--encre);
+  font:700 .9rem/1 var(--f-titre); padding:10px 0 10px 4px; cursor:pointer; border-radius:4px 0 0 4px; text-align:center;
+  transform:translateX(6px); transition:transform .15s ease, background .15s}
+.tab.dt{background:var(--jaune); color:var(--sur-jaune)}
+.tab:hover{transform:translateX(0)}
+.tab[aria-selected="true"]{transform:translateX(0); background:var(--fond-bandeau); color:var(--jaune)}
+@media (max-width:760px){ .rail{display:none} }
+
+/* ---------- panneau documents ---------- */
+#docpanel{position:fixed; top:0; bottom:var(--banner); right:var(--rail); width:var(--panel); z-index:45; background:var(--papier);
+  border-left:2px solid var(--encre); box-shadow:-10px 0 28px rgba(28,37,48,.18); display:flex; flex-direction:column;
+  transform:translateX(calc(100% + var(--rail) + 20px)); transition:transform .25s ease; visibility:hidden}
+body.panel-open #docpanel{transform:none; visibility:visible}
+@media (max-width:1180px){ :root{--panel:min(720px, calc(100vw - var(--rail) - 40px))} }
+@media (max-width:760px){ #docpanel{right:0; width:100vw} }
+.dp-head{display:flex; align-items:center; gap:8px; padding:8px 10px; border-bottom:1.5px solid var(--encre); background:var(--fond-attenue); flex-wrap:wrap}
+.dp-head h3{margin:0; font:700 1.05rem/1.2 var(--f-titre); flex:1; min-width:180px}
+.dp-head h3 small{display:block; font:500 .78rem var(--f-titre); color:var(--encre-2)}
+.dp-head button{border:1px solid var(--trait); background:var(--fond); padding:4px 9px; cursor:pointer; border-radius:2px}
+.dp-tabs{display:flex; gap:3px; padding:6px 10px; border-bottom:1px solid var(--trait-fin); overflow-x:auto}
+.dp-tabs button{border:1px solid var(--trait); background:var(--fond); font:700 .82rem var(--f-titre); padding:3px 8px; cursor:pointer; white-space:nowrap; border-radius:2px}
+.dp-tabs button[aria-selected="true"]{background:var(--fond-bandeau); color:var(--jaune); border-color:var(--fond-bandeau)}
+.dp-body{flex:1; overflow:auto; padding:12px; --z:1; background:var(--fond-docs)}
+.doc{display:none}
+.doc.active{display:block}
+.doc .doc-img{display:block; width:calc(var(--z) * min(100%, var(--w, 100%))); max-width:none; background:var(--fond-image); border:1px solid var(--trait-fin); margin:0 auto 8px}
+.doc .doc-text{background:var(--fond); padding:6px 16px; width:calc(var(--z) * 100%); margin:0 auto 8px; font-size:calc(var(--z) * .95rem)}
+.doc .doc-text h3{font:700 1.1rem var(--f-titre)}
+.doc .doc-cap{width:calc(var(--z) * 100%); margin:-2px auto 10px; font-size:.85rem; color:var(--encre-2); background:var(--fond); padding:4px 10px}
+dl.steps dt{font:700 .98rem var(--f-titre); margin-top:10px}
+dl.steps dd{margin:2px 0 0 0}
+
+/* ---------- bandeau de note ---------- */
+.banner{position:fixed; left:0; right:0; bottom:0; height:var(--banner); z-index:50; background:var(--fond-bandeau); color:#fff;
+  display:flex; align-items:center; gap:18px; padding:0 calc(var(--rail) + 14px) 0 18px; border-top:3px solid var(--jaune)}
+.banner .score{font:700 1.7rem/1 var(--f-titre); color:var(--jaune); min-width:5.5ch; white-space:nowrap}
+.banner .score small{font-size:.95rem; color:#fff}
+.banner .lab{font:600 .8rem/1.15 var(--f-titre); color:#C9D1D8}
+.banner .count{font-size:.9rem; color:#E7EBEE}
+.banner .spacer{flex:1}
+.banner .btn-docs{display:none; background:var(--jaune); color:var(--sur-jaune); border:0; padding:8px 12px; font:700 .9rem var(--f-titre); border-radius:2px; cursor:pointer}
+@media (max-width:760px){ .banner{padding:0 12px; gap:10px} .banner .btn-docs{display:block} .banner .count{font-size:.78rem} }
+
+/* ---------- auto-évaluation des tracés ---------- */
+.selfeval{margin:12px 0 4px; border:1.5px solid var(--bleu); background:var(--bleu-pale); padding:10px 14px}
+.selfeval[hidden]{display:none}
+.se-title{margin:0 0 2px; font:700 1rem var(--f-titre)}
+.se-lead{margin:0 0 8px; font-size:.9rem; color:var(--encre-2)}
+.se-item{display:flex; gap:8px; align-items:flex-start; padding:4px 0; border-top:1px solid rgba(31,95,168,.18); cursor:pointer; font-size:.94rem}
+.se-item input{margin-top:.25rem; width:17px; height:17px; flex:0 0 auto; accent-color:var(--bleu)}
+.se-item input:disabled{cursor:default}
+.se-foot{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:10px}
+.se-score{font-weight:700; color:var(--bleu)}
+.sketch.is-ok{border-left-color:var(--vert)} .sketch.is-half{border-left-color:var(--orange)} .sketch.is-ko{border-left-color:var(--rouge)}
+
+/* ---------- récapitulatif ---------- */
+.recap{background:var(--papier); border:2px solid var(--encre); margin:0 0 36px; padding:0 0 18px}
+.recap-head{border-bottom:2px solid var(--encre); padding:14px 20px 12px; background:var(--fond-attenue)}
+.recap-head h2{margin:0 0 4px; font:700 1.5rem var(--f-titre)}
+.recap-head p{margin:0; max-width:74ch}
+.recap-wrap{overflow-x:auto; padding:14px 20px 0}
+.recap-table{min-width:620px}
+.recap-table th[scope="row"]{font-weight:600; text-align:left}
+.recap-table td,.recap-table th{vertical-align:middle}
+.recap-table .rc-note{font:700 1.05rem var(--f-titre); text-align:right; white-space:nowrap}
+.recap-table thead th{white-space:nowrap}
+.recap-table td:nth-child(2),.recap-table td:nth-child(3),.recap-table td:nth-child(6){white-space:nowrap}
+.recap-table th[scope="row"]{width:38%}
+.recap-table tfoot th{background:var(--fond-bandeau); color:#fff; font:700 1.1rem var(--f-titre); border-color:var(--fond-bandeau)}
+.recap-table tfoot th.final-note{color:var(--jaune); text-align:right; white-space:nowrap}
+.recap .final-detail{padding:8px 20px 0; margin:0; max-width:80ch}
+.recap-foot{display:flex; gap:12px; align-items:center; flex-wrap:wrap; padding:14px 20px 0}
+.recap-foot .btn{padding:10px 18px; font-size:1.02rem}
+
+@media (prefers-reduced-motion:reduce){ *{transition:none!important; animation:none!important} }
+
+/* ---------- impression ---------- */
+@media print{
+  @page{size:A4; margin:12mm}
+  :root{--banner:0px}
+  body{background:#fff; padding:0; font-size:10.5pt}
+  .rail,#docpanel,.banner,.btn,.sk-toolbar,.sk-stage,.sk-foot,.fast-foot button,.se-foot,.no-print,.q-msg,.sk-corr-toggle{display:none!important}
+  .print-only{display:block!important}
+  span.print-only{display:inline!important}
+  .page{max-width:none; margin:0!important; padding:0}
+  .part{border:0; margin:0 0 8mm; break-before:auto}
+  .part-head{break-after:avoid}
+  .qbar{break-after:avoid}
+  .q{break-inside:avoid}
+  .q-row .q-status{display:none!important}
+  .q-expl,.q-expl[hidden],.sketch .q-expl[hidden]{display:block!important; background:#fff}
+  .q-unit-msg[hidden]{display:none!important}
+  .q-expl[data-chiffre],.selfeval[data-chiffre]{display:none!important}
+  .q-input{border:1px solid #555!important}
+  .fast-wrap{overflow:visible}
+  .fast{min-width:0; grid-template-columns:120px 16px 100px 16px 1fr 12px 160px; font-size:8pt}
+  .sk-print{display:block!important; width:auto; max-width:100%; max-height:115mm; border:1px solid #999; margin:2px 0 6px; break-inside:avoid}
+  .sk-print:not([src]),.sk-print[src=""]{display:none!important}
+  .sk-print-wrap{display:grid!important; grid-template-columns:1fr; gap:4px}
+  .sk-print-wrap p{margin:2px 0; font:600 9pt var(--f-titre); break-after:avoid}
+  .cor-imgs img{max-height:120mm; width:auto}
+  .print-summary{border:2px solid #000; padding:6px 10px; margin:0 0 6mm}
+  .print-summary strong{font-size:14pt}
+  .selfeval{background:#fff!important; border:1px solid #666; break-inside:avoid}
+  .se-lead{display:none}
+  .recap{break-before:page; border:1.5px solid #000}
+  .recap-head{background:#fff}
+  .recap-wrap{overflow:visible; padding:8px 10px 0}
+  .recap-table{min-width:0; font-size:9.5pt}
+  .recap-table tfoot th{background:#000!important; color:#fff!important; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .recap-foot{display:none}
+  a{color:inherit}
+}
+
+
+/* ==================== PAGE D'ACCUEIL ==================== */
+body.no-mode .page,body.no-mode .rail,body.no-mode .banner,body.no-mode #docpanel{display:none!important}
+body.no-mode{padding-bottom:0}
+body:not(.no-mode) #home{display:none}
+#home{min-height:100vh; padding:32px 20px 48px}
+.home-inner{max-width:1040px; margin:0 auto}
+.home-head{background:var(--papier); border:2px solid var(--encre); border-left:10px solid var(--jaune); padding:20px 24px}
+#home h1{margin:0 0 8px; font:700 clamp(1.7rem,4vw,2.6rem)/1.06 var(--f-titre); letter-spacing:-.01em}
+.home-sub{margin:0; max-width:78ch; color:var(--encre-2)}
+.home-hero{margin:18px 0 0; background:var(--papier); border:1px solid var(--trait); padding:10px}
+.home-hero img{display:block; width:100%; height:auto}
+.home-hero figcaption{margin-top:6px; padding:0 4px}
+.home-facts{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:14px 0 26px}
+.home-facts div{background:var(--fond-bandeau); color:#fff; padding:10px 14px}
+.home-facts b{display:block; font:700 1.25rem var(--f-titre); color:var(--jaune)}
+.home-facts span{font-size:.85rem; color:#D7DDE2}
+@media (max-width:820px){ .home-facts{grid-template-columns:repeat(2,1fr)} }
+.home-choose{font:700 1.4rem var(--f-titre); margin:0 0 12px}
+.modes{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+@media (max-width:820px){ .modes{grid-template-columns:1fr} }
+.mode-card{background:var(--papier); border:2px solid var(--encre); padding:18px 20px 20px; display:flex; flex-direction:column}
+.mode-card.exam{border-color:var(--bleu)}
+.mc-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:2px}
+.mc-tag{font:700 .74rem var(--f-titre); background:var(--jaune); color:var(--sur-jaune); padding:2px 8px; letter-spacing:.04em}
+.mode-card.exam .mc-tag{background:var(--bleu); color:var(--sur-bleu)}
+.mode-card h3{margin:0; font:700 1.35rem var(--f-titre)}
+.mc-lead{margin:2px 0 8px; font-weight:600; color:var(--encre-2)}
+.mode-card ul{margin:0 0 16px; padding-left:1.1rem}
+.mode-card li{margin:.3rem 0}
+.mode-card .btn{margin-top:auto; align-self:flex-start; padding:11px 18px; font-size:1.02rem}
+.mode-card.exam .btn{background:var(--bleu); border-color:var(--bleu); color:var(--sur-bleu)}
+.mode-card.exam .btn:hover{background:var(--bleu-survol)}
+.home-note{margin:18px 0 0}
+
+/* ==================== MODES ==================== */
+body:not(.mode-training) .only-training,body:not(.mode-exam) .only-exam{display:none}
+.print-nograde{display:none}
+.mode-exam .btn-validate,.mode-exam .btn-fast,.mode-exam .btn-sketch,
+.mode-exam:not(.graded) .exam-only-hide{display:none!important}
+.mode-exam:not(.graded) .score-block,.mode-training .exam-block,.mode-exam.graded .exam-block{display:none}
+.mode-exam:not(.graded) #recap-graded,.mode-exam:not(.graded) #recap-foot,
+.mode-exam.graded #exam-submit-wrap,.mode-training #exam-submit-wrap{display:none}
+.banner .exam-state{font:700 1.05rem var(--f-titre); color:var(--jaune)}
+#exam-submit-wrap{padding:16px 20px 4px}
+.es-lead{margin:0 0 10px; max-width:74ch}
+.btn-exam{background:var(--bleu); border-color:var(--bleu); color:var(--sur-bleu); padding:12px 20px; font-size:1.05rem}
+.btn-exam:hover{background:var(--bleu-survol)}
+.es-warn{margin:8px 0 0; color:var(--rouge); font-weight:600}
+.es-warn:empty{display:none}
+
+/* ==================== CHRONOMÈTRE ==================== */
+.timer-block{padding-left:4px}
+.banner .timer{font:700 1.3rem/1 var(--f-titre); color:#fff; font-variant-numeric:tabular-nums}
+.banner .timer.over{color:var(--jaune)}
+@media (max-width:760px){ .banner .count{display:none} }
+
+@media print{
+  #home{display:none!important}
+  body:not(.corrections-open) .print-note-line{display:none!important}
+  body:not(.corrections-open) .print-nograde{display:block!important; font-weight:600}
+  .banner{display:none!important}
+  body:not(.corrections-open) .q-expl,body:not(.corrections-open) .selfeval,
+  body:not(.corrections-open) .sk-print-corr{display:none!important}
+  body:not(.corrections-open) #recap-graded{display:none!important}
+  #exam-submit-wrap{display:none!important}
+}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+<!-- FICHE INTÉGRÉE : invisible, lue par le site au dépôt (format : production/FICHE-INTEGREE.md). À remplir :
+     type ("annale" ou "exercice"), id (3 à 6 mots, minuscules sans accents, tirets ; celui d'une fiche existante en
+     fait une nouvelle version), titre et presentation en entier, filières, thème, notions, source d'une annale…
+     Un champ laissé vide est déduit par le site (identifiant tiré du titre, titre du h1, etc.). -->
+<script type="application/json" id="fiche-industrie-education">{
+  "format": 1,
+  "type": "cours",
+  "id": "traitement-donnees-applications-automate",
+  "titre": "Traiter des données et piloter des actionneurs",
+  "presentation": "Comparer, calculer, convertir et mettre à l'échelle les valeurs d'un capteur, puis programmer des commandes classiques : inverseur de sens, démarrage étoile-triangle, télérupteur, niveau de cuve à hystérésis, et une méthode de dépannage. 4 parties, 18 questions corrigées.",
+  "publics": [
+    "sti2d",
+    "bac-pro-mspc",
+    "bts-ms"
+  ],
+  "theme": "automatisme",
+  "notions": [],
+  "notions_proposees": [],
+  "duree_min": 80,
+  "collection": "automate-programmable",
+  "source": {
+    "editeur": "industrie.education",
+    "url": "",
+    "licence": "oeuvre-personnelle",
+    "reference_autorisation": ""
+  },
+  "requetes": [
+    "mise à l'échelle entrée analogique automate",
+    "NORM_X SCALE_X exemple",
+    "programme inverseur de sens automate",
+    "démarrage étoile triangle automate programme",
+    "régulation niveau hystérésis automate"
+  ],
+  "pistes_image": []
+}</script>
+</head>
+<body class="no-mode">
+
+<nav class="rail" aria-label="Mémos du cours">
+  <button type="button" class="tab dt" data-doc="M1" aria-selected="false" title="Mémo des instructions">M1</button>
+</nav>
+
+<aside id="docpanel" aria-label="Mémos du cours" aria-hidden="true">
+  <div class="dp-head">
+    <h3 id="dp-title">Mémos</h3>
+    <button type="button" id="dp-out" aria-label="Réduire">−</button><span id="dp-zoom" class="small">100 %</span>
+    <button type="button" id="dp-in" aria-label="Agrandir">+</button>
+    <button type="button" id="dp-fit">Ajuster</button>
+    <button type="button" id="dp-close">Fermer</button>
+  </div>
+  <div class="dp-tabs" role="tablist" aria-label="Choisir un mémo">
+    <button type="button" data-doc="M1" aria-selected="false">M1</button>
+  </div>
+  <div class="dp-body">
+    <section class="doc" id="doc-M1" data-title="M1 : Mémo des instructions" data-kind="Mémo">
+      <div class="doc-text"><h3>Mémo des instructions</h3><div style="overflow-x:auto"><table class="t"><thead><tr><th>Famille</th><th>Instructions</th></tr></thead><tbody><tr><td>Comparaison</td><td>==, &lt;&gt;, &gt;, &lt;, &gt;=, &lt;=, IN_RANGE, OUT_RANGE, OK, NOT_OK</td></tr><tr><td>Calcul</td><td>ADD, SUB, MUL, DIV, MOD, ABS, NEG, INC, DEC, CALCULATE</td></tr><tr><td>Sélection</td><td>LIMIT, MIN, MAX, SEL, MUX, DEMUX</td></tr><tr><td>Transfert</td><td>MOVE, MOVE_BLK, UMOVE_BLK, FILL_BLK, SWAP</td></tr><tr><td>Conversion</td><td>CONVERT, ROUND, TRUNC, CEIL, FLOOR, NORM_X, SCALE_X</td></tr><tr><td>Logique sur mots</td><td>AND, OR, XOR, INVERT, SHL, SHR, ROL, ROR</td></tr><tr><td>Contrôle du programme</td><td>JMP, JMPN, LABEL, JMP_LIST, SWITCH, RET</td></tr></tbody></table></div><p><strong>Mise à l'échelle</strong> : NORM_X donne (VALUE − MIN) / (MAX − MIN), entre 0,0 et 1,0 ; SCALE_X donne VALUE × (MAX − MIN) + MIN. Plage nominale d'une entrée analogique : 0 à 27 648 (0–10 V, 0–20 mA, 4–20 mA avec 4 mA = 0).</p><p><strong>Division entière</strong> : 7 / 2 = 3 et 7 MOD 2 = 1.</p></div>
+    </section>
+  </div>
+</aside>
+
+<section id="home" aria-labelledby="home-title">
+  <div class="home-inner">
+    <header class="home-head">
+      <h1 id="home-title">Traiter des données et piloter des actionneurs</h1>
+      <p class="home-sub">Un automate ne manipule pas que des bits : il compare des niveaux, calcule, convertit la valeur brute d'un capteur en bar ou en degrés. Ce cours en fait le tour, puis applique tout aux commandes que l'on rencontre sur les machines, jusqu'à la méthode de dépannage.</p>
+    </header>
+    <figure class="home-hero">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iMzIwIiB2aWV3Qm94PSIwIDAgNjQwIDMyMCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI0ZGRkZGRiIvPjxsaW5lIHgxPSI4MCIgeTE9IjI1MCIgeDI9IjYxMCIgeTI9IjI1MCIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxsaW5lIHgxPSI4MCIgeTE9IjI1MCIgeDI9IjgwIiB5Mj0iMzAiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48bGluZSB4MT0iODAuMCIgeTE9IjI1MCIgeDI9IjgwLjAiIHkyPSIyNTUiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIxIi8+PHRleHQgeD0iODAuMCIgeT0iMjcwIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzZCNzY4MiI+MDwvdGV4dD48bGluZSB4MT0iNzUiIHkxPSIyNTAuMCIgeDI9IjgwIiB5Mj0iMjUwLjAiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIxIi8+PHRleHQgeD0iNzEiIHk9IjI1NC4wIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzZCNzY4MiI+MDwvdGV4dD48bGluZSB4MT0iMjEwLjAiIHkxPSIyNTAiIHgyPSIyMTAuMCIgeTI9IjI1NSIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjEiLz48dGV4dCB4PSIyMTAuMCIgeT0iMjcwIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzZCNzY4MiI+NiA5MTI8L3RleHQ+PGxpbmUgeDE9Ijc1IiB5MT0iMTk3LjUiIHgyPSI4MCIgeTI9IjE5Ny41IiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMSIvPjx0ZXh0IHg9IjcxIiB5PSIyMDEuNSIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiM2Qjc2ODIiPjIsNTwvdGV4dD48bGluZSB4MT0iODAiIHkxPSIxOTcuNSIgeDI9IjYwMCIgeTI9IjE5Ny41IiBzdHJva2U9IiNEM0Q4RDUiIHN0cm9rZS13aWR0aD0iMSIvPjxsaW5lIHgxPSIzNDAuMCIgeTE9IjI1MCIgeDI9IjM0MC4wIiB5Mj0iMjU1IiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMSIvPjx0ZXh0IHg9IjM0MC4wIiB5PSIyNzAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjNkI3NjgyIj4xMyA4MjQ8L3RleHQ+PGxpbmUgeDE9Ijc1IiB5MT0iMTQ1LjAiIHgyPSI4MCIgeTI9IjE0NS4wIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMSIvPjx0ZXh0IHg9IjcxIiB5PSIxNDkuMCIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiM2Qjc2ODIiPjU8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iMTQ1LjAiIHgyPSI2MDAiIHkyPSIxNDUuMCIgc3Ryb2tlPSIjRDNEOEQ1IiBzdHJva2Utd2lkdGg9IjEiLz48bGluZSB4MT0iNDcwLjAiIHkxPSIyNTAiIHgyPSI0NzAuMCIgeTI9IjI1NSIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjEiLz48dGV4dCB4PSI0NzAuMCIgeT0iMjcwIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzZCNzY4MiI+MjAgNzM2PC90ZXh0PjxsaW5lIHgxPSI3NSIgeTE9IjkyLjUiIHgyPSI4MCIgeTI9IjkyLjUiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIxIi8+PHRleHQgeD0iNzEiIHk9Ijk2LjUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjNkI3NjgyIj43LDU8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iOTIuNSIgeDI9IjYwMCIgeTI9IjkyLjUiIHN0cm9rZT0iI0QzRDhENSIgc3Ryb2tlLXdpZHRoPSIxIi8+PGxpbmUgeDE9IjYwMC4wIiB5MT0iMjUwIiB4Mj0iNjAwLjAiIHkyPSIyNTUiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIxIi8+PHRleHQgeD0iNjAwLjAiIHk9IjI3MCIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiM2Qjc2ODIiPjI3IDY0ODwvdGV4dD48bGluZSB4MT0iNzUiIHkxPSI0MC4wIiB4Mj0iODAiIHkyPSI0MC4wIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMSIvPjx0ZXh0IHg9IjcxIiB5PSI0NC4wIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzZCNzY4MiI+MTA8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iNDAuMCIgeDI9IjYwMCIgeTI9IjQwLjAiIHN0cm9rZT0iI0QzRDhENSIgc3Ryb2tlLXdpZHRoPSIxIi8+PGxpbmUgeDE9IjgwIiB5MT0iMjUwIiB4Mj0iNjAwIiB5Mj0iNDAiIHN0cm9rZT0iIzFGNUZBOCIgc3Ryb2tlLXdpZHRoPSIzIi8+PGxpbmUgeDE9IjM0MC4wIiB5MT0iMjUwIiB4Mj0iMzQwLjAiIHkyPSIxNDUuMCIgc3Ryb2tlPSIjQjQyMzE4IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Ii8+PGxpbmUgeDE9IjgwIiB5MT0iMTQ1LjAiIHgyPSIzNDAuMCIgeTI9IjE0NS4wIiBzdHJva2U9IiNCNDIzMTgiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtZGFzaGFycmF5PSI1IDQiLz48Y2lyY2xlIGN4PSIzNDAuMCIgY3k9IjE0NS4wIiByPSI1IiBmaWxsPSIjQjQyMzE4Ii8+PHRleHQgeD0iMzUwLjAiIHk9IjE2NS4wIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI0I0MjMxOCI+MTMgODI0IOKGkiAwLDUg4oaSIDUsMCBiYXI8L3RleHQ+PHRleHQgeD0iNjAwIiB5PSIyOTAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjMUMyNTMwIj52YWxldXIgYnJ1dGUgZHUgbW9kdWxlPC90ZXh0Pjx0ZXh0IHg9Ijc2IiB5PSIyMiIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzFDMjUzMCI+cHJlc3Npb24gKGJhcik8L3RleHQ+PC9zdmc+" alt="Droite de mise à l'échelle : valeur brute de 0 à 27 648 convertie en pression de 0 à 10 bar" width="640" height="320">
+      <figcaption class="small">Mise à l'échelle d'un capteur de pression : la valeur brute du module devient une pression en bar.</figcaption>
+    </figure>
+    <div class="home-facts">
+      <div><b>4 parties</b><span>cours et questions de vérification</span></div>
+      <div><b>1 h 20</b><span>durée conseillée, qui fixe la pondération</span></div>
+      <div><b>1 mémo</b><span>M1 consultable à tout moment</span></div>
+      <div><b>18 questions</b><span>corrigées et expliquées</span></div>
+    </div>
+    <h2 class="home-choose">Choisis ton mode de travail</h2>
+    <div class="modes">
+      <article class="mode-card">
+        <div class="mc-head"><span class="mc-tag">Mode 1</span><h3>Mode entraînement</h3></div>
+        <p class="mc-lead">Pour apprendre en avançant, question par question.</p>
+        <ul><li>Chaque question se valide isolément ; la démarche corrigée s'affiche aussitôt.</li>
+          <li>La note pondérée s'actualise en continu dans le bandeau.</li>
+          <li>Les documents et le chronomètre restent disponibles, sans contrainte de temps.</li></ul>
+        <button type="button" class="btn btn-mode" data-mode="training">Commencer l'entraînement</button>
+      </article>
+      <article class="mode-card exam">
+        <div class="mc-head"><span class="mc-tag">Mode 2</span><h3>Mode examen</h3></div>
+        <p class="mc-lead">Pour vérifier ce qui est acquis, sans aide.</p>
+        <ul><li>Aucune correction et aucune note pendant la composition ; les réponses restent modifiables.</li>
+          <li>Le chronomètre tourne, à comparer à la durée conseillée.</li>
+          <li>En fin de sujet, le bouton « J'ai fini, je fais corriger ma copie » dévoile d'un coup les corrections, les notes par partie et la note globale.</li></ul>
+        <button type="button" class="btn btn-mode" data-mode="exam">Composer en mode examen</button>
+      </article>
+    </div>
+    <p class="home-note small">Le mode se choisit une seule fois : pour en changer, recharge la page. Rien n'est enregistré sur l'ordinateur.</p>
+        <p class="home-note small home-credit">Cours rédigé par industrie.education.</p>
+  </div>
+</section>
+
+<main class="page">
+  <section class="print-only print-summary">
+    <p>Élève : <span class="print-nom"></span> | Copie imprimée le <span class="print-date"></span></p>
+    <p>Mode : <span class="print-mode"></span> | Temps de rédaction : <strong class="print-time"></strong> (durée conseillée : 1 h 20)</p>
+    <p class="print-note-line">Note finale pondérée : <strong class="final-note"></strong></p>
+    <p class="print-nograde">Copie non corrigée : les corrections et la note n'apparaissent qu'après la remise de la copie en mode examen.</p>
+  </section>
+
+  <header class="cartouche">
+    <div class="title">
+      <h1>Traiter des données et piloter des actionneurs</h1>
+      <p>18 questions de vérification, réparties en 4 parties pondérées par leur durée.</p></div>
+    <div class="nom"><label for="nom-eleve">Nom et prénom</label><input id="nom-eleve" type="text" autocomplete="name"></div>
+  </header>
+
+  <div class="consignes">
+    <p class="only-training"><strong>Mode entraînement.</strong> Lis chaque partie, puis réponds aux questions et clique sur « Valider » : une réponse validée est définitive et son explication s'affiche aussitôt.</p>
+    <p class="only-exam"><strong>Mode examen.</strong> Réponds à toutes les questions sans correction ni note : tes réponses restent modifiables jusqu'au bout. Le bouton « J'ai fini, je fais corriger ma copie », en fin de page, dévoile d'un coup les explications et la note.</p>
+    <p>Chaque partie commence par le cours, puis quelques questions vérifient ce qui vient d'être lu. Les noms d'instructions sont ceux de l'environnement TIA Portal (automates S7-1200 et S7-1500). Pour une grandeur physique, écris la valeur et son unité (« 7,5 bar »).</p>
+    <p>Les mémos (M1) s'ouvrent avec les onglets sur le bord droit.</p>
+  </div>
+
+  <section class="part" id="partie-1" aria-labelledby="t-partie-1">
+    <header class="part-head"><div class="part-num" aria-hidden="true">1</div>
+      <div><h2 id="t-partie-1"><span class="sr-only">Partie 1 : </span>Comparer, calculer, sélectionner</h2>
+        <div class="duree">Durée conseillée : 20 min · Barème : 5 points, soit 25,0 % de la note</div></div></header>
+    <div class="part-body">
+      <h4 class="sub">Les comparaisons</h4>
+      <figure class="fig"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OTQiIGhlaWdodD0iMzY4IiB2aWV3Qm94PSIwIDAgNDk0IDM2OCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI0ZGRkZGRiIvPjx0ZXh0IHg9IjE2IiB5PSIzNiIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzZCNzY4MiIgZm9udC1zdHlsZT0iaXRhbGljIj5Db250YWN0IGRlIGNvbXBhcmFpc29uIDogYWxhcm1lIGRlIG5pdmVhdSBoYXV0PC90ZXh0PjxsaW5lIHgxPSIzMCIgeTE9IjgyIiB4Mj0iNzMuMCIgeTI9IjgyIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSI5Ny4wIiB5MT0iODIiIHgyPSIxNDAiIHkyPSI4MiIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iNzMuMCIgeTE9IjY4IiB4Mj0iNzMuMCIgeTI9Ijk2IiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMi41Ii8+PGxpbmUgeDE9Ijk3LjAiIHkxPSI2OCIgeDI9Ijk3LjAiIHkyPSI5NiIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjx0ZXh0IHg9Ijg1LjAiIHk9Ijg3IiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxQzI1MzAiPiZndDs8L3RleHQ+PHRleHQgeD0iODUuMCIgeT0iNjAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFDMjUzMCI+Tml2ZWF1X2N1dmU8L3RleHQ+PHRleHQgeD0iODUuMCIgeT0iMTEzIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzZCNzY4MiI+SW50ICA4MDwvdGV4dD48bGluZSB4MT0iMTQwIiB5MT0iODIiIHgyPSIxODAuMCIgeTI9IjgyIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIyMTAuMCIgeTE9IjgyIiB4Mj0iMjUwIiB5Mj0iODIiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTE4Ni4wLDY3IFExNzYuMCw4MiAxODYuMCw5NyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxwYXRoIGQ9Ik0yMDQuMCw2NyBRMjE0LjAsODIgMjA0LjAsOTciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48dGV4dCB4PSIxOTUuMCIgeT0iNjAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFDMjUzMCI+QWxhcm1lX2hhdXRlPC90ZXh0Pjx0ZXh0IHg9IjE5NS4wIiB5PSIxMTMiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjNkI3NjgyIj4lUTAuNTwvdGV4dD48bGluZSB4MT0iMjUwIiB5MT0iODIiIHgyPSI0NjQuNCIgeTI9IjgyIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIzMCIgeTE9IjQ4IiB4Mj0iMzAiIHkyPSIxMjYiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIzIi8+PGxpbmUgeDE9IjQ2NC40IiB5MT0iNDgiIHgyPSI0NjQuNCIgeTI9IjEyNiIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIxNiIgeT0iMTU0IiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjNkI3NjgyIiBmb250LXN0eWxlPSJpdGFsaWMiPkJvw650ZSBJTl9SQU5HRSA6IGZlbsOqdHJlIGRlIHRlbXDDqXJhdHVyZTwvdGV4dD48bGluZSB4MT0iMzAiIHkxPSIyMjIiIHgyPSIxNDUuMiIgeTI9IjIyMiIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIxNDUuMiIgeT0iMTg4IiB3aWR0aD0iMTI5LjIiIGhlaWdodD0iMTM0IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwOS43OTk5OTk5OTk5OTk5OCIgeT0iMjA2IiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxQzI1MzAiPklOX1JBTkdFIFJlYWw8L3RleHQ+PHRleHQgeD0iMTUxLjIiIHk9IjIyNiIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzFDMjUzMCI+PC90ZXh0Pjx0ZXh0IHg9IjE1MS4yIiB5PSIyNTIiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiMxQzI1MzAiPk1JTjwvdGV4dD48bGluZSB4MT0iMTIzLjE5OTk5OTk5OTk5OTk5IiB5MT0iMjQ4IiB4Mj0iMTQ1LjIiIHkyPSIyNDgiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMTE5LjE5OTk5OTk5OTk5OTk5IiB5PSIyNTIiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjMUY1RkE4Ij4xNS4wPC90ZXh0Pjx0ZXh0IHg9IjE1MS4yIiB5PSIyNzgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiMxQzI1MzAiPlZBTDwvdGV4dD48bGluZSB4MT0iMTIzLjE5OTk5OTk5OTk5OTk5IiB5MT0iMjc0IiB4Mj0iMTQ1LjIiIHkyPSIyNzQiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMTE5LjE5OTk5OTk5OTk5OTk5IiB5PSIyNzgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjMUY1RkE4Ij5UZW1wZXJhdHVyZTwvdGV4dD48dGV4dCB4PSIxNTEuMiIgeT0iMzA0IiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjMUMyNTMwIj5NQVg8L3RleHQ+PGxpbmUgeDE9IjEyMy4xOTk5OTk5OTk5OTk5OSIgeTE9IjMwMCIgeDI9IjE0NS4yIiB5Mj0iMzAwIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjExOS4xOTk5OTk5OTk5OTk5OSIgeT0iMzA0IiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzFGNUZBOCI+MjUuMDwvdGV4dD48dGV4dCB4PSIyNjguNCIgeT0iMjI2IiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzFDMjUzMCI+PC90ZXh0PjxsaW5lIHgxPSIyNzQuNCIgeTE9IjIyMiIgeDI9IjM1NC40IiB5Mj0iMjIyIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIzNTQuNCIgeTE9IjIyMiIgeDI9IjM5NC40IiB5Mj0iMjIyIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSI0MjQuNCIgeTE9IjIyMiIgeDI9IjQ2NC40IiB5Mj0iMjIyIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik00MDAuNCwyMDcgUTM5MC40LDIyMiA0MDAuNCwyMzciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cGF0aCBkPSJNNDE4LjQsMjA3IFE0MjguNCwyMjIgNDE4LjQsMjM3IiBmaWxsPSJub25lIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHRleHQgeD0iNDA5LjQiIHk9IjIwMCIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMUMyNTMwIj5UZW1wX09LPC90ZXh0PjxsaW5lIHgxPSIzMCIgeTE9IjE2NiIgeDI9IjMwIiB5Mj0iMzUyIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMyIvPjxsaW5lIHgxPSI0NjQuNCIgeTE9IjE2NiIgeDI9IjQ2NC40IiB5Mj0iMzUyIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMyIvPjwvc3ZnPg==" alt="Deux réseaux : un contact de comparaison Niveau_cuve supérieur à 80 active une alarme ; une boîte IN_RANGE vérifie que la température est entre 15 et 25" width="494" height="368"><figcaption class="small">Figure 1 : un contact de comparaison conduit tant que la comparaison est vraie ; IN_RANGE vérifie une fenêtre.</figcaption></figure>
+      <p>Les deux valeurs comparées doivent avoir le même type (Int avec Int, Real avec Real) ; sinon, on convertit d'abord avec CONVERT.</p>
+      <ul><li><strong>IN_RANGE</strong> : vrai quand MIN ≤ VAL ≤ MAX. <strong>OUT_RANGE</strong> : vrai quand VAL est en dehors.</li><li><strong>OK / NOT_OK</strong> : vérifient qu'un Real est un nombre valide (ni « pas un nombre », ni infini).</li></ul>
+      <div class="data"><p class="data-title">Erreur fréquente</p><p>Ne teste pas l'égalité de deux Real avec ==. À cause des arrondis, 0,1 + 0,2 n'est pas exactement égal à 0,3. Compare avec ≥ ou ≤, ou teste si l'écart est plus petit qu'une petite tolérance.</p></div>
+      <h4 class="sub">Les calculs</h4>
+      <div style="overflow-x:auto"><table class="t"><thead><tr><th>Instruction</th><th>Rôle</th></tr></thead><tbody><tr><td>ADD, SUB, MUL, DIV</td><td>Les quatre opérations</td></tr><tr><td>MOD</td><td>Reste d'une division entière</td></tr><tr><td>NEG, ABS</td><td>Changement de signe, valeur absolue</td></tr><tr><td>INC, DEC</td><td>Ajoute ou retire 1 à une variable</td></tr><tr><td>SQR, SQRT, EXP, LN, SIN, COS…</td><td>Fonctions mathématiques</td></tr><tr><td>CALCULATE</td><td>Une seule boîte pour toute une expression</td></tr></tbody></table></div>
+      <p>Entrées et sortie ont le même type. En cas de débordement (par exemple 20 000 + 20 000 en Int, qui dépasse 32 767), la sortie ENO passe à 0 et le résultat n'est pas fiable.</p>
+      <div class="data"><p class="data-title">Erreur fréquente</p><p>La division entière tronque : 7 / 2 = 3 et 7 MOD 2 = 1. Pour obtenir 3,5, on convertit d'abord en Real. Dans un calcul de mise à l'échelle, on multiplie d'abord et on divise en dernier, avec une variable intermédiaire en DInt pour ne pas déborder des 16 bits.</p></div>
+      <h4 class="sub">Limiter et sélectionner</h4>
+      <div style="overflow-x:auto"><table class="t"><thead><tr><th>Instruction</th><th>Rôle</th><th>Exemple</th></tr></thead><tbody><tr><td>LIMIT</td><td>Garde une valeur entre MN et MX : en dessous, la sortie vaut MN ; au-dessus, MX</td><td>Protéger une consigne saisie par l'opérateur</td></tr><tr><td>MIN, MAX</td><td>Renvoient la plus petite ou la plus grande des entrées</td><td>Choisir la mesure la plus sévère</td></tr><tr><td>SEL</td><td>Choisit IN0 (G = 0) ou IN1 (G = 1)</td><td>Basculer entre consigne automatique et manuelle</td></tr><tr><td>MUX</td><td>Choisit une entrée parmi plusieurs selon l'entier K ; ELSE si K est hors plage</td><td>Choisir une vitesse selon un numéro de recette</td></tr></tbody></table></div>
+      <p>Place un LIMIT sur toute consigne saisie par un opérateur et sur tout résultat de mise à l'échelle : c'est la protection la moins chère qui soit.</p>
+        <div class="q" id="q1_1" data-q="q1_1">
+          <p class="q-stem"><span class="q-num">Q1.1</span> <strong>Deux variables de type Int valent 17 et 5. Que donne la division 17 / 5 ?</strong></p>
+          <p class="q-hint" id="h-q1_1">Saisis un nombre.</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q1_1" aria-label="Réponse Q1.1" aria-describedby="h-q1_1" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q1_2" data-q="q1_2">
+          <p class="q-stem"><span class="q-num">Q1.2</span> <strong>Et que donne 17 MOD 5 ?</strong></p>
+          <p class="q-hint" id="h-q1_2">Saisis un nombre.</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q1_2" aria-label="Réponse Q1.2" aria-describedby="h-q1_2" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q1_3" data-q="q1_3">
+          <p class="q-stem"><span class="q-num">Q1.3</span> <strong>Une boîte LIMIT a MN = 0 et MX = 100. Son entrée IN vaut 135. Que vaut sa sortie ?</strong></p>
+          <p class="q-hint" id="h-q1_3">Saisis un nombre.</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q1_3" aria-label="Réponse Q1.3" aria-describedby="h-q1_3" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q1_4" data-q="q1_4">
+          <p class="q-stem"><span class="q-num">Q1.4</span> <strong>Une boîte SEL a IN0 = 40, IN1 = 60 et G = 0. Que vaut sa sortie ?</strong></p>
+          <p class="q-hint" id="h-q1_4">Saisis un nombre.</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q1_4" aria-label="Réponse Q1.4" aria-describedby="h-q1_4" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q1_5" data-q="q1_5">
+          <p class="q-stem"><span class="q-num">Q1.5</span> <strong>Est-il prudent de tester l'égalité de deux Real avec l'instruction == ?</strong></p>
+          <p class="q-hint" id="h-q1_5">Commence ta réponse par « oui » ou « non ».</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q1_5" aria-label="Réponse Q1.5" aria-describedby="h-q1_5" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+    </div>
+  </section>
+
+  <section class="part" id="partie-2" aria-labelledby="t-partie-2">
+    <header class="part-head"><div class="part-num" aria-hidden="true">2</div>
+      <div><h2 id="t-partie-2"><span class="sr-only">Partie 2 : </span>Transférer, convertir, mettre à l&#x27;échelle</h2>
+        <div class="duree">Durée conseillée : 20 min · Barème : 5 points, soit 25,0 % de la note</div></div></header>
+    <div class="part-body">
+      <h4 class="sub">Transférer des données</h4>
+      <div style="overflow-x:auto"><table class="t"><thead><tr><th>Instruction</th><th>Rôle</th></tr></thead><tbody><tr><td>MOVE</td><td>Copie une valeur (ou une structure, ou un tableau de même type)</td></tr><tr><td>MOVE_BLK</td><td>Copie COUNT éléments d'un tableau ; peut être interrompue par un bloc plus prioritaire</td></tr><tr><td>UMOVE_BLK</td><td>Même chose, sans interruption possible (données cohérentes)</td></tr><tr><td>FILL_BLK</td><td>Remplit une zone de tableau avec une même valeur (mise à zéro)</td></tr><tr><td>SWAP</td><td>Inverse l'ordre des octets d'un Word ou d'un DWord (échanges avec d'autres équipements)</td></tr></tbody></table></div>
+      <h4 class="sub">Convertir et arrondir</h4>
+      <p>Les conversions qui élargissent (Int vers DInt, Int vers Real) ne perdent rien. Celles qui rétrécissent (DInt vers Int, Real vers Int) peuvent déborder : ENO passe alors à 0. En schéma à contacts, on convertit toujours explicitement avec CONVERT.</p>
+      <div style="overflow-x:auto"><table class="t"><thead><tr><th>Instruction</th><th>Règle</th><th>2,5</th><th>3,5</th><th>−3,7</th></tr></thead><tbody><tr><td>CONVERT, ROUND</td><td>Entier le plus proche ; pile au milieu, l'entier <strong>pair</strong></td><td>2</td><td>4</td><td>−4</td></tr><tr><td>TRUNC</td><td>Supprime la partie décimale</td><td>2</td><td>3</td><td>−3</td></tr><tr><td>CEIL</td><td>Entier supérieur ou égal</td><td>3</td><td>4</td><td>−3</td></tr><tr><td>FLOOR</td><td>Entier inférieur ou égal</td><td>2</td><td>3</td><td>−4</td></tr></tbody></table></div>
+      <h4 class="sub">Mettre à l'échelle une entrée analogique</h4>
+      <p>Un module d'entrées analogiques fournit un entier brut. Pour les plages normalisées (0–10 V, 0–20 mA, 4–20 mA), la plage nominale va de <strong>0 à 27 648</strong> ; en 4–20 mA, 4 mA donne 0. Une valeur un peu au-dessus de 27 648 signale un dépassement ; une valeur très en dessous de 0, un sous-dépassement ou un fil coupé (selon le module, avec le diagnostic de rupture de fil activé).</p>
+      <figure class="fig"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MTgiIGhlaWdodD0iMjUwIiB2aWV3Qm94PSIwIDAgODE4IDI1MCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI0ZGRkZGRiIvPjx0ZXh0IHg9IjE2IiB5PSIzNiIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzZCNzY4MiIgZm9udC1zdHlsZT0iaXRhbGljIj5QcmVzc2lvbiBicnV0ZSBkdSBtb2R1bGUgKDAgw6AgMjcgNjQ4KSDihpIgcHJlc3Npb24gZW4gYmFyICgwIMOgIDEwIGJhcik8L3RleHQ+PGxpbmUgeDE9IjMwIiB5MT0iMTA0IiB4Mj0iMTY2LjgiIHkyPSIxMDQiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMTY2LjgiIHk9IjcwIiB3aWR0aD0iMTYyLjgiIGhlaWdodD0iMTM0IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjI0OC4yMDAwMDAwMDAwMDAwMiIgeT0iODgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFDMjUzMCI+Tk9STV9YIEludCDihpIgUmVhbDwvdGV4dD48dGV4dCB4PSIxNzIuOCIgeT0iMTA4IiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjMUMyNTMwIj5FTjwvdGV4dD48dGV4dCB4PSIxNzIuOCIgeT0iMTM0IiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjMUMyNTMwIj5NSU48L3RleHQ+PGxpbmUgeDE9IjE0NC44IiB5MT0iMTMwIiB4Mj0iMTY2LjgiIHkyPSIxMzAiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMTQwLjgiIHk9IjEzNCIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiMxRjVGQTgiPjA8L3RleHQ+PHRleHQgeD0iMTcyLjgiIHk9IjE2MCIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzFDMjUzMCI+VkFMVUU8L3RleHQ+PGxpbmUgeDE9IjE0NC44IiB5MT0iMTU2IiB4Mj0iMTY2LjgiIHkyPSIxNTYiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMTQwLjgiIHk9IjE2MCIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiMxRjVGQTgiPlByZXNzaW9uX2JydXRlPC90ZXh0Pjx0ZXh0IHg9IjE3Mi44IiB5PSIxODYiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiMxQzI1MzAiPk1BWDwvdGV4dD48bGluZSB4MT0iMTQ0LjgiIHkxPSIxODIiIHgyPSIxNjYuOCIgeTI9IjE4MiIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSIxNDAuOCIgeT0iMTg2IiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzFGNUZBOCI+Mjc2NDg8L3RleHQ+PHRleHQgeD0iMzIzLjYiIHk9IjEwOCIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiMxQzI1MzAiPkVOTzwvdGV4dD48bGluZSB4MT0iMzI5LjYiIHkxPSIxMDQiIHgyPSI0MDkuNiIgeTI9IjEwNCIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSIzMjMuNiIgeT0iMTM0IiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzFDMjUzMCI+T1VUPC90ZXh0PjxsaW5lIHgxPSIzMjkuNiIgeTE9IjEzMCIgeDI9IjM1MS42IiB5Mj0iMTMwIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjM1NS42IiB5PSIxMzQiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiMxRjVGQTgiPiNOb3JtPC90ZXh0PjxsaW5lIHgxPSI0MDkuNiIgeTE9IjEwNCIgeDI9IjQ4MS42IiB5Mj0iMTA0IiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjQ4MS42IiB5PSI3MCIgd2lkdGg9IjE3OS42IiBoZWlnaHQ9IjEzNCIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI1NzEuNCIgeT0iODgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFDMjUzMCI+U0NBTEVfWCBSZWFsIOKGkiBSZWFsPC90ZXh0Pjx0ZXh0IHg9IjQ4Ny42IiB5PSIxMDgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiMxQzI1MzAiPkVOPC90ZXh0Pjx0ZXh0IHg9IjQ4Ny42IiB5PSIxMzQiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiMxQzI1MzAiPk1JTjwvdGV4dD48bGluZSB4MT0iNDU5LjYiIHkxPSIxMzAiIHgyPSI0ODEuNiIgeTI9IjEzMCIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI0NTUuNiIgeT0iMTM0IiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzFGNUZBOCI+MC4wPC90ZXh0Pjx0ZXh0IHg9IjQ4Ny42IiB5PSIxNjAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiMxQzI1MzAiPlZBTFVFPC90ZXh0PjxsaW5lIHgxPSI0NTkuNiIgeTE9IjE1NiIgeDI9IjQ4MS42IiB5Mj0iMTU2IiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjQ1NS42IiB5PSIxNjAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjMUY1RkE4Ij4jTm9ybTwvdGV4dD48dGV4dCB4PSI0ODcuNiIgeT0iMTg2IiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjMUMyNTMwIj5NQVg8L3RleHQ+PGxpbmUgeDE9IjQ1OS42IiB5MT0iMTgyIiB4Mj0iNDgxLjYiIHkyPSIxODIiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNDU1LjYiIHk9IjE4NiIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiMxRjVGQTgiPjEwLjA8L3RleHQ+PHRleHQgeD0iNjU1LjIiIHk9IjEwOCIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiMxQzI1MzAiPkVOTzwvdGV4dD48bGluZSB4MT0iNjYxLjIiIHkxPSIxMDQiIHgyPSI3ODcuNiIgeTI9IjEwNCIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI2NTUuMiIgeT0iMTM0IiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzFDMjUzMCI+T1VUPC90ZXh0PjxsaW5lIHgxPSI2NjEuMiIgeTE9IjEzMCIgeDI9IjY4My4yIiB5Mj0iMTMwIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjY4Ny4yIiB5PSIxMzQiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiMxRjVGQTgiPlByZXNzaW9uX2JhcjwvdGV4dD48bGluZSB4MT0iMzAiIHkxPSI0OCIgeDI9IjMwIiB5Mj0iMjM0IiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMyIvPjxsaW5lIHgxPSI3ODcuNiIgeTE9IjQ4IiB4Mj0iNzg3LjYiIHkyPSIyMzQiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9zdmc+" alt="Réseau : une boîte NORM_X normalise la valeur brute, puis une boîte SCALE_X la convertit en bar" width="818" height="250"><figcaption class="small">Figure 2 : la valeur brute est d'abord normalisée entre 0,0 et 1,0, puis mise à l'échelle entre 0 et 10 bar.</figcaption></figure>
+      <ul><li><strong>NORM_X</strong> : OUT = (VALUE − MIN) / (MAX − MIN), un Real entre 0,0 et 1,0.</li><li><strong>SCALE_X</strong> : OUT = VALUE × (MAX − MIN) + MIN, la grandeur physique.</li><li>Exemple : brut 13 824 / 27 648 = 0,5 ; puis 0,5 × (10,0 − 0,0) + 0,0 = 5,0 bar.</li></ul>
+      <figure class="fig"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iMzIwIiB2aWV3Qm94PSIwIDAgNjQwIDMyMCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI0ZGRkZGRiIvPjxsaW5lIHgxPSI4MCIgeTE9IjI1MCIgeDI9IjYxMCIgeTI9IjI1MCIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxsaW5lIHgxPSI4MCIgeTE9IjI1MCIgeDI9IjgwIiB5Mj0iMzAiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48bGluZSB4MT0iODAuMCIgeTE9IjI1MCIgeDI9IjgwLjAiIHkyPSIyNTUiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIxIi8+PHRleHQgeD0iODAuMCIgeT0iMjcwIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzZCNzY4MiI+MDwvdGV4dD48bGluZSB4MT0iNzUiIHkxPSIyNTAuMCIgeDI9IjgwIiB5Mj0iMjUwLjAiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIxIi8+PHRleHQgeD0iNzEiIHk9IjI1NC4wIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzZCNzY4MiI+MDwvdGV4dD48bGluZSB4MT0iMjEwLjAiIHkxPSIyNTAiIHgyPSIyMTAuMCIgeTI9IjI1NSIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjEiLz48dGV4dCB4PSIyMTAuMCIgeT0iMjcwIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzZCNzY4MiI+NiA5MTI8L3RleHQ+PGxpbmUgeDE9Ijc1IiB5MT0iMTk3LjUiIHgyPSI4MCIgeTI9IjE5Ny41IiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMSIvPjx0ZXh0IHg9IjcxIiB5PSIyMDEuNSIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiM2Qjc2ODIiPjIsNTwvdGV4dD48bGluZSB4MT0iODAiIHkxPSIxOTcuNSIgeDI9IjYwMCIgeTI9IjE5Ny41IiBzdHJva2U9IiNEM0Q4RDUiIHN0cm9rZS13aWR0aD0iMSIvPjxsaW5lIHgxPSIzNDAuMCIgeTE9IjI1MCIgeDI9IjM0MC4wIiB5Mj0iMjU1IiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMSIvPjx0ZXh0IHg9IjM0MC4wIiB5PSIyNzAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjNkI3NjgyIj4xMyA4MjQ8L3RleHQ+PGxpbmUgeDE9Ijc1IiB5MT0iMTQ1LjAiIHgyPSI4MCIgeTI9IjE0NS4wIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMSIvPjx0ZXh0IHg9IjcxIiB5PSIxNDkuMCIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiM2Qjc2ODIiPjU8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iMTQ1LjAiIHgyPSI2MDAiIHkyPSIxNDUuMCIgc3Ryb2tlPSIjRDNEOEQ1IiBzdHJva2Utd2lkdGg9IjEiLz48bGluZSB4MT0iNDcwLjAiIHkxPSIyNTAiIHgyPSI0NzAuMCIgeTI9IjI1NSIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjEiLz48dGV4dCB4PSI0NzAuMCIgeT0iMjcwIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzZCNzY4MiI+MjAgNzM2PC90ZXh0PjxsaW5lIHgxPSI3NSIgeTE9IjkyLjUiIHgyPSI4MCIgeTI9IjkyLjUiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIxIi8+PHRleHQgeD0iNzEiIHk9Ijk2LjUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjNkI3NjgyIj43LDU8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iOTIuNSIgeDI9IjYwMCIgeTI9IjkyLjUiIHN0cm9rZT0iI0QzRDhENSIgc3Ryb2tlLXdpZHRoPSIxIi8+PGxpbmUgeDE9IjYwMC4wIiB5MT0iMjUwIiB4Mj0iNjAwLjAiIHkyPSIyNTUiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIxIi8+PHRleHQgeD0iNjAwLjAiIHk9IjI3MCIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiM2Qjc2ODIiPjI3IDY0ODwvdGV4dD48bGluZSB4MT0iNzUiIHkxPSI0MC4wIiB4Mj0iODAiIHkyPSI0MC4wIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMSIvPjx0ZXh0IHg9IjcxIiB5PSI0NC4wIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzZCNzY4MiI+MTA8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iNDAuMCIgeDI9IjYwMCIgeTI9IjQwLjAiIHN0cm9rZT0iI0QzRDhENSIgc3Ryb2tlLXdpZHRoPSIxIi8+PGxpbmUgeDE9IjgwIiB5MT0iMjUwIiB4Mj0iNjAwIiB5Mj0iNDAiIHN0cm9rZT0iIzFGNUZBOCIgc3Ryb2tlLXdpZHRoPSIzIi8+PGxpbmUgeDE9IjM0MC4wIiB5MT0iMjUwIiB4Mj0iMzQwLjAiIHkyPSIxNDUuMCIgc3Ryb2tlPSIjQjQyMzE4IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Ii8+PGxpbmUgeDE9IjgwIiB5MT0iMTQ1LjAiIHgyPSIzNDAuMCIgeTI9IjE0NS4wIiBzdHJva2U9IiNCNDIzMTgiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtZGFzaGFycmF5PSI1IDQiLz48Y2lyY2xlIGN4PSIzNDAuMCIgY3k9IjE0NS4wIiByPSI1IiBmaWxsPSIjQjQyMzE4Ii8+PHRleHQgeD0iMzUwLjAiIHk9IjE2NS4wIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI0I0MjMxOCI+MTMgODI0IOKGkiAwLDUg4oaSIDUsMCBiYXI8L3RleHQ+PHRleHQgeD0iNjAwIiB5PSIyOTAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjMUMyNTMwIj52YWxldXIgYnJ1dGUgZHUgbW9kdWxlPC90ZXh0Pjx0ZXh0IHg9Ijc2IiB5PSIyMiIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzFDMjUzMCI+cHJlc3Npb24gKGJhcik8L3RleHQ+PC9zdmc+" alt="Droite de mise à l&#x27;échelle de 0 à 27 648 vers 0 à 10 bar, avec le point 13 824 donnant 5 bar" width="640" height="320"><figcaption class="small">Figure 3 : la mise à l'échelle est une simple droite.</figcaption></figure>
+      <div class="data"><p class="data-title">Erreur fréquente</p><p>NORM_X ne borne pas : une valeur brute en dépassement donne un résultat supérieur à 1,0. Borne avec LIMIT et déclenche une alarme pour une entrée hors plage, au lieu de faire confiance à la valeur calculée.</p></div>
+      <p>Bonne pratique : regroupe la mise à l'échelle dans une seule FC réutilisable, pour que tous les capteurs passent par le même code testé.</p>
+        <div class="q" id="q2_1" data-q="q2_1">
+          <p class="q-stem"><span class="q-num">Q2.1</span> <strong>Que donne ROUND(2,5) ?</strong></p>
+          <p class="q-hint" id="h-q2_1">Saisis un nombre.</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q2_1" aria-label="Réponse Q2.1" aria-describedby="h-q2_1" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q2_2" data-q="q2_2">
+          <p class="q-stem"><span class="q-num">Q2.2</span> <strong>Que donne TRUNC(−3,7) ?</strong></p>
+          <p class="q-hint" id="h-q2_2">Saisis un nombre.</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q2_2" aria-label="Réponse Q2.2" aria-describedby="h-q2_2" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q2_3" data-q="q2_3">
+          <p class="q-stem"><span class="q-num">Q2.3</span> <strong>Un capteur de pression 0–10 bar est raccordé sur une entrée 0–10 V. Le module lit la valeur brute 20 736. Quelle est la pression ?</strong></p>
+          <p class="q-hint" id="h-q2_3">Saisis la valeur avec son unité.</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q2_3" aria-label="Réponse Q2.3" aria-describedby="h-q2_3" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q2_4" data-q="q2_4">
+          <p class="q-stem"><span class="q-num">Q2.4</span> <strong>Une sonde de température 0–150 °C fournit un signal 4–20 mA. Le module lit 9 216. Quelle est la température ?</strong></p>
+          <p class="q-hint" id="h-q2_4">Saisis la valeur avec son unité.</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q2_4" aria-label="Réponse Q2.4" aria-describedby="h-q2_4" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q2_5" data-q="q2_5">
+          <p class="q-stem"><span class="q-num">Q2.5</span> <strong>NORM_X borne-t-elle son résultat entre 0,0 et 1,0 quand la valeur brute est en dépassement ?</strong></p>
+          <p class="q-hint" id="h-q2_5">Commence ta réponse par « oui » ou « non ».</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q2_5" aria-label="Réponse Q2.5" aria-describedby="h-q2_5" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+    </div>
+  </section>
+
+  <section class="part" id="partie-3" aria-labelledby="t-partie-3">
+    <header class="part-head"><div class="part-num" aria-hidden="true">3</div>
+      <div><h2 id="t-partie-3"><span class="sr-only">Partie 3 : </span>EN/ENO, sauts et logique sur mots</h2>
+        <div class="duree">Durée conseillée : 15 min · Barème : 3 points, soit 18,8 % de la note</div></div></header>
+    <div class="part-body">
+      <h4 class="sub">EN et ENO</h4>
+      <p><strong>EN</strong> (validation) autorise l'exécution d'une boîte. <strong>ENO</strong> (validation de sortie) vaut 1 seulement si la boîte s'est exécutée sans erreur. En reliant l'ENO d'une boîte à l'EN de la suivante, on construit une chaîne qui s'arrête à la première erreur. Une boîte dont l'EN n'est pas relié s'exécute toujours.</p>
+      <p>On s'en sert pour traiter les erreurs : la fin d'une chaîne de calcul pilote un bit d'erreur ou une alarme.</p>
+      <h4 class="sub">Les sauts</h4>
+      <ul><li><strong>JMP</strong> saute quand le résultat logique vaut 1, <strong>JMPN</strong> quand il vaut 0. La cible est un <strong>LABEL</strong> du même bloc.</li><li><strong>JMP_LIST</strong> et <strong>SWITCH</strong> sautent vers une étiquette parmi plusieurs selon un entier.</li><li><strong>RET</strong> quitte immédiatement le bloc.</li></ul>
+      <div class="data"><p class="data-title">Erreur fréquente</p><p>Les réseaux sautés se figent : leurs sorties gardent leur dernière valeur, et leurs temporisations et fronts cessent de se mettre à jour. On préfère appeler un bloc sous condition, ou utiliser une instruction CASE en texte structuré.</p></div>
+      <h4 class="sub">La logique sur mots</h4>
+      <ul><li><strong>AND</strong> avec un masque garde seulement les bits du masque (extraction). <strong>OR</strong> force des bits à 1. <strong>XOR</strong> inverse des bits choisis. <strong>INVERT</strong> inverse tous les bits.</li><li><strong>SHL / SHR</strong> décalent à gauche ou à droite de N rangs, en faisant entrer des 0. <strong>ROL / ROR</strong> font tourner : les bits qui sortent rentrent de l'autre côté.</li><li>Décaler à gauche de N rangs multiplie par 2<sup>N</sup> ; décaler à droite divise par 2<sup>N</sup>.</li></ul>
+      <p>Exemple : 0011 1100 AND 0000 1111 = 0000 1100. Le masque a gardé les quatre bits de droite. Usages : lire un mot d'état venant d'un variateur, regrouper des indicateurs dans un mot pour une communication.</p>
+      <p>Pour les types signés (Int, DInt), SHR recopie le bit de signe dans les places libérées : une valeur négative reste négative.</p>
+        <div class="q" id="q3_1" data-q="q3_1">
+          <p class="q-stem"><span class="q-num">Q3.1</span> <strong>Que donne 60 AND 15 ? (60 s'écrit 0011 1100 en binaire, 15 s'écrit 0000 1111.)</strong></p>
+          <p class="q-hint" id="h-q3_1">Saisis un nombre.</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q3_1" aria-label="Réponse Q3.1" aria-describedby="h-q3_1" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q3_2" data-q="q3_2">
+          <p class="q-stem"><span class="q-num">Q3.2</span> <strong>Une variable vaut 5. Que vaut-elle après un décalage à gauche de 2 rangs (SHL de 2) ?</strong></p>
+          <p class="q-hint" id="h-q3_2">Saisis un nombre.</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q3_2" aria-label="Réponse Q3.2" aria-describedby="h-q3_2" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q3_3" data-q="q3_3">
+          <p class="q-stem"><span class="q-num">Q3.3</span> <strong>Une boîte ADD déborde et met son ENO à 0. La boîte suivante, dont l'EN est relié à cet ENO, s'exécute-t-elle ?</strong></p>
+          <p class="q-hint" id="h-q3_3">Commence ta réponse par « oui » ou « non ».</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q3_3" aria-label="Réponse Q3.3" aria-describedby="h-q3_3" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+    </div>
+  </section>
+
+  <section class="part" id="partie-4" aria-labelledby="t-partie-4">
+    <header class="part-head"><div class="part-num" aria-hidden="true">4</div>
+      <div><h2 id="t-partie-4"><span class="sr-only">Partie 4 : </span>Commandes classiques et dépannage</h2>
+        <div class="duree">Durée conseillée : 25 min · Barème : 6 points, soit 31,2 % de la note</div></div></header>
+    <div class="part-body">
+      <h4 class="sub">Inverseur de sens avec verrouillage</h4>
+      <figure class="fig"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MjAiIGhlaWdodD0iNDE2IiB2aWV3Qm94PSIwIDAgNTIwIDQxNiI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI0ZGRkZGRiIvPjx0ZXh0IHg9IjE2IiB5PSIzNiIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzZCNzY4MiIgZm9udC1zdHlsZT0iaXRhbGljIj5Sw6lzZWF1IDEgOiBtYXJjaGUgYXZhbnQsIGludGVyZGl0ZSB0YW50IHF1ZSBsYSBtYXJjaGUgYXJyacOocmUgZXN0IGNvbW1hbmTDqWU8L3RleHQ+PGxpbmUgeDE9IjMwIiB5MT0iODIiIHgyPSI3My4wIiB5Mj0iODIiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9Ijk3LjAiIHkxPSI4MiIgeDI9IjE0MCIgeTI9IjgyIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSI3My4wIiB5MT0iNjgiIHgyPSI3My4wIiB5Mj0iOTYiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48bGluZSB4MT0iOTcuMCIgeTE9IjY4IiB4Mj0iOTcuMCIgeTI9Ijk2IiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHRleHQgeD0iODUuMCIgeT0iNjAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFDMjUzMCI+QlBfYXZhbnQ8L3RleHQ+PHRleHQgeD0iODUuMCIgeT0iMTEzIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzZCNzY4MiI+JUkwLjA8L3RleHQ+PGxpbmUgeDE9IjMwIiB5MT0iMTYwIiB4Mj0iNzMuMCIgeTI9IjE2MCIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iOTcuMCIgeTE9IjE2MCIgeDI9IjE0MCIgeTI9IjE2MCIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iNzMuMCIgeTE9IjE0NiIgeDI9IjczLjAiIHkyPSIxNzQiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48bGluZSB4MT0iOTcuMCIgeTE9IjE0NiIgeDI9Ijk3LjAiIHkyPSIxNzQiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48dGV4dCB4PSI4NS4wIiB5PSIxMzgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFDMjUzMCI+QXZhbnQ8L3RleHQ+PHRleHQgeD0iODUuMCIgeT0iMTkxIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzZCNzY4MiI+JVEwLjA8L3RleHQ+PGxpbmUgeDE9IjMwIiB5MT0iODIiIHgyPSIzMCIgeTI9IjE2MCIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMTQwIiB5MT0iODIiIHgyPSIxNDAiIHkyPSIxNjAiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjE0MCIgeTE9IjgyIiB4Mj0iMTgzLjAiIHkyPSI4MiIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMjA3LjAiIHkxPSI4MiIgeDI9IjI1MCIgeTI9IjgyIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIxODMuMCIgeTE9IjY4IiB4Mj0iMTgzLjAiIHkyPSI5NiIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxsaW5lIHgxPSIyMDcuMCIgeTE9IjY4IiB4Mj0iMjA3LjAiIHkyPSI5NiIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjx0ZXh0IHg9IjE5NS4wIiB5PSI2MCIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMUMyNTMwIj5BcnJldDwvdGV4dD48dGV4dCB4PSIxOTUuMCIgeT0iMTEzIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzZCNzY4MiI+JUkwLjI8L3RleHQ+PGxpbmUgeDE9IjI1MCIgeTE9IjgyIiB4Mj0iMjkzLjAiIHkyPSI4MiIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMzE3LjAiIHkxPSI4MiIgeDI9IjM2MCIgeTI9IjgyIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIyOTMuMCIgeTE9IjY4IiB4Mj0iMjkzLjAiIHkyPSI5NiIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxsaW5lIHgxPSIzMTcuMCIgeTE9IjY4IiB4Mj0iMzE3LjAiIHkyPSI5NiIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxsaW5lIHgxPSIyOTYuMCIgeTE9Ijk0IiB4Mj0iMzE0LjAiIHkyPSI3MCIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSIzMDUuMCIgeT0iNjAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFDMjUzMCI+QXJyaWVyZTwvdGV4dD48dGV4dCB4PSIzMDUuMCIgeT0iMTEzIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzZCNzY4MiI+JVEwLjE8L3RleHQ+PGxpbmUgeDE9IjM2MCIgeTE9IjgyIiB4Mj0iNDAwLjAiIHkyPSI4MiIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iNDMwLjAiIHkxPSI4MiIgeDI9IjQ3MCIgeTI9IjgyIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik00MDYuMCw2NyBRMzk2LjAsODIgNDA2LjAsOTciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cGF0aCBkPSJNNDI0LjAsNjcgUTQzNC4wLDgyIDQyNC4wLDk3IiBmaWxsPSJub25lIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHRleHQgeD0iNDE1LjAiIHk9IjYwIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxQzI1MzAiPkF2YW50PC90ZXh0Pjx0ZXh0IHg9IjQxNS4wIiB5PSIxMTMiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjNkI3NjgyIj4lUTAuMDwvdGV4dD48bGluZSB4MT0iNDcwIiB5MT0iODIiIHgyPSI0OTAuMCIgeTI9IjgyIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIzMCIgeTE9IjQ4IiB4Mj0iMzAiIHkyPSIyMDQiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIzIi8+PGxpbmUgeDE9IjQ5MC4wIiB5MT0iNDgiIHgyPSI0OTAuMCIgeTI9IjIwNCIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIxNiIgeT0iMjMyIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjNkI3NjgyIiBmb250LXN0eWxlPSJpdGFsaWMiPlLDqXNlYXUgMiA6IG1hcmNoZSBhcnJpw6hyZSwgaW50ZXJkaXRlIHRhbnQgcXVlIGxhIG1hcmNoZSBhdmFudCBlc3QgY29tbWFuZMOpZTwvdGV4dD48bGluZSB4MT0iMzAiIHkxPSIyNzgiIHgyPSI3My4wIiB5Mj0iMjc4IiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSI5Ny4wIiB5MT0iMjc4IiB4Mj0iMTQwIiB5Mj0iMjc4IiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSI3My4wIiB5MT0iMjY0IiB4Mj0iNzMuMCIgeTI9IjI5MiIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxsaW5lIHgxPSI5Ny4wIiB5MT0iMjY0IiB4Mj0iOTcuMCIgeTI9IjI5MiIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjx0ZXh0IHg9Ijg1LjAiIHk9IjI1NiIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMUMyNTMwIj5CUF9hcnJpZXJlPC90ZXh0Pjx0ZXh0IHg9Ijg1LjAiIHk9IjMwOSIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiM2Qjc2ODIiPiVJMC4xPC90ZXh0PjxsaW5lIHgxPSIzMCIgeTE9IjM1NiIgeDI9IjczLjAiIHkyPSIzNTYiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9Ijk3LjAiIHkxPSIzNTYiIHgyPSIxNDAiIHkyPSIzNTYiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjczLjAiIHkxPSIzNDIiIHgyPSI3My4wIiB5Mj0iMzcwIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMi41Ii8+PGxpbmUgeDE9Ijk3LjAiIHkxPSIzNDIiIHgyPSI5Ny4wIiB5Mj0iMzcwIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHRleHQgeD0iODUuMCIgeT0iMzM0IiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxQzI1MzAiPkFycmllcmU8L3RleHQ+PHRleHQgeD0iODUuMCIgeT0iMzg3IiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzZCNzY4MiI+JVEwLjE8L3RleHQ+PGxpbmUgeDE9IjMwIiB5MT0iMjc4IiB4Mj0iMzAiIHkyPSIzNTYiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjE0MCIgeTE9IjI3OCIgeDI9IjE0MCIgeTI9IjM1NiIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMTQwIiB5MT0iMjc4IiB4Mj0iMTgzLjAiIHkyPSIyNzgiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjIwNy4wIiB5MT0iMjc4IiB4Mj0iMjUwIiB5Mj0iMjc4IiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIxODMuMCIgeTE9IjI2NCIgeDI9IjE4My4wIiB5Mj0iMjkyIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMi41Ii8+PGxpbmUgeDE9IjIwNy4wIiB5MT0iMjY0IiB4Mj0iMjA3LjAiIHkyPSIyOTIiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48dGV4dCB4PSIxOTUuMCIgeT0iMjU2IiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxQzI1MzAiPkFycmV0PC90ZXh0Pjx0ZXh0IHg9IjE5NS4wIiB5PSIzMDkiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjNkI3NjgyIj4lSTAuMjwvdGV4dD48bGluZSB4MT0iMjUwIiB5MT0iMjc4IiB4Mj0iMjkzLjAiIHkyPSIyNzgiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjMxNy4wIiB5MT0iMjc4IiB4Mj0iMzYwIiB5Mj0iMjc4IiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIyOTMuMCIgeTE9IjI2NCIgeDI9IjI5My4wIiB5Mj0iMjkyIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMi41Ii8+PGxpbmUgeDE9IjMxNy4wIiB5MT0iMjY0IiB4Mj0iMzE3LjAiIHkyPSIyOTIiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48bGluZSB4MT0iMjk2LjAiIHkxPSIyOTAiIHgyPSIzMTQuMCIgeTI9IjI2NiIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSIzMDUuMCIgeT0iMjU2IiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxQzI1MzAiPkF2YW50PC90ZXh0Pjx0ZXh0IHg9IjMwNS4wIiB5PSIzMDkiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjNkI3NjgyIj4lUTAuMDwvdGV4dD48bGluZSB4MT0iMzYwIiB5MT0iMjc4IiB4Mj0iNDAwLjAiIHkyPSIyNzgiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjQzMC4wIiB5MT0iMjc4IiB4Mj0iNDcwIiB5Mj0iMjc4IiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik00MDYuMCwyNjMgUTM5Ni4wLDI3OCA0MDYuMCwyOTMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cGF0aCBkPSJNNDI0LjAsMjYzIFE0MzQuMCwyNzggNDI0LjAsMjkzIiBmaWxsPSJub25lIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHRleHQgeD0iNDE1LjAiIHk9IjI1NiIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMUMyNTMwIj5BcnJpZXJlPC90ZXh0Pjx0ZXh0IHg9IjQxNS4wIiB5PSIzMDkiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjNkI3NjgyIj4lUTAuMTwvdGV4dD48bGluZSB4MT0iNDcwIiB5MT0iMjc4IiB4Mj0iNDkwLjAiIHkyPSIyNzgiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjMwIiB5MT0iMjQ0IiB4Mj0iMzAiIHkyPSI0MDAiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIzIi8+PGxpbmUgeDE9IjQ5MC4wIiB5MT0iMjQ0IiB4Mj0iNDkwLjAiIHkyPSI0MDAiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9zdmc+" alt="Deux réseaux d&#x27;auto-maintien : avant et arrière, chacun bloqué par un contact à ouverture de l&#x27;autre sortie" width="520" height="416"><figcaption class="small">Figure 4 : chaque sens est bloqué par un contact à ouverture de la sortie opposée.</figcaption></figure>
+      <p>Chaque réseau est un auto-maintien classique, avec un contact à ouverture de la sortie opposée en plus. La marche avant ne peut pas démarrer tant que la marche arrière est commandée, et inversement. Si l'on appuie sur les deux boutons, le premier sens commandé reste actif.</p>
+      <div class="data"><p class="data-title">Bonne pratique</p><p>Ajoute toujours un verrouillage matériel (mécanique, ou par les contacts auxiliaires des contacteurs) : le logiciel seul ne suffit jamais pour un inverseur. Prévois aussi un court temps mort à l'inversion, pour que le moteur s'arrête avant de repartir dans l'autre sens.</p></div>
+      <h4 class="sub">Démarrage étoile-triangle</h4>
+      <ol><li>Le contacteur de ligne K1 s'auto-maintient avec Marche, Arrêt et le relais thermique.</li><li>En même temps, la temporisation d'étoile démarre (en général 5 à 10 s) et le contacteur étoile K3 se ferme.</li><li>À la fin de la temporisation, K3 s'ouvre. Un temps mort d'environ 100 ms laisse l'arc électrique s'éteindre.</li><li>Le contacteur triangle K2 se ferme. K2 et K3 sont verrouillés par des contacts à ouverture : ils ne peuvent jamais être fermés ensemble, ce qui mettrait le réseau en court-circuit.</li></ol>
+      <p>En étoile, chaque enroulement du moteur ne reçoit que la tension simple, √3 fois plus faible : le courant et le couple de démarrage sont divisés par 3. On y ajoute le verrouillage matériel et la surveillance du retour d'état des contacteurs.</p>
+      <h4 class="sub">Télérupteur : un seul bouton pour allumer et éteindre</h4>
+      <figure class="fig"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NTYiIGhlaWdodD0iMzM4IiB2aWV3Qm94PSIwIDAgNDU2IDMzOCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI0ZGRkZGRiIvPjx0ZXh0IHg9IjE2IiB5PSIzNiIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzZCNzY4MiIgZm9udC1zdHlsZT0iaXRhbGljIj5Sw6lzZWF1IDEgOiB1bmUgaW1wdWxzaW9uIGQmI3gyNzt1biBjeWNsZSDDoCBjaGFxdWUgYXBwdWk8L3RleHQ+PGxpbmUgeDE9IjMwIiB5MT0iODIiIHgyPSI3My4wIiB5Mj0iODIiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9Ijk3LjAiIHkxPSI4MiIgeDI9IjE0MCIgeTI9IjgyIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSI3My4wIiB5MT0iNjgiIHgyPSI3My4wIiB5Mj0iOTYiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48bGluZSB4MT0iOTcuMCIgeTE9IjY4IiB4Mj0iOTcuMCIgeTI9Ijk2IiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHRleHQgeD0iODUuMCIgeT0iODciIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFDMjUzMCI+UDwvdGV4dD48dGV4dCB4PSI4NS4wIiB5PSI2MCIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMUMyNTMwIj5Cb3V0b248L3RleHQ+PHRleHQgeD0iODUuMCIgeT0iMTEzIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzZCNzY4MiI+JUkwLjA8L3RleHQ+PGxpbmUgeDE9IjE0MCIgeTE9IjgyIiB4Mj0iMTgwLjAiIHkyPSI4MiIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMjEwLjAiIHkxPSI4MiIgeDI9IjI1MCIgeTI9IjgyIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0xODYuMCw2NyBRMTc2LjAsODIgMTg2LjAsOTciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cGF0aCBkPSJNMjA0LjAsNjcgUTIxNC4wLDgyIDIwNC4wLDk3IiBmaWxsPSJub25lIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHRleHQgeD0iMTk1LjAiIHk9IjYwIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxQzI1MzAiPkltcHVsc2lvbjwvdGV4dD48dGV4dCB4PSIxOTUuMCIgeT0iMTEzIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzZCNzY4MiI+JU0yMC4wPC90ZXh0PjxsaW5lIHgxPSIyNTAiIHkxPSI4MiIgeDI9IjQyNi4wIiB5Mj0iODIiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjMwIiB5MT0iNDgiIHgyPSIzMCIgeTI9IjEyNiIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjMiLz48bGluZSB4MT0iNDI2LjAiIHkxPSI0OCIgeDI9IjQyNi4wIiB5Mj0iMTI2IiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMyIvPjx0ZXh0IHg9IjE2IiB5PSIxNTQiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiM2Qjc2ODIiIGZvbnQtc3R5bGU9Iml0YWxpYyI+UsOpc2VhdSAyIDogTGFtcGUgPSBMYW1wZSBPVSBFWENMVVNJRiBJbXB1bHNpb24sIGVuIHVuIHNldWwgcsOpc2VhdTwvdGV4dD48bGluZSB4MT0iMzAiIHkxPSIyMDAiIHgyPSI3My4wIiB5Mj0iMjAwIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSI5Ny4wIiB5MT0iMjAwIiB4Mj0iMTQwIiB5Mj0iMjAwIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSI3My4wIiB5MT0iMTg2IiB4Mj0iNzMuMCIgeTI9IjIxNCIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxsaW5lIHgxPSI5Ny4wIiB5MT0iMTg2IiB4Mj0iOTcuMCIgeTI9IjIxNCIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjx0ZXh0IHg9Ijg1LjAiIHk9IjE3OCIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMUMyNTMwIj5JbXB1bHNpb248L3RleHQ+PGxpbmUgeDE9IjE0MCIgeTE9IjIwMCIgeDI9IjE4My4wIiB5Mj0iMjAwIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIyMDcuMCIgeTE9IjIwMCIgeDI9IjI1MCIgeTI9IjIwMCIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMTgzLjAiIHkxPSIxODYiIHgyPSIxODMuMCIgeTI9IjIxNCIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxsaW5lIHgxPSIyMDcuMCIgeTE9IjE4NiIgeDI9IjIwNy4wIiB5Mj0iMjE0IiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMi41Ii8+PGxpbmUgeDE9IjE4Ni4wIiB5MT0iMjEyIiB4Mj0iMjA0LjAiIHkyPSIxODgiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMTk1LjAiIHk9IjE3OCIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMUMyNTMwIj5MYW1wZTwvdGV4dD48bGluZSB4MT0iMzAiIHkxPSIyNzgiIHgyPSI3My4wIiB5Mj0iMjc4IiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSI5Ny4wIiB5MT0iMjc4IiB4Mj0iMTQwIiB5Mj0iMjc4IiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSI3My4wIiB5MT0iMjY0IiB4Mj0iNzMuMCIgeTI9IjI5MiIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxsaW5lIHgxPSI5Ny4wIiB5MT0iMjY0IiB4Mj0iOTcuMCIgeTI9IjI5MiIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxsaW5lIHgxPSI3Ni4wIiB5MT0iMjkwIiB4Mj0iOTQuMCIgeTI9IjI2NiIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI4NS4wIiB5PSIyNTYiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFDMjUzMCI+SW1wdWxzaW9uPC90ZXh0PjxsaW5lIHgxPSIxNDAiIHkxPSIyNzgiIHgyPSIxODMuMCIgeTI9IjI3OCIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMjA3LjAiIHkxPSIyNzgiIHgyPSIyNTAiIHkyPSIyNzgiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjE4My4wIiB5MT0iMjY0IiB4Mj0iMTgzLjAiIHkyPSIyOTIiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48bGluZSB4MT0iMjA3LjAiIHkxPSIyNjQiIHgyPSIyMDcuMCIgeTI9IjI5MiIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjx0ZXh0IHg9IjE5NS4wIiB5PSIyNTYiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFDMjUzMCI+TGFtcGU8L3RleHQ+PGxpbmUgeDE9IjMwIiB5MT0iMjAwIiB4Mj0iMzAiIHkyPSIyNzgiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjI1MCIgeTE9IjIwMCIgeDI9IjI1MCIgeTI9IjI3OCIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMjUwIiB5MT0iMjAwIiB4Mj0iMjkwLjAiIHkyPSIyMDAiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjMyMC4wIiB5MT0iMjAwIiB4Mj0iMzYwIiB5Mj0iMjAwIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0yOTYuMCwxODUgUTI4Ni4wLDIwMCAyOTYuMCwyMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cGF0aCBkPSJNMzE0LjAsMTg1IFEzMjQuMCwyMDAgMzE0LjAsMjE1IiBmaWxsPSJub25lIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHRleHQgeD0iMzA1LjAiIHk9IjE3OCIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMUMyNTMwIj5MYW1wZTwvdGV4dD48dGV4dCB4PSIzMDUuMCIgeT0iMjMxIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzZCNzY4MiI+JVEwLjA8L3RleHQ+PGxpbmUgeDE9IjM2MCIgeTE9IjIwMCIgeDI9IjQyNi4wIiB5Mj0iMjAwIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIzMCIgeTE9IjE2NiIgeDI9IjMwIiB5Mj0iMzIyIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMyIvPjxsaW5lIHgxPSI0MjYuMCIgeTE9IjE2NiIgeDI9IjQyNi4wIiB5Mj0iMzIyIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMyIvPjwvc3ZnPg==" alt="Deux réseaux : le front du bouton crée une impulsion, puis la lampe prend la valeur Lampe OU EXCLUSIF Impulsion" width="456" height="338"><figcaption class="small">Figure 5 : télérupteur par OU exclusif, en un seul réseau.</figcaption></figure>
+      <p>La fausse bonne idée : un réseau met la lampe à 1 si Impulsion ET NON Lampe, un second la met à 0 si Impulsion ET Lampe. Dans le même cycle, le premier réseau allume la lampe ; le second voit alors Lampe = 1 et Impulsion = 1, et l'éteint aussitôt. La lampe ne change jamais d'état.</p>
+      <p>La solution : un seul réseau, Lampe := Lampe XOR Impulsion. Il lit l'état de la lampe avant de le modifier, et bascule donc exactement une fois par appui. Le programme s'exécute de haut en bas : un bit modifié dans un réseau est vu immédiatement par le réseau suivant.</p>
+      <h4 class="sub">Niveau de cuve à hystérésis</h4>
+      <figure class="fig"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNzMiIGhlaWdodD0iMjYwIiB2aWV3Qm94PSIwIDAgMzczIDI2MCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI0ZGRkZGRiIvPjx0ZXh0IHg9IjE2IiB5PSIzNiIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzZCNzY4MiIgZm9udC1zdHlsZT0iaXRhbGljIj5Sw6lzZWF1IDEgOiBuaXZlYXUgYmFzLCBsYSBwb21wZSBkw6ltYXJyZSAobWlzZSDDoCAxKTwvdGV4dD48bGluZSB4MT0iMzAiIHkxPSI4MiIgeDI9IjczLjAiIHkyPSI4MiIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iOTcuMCIgeTE9IjgyIiB4Mj0iMTQwIiB5Mj0iODIiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjczLjAiIHkxPSI2OCIgeDI9IjczLjAiIHkyPSI5NiIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxsaW5lIHgxPSI5Ny4wIiB5MT0iNjgiIHgyPSI5Ny4wIiB5Mj0iOTYiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48dGV4dCB4PSI4NS4wIiB5PSI4NyIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMUMyNTMwIj4mbHQ7PC90ZXh0Pjx0ZXh0IHg9Ijg1LjAiIHk9IjYwIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxQzI1MzAiPk5pdmVhdTwvdGV4dD48dGV4dCB4PSI4NS4wIiB5PSIxMTMiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjNkI3NjgyIj5JbnQgIDIwPC90ZXh0PjxsaW5lIHgxPSIxNDAiIHkxPSI4MiIgeDI9IjE4MC4wIiB5Mj0iODIiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjIxMC4wIiB5MT0iODIiIHgyPSIyNTAiIHkyPSI4MiIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMTg2LjAsNjcgUTE3Ni4wLDgyIDE4Ni4wLDk3IiBmaWxsPSJub25lIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHBhdGggZD0iTTIwNC4wLDY3IFEyMTQuMCw4MiAyMDQuMCw5NyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjx0ZXh0IHg9IjE5NS4wIiB5PSI4NyIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMUMyNTMwIj5TPC90ZXh0Pjx0ZXh0IHg9IjE5NS4wIiB5PSI2MCIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMUMyNTMwIj5Qb21wZTwvdGV4dD48dGV4dCB4PSIxOTUuMCIgeT0iMTEzIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzZCNzY4MiI+JVEwLjI8L3RleHQ+PGxpbmUgeDE9IjI1MCIgeTE9IjgyIiB4Mj0iMzQyLjgiIHkyPSI4MiIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMzAiIHkxPSI0OCIgeDI9IjMwIiB5Mj0iMTI2IiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMyIvPjxsaW5lIHgxPSIzNDIuOCIgeTE9IjQ4IiB4Mj0iMzQyLjgiIHkyPSIxMjYiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHRleHQgeD0iMTYiIHk9IjE1NCIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzZCNzY4MiIgZm9udC1zdHlsZT0iaXRhbGljIj5Sw6lzZWF1IDIgOiBuaXZlYXUgaGF1dCwgbGEgcG9tcGUgcyYjeDI3O2FycsOqdGUgKG1pc2Ugw6AgMCk8L3RleHQ+PGxpbmUgeDE9IjMwIiB5MT0iMjAwIiB4Mj0iNzMuMCIgeTI9IjIwMCIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iOTcuMCIgeTE9IjIwMCIgeDI9IjE0MCIgeTI9IjIwMCIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iNzMuMCIgeTE9IjE4NiIgeDI9IjczLjAiIHkyPSIyMTQiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48bGluZSB4MT0iOTcuMCIgeTE9IjE4NiIgeDI9Ijk3LjAiIHkyPSIyMTQiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48dGV4dCB4PSI4NS4wIiB5PSIyMDUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFDMjUzMCI+Jmd0OzwvdGV4dD48dGV4dCB4PSI4NS4wIiB5PSIxNzgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFDMjUzMCI+Tml2ZWF1PC90ZXh0Pjx0ZXh0IHg9Ijg1LjAiIHk9IjIzMSIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiM2Qjc2ODIiPkludCAgODA8L3RleHQ+PGxpbmUgeDE9IjE0MCIgeTE9IjIwMCIgeDI9IjE4MC4wIiB5Mj0iMjAwIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIyMTAuMCIgeTE9IjIwMCIgeDI9IjI1MCIgeTI9IjIwMCIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMTg2LjAsMTg1IFExNzYuMCwyMDAgMTg2LjAsMjE1IiBmaWxsPSJub25lIiBzdHJva2U9IiMxQzI1MzAiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHBhdGggZD0iTTIwNC4wLDE4NSBRMjE0LjAsMjAwIDIwNC4wLDIxNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUMyNTMwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjx0ZXh0IHg9IjE5NS4wIiB5PSIyMDUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFDMjUzMCI+UjwvdGV4dD48dGV4dCB4PSIxOTUuMCIgeT0iMTc4IiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxQzI1MzAiPlBvbXBlPC90ZXh0Pjx0ZXh0IHg9IjE5NS4wIiB5PSIyMzEiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjNkI3NjgyIj4lUTAuMjwvdGV4dD48bGluZSB4MT0iMjUwIiB5MT0iMjAwIiB4Mj0iMzQyLjgiIHkyPSIyMDAiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjMwIiB5MT0iMTY2IiB4Mj0iMzAiIHkyPSIyNDQiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIzIi8+PGxpbmUgeDE9IjM0Mi44IiB5MT0iMTY2IiB4Mj0iMzQyLjgiIHkyPSIyNDQiIHN0cm9rZT0iIzFDMjUzMCIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9zdmc+" alt="Deux réseaux : niveau inférieur à 20 met la pompe à 1, niveau supérieur à 80 la met à 0" width="373" height="260"><figcaption class="small">Figure 6 : deux comparaisons commandent la mise à 1 et la mise à 0 de la pompe.</figcaption></figure>
+      <figure class="fig"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgNzYwIDI0MCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI0ZGRkZGRiIvPjxsaW5lIHgxPSI5Mi4wIiB5MT0iMjAiIHgyPSI5Mi4wIiB5Mj0iMjAwIiBzdHJva2U9IiNEM0Q4RDUiIHN0cm9rZS13aWR0aD0iMSIvPjx0ZXh0IHg9IjkyLjAiIHk9IjIxOCIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiM2Qjc2ODIiPjA8L3RleHQ+PGxpbmUgeDE9IjE4NC4wIiB5MT0iMjAiIHgyPSIxODQuMCIgeTI9IjIwMCIgc3Ryb2tlPSIjRDNEOEQ1IiBzdHJva2Utd2lkdGg9IjEiLz48dGV4dCB4PSIxODQuMCIgeT0iMjE4IiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzZCNzY4MiI+MjwvdGV4dD48bGluZSB4MT0iMjc2LjAiIHkxPSIyMCIgeDI9IjI3Ni4wIiB5Mj0iMjAwIiBzdHJva2U9IiNEM0Q4RDUiIHN0cm9rZS13aWR0aD0iMSIvPjx0ZXh0IHg9IjI3Ni4wIiB5PSIyMTgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjNkI3NjgyIj40PC90ZXh0PjxsaW5lIHgxPSIzNjguMCIgeTE9IjIwIiB4Mj0iMzY4LjAiIHkyPSIyMDAiIHN0cm9rZT0iI0QzRDhENSIgc3Ryb2tlLXdpZHRoPSIxIi8+PHRleHQgeD0iMzY4LjAiIHk9IjIxOCIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiM2Qjc2ODIiPjY8L3RleHQ+PGxpbmUgeDE9IjQ2MC4wIiB5MT0iMjAiIHgyPSI0NjAuMCIgeTI9IjIwMCIgc3Ryb2tlPSIjRDNEOEQ1IiBzdHJva2Utd2lkdGg9IjEiLz48dGV4dCB4PSI0NjAuMCIgeT0iMjE4IiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzZCNzY4MiI+ODwvdGV4dD48bGluZSB4MT0iNTUyLjAiIHkxPSIyMCIgeDI9IjU1Mi4wIiB5Mj0iMjAwIiBzdHJva2U9IiNEM0Q4RDUiIHN0cm9rZS13aWR0aD0iMSIvPjx0ZXh0IHg9IjU1Mi4wIiB5PSIyMTgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjNkI3NjgyIj4xMDwvdGV4dD48bGluZSB4MT0iNjQ0LjAiIHkxPSIyMCIgeDI9IjY0NC4wIiB5Mj0iMjAwIiBzdHJva2U9IiNEM0Q4RDUiIHN0cm9rZS13aWR0aD0iMSIvPjx0ZXh0IHg9IjY0NC4wIiB5PSIyMTgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjNkI3NjgyIj4xMjwvdGV4dD48bGluZSB4MT0iNzM2LjAiIHkxPSIyMCIgeDI9IjczNi4wIiB5Mj0iMjAwIiBzdHJva2U9IiNEM0Q4RDUiIHN0cm9rZS13aWR0aD0iMSIvPjx0ZXh0IHg9IjczNi4wIiB5PSIyMTgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjNkI3NjgyIj4xNDwvdGV4dD48dGV4dCB4PSI3MzYiIHk9IjIzNCIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiM2Qjc2ODIiPnQgKHMpPC90ZXh0PjxsaW5lIHgxPSIyNzYuMCIgeTE9IjE0IiB4Mj0iMjc2LjAiIHkyPSIyMDAiIHN0cm9rZT0iIzFGNUZBOCIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1kYXNoYXJyYXk9IjQgMyIvPjx0ZXh0IHg9IjI3OS4wIiB5PSIxNCIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzFGNUZBOCI+MjAgJSA6IG1hcmNoZTwvdGV4dD48bGluZSB4MT0iNDYwLjAiIHkxPSIxNCIgeDI9IjQ2MC4wIiB5Mj0iMjAwIiBzdHJva2U9IiMxRjVGQTgiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtZGFzaGFycmF5PSI0IDMiLz48dGV4dCB4PSI0NjMuMCIgeT0iMTQiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiMxRjVGQTgiPjgwICUgOiBhcnLDqnQ8L3RleHQ+PGxpbmUgeDE9IjY0NC4wIiB5MT0iMTQiIHgyPSI2NDQuMCIgeTI9IjIwMCIgc3Ryb2tlPSIjMUY1RkE4IiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWRhc2hhcnJheT0iNCAzIi8+PHRleHQgeD0iNjQ3LjAiIHk9IjE0IiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjMUY1RkE4Ij4yMCAlIDogbWFyY2hlPC90ZXh0Pjx0ZXh0IHg9IjgyIiB5PSI3MS4wIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxQzI1MzAiPk5pdmVhdTwvdGV4dD48bGluZSB4MT0iOTIiIHkxPSIxMDIiIHgyPSI3MzYiIHkyPSIxMDIiIHN0cm9rZT0iI0E1QURBQSIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTkyLjAsMzkuMCBMMjc2LjAsODguMCBMNDYwLjAsNDYuMCBMNjQ0LjAsODguMCBMNzM2LjAsNjcuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUY1RkE4IiBzdHJva2Utd2lkdGg9IjIuNSIvPjx0ZXh0IHg9IjgyIiB5PSIxNjEuMCIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMUMyNTMwIj5Qb21wZTwvdGV4dD48bGluZSB4MT0iOTIiIHkxPSIxOTIiIHgyPSI3MzYiIHkyPSIxOTIiIHN0cm9rZT0iI0E1QURBQSIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTkyLjAsMTkyLjAgTDI3Ni4wLDE5Mi4wIEwyNzYuMCwxMjIuMCBMNDYwLjAsMTIyLjAgTDQ2MC4wLDE5Mi4wIEw2NDQuMCwxOTIuMCBMNjQ0LjAsMTIyLjAgTDczNi4wLDEyMi4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNCNDIzMTgiIHN0cm9rZS13aWR0aD0iMi41Ii8+PC9zdmc+" alt="Chronogramme : le niveau descend jusqu&#x27;à 20 %, la pompe démarre ; il remonte jusqu&#x27;à 80 %, la pompe s&#x27;arrête" width="760" height="240"><figcaption class="small">Figure 7 : la pompe démarre à 20 % et s'arrête à 80 % : elle ne bat pas autour d'un seuil unique.</figcaption></figure>
+      <p>Entre 20 et 80, aucun des deux réseaux n'est vrai : la pompe garde son dernier état. Cet écart entre les deux seuils, c'est l'<strong>hystérésis</strong>. Avec un seuil unique, la pompe démarrerait et s'arrêterait à chaque vague. On travaille sur le niveau mis à l'échelle, et on ajoute une protection contre la marche à sec et un état « défaut capteur » si le signal sort de sa plage.</p>
+      <h4 class="sub">Dépanner</h4>
+      <div style="overflow-x:auto"><table class="t"><thead><tr><th>Outil</th><th>Ce qu'il fait</th></tr></thead><tbody><tr><td>Visualisation du programme</td><td>Montre en direct le passage du courant et les valeurs dans les réseaux</td></tr><tr><td>Table de visualisation</td><td>Lit et modifie des variables choisies</td></tr><tr><td>Table de forçage</td><td>Impose une valeur à une entrée ou une sortie physique, en permanence, jusqu'à ce qu'on retire le forçage</td></tr><tr><td>Références croisées</td><td>Montrent où une variable est lue ou écrite (pour trouver une double bobine)</td></tr><tr><td>Mémoire tampon de diagnostic</td><td>Liste chronologique des événements et défauts de l'automate</td></tr></tbody></table></div>
+      <p><strong>Modifier</strong> écrit une valeur une fois, et le programme peut la réécrire aussitôt. <strong>Forcer</strong> impose la valeur en continu, même contre le programme, et ne s'applique qu'aux adresses d'entrées et de sorties physiques. Une sortie forcée est dangereuse : le programme ne la commande plus. Vérifie toujours le voyant de forçage de l'automate, et ne livre jamais une machine avec des forçages.</p>
+      <p><strong>Le moteur ne démarre pas alors que la logique semble juste :</strong></p>
+      <ol><li>Vérifier l'état de l'automate et la mémoire tampon de diagnostic : RUN, aucun défaut d'entrées-sorties.</li><li>Visualiser le réseau en ligne et repérer le premier contact qui bloque le passage du courant.</li><li>Vérifier la logique de câblage : les entrées Arrêt et Thermique doivent valoir 1 au repos.</li><li>Chercher dans les références croisées une seconde affectation de la bobine, ou un forçage.</li><li>Vérifier l'adresse de la sortie, l'état du module et le retour du contacteur.</li><li>Modifier la variable depuis une table de visualisation et voir si l'actionneur réagit.</li></ol>
+      <div class="data"><p class="data-title">Bonnes pratiques</p><p>Noms symboliques et règle de nommage (Moteur1_Marche, Cuve_Niveau_Brut) ; un titre et un commentaire pour chaque réseau et chaque bloc ; un OB1 qui appelle un FB ou une FC par sous-ensemble ; jamais de double bobine ; mise à l'échelle et alarmes dans des blocs standard ; la rémanence est un choix réfléchi ; on teste en simulation avant d'aller sur la machine. Quelqu'un d'autre doit pouvoir relire et réparer ton programme à 3 h du matin.</p></div>
+        <div class="q" id="q4_1" data-q="q4_1">
+          <p class="q-stem"><span class="q-num">Q4.1</span> <strong>Dans la régulation de la figure 7, le niveau descend de 90 % à 50 % alors que la pompe était arrêtée. La pompe tourne-t-elle à 50 % ?</strong></p>
+          <p class="q-hint" id="h-q4_1">Commence ta réponse par « oui » ou « non ».</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q4_1" aria-label="Réponse Q4.1" aria-describedby="h-q4_1" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q4_2" data-q="q4_2">
+          <p class="q-stem"><span class="q-num">Q4.2</span> <strong>Le niveau passe à 15 %. La pompe tourne-t-elle ?</strong></p>
+          <p class="q-hint" id="h-q4_2">Commence ta réponse par « oui » ou « non ».</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q4_2" aria-label="Réponse Q4.2" aria-describedby="h-q4_2" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q4_3" data-q="q4_3">
+          <p class="q-stem"><span class="q-num">Q4.3</span> <strong>Lors d'un démarrage étoile-triangle, par combien le courant de démarrage est-il divisé en étoile par rapport à un démarrage direct en triangle ?</strong></p>
+          <p class="q-hint" id="h-q4_3">Saisis un nombre.</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q4_3" aria-label="Réponse Q4.3" aria-describedby="h-q4_3" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q4_4" data-q="q4_4">
+          <p class="q-stem"><span class="q-num">Q4.4</span> <strong>Pour un télérupteur, la version en deux réseaux (mise à 1 si Impulsion ET NON Lampe, puis mise à 0 si Impulsion ET Lampe) fait-elle changer la lampe d'état ?</strong></p>
+          <p class="q-hint" id="h-q4_4">Commence ta réponse par « oui » ou « non ».</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q4_4" aria-label="Réponse Q4.4" aria-describedby="h-q4_4" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q4_5" data-q="q4_5">
+          <p class="q-stem"><span class="q-num">Q4.5</span> <strong>Lesquelles de ces propositions sont justes ?<ol class="props"><li>Une valeur modifiée depuis une table de visualisation peut être réécrite aussitôt par le programme.</li><li>Le forçage peut s'appliquer à n'importe quel mémento interne.</li><li>Les références croisées aident à trouver une double bobine.</li><li>Le verrouillage logiciel suffit pour un inverseur de sens.</li></ol></strong></p>
+          <p class="q-hint" id="h-q4_5">Saisis les numéros des propositions justes, séparés par des virgules.</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q4_5" aria-label="Réponse Q4.5" aria-describedby="h-q4_5" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+    </div>
+  </section>
+
+  <section class="recap" id="recap" aria-labelledby="t-recap">
+    <header class="recap-head"><h2 id="t-recap">Récapitulatif et note finale</h2>
+      <p class="small">Les questions non validées comptent comme fausses. Chaque partie est ramenée sur 20, puis pondérée par sa durée conseillée.</p></header>
+    <div id="exam-submit-wrap">
+      <p class="es-lead">Ta copie n'est pas encore corrigée : aucune réponse n'est verrouillée, tu peux encore revenir sur les questions et les tracés.</p>
+      <button type="button" class="btn btn-exam" id="exam-submit">J'ai fini, je fais corriger ma copie</button>
+      <p class="es-warn" id="exam-warn" role="alert"></p>
+    </div>
+    <div id="recap-graded">
+      <div class="recap-wrap">
+        <table class="t recap-table">
+          <thead><tr><th>Partie</th><th>Durée</th><th>Poids</th><th>Points</th><th>Note /20</th><th>Contribution</th></tr></thead>
+          <tbody id="recap-body"></tbody>
+          <tfoot><tr><th colspan="4">Note globale pondérée</th><th class="final-note"></th><th></th></tr></tfoot>
+        </table>
+      </div>
+      <p class="final-detail small"></p>
+    </div>
+    <div class="recap-foot" id="recap-foot"><button type="button" class="btn btn-print">Imprimer ma copie</button>
+      <span class="small no-print">L'impression reprend tes réponses, les corrections, tes tracés et ce récapitulatif.</span></div>
+  </section>
+</main>
+
+<footer class="banner" aria-label="Suivi de la composition">
+  <div class="score-block"><div class="lab">Note provisoire</div><div class="score" id="score-val">–<small>/20</small></div></div>
+  <div class="exam-block"><div class="lab">Mode examen</div><div class="exam-state">Note masquée</div></div>
+  <div class="timer-block"><div class="lab">Temps</div><div class="timer" id="timer-val">0:00:00</div></div>
+  <div class="count" id="score-count" aria-live="polite"></div>
+  <div class="spacer"></div>
+  <button type="button" class="btn-docs" id="btn-docs">Documents</button>
+</footer>
+
+<script type="application/json" id="charge-industrie-education">{"v": 2, "k": "9a748c735267cfd81770a2ee6ee1d29b", "q": {"q1_1": "F8b+WMah787voswyshFjN2GSVfBSLyZ80hmFdwubtkLHjnP+f3Kl0uGrVxJcH5UyRtMhjPRLncaZTqF08aron5kS8iuctgoi+f+1smaewjZr04j2pyIZnmApSgR7OfM35rnUkp0WiZdw/e+ZNVKKZDA8ezWjqZsTWpTjl9j3KmhctBGbI5bZ5Xg8N7bqXrD3Rcs5c7qp9rG7/Obb2pyZC43MuBRB+TCPv0gpfVAQ6r/Co2IH9VqZc6dtSJKKeU68EPwTxx8UiCrVjksHNL33vSmJzpvQEan0b/jaE7wh88w1W7RPUHlFQ7Q5Lij1ubNjvniq64Z+gAmsac881i/clbI2CEkAP1bizSs7fRCUjM2JzJQL7QR4D7uo/GECXtKZO1z7jZ8p5nz4hkTXET226253XiltXWGrmVrGa8js8w==", "q1_2": "HTmc4Jb78nxCSQ0nuGHQkA9eIedPgl20czOoavNUyK3RfYGyYd1K2Qo3heN/8q9Talcl8/DcbOk4+8pSuWvPZ/WdMkhft4S75ZRRNRk8AbVTcbH6B+MkMINZTKhH9Df1RmUwmivoxMx2pkYSY505LrC/9MfXEH6CIDAIvYeh+Zfd9/yubreBhXOHHhR6iQqhYf2+uw1TDXBmRhjWRAp/r4bKMTBUDOvhuDWz25oJDm1SohrhR0SfalJ+Tl3+oxneiM3sT/3bCwLFyf5lH+giXFqyN/XqPIe9nqLA+2VxuhEKIYzMNrqEJQ0ShtD9C5MWsKRyOIIWOdGIhT7Unpc23Rq7dkopCiLSiqeCyTkxBOtTQ1zkQ38jnMAEb4mAkevUO/ll9CFP", "q1_3": "ieJEg4I2ptJMrhvFy4Jx2yzI9NxO6KmYnjHRUWG2YQg2GoUrwoPCQEInCY8L6fJDAkv4iP+F3SYAFEHTpW1Po3UimHZAbZbfLbPrUPUy3A7KgVB/G3JSdTO8YF1ZzJcWBv/P05y1Bx4ioCYLaa833FofyMRVqSx4JwY1WjZoe2L2HkQyhYLinEwdys80mdC8ndDjf7Y86LD7eAgw+9ji/S9ZU6rdkIKtOX6KmXwP5LcmozFzGFN0zFutNsqfTs2CwBQlFL0Ipx+gbIQC1vweKo0alK1Y5N/1XMU2jJ+OBRSKX3pQzM9aZww3D7lkFGP4a/lgIGyrd8qH9ntCJynlqnLfYRobvK3CAXn8CIFYc1AnTXrRsqGnL923BqzDml/SVA4z/tF88gMeKKejrWdzdjmO", "q1_4": "EQKdWfCbzRxRALYOMUmmbKuRDFvI8oYvWb4Q6tezUD5v8OJb/+ChpCxkWvTGEpygjMm/FNe94roAn162g5vakDDbueGu37VD7JdArnvxOGqBS00SyQGWoBog0EnylgSW9+0Dk2ZnRrdb4K7oK1B9FuE9dPhIYrmW7PlL0ozKO+3YnrVmedgCbaxqXgQuWnLtSV6EBq8Hwc57YWipBjmpjGyz0lLBR3Y+lYRNNx63UXwN9aMuph4oKhUN5qlrFMmEDMhLFr44jK4O1ns4xlqQmSILb3viaTnW6PoW4uwgxjgI3W5ScBZ0XYefASPOOPyxzIk9TNPmsdgsjD1ZZFbsLYpGyxmS2QaMTgr+ERYkP8YTiBidfYFT92Jy", "q1_5": "Wdu0SG73E/1ddLZtPt/F/BpYzPooTidJm3WYZsPLRwz95oGKFYQrnPC7vN2fzkENllxEfe5q9dY7bgw1xKT5i/mx4mvtqg5acf99iQDxhfsEEmmL5RfGJaWKZ+vENxsNApSYiW20OyJFRibc50keK6X6FLX8ze0d1TUKmJaqWIbG9mI4UEHF0Mb7ZLL2DVcYk0O+lrcoj11q2xBEMYeKVvix1DV6p2eWmVObFHqfmsrMV6oemH8IJl+9lD5QaGwY39D2ILLvCT3qozlsynl2gzL+7+w2zRvhZ8/ckYPlaSBnTKA1b++IQiYx2h4XX31Lhh9x8gTALVEg/isOsEnN4mlbppw2WgkSrYTrPCWNUPUHuYpabNlMdUwULvmY6Z5pBvBDXNsBIjwkDGb531SamXciIt5BvaK1dVTfrt21rJzwWcAJvHeiWH/wskyWOvASQYRxXqwFyyZ2s9vD5jTuxdGhI7swZ6K0RAY7YDO43j5CcYo/T3QRVh5WagBaWa5mTg6VZUb87nh5IwNbLZZszlHnF2KKDcsesuQ7Wb5R+MXVsz0K", "q2_1": "kd4+dTHSR05v3GVQKZp2owkfl4jJYgJIZpwWf2/nEieEmyn5lBZtvBn1B/uwbGz+qEle0XED5mmVYJ2EEs+R5AcEgc1FicnKr4uXX7EB5BZ6r2+yF4IW7kSf6Cz7o46NaX9efKkCFp+3YZj5bMw8zWuWuH0x3gXB3HSKe0kdsAC7WFBQZNJWibAoQ9XnvJobjKC3r1HJharkJSw8+QqvoWin45JGIh7nTnMg7KhD/usBBwc6WJAHP6SuLGKNX2PYdTumj3BzU39c9O2mAA1aQ7OtOz/xqcpwd+IDB+SMjpcGAPacg3JV1TmdMLwFSFkxROEmsJJUfvXcKcqxH0j3FQvmkM1FgKBGedF5hBj08A+7QhbmMJXwc7Ef3ug7w7M/Dw/USCxzvzTKxpJTAXdCXd63LdlYUev7lBhRPSqp2rlruWlWBn3T", "q2_2": "U4tfSIshpSXbDUr7aotc/IxnrytqR0WnWmCp6RzzcHDPw38KwOaSP0ayIHb+99wqILVdxfYbGjdDsE58BG4BG0jSiu17n6Q5j6/uc1Yu4+WzKsWWQ3q2MOKa4UCtc0Q/rjFzotgGfwXNg4YBMDyBkpoYeNFj2xZL9PWUc6vaNDIulaKbA/MESPAUHYj91kPFSZPA62QkJhog/sNWPgRkxnN8UEm5V1r7felYzwcGfLyXO3UI/FUJbpcWVLQD+DJLgmuqSDPfZll2ybly/NoBx5Qg+vdougX5igdUT0me6Iwuaa+e8qQRh0sxH7RjPf/HjOGwxoQGjDXlIZTtU2sWQ8WA4CBLH1GoKBGRwOEUnH4AITGJzbdGSXCmR/Ccv5v5cc49AaKzTEHKbO9lt/9cUpvh5Cpwi/PhS94whq1rPktXt1HcvXlN/0BANeI=", "q2_3": "BTf76mMwRj3hlX9xQJ0vdjiefKAG9ZscsrEp0aNbKeNZGOTQN0ytVZmbEYE7mrho+4crJUbp4CCquKz/lGbzaZEh1PAgXZxxd7hOoU7sams97oV5F2zdLBMP+br26hZsycQM6VKqBNHJIJqEGBAMs9iL6o2UGiBpn8v2UOnKb/fNqTJyXWo0eN8bxIU9/pg97AHaqSsQ2zUoXel8yXHpPJAT2sou5tT1YQ4ZORUKc+M1iDBmbJBYE1KlD+EYtk2gPqgozWPmgfd7mnF+gesRVOVsksC2TCNNKq3foiYxmGaKXYSSYBUxxdyXKqW5DLK08R2TN5KpK0Yo9T6u0wMsaxV3yC2x8U3lQrx0CZOekycKDUmgChHeDI8GVvqoQWz34sKHkxUb+9ChuPknTYuDJGcZb7W7WTLz3WnDn9IivscPwOG04eWRDlVH0VXAJL3KQ4pCMgE8YdBt08RCvB0PUQSCACXXl5/WUHnr4aiLZw==", "q2_4": "vyPJKGOCobTZjegeaB1SW9f9jOjBV2DMYZAk7QtDn9h5TltwnFLoAJ3TswXqwinBPm4yiflRvYr4ZKtR/URJTcRc13rB6+BoC26V4m/zrsuioxMf2z7XWU+wpGrDnvJ5O9KYSaabhqLu85kwIL5qkN49l/nMCUCheAZdNct67dE3Iq6Iw9xHZVCA9gr/lFMn9HfUCv9Nu0RPzOaYDly0to5t8ZW/vgx31rAxOtetJCHOIboTwo4QdaJYq6NbpSEQr4cUW1W5Es040wTCnqBINr2YQ4YPWcaNT6t6gAQsA1AIqJMbm8WsloDAOBefAa8MGnPThizGl41aWH69fN1/vNGHgF3tyuLF+WFDTxjbYSoP/rwmUDUbaX3fm+XjTHvc92nf19NLo9Lt4tngS/glHGla4jEdqhRLkPjjy0lqgAskaJ9x7zOTyZixEXwWh0RIFEe3v1d3pwHG4AbxXtzFxzbx0FGIs0IMTmv91h1WJ/3QXebeMROmzYkzIqI3es/iwcPUlenP3j5+Dcjij977lybtFL8xbF4TdGbdSV3noKCnX/BfIQi+irH6RTO5R+GvLqv37XW0Mk7WUv7Vpwv65SVKan+Qi3jfiE/b0cykLH7cOAWM", "q2_5": "6xKEDrHFvqQpO6w0nbDiS/3uT9LY+8fuZibRhIe+6UpgtitF1rI2kZqWf+yJeJI8kqjBCcrn8vpHAPSPC+YYZvuDUZeBvMQDfJ2mcb2n7x4C9bB7sei+4Sf5x4w1GBWNahFzqsgQ/d5xyrOl4UPXqC9Y53Ih5Yg4Tx7OI5hc3+EjVXUTTWyTjYpdydakTVmLktlMKuDTQ4fZnRBgaSvFLbfqN0fsLXiT0NDWHazp2go7uLTR1BGpGPNj9P/PnjVyIpuhjtgnKfwLFiJTQqvdE9jtSqnk4dd6mSMDxl+8DeYWH/T9JmznaFdJSDzQfG2+ZRgDcje8Qu05sCVpIXYjxz1zJelDW24sBaimffM1qFYoutpHI0SM/vC2SOW0413XLdbuQyFPLG9Hm4S4550I7U7aC5ssUInMhuG/RzJtdPoocV/pfz6YXD7EPwGHV7lr02/y6mlJjT+atDQdfDUaygqWIgCjLH/Z9qVs", "q3_1": "Nut6kuvc5Yl+ze+jGzhepMTZkiuBO442O0KZPglUbHVtVZQfcGE9tv0dEY8saFnvMagb1E1y6dWc8rs05uIk62+is1hzDndVNQX3sbvWszpel119fOREgr/MvodWIgLOF54/IMAKP3eNgrtKXA87P+XUKgvKIzqJO0886zESUdIUvW+e+tKA1uIsbmf1ZhPOdhKkpDrt/3ifQDflOYfPyuR8NdRVl4sSKcLbd7gNjmoJe2KQkKNni2TEJqoMGrMOhYAl5Lobif+zmuoJcRxBDaAaHfvV8vcXCVkpGy1XaSlIaf1x9fzGz4NrIdaNoyVIYkw9i+Fs3ryd8QHipgFmICnMNI5EbrI7ZirnOCHZlYq0Ssalv0CiumTOCS0bmmM3TMv32QquqJuyvLm2gEkn5FWXFAa2rNLaDBjOooFH4oA=", "q3_2": "bsnJ+r2sxmquKhUPNB+7qgersqIyl33Bc4kHWpnErMgV4C+dK6AEzra/NcFE987q8TKACprw0IyhRcjAfVab11tSzkzEUi6gfzYBOfmULJ38/YO+3sEWyuClFyAapB8JCX6VyhHpoYSiVKzu4TH/1nlVvgiZXsvesnkV4/Jvrl6DkL/HNsG9blb0AdmA6fXQrXsfWkUTCqy/RW0VH/9sVi5XGz/KvukjB4mu2eE/DmrYth1EeXzduFgvUQ/F6LokD+yFB3b8lmT14sdRe+aIPRifY6pquV/6sr5WOCONNUeJVX8BaOOIgWqvL6J8ZWoGyzCJwcB//rzg95WKjX/fNXnQijKtnxIx8Mu86E3vZ58qDq2b5rRVWYj9brAOjqeMXtzyEqKt7eQTyuVNBuXBPnvYptec7IZu2Cavhxqsq8BzWZF+jFXtAjZOWA==", "q3_3": "GpyVBWwaXHdmEj4/WLy3qbtiRPDPlKthWYwLyyfz1VfqEtNt0u/zwzmbdTgFFZOmhNYvToqEIyWzH9jVHa0XI1MUDHlHDYnmTWJnHdLYS9tW/dYkR40BE27eO8Vk9zBRICb6AGQrQ1G7XBlHQCzgVSmfUSqvdLcS2LdH0Ay0Bg2Nf8xKvLE39gWEr9cSFUgcyHQ6h7PXGsYIjNCIbKljF1VVL6zxSZXpGmably+J54bT+sHrxK12xzjebCs5ZUP90G7K7f3KMGwWYLA2cxYitXfZZOUS9XARaRVvbJ/qs/YAGZ8skOqWalJB0IrVKMqA5v4OlX3lTKDElgvl1VWVjmzocYIencfkzvwvna1x2vK1HRMZ6N215sAk4LLOiXWJFrKt0l/7sa17VE3lHZYCFQsQXBEhYeU+2qq2a1a9pDV/Yp237XQ9n/1i9UBI2UfsFfoSRARhQm1+5rgz2EyBio9ChgolsciL", "q4_1": "AHngZz0L4ol3g5rjFxVtN0Y93FQgnhKcLXFt4K9800Mk4rSrYjTCkiRcHiu7uIBN4yq4Lo4kAAO/ACiDzOEbipihMym2Lr++YnqZoV8q8bCRvlGHLaIAD2VqdL+haQcwSINJUoAVTkbFfRf6K3vbAMQm3dwstoZH0jSUk7xGKyyHo2KWyh2foOlLEPIiubii80Ahe5dfgFz8Q83+hj5g5IalvOWKcp+ZC/udmiUZsp3pHFbS2JjWnolAIqA8D5z0hmfcvKORM7SSibqNyy8Fl1nNSH85EbxaZxzZ0s5RsQEi0ZQOZ5HfIVVhNroxszIigCIBnQqxKSjoyIfKvvv83zSNBniel2iIKDFDhnT1hmKxBzpBzBh/wAlBYxcltunnbEJfgMRKXsecbDXngPgJP5RCeLvMUfPXUM6bFTHvhOHeGoprFvXr+Ag2NVPfeWn03ex/IC+eK5ZLuRLzbnu5eU4oUtYzBoVIXkDBGQ==", "q4_2": "667e9EG0/J5hi32Wj621umObuG9ivepfWeVyrl3+Q/SoOE6xYHgbBXu0+DsJmyfLaN9SfQCR2X5V/EWAcctxcoeteyTHax2oJ9hyICtB+9gJ6Mzt0b5SGNHNAHIVEu+GS+Ls144xpVJR9lBVk8yANhkZoRLkCpXY3PzP13dnZppJOj2EYIOUhsF9BHbzlVcnnquKbtPdj3TkDgQrFfhwzlYoS5F447USaDGFM6FBHa1hwd38Y6QDw0DhXYWqbTtlYiPqPhlAm7ohiR65jSToAWNUwmuz84DXRDJjrMFh3cd9I5qiIAovZBp3IODLTC4kzYtG/jipN3MAGD9VJgE0voygssJXIp6zdLANLSMsgB1bX4ucBn60jLk4TaY1W/38nZC1noSi3UI49LE8yP21xZ9oG5830TRxQ0Ii3Q+RBjUO47E54O4Fr6JYr8sfOaOea5ltIYTVMrbcwhg0KsMtlC3ULQdlJQ==", "q4_3": "lRQ1eeUJDQJkUIFv8J4qYO3B/aoZG1xcjo0iu8Tp9zI/mNAJDDkC6WIRsZavWiJE2b/KF57JniYAcI0xAYWrlejJwjgoRIaNb2p4jPIYYvFdT6YMJA20FXs1Sj2zEV1WTurW0/JZ9CxG//Ss/0qBqBXTqZ+N1y5jtwI0dqL7TG+n58xABxQqADR+vHaBeQWDKkc98NXEICIPYi5Q8SDyFyZqJDuHZ2kHG7/tONNjiYB0YIn1PAVGLrh/RY4VvhVNsfT67lH2wbSKrx49A6W7nM0o1iz5LrFrIIPIWA3eOl59CSCKCNW0HgEoylW8/Rp8AvvmL99b63MMto5sHOmF0Rt3zjNGwaF1eKdx++SNQ7Z5pnCKE9eWbiQOFAnPmBTcO25hrbFzuATXUfEXfNJcDFH6C5opSKCrzAxa/TklQ61Z3jq5wG+jkNm10rPmHDanTvZexEKBiL9yGYWkbrENZPfifiOaQYChH813mgCMQVUYVs7Q", "q4_4": "iFPgX120FiMzd+5jkNs7vAjws+CQJSI1DL7c8xm/kO5XJHsnp3+uxK7XFWIuh4YalajJxCl1crZ242MBlrynma5YRrNbz2zHdnH2mBzT2wsD1VuYHQkUG23KGytxshNjbYecO+4YbqhjE3QmWJgb/s2FPunpG98fl0H1IlYCflsi9GQa04RLk8H2mN8BJ6Mn24PsrSALPEoTRh6jgMvd3v8lQxgDIoJ4jqSsYt9p4sLPetasd4KEP73sqbo+1oo4OMSJWYMCvVx0/QTHykKqE5XuxNFlEupc2L+H/pbkzLDM/lngH62DtdLWhHSuubh2vhXkMhq2tG02w3ufxWbY2TLDp4U6jI2ETQlBIMY4+EzkRxLZRRdhhZz0mmhjSIeuiNtYXzNRmHNOE9nSXRcMFtQ6I+jDaUeGGZI053aelU/krxbRvWEIeXEzY85fwATFJQWuwnyebUsE38NMJw1cQ3Rh17um4oztKm3pHJ0147mX0/1H3++Bl71OLy335uNz3J78uKTaZx/Lx33J/zpaY70rc5RFE/aoUeAQVYII", "q4_5": "G1KaK/MrXcOFqPMyV1Yv5MkNgywe6QcJrlzMLpKuAKVRPbVzfrncaNBGExwmSkTqUp5f2sdcX9qie/B9iAimYuLMpv1h3HFvA7IlJSY4Hgg/5uuT+1fi3BqRiDq1Y19D2Wy6qGr7yP+kUQ1cpNAOTdu6My5dLJLErIU9oQ0Dz60Xi+xQOWIVm8X3+pvDIvEoOk8FLduJ8QE7vA/zbioHPQJKvgW0heQJkl9pThh+p46J2sEVdmNMBuXpLC/iWzbi/ohdFeJEy75fPeaxU6Trn3JnoTN/Rjx967ku7/24IeDe9G//TDSt9hZp3o6bsgl6NBahDOo8EOaWPhvFMwNnCLfnPfsnYHaMgsyNdbt89qWjVbdWrYRPGB/Cn1uY55bkOB1zkPG+73d4+srBTA5o8HoOKhhksM8ZykAWRmhaj4CtF1IncgW0zGQTgaGSQBkSroDmNaR8DyprUH2EIOOkCZZlKYcVkZRMRO1xw+6ZQRki94Q5tjcTOTTItQhIbL/3KtK0n//dGEOaGohwvyaPwhG/E82nPtrMlVSMTOiJDjd3nyRE7kUfCAKRMVGQN1ppltLQtP+jhx3dp99LIAOTqZLJmr+PCUu9mfs15egEnqMEuQM8Z1Sl"}, "f": {}, "s": {}, "d": {"DEMO": "cBpxvRB0BL8AzlshV3t7WNTHI6D4SOVtuPH9oKzZm3jaMqpgmVIPMHMGoFN13qI+9FCm+cxwFsZOh2zE8sARMv5zxCog8e5y0Y53gre26ThXCCTenGmpCxKQVAIgclBldq1+5153KHMMMXoaZI4a/4g4uV/5bCa0oXJk5obFDOA09weNc2U3EWv74uKcdfT2/6fdzy1dSZ8heYNz2VMDun392Wwc+lsAsO+NlBBpemaCU+YBKZA78viOfhgreVle/zl7hhw5xQJnurG7IB5UOfxk7PY0"}}</script>
+<script>window.__PARTS__ = [{"num": "1", "title": "Comparer, calculer, sélectionner", "minutes": 20, "duration": "20 min", "points": 5}, {"num": "2", "title": "Transférer, convertir, mettre à l'échelle", "minutes": 20, "duration": "20 min", "points": 5}, {"num": "3", "title": "EN/ENO, sauts et logique sur mots", "minutes": 15, "duration": "15 min", "points": 3}, {"num": "4", "title": "Commandes classiques et dépannage", "minutes": 25, "duration": "25 min", "points": 6}];
+window.__QCFG__ = {"q1_1": {"label": "Q1.1", "part": "1", "pts": 1}, "q1_2": {"label": "Q1.2", "part": "1", "pts": 1}, "q1_3": {"label": "Q1.3", "part": "1", "pts": 1}, "q1_4": {"label": "Q1.4", "part": "1", "pts": 1}, "q1_5": {"label": "Q1.5", "part": "1", "pts": 1}, "q2_1": {"label": "Q2.1", "part": "2", "pts": 1}, "q2_2": {"label": "Q2.2", "part": "2", "pts": 1}, "q2_3": {"label": "Q2.3", "part": "2", "pts": 1}, "q2_4": {"label": "Q2.4", "part": "2", "pts": 1}, "q2_5": {"label": "Q2.5", "part": "2", "pts": 1}, "q3_1": {"label": "Q3.1", "part": "3", "pts": 1}, "q3_2": {"label": "Q3.2", "part": "3", "pts": 1}, "q3_3": {"label": "Q3.3", "part": "3", "pts": 1}, "q4_1": {"label": "Q4.1", "part": "4", "pts": 1}, "q4_2": {"label": "Q4.2", "part": "4", "pts": 1}, "q4_3": {"label": "Q4.3", "part": "4", "pts": 1}, "q4_4": {"label": "Q4.4", "part": "4", "pts": 1}, "q4_5": {"label": "Q4.5", "part": "4", "pts": 2}};
+window.__SKCFG__ = {};</script>
+<script>/*GRADING-START*/
+var Grading = (function () {
+  "use strict";
+
+  function stripAccents(s) {
+    return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/œ/g, "oe").replace(/Œ/g, "oe").replace(/æ/g, "ae").replace(/Æ/g, "ae");
+  }
+  function norm(s) {
+    return stripAccents(String(s == null ? "" : s).toLowerCase())
+      .replace(/[\u2019\u2018'`´]/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function tokens(s) {
+    return norm(s).split(/[^a-z0-9]+/).filter(Boolean);
+  }
+  function compact(s) {
+    return norm(s).replace(/[^a-z0-9]/g, "");
+  }
+
+  // Distance de Damerau-Levenshtein (alignement optimal) : une inversion de deux lettres compte pour 1
+  function lev(a, b) {
+    if (a === b) return 0;
+    var m = a.length, n = b.length, i, j;
+    if (!m) return n;
+    if (!n) return m;
+    var d = [];
+    for (i = 0; i <= m; i++) { d[i] = [i]; }
+    for (j = 0; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) {
+      for (j = 1; j <= n; j++) {
+        var c = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+        var v = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+        if (i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1))
+          v = Math.min(v, d[i - 2][j - 2] + 1);
+        d[i][j] = v;
+      }
+    }
+    return d[m][n];
+  }
+  // Seuil adapté à la longueur du mot attendu : pas de tolérance sur les mots courts
+  function fuzzyEq(tok, word) {
+    if (tok === word) return true;
+    var L = word.length;
+    var thr = L <= 4 ? 0 : (L <= 8 ? 1 : 2);
+    if (thr === 0) return false;
+    if (Math.abs(tok.length - L) > thr) return false;
+    return lev(tok, word) <= thr;
+  }
+
+  // ---------- Nombres (locale FR) ----------
+  // Sépare la valeur numérique du reste de la saisie (qui porte l'unité)
+  function splitNum(raw) {
+    if (raw == null) return null;
+    var s = String(raw);
+    var cut = Math.max(s.lastIndexOf("="), s.lastIndexOf(":"));
+    if (cut >= 0) s = s.slice(cut + 1);
+    s = s.replace(/[\u2212\u2012\u2013\u2014\u2010\u2011]/g, "-")
+         .replace(/[\u00a0\u202f\u2009\u2007]/g, " ");
+    s = s.replace(/(\d) (?=\d{3}(?:\D|$))/g, "$1");
+    s = s.replace(/-\s+(?=\d)/g, "-");
+    s = s.replace(/,/g, ".");
+    s = s.replace(/\s*[x\u00d7*\u00b7]?\s*10\s*\^\s*\(?\s*([-+]?\d+)\s*\)?/gi, "e$1");
+    var m = s.match(/-?\d+(?:\.\d+)?(?:e[-+]?\d+)?|-?\.\d+/i);
+    if (!m) return null;
+    var txt = m[0];
+    if (/^-?e/i.test(txt)) return null;
+    var v = parseFloat(txt);
+    if (!isFinite(v)) return null;
+    return { value: v, rest: s.slice(m.index + txt.length) };
+  }
+  function parseNum(raw) {
+    var sp = splitNum(raw);
+    return sp ? sp.value : null;
+  }
+
+  // ---------- Unités ----------
+  var SUP = { "\u00b9": "1", "\u00b2": "2", "\u00b3": "3", "\u2070": "0", "\u2074": "4",
+              "\u2075": "5", "\u2076": "6", "\u2077": "7", "\u2078": "8", "\u2079": "9" };
+  function normUnit(raw) {
+    var s = stripAccents(String(raw == null ? "" : raw).toLowerCase());
+    s = s.replace(/[\u207b\u2212\u2013\u2014\u2010\u2011]/g, "-");
+    s = s.replace(/[\u00b9\u00b2\u00b3\u2070\u2074-\u2079]/g, function (c) { return SUP[c] || ""; });
+    s = s.replace(/\^/g, "");
+    s = s.replace(/[.\u00b7\u2219\u22c5*\u00d7_,;:()\[\]'"\u2019`]/g, " ");
+    s = s.replace(/\s+/g, " ").trim();
+    return s;
+  }
+  // Mots parasites fréquents autour d'une unité (« 84,8 kg au total »)
+  var UNIT_STOP = ["environ","soit","au","aux","du","de","des","la","le","les","un","une","en","par","sur","et",
+                   "total","totale","valeur","absolue","arrondi","arrondie","donc","ainsi","pres","peu","dans","cas","je","trouve"];
+  // 'ok' : unité attendue reconnue | 'missing' : aucune unité saisie | 'wrong' : autre unité
+  function unitCheck(rest, unit) {
+    var s = normUnit(rest);
+    if (!s || !/[a-z\u00b0]/.test(s)) return "missing";
+    var chunks = s.split(" ").filter(function (t) {
+      return t && UNIT_STOP.indexOf(t) < 0 && /[a-z\u00b0]/.test(t);
+    });
+    if (!chunks.length) return "missing";
+    // Une unité composée (« N.m », « m s-1 ») doit être jugée en entier, jamais sur un seul de ses morceaux
+    var forms = [chunks.join("")];
+    if (chunks.length === 1) forms.push(chunks[0]);
+    for (var i = 0; i < unit.accept.length; i++)
+      if (forms.indexOf(unit.accept[i]) >= 0) return "ok";
+    return "wrong";
+  }
+
+  function nearValue(x, g) {
+    var v = g.value;
+    if (g.abs) { x = Math.abs(x); v = Math.abs(v); }
+    var tol = Math.max(g.absTol || 0, (g.relTol || 0) * Math.abs(v));
+    return Math.abs(x - v) <= tol + 1e-12;
+  }
+  function gradeNum(ans, g) {
+    var sp = splitNum(ans);
+    if (!sp) return { ok: false, score: 0, invalid: "Aucune valeur numérique reconnue : saisis un nombre (ex. 12,5)." };
+    var cands = [g].concat(g.variants || []), best = null;
+    for (var i = 0; i < cands.length; i++) {
+      var c = cands[i];
+      if (!nearValue(sp.value, c)) continue;
+      var u = c.unit || (c === g ? g.unit : null);
+      if (!u) return { ok: true, score: 1 };
+      var r = unitCheck(sp.rest, u);
+      if (r === "ok") return { ok: true, score: 1, unit: "ok" };
+      // Une variante n'est retenue que si son unité est explicitement écrite
+      // (« 91 125 000 » sans unité ne peut pas valoir « 91,13 millions de tours »)
+      if (c.strictUnit) continue;
+      if (!best) best = { ok: true, score: 0.5, unit: r, unitLabel: u.label };
+    }
+    return best || { ok: false, score: 0 };
+  }
+
+  function tokenMatches(toks, word) {
+    for (var i = 0; i < toks.length; i++) if (fuzzyEq(toks[i], word)) return true;
+    return false;
+  }
+  function gradeKw(ans, g) {
+    var toks = tokens(ans);
+    if (!toks.length) return { ok: false, invalid: "Réponse vide." };
+    var f = g.forbid || [];
+    for (var k = 0; k < f.length; k++) if (tokenMatches(toks, f[k])) return { ok: false };
+    for (var p = 0; p < g.any.length; p++) {
+      var pattern = g.any[p], all = true;
+      for (var q = 0; q < pattern.length && all; q++) {
+        var alts = pattern[q], hit = false;
+        for (var r = 0; r < alts.length && !hit; r++) hit = tokenMatches(toks, alts[r]);
+        all = hit;
+      }
+      if (all) return { ok: true };
+    }
+    return { ok: false };
+  }
+
+  function gradeCode(ans, g) {
+    var c = compact(ans);
+    if (!c) return { ok: false, invalid: "Réponse vide." };
+    var rawNoSpace = norm(ans).replace(/\s+/g, "");
+    var rj = g.rejectRaw || [];
+    for (var i = 0; i < rj.length; i++) if (new RegExp(rj[i], "i").test(rawNoSpace)) return { ok: false };
+    var rc = g.rejectContains || [];
+    for (i = 0; i < rc.length; i++) if (c.indexOf(rc[i]) >= 0) return { ok: false };
+    var eq = g.equals || [];
+    for (i = 0; i < eq.length; i++) if (c === eq[i]) return { ok: true };
+    var ct = g.contains || [];
+    for (i = 0; i < ct.length; i++) if (c.indexOf(ct[i]) >= 0) return { ok: true };
+    return { ok: false };
+  }
+
+  function gradeIntSet(ans, g) {
+    var m = String(ans).match(/\d+/g);
+    if (!m) return { ok: false, invalid: "Aucun numéro reconnu." };
+    var set = {}, n = 0, i;
+    for (i = 0; i < m.length; i++) { if (!set[+m[i]]) { set[+m[i]] = 1; n++; } }
+    if (n !== g.value.length) return { ok: false };
+    for (i = 0; i < g.value.length; i++) if (!set[g.value[i]]) return { ok: false };
+    return { ok: true };
+  }
+
+  function yesNo(ans) {
+    var n = norm(ans).replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+    if (!n) return null;
+    var first = n.split(" ")[0];
+    if (["oui", "o", "yes", "ok", "vrai"].indexOf(first) >= 0) return true;
+    if (["non", "n", "no", "faux"].indexOf(first) >= 0) return false;
+    var neg = ["ne convient pas", "insuffisant", "pas suffisant", "sous dimensionne", "trop faible", "ne suffit pas", "incapable", "pas capable", "pas adapte", "n est pas"];
+    for (var i = 0; i < neg.length; i++) if (n.indexOf(neg[i]) >= 0) return false;
+    var pos = ["convient", "suffisant", "suffit", "bien dimensionne", "surdimensionne", "adapte", "capable", "correct"];
+    for (i = 0; i < pos.length; i++) if (n.indexOf(pos[i]) >= 0) return true;
+    return null;
+  }
+  function gradeYesNo(ans, g) {
+    var v = yesNo(ans);
+    if (v === null) return { ok: false, invalid: "Commence ta réponse par « oui » ou « non »." };
+    return { ok: v === g.value };
+  }
+
+  // ---------- Composition des vitesses (relation de Chasles) ----------
+  function termSolids(term, solids) {
+    var toks = norm(term).split(/[^a-z0-9]+/).filter(Boolean), out = [];
+    for (var i = 0; i < toks.length; i++) {
+      var t = toks[i], cands = [t];
+      if (/^v[ab]?[a-z]{2,}$/.test(t)) cands.push(t.replace(/^v[ab]?/, ""));
+      var found = null;
+      for (var key in solids) {
+        if (!Object.prototype.hasOwnProperty.call(solids, key)) continue;
+        var syn = solids[key];
+        for (var s = 0; s < syn.length && !found; s++)
+          for (var c = 0; c < cands.length && !found; c++)
+            if (fuzzyEq(cands[c], syn[s])) found = key;
+        if (found) break;
+      }
+      if (found && out[out.length - 1] !== found) out.push(found);
+    }
+    return out;
+  }
+  function gradeChasles(ans, g) {
+    var s = String(ans);
+    if (!s.trim()) return { ok: false, invalid: "Réponse vide." };
+    if (/[-\u2212]\s*v/i.test(s.replace(/\/\s*-/g, "/"))) {
+      // signe moins devant un vecteur : forme non retenue
+      return { ok: false };
+    }
+    var sides = s.split("=");
+    if (sides.length !== 2) return { ok: false, invalid: "La relation doit contenir un seul signe « = »." };
+    function parseSide(x) {
+      var terms = x.split("+"), res = [];
+      for (var i = 0; i < terms.length; i++) {
+        if (!terms[i].trim()) continue;
+        var sol = termSolids(terms[i], g.solids);
+        if (sol.length !== 2) return null;
+        res.push(sol);
+      }
+      return res;
+    }
+    var L = parseSide(sides[0]), R = parseSide(sides[1]);
+    if (!L || !R) return { ok: false };
+    if (L.length === 2 && R.length === 1) { var tmp = L; L = R; R = tmp; }
+    if (L.length !== 1 || R.length !== 2) return { ok: false };
+    var i1 = L[0][0], k1 = L[0][1];
+    if (i1 === k1) return { ok: false };
+    function same(p, a, b) { return p[0] === a && p[1] === b; }
+    var a = R[0], b = R[1];
+    var okForm =
+      (same(a, i1, a[1]) && a[1] !== i1 && a[1] !== k1 && same(b, a[1], k1)) ||
+      (same(b, i1, b[1]) && b[1] !== i1 && b[1] !== k1 && same(a, b[1], k1));
+    return { ok: !!okForm };
+  }
+
+  function grade(ans, g) {
+    if (ans == null || !String(ans).trim()) return { ok: false, score: 0, invalid: "Saisis une réponse avant de valider." };
+    var r;
+    switch (g.type) {
+      case "num": return gradeNum(ans, g);
+      case "kw": r = gradeKw(ans, g); break;
+      case "code": r = gradeCode(ans, g); break;
+      case "intset": r = gradeIntSet(ans, g); break;
+      case "yesno": r = gradeYesNo(ans, g); break;
+      case "chasles": r = gradeChasles(ans, g); break;
+      default: return { ok: false, score: 0, invalid: "Type de question inconnu." };
+    }
+    r.score = r.ok ? 1 : 0;
+    return r;
+  }
+
+  function fmt(x, d) {
+    if (d == null) d = 2;
+    return x.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+
+  return { norm: norm, tokens: tokens, compact: compact, lev: lev, fuzzyEq: fuzzyEq,
+           parseNum: parseNum, splitNum: splitNum, normUnit: normUnit, unitCheck: unitCheck,
+           yesNo: yesNo, termSolids: termSolids, grade: grade, fmt: fmt };
+})();
+if (typeof module !== "undefined") module.exports = Grading;
+/*GRADING-END*/
+</script>
+<script>(function () {
+  "use strict";
+  var G = Grading;
+  var QCFG = window.__QCFG__;          // { id: {label, grader, part, pts} }
+  var SKCFG = window.__SKCFG__;        // { id: {bg, deps, label, part, pts, criteria} }
+  var PARTS = window.__PARTS__;        // [ {num, title, minutes, duration, points} ]
+  var state = {};                      // id -> {validated, ok, score, value}
+  var sketches = {};
+  var dirty = false;
+  var MODE = null;                     // "training" | "exam"
+  var graded = false;                  // copie corrigée (toujours vrai en entraînement)
+  var CONSEIL_MIN = 300;
+
+  // ====================== CHARGE ENCODÉE (gabarit v2) ======================
+  /* Fichier protégé par proteger.py : correcteurs et corrections sont dans
+     <script type="application/json" id="charge-industrie-education">, un objet
+     { v: 2, k: clé du fichier, q: {question}, f: {groupe FAST}, s: {tracé},
+     d: {correction dessinée d'un fond} } dont chaque valeur est encodée à part.
+     Encodage : UTF-8 du JSON, XOR avec un flux mulberry32 amorcé par FNV-1a
+     (clé + ":" + préfixe + identifiant), puis base64. Le moteur ne décode
+     qu'une question validée, un groupe FAST validé, un tracé révélé, ou tout
+     à la remise de la copie ; rien de décodé n'est rangé dans un objet global.
+     C'est un encodage : réponses illisibles à l'inspection, pas inviolables.
+     Sans charge (fichier en clair), le moteur lit __QCFG__ et le DOM comme la v1. */
+  var CHARGE = (function () {
+    var el = document.getElementById("charge-industrie-education");
+    if (!el) return null;
+    try { var c = JSON.parse(el.textContent); return c && c.v === 2 ? c : null; } catch (e) { return null; }
+  })();
+  function graine(texte) {
+    var o = new TextEncoder().encode(texte), h = 0x811c9dc5;
+    for (var i = 0; i < o.length; i++) { h ^= o[i]; h = Math.imul(h, 0x01000193); }
+    return h >>> 0;
+  }
+  function dechiffrer(ident) {
+    var espace = ident.charAt(0), cle = ident.slice(2), b64 = CHARGE[espace] && CHARGE[espace][cle];
+    if (typeof b64 !== "string") return null;
+    var bin = atob(b64), n = bin.length, out = new Uint8Array(n), a = graine(CHARGE.k + ":" + ident), r = 0;
+    for (var i = 0; i < n; i++) {
+      if ((i & 3) === 0) {
+        a = (a + 0x6D2B79F5) | 0;
+        var x = Math.imul(a ^ (a >>> 15), 1 | a);
+        x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+        r = (x ^ (x >>> 14)) >>> 0;
+      }
+      out[i] = bin.charCodeAt(i) ^ ((r >>> ((i & 3) * 8)) & 255);
+    }
+    return JSON.parse(new TextDecoder("utf-8").decode(out));
+  }
+  // Correcteur et correction d'une question : { g: correcteur, e: HTML de .q-expl (null en clair) }
+  function questionSecrete(id) {
+    if (!CHARGE) return { g: QCFG[id].grader, e: null };
+    return dechiffrer("q:" + id) || { g: { type: "?" }, e: null };
+  }
+  // Groupe FAST : { g: {id de case: correcteur}, e: HTML de .q-expl }
+  function groupeSecret(root, ids) {
+    if (!CHARGE) {
+      var g = {}; ids.forEach(function (id) { g[id] = QCFG[id].grader; });
+      return { g: g, e: null };
+    }
+    return dechiffrer("f:" + root.id) || { g: {}, e: null };
+  }
+  function poserCorrection(ex, html) {
+    if (html == null) return;
+    ex.innerHTML = html;
+    ex.removeAttribute("data-chiffre");
+  }
+
+  // ====================== CHAMPS : id ou name ======================
+  // Chaque champ de formulaire porte un id ou un name (y compris dans un fichier v1 mis à niveau).
+  function nommerChamps(racine) {
+    $$("input, select, textarea", racine).forEach(function (champ, i) {
+      if (champ.id || champ.name) return;
+      var sk = champ.closest(".sketch[data-sketch]"), skid = sk ? sk.getAttribute("data-sketch") : "";
+      if (champ.hasAttribute("data-q")) champ.name = "case-" + champ.getAttribute("data-q");
+      else if (champ.hasAttribute("data-crit") && skid) champ.name = "critere-" + skid + "-" + champ.getAttribute("data-crit");
+      else if (champ.closest(".sk-corr-toggle") && skid) champ.name = "superposer-" + skid;
+      else champ.name = "champ-" + (skid ? skid + "-" : "") + i;
+    });
+  }
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function fr(x, d) { return G.fmt(x, d); }
+
+  // ====================== SCORE ======================
+  var gradedIds = Object.keys(QCFG);
+  var sketchIds = Object.keys(SKCFG);
+  var TOTAL_MIN = PARTS.reduce(function (s, p) { return s + p.minutes; }, 0);
+
+  function itemsOf(part) {
+    var out = [];
+    gradedIds.forEach(function (id) { if (QCFG[id].part === part) out.push({ id: id, pts: QCFG[id].pts }); });
+    sketchIds.forEach(function (id) { if (SKCFG[id].part === part) out.push({ id: id, pts: SKCFG[id].pts }); });
+    return out;
+  }
+  // Par partie : points possibles, points engagés (items validés) et points obtenus
+  function partStats() {
+    return PARTS.map(function (p) {
+      var possible = 0, answered = 0, earned = 0, done = 0, count = 0;
+      itemsOf(p.num).forEach(function (it) {
+        var s = state[it.id];
+        possible += it.pts; count++;
+        if (s && s.validated) { answered += it.pts; earned += (s.score || 0) * it.pts; done++; }
+      });
+      return { num: p.num, title: p.title, minutes: p.minutes, duration: p.duration,
+               weight: p.minutes / TOTAL_MIN, possible: possible, answered: answered,
+               earned: earned, done: done, count: count };
+    });
+  }
+  function note20(earned, base) { return base ? Math.round(earned / base * 200) / 10 : null; }
+  // Note provisoire : pondération renormalisée sur les seules parties déjà entamées
+  function weighted(stats, useAnswered) {
+    var num = 0, den = 0;
+    stats.forEach(function (s) {
+      var base = useAnswered ? s.answered : s.possible;
+      if (!base) return;
+      num += s.weight * (s.earned / base * 20);
+      den += s.weight;
+    });
+    return den ? Math.round(num / den * 10) / 10 : null;
+  }
+  function totals(stats) {
+    var t = { earned: 0, possible: 0, done: 0, count: 0, half: 0 };
+    stats.forEach(function (s) { t.earned += s.earned; t.possible += s.possible; t.done += s.done; t.count += s.count; });
+    gradedIds.forEach(function (id) { if (state[id] && state[id].validated && state[id].score === 0.5) t.half++; });
+    return t;
+  }
+
+  function renderRecap(stats, t) {
+    var body = $("#recap-body");
+    if (!body) return;
+    var rows = stats.map(function (s) {
+      var n = note20(s.earned, s.possible);
+      var contrib = s.possible ? Math.round(s.earned / s.possible * 20 * s.weight * 100) / 100 : 0;
+      return '<tr><th scope="row">Partie ' + s.num + " — " + s.title + "</th>" +
+        "<td>" + s.duration + "</td><td>" + fr(s.weight * 100, 1) + " %</td>" +
+        "<td>" + fr(s.earned, 1) + " / " + s.possible + " <span class=\"small\">(" + s.done + "/" + s.count + " validés)</span></td>" +
+        '<td class="rc-note">' + fr(n, 1) + "</td><td>" + fr(contrib, 2) + " pt</td></tr>";
+    });
+    body.innerHTML = rows.join("");
+  }
+
+  function updateScore() {
+    var stats = partStats(), t = totals(stats);
+    var prov = weighted(stats, true), fin = weighted(stats, false);
+    $("#score-val").innerHTML = (prov === null ? "–" : fr(prov, 1)) + "<small>/20</small>";
+    var parts = stats.filter(function (s) { return s.answered > 0; }).length;
+    if (MODE === "exam" && !graded) {
+      var filled = 0, tot = 0;
+      $$(".q[data-q] .q-input").forEach(function (i) { tot++; if (i.value.trim()) filled++; });
+      $$(".fast-q .sol input").forEach(function (i) { tot++; if (i.value.trim()) filled++; });
+      $("#score-count").textContent = filled + " réponse(s) renseignée(s) sur " + tot +
+        " · corrections et note dévoilées à la remise de la copie";
+      return;
+    }
+    $("#score-count").textContent = t.done + " item" + (t.done > 1 ? "s" : "") + " validé" + (t.done > 1 ? "s" : "") +
+      " sur " + t.count + " · " + fr(t.earned, 1) + " / " + fr(t.possible, 0) + " points · " +
+      (parts ? parts + " partie" + (parts > 1 ? "s" : "") + " entamée" + (parts > 1 ? "s" : "") : "aucune partie entamée") +
+      (t.half ? " · " + t.half + " demi-point(s) d'unité" : "");
+    $$(".final-note").forEach(function (el) { el.textContent = fin === null ? "0,0/20" : fr(fin, 1) + "/20"; });
+    renderRecap(stats, t);
+    $$(".final-detail").forEach(function (el) {
+      el.textContent = fr(t.earned, 1) + " point(s) sur " + t.possible + " au total, dont " + t.half +
+        " demi-point(s) perdu(s) sur les unités. " + (t.count - t.done) + " item(s) non validé(s), comptés à zéro. " +
+        "La note globale n'est pas la moyenne des points : chaque partie est ramenée sur 20 puis pondérée par sa durée conseillée.";
+    });
+  }
+
+  // ====================== QUESTIONS SIMPLES ======================
+  function setStatus(root, score) {
+    root.classList.remove("is-ok", "is-ko", "is-half");
+    root.classList.add(score === 1 ? "is-ok" : (score === 0.5 ? "is-half" : "is-ko"));
+  }
+  function statusText(r) {
+    if (r.empty) return "✗ Non répondue";
+    if (r.score === 1) return "✓ Juste";
+    if (r.score === 0.5) return r.unit === "wrong" ? "≈ Valeur juste, unité incorrecte — ½ point" : "≈ Valeur juste, unité manquante — ½ point";
+    return "✗ Faux";
+  }
+  function printStat(r) {
+    if (r.empty) return "Non répondue : comptée fausse";
+    if (r.score === 1) return "Juste";
+    if (r.score === 0.5) return r.unit === "wrong" ? "Valeur juste, unité incorrecte : ½ point" : "Valeur juste, unité manquante : ½ point";
+    return "Faux";
+  }
+  function applyResult(root, id, r, correction) {
+    poserCorrection($(".q-expl", root), correction);
+    state[id] = { validated: true, ok: r.ok, score: r.score, unit: r.unit, value: $(".q-input", root).value };
+    var input = $(".q-input", root);
+    input.disabled = true;
+    input.setAttribute("aria-invalid", r.score === 1 ? "false" : "true");
+    $(".btn-validate", root).disabled = true;
+    setStatus(root, r.score);
+    $(".q-status", root).textContent = statusText(r);
+    var ps = $(".pstat", root); if (ps) ps.textContent = printStat(r);
+    var um = $(".q-unit-msg", root);
+    if (um) {
+      if (r.score === 0.5) {
+        um.textContent = (r.unit === "wrong" ? "Unité incorrecte" : "Unité manquante") +
+          " : la valeur est juste, mais l'unité attendue (" + r.unitLabel + ") vaut la moitié des points.";
+        um.hidden = false;
+      } else um.hidden = true;
+    }
+    var yours = $(".q-yours-val", root); if (yours) yours.textContent = input.value;
+    var ex = $(".q-expl", root); ex.hidden = false; ex.classList.add("reveal");
+  }
+  function validateSimple(id) {
+    var root = document.getElementById(id);
+    if (!root || MODE !== "training" || (state[id] && state[id].validated)) return;
+    var input = $(".q-input", root), msg = $(".q-msg", root);
+    var secret = questionSecrete(id);
+    var r = G.grade(input.value, secret.g);
+    if (r.invalid) { msg.textContent = r.invalid; input.focus(); return; }
+    msg.textContent = "";
+    applyResult(root, id, r, secret.e);
+    afterValidation();
+    envoyerResultat(QCFG[id].label, false);
+  }
+  function afterValidation() {
+    updateScore();
+    Object.keys(sketches).forEach(function (k) { sketches[k].checkReveal(); });
+  }
+
+  $$(".q[data-q]").forEach(function (root) {
+    var id = root.getAttribute("data-q");
+    state[id] = state[id] || { validated: false, ok: false, value: "" };
+    var input = $(".q-input", root);
+    $(".btn-validate", root).addEventListener("click", function () { validateSimple(id); });
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); validateSimple(id); } });
+    input.addEventListener("input", function () { dirty = true; $(".q-msg", root).textContent = ""; if (MODE === "exam") updateScore(); });
+  });
+
+  // ====================== FAST (groupe) ======================
+  $$(".fast-q").forEach(function (root) {
+    var btn = $(".btn-fast", root), msg = $(".q-msg", root);
+    var inputs = $$(".sol input", root);
+    inputs.forEach(function (inp) {
+      state[inp.getAttribute("data-q")] = { validated: false, ok: false, value: "" };
+      inp.addEventListener("input", function () { dirty = true; msg.textContent = ""; if (MODE === "exam") updateScore(); });
+      inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); btn.click(); } });
+    });
+    btn.addEventListener("click", function () {
+      if (MODE !== "training") return;
+      var empty = inputs.filter(function (i) { return !i.value.trim(); });
+      if (empty.length === inputs.length) { msg.textContent = "Complète au moins une case avant de valider."; inputs[0].focus(); return; }
+      if (empty.length && !btn.dataset.confirm) {
+        btn.dataset.confirm = "1";
+        btn.textContent = "Valider quand même (" + empty.length + " case" + (empty.length > 1 ? "s" : "") + " vide" + (empty.length > 1 ? "s" : "") + ")";
+        msg.textContent = "Des cases sont vides : elles seront comptées fausses et verrouillées.";
+        return;
+      }
+      msg.textContent = "";
+      gradeFast(root);
+    });
+    root.__gradeFast = function () { gradeFast(root); };
+    function gradeFast(root) {
+      var ok = 0;
+      var secret = groupeSecret(root, inputs.map(function (i) { return i.getAttribute("data-q"); }));
+      poserCorrection($(".q-expl", root), secret.e);
+      inputs.forEach(function (inp) {
+        var id = inp.getAttribute("data-q");
+        var r = inp.value.trim() ? G.grade(inp.value, secret.g[id] || { type: "?" }) : { ok: false, score: 0 };
+        state[id] = { validated: true, ok: !!r.ok, score: r.ok ? 1 : 0, value: inp.value };
+        if (r.ok) ok++;
+        inp.disabled = true;
+        var cell = inp.closest(".sol");
+        setStatus(cell, r.ok ? 1 : 0);
+        $(".mark", cell).textContent = r.ok ? "✓ Juste" : "✗ Faux";
+      });
+      btn.disabled = true;
+      btn.textContent = "Diagramme validé";
+      $(".q-status", root).textContent = ok + " case" + (ok > 1 ? "s" : "") + " juste" + (ok > 1 ? "s" : "") + " sur " + inputs.length;
+      var ex = $(".q-expl", root); ex.hidden = false; ex.classList.add("reveal");
+      afterValidation();
+      if (MODE === "training") envoyerResultat($(".q-num", root) ? $(".q-num", root).textContent : root.id, false);
+    }
+  });
+
+  // ====================== TRACÉS ======================
+  var COLORS = [["#1F5FA8", "Bleu"], ["#1B7A43", "Vert"], ["#1C2530", "Noir"]];
+  var CORR = "#C62828", TEAL = "#0E7C66", PURP = "#7B3FA0", ORNG = "#D35400";
+
+  function arrow(ctx, x1, y1, x2, y2, color, w, head) {
+    var dx = x2 - x1, dy = y2 - y1, L = Math.sqrt(dx * dx + dy * dy);
+    if (L < 0.5) return;
+    var h = Math.min(head || w * 4.5 + 4, L * 0.45), ux = dx / L, uy = dy / L;
+    ctx.save(); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = w; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * h * 0.6, y2 - uy * h * 0.6); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - ux * h - uy * h * 0.42, y2 - uy * h + ux * h * 0.42);
+    ctx.lineTo(x2 - ux * h + uy * h * 0.42, y2 - uy * h - ux * h * 0.42);
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function line(ctx, x1, y1, x2, y2, color, w, dash) {
+    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = w; ctx.lineCap = "round";
+    if (dash) ctx.setLineDash(dash);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.restore();
+  }
+  function text(ctx, s, x, y, color, size, align, weight) {
+    ctx.save(); ctx.fillStyle = color; ctx.font = (weight || "600") + " " + size + "px system-ui, Segoe UI, Arial, sans-serif";
+    ctx.textAlign = align || "left"; ctx.textBaseline = "middle";
+    ctx.lineWidth = Math.max(2, size / 5); ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.strokeText(s, x, y);
+    ctx.fillText(s, x, y); ctx.restore();
+  }
+  // Libellé vectoriel : lettre surmontée d'une flèche + indice
+  function vlabel(ctx, x, y, letter, sub, color, size, align) {
+    ctx.save();
+    var f1 = "italic 700 " + size + "px system-ui, Segoe UI, Arial, sans-serif";
+    var f2 = "600 " + Math.round(size * 0.66) + "px system-ui, Segoe UI, Arial, sans-serif";
+    ctx.font = f1; var w1 = ctx.measureText(letter).width;
+    ctx.font = f2; var w2 = sub ? ctx.measureText(sub).width + 2 : 0;
+    var total = w1 + w2, x0 = align === "right" ? x - total : (align === "center" ? x - total / 2 : x);
+    ctx.textBaseline = "middle"; ctx.lineWidth = Math.max(3, size / 4); ctx.strokeStyle = "rgba(255,255,255,.92)";
+    ctx.fillStyle = color;
+    ctx.font = f1; ctx.strokeText(letter, x0, y); ctx.fillText(letter, x0, y);
+    if (sub) { ctx.font = f2; ctx.strokeText(sub, x0 + w1 + 2, y + size * 0.32); ctx.fillText(sub, x0 + w1 + 2, y + size * 0.32); }
+    ctx.restore();
+    arrow(ctx, x0, y - size * 0.62, x0 + w1 + 2, y - size * 0.62, color, Math.max(1, size / 14), size * 0.3);
+  }
+  function cross(ctx, x, y, r, color, w) {
+    line(ctx, x - r, y - r, x + r, y + r, color, w); line(ctx, x - r, y + r, x + r, y - r, color, w);
+  }
+  function dot(ctx, x, y, r, color) { ctx.save(); ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+
+  /* =======================================================================
+     DECOR : une entrée par fond de tracé, la clé reprend le nom de l'image
+     de fond (SKCFG[...].bg). Coordonnées exprimées dans le repère du fond,
+     origine en haut à gauche de l'image, avant application des marges (pad).
+       pad  : marges ajoutées autour du fond (place pour les annotations)
+       rs   : facteur de résolution interne du canvas (2 à 3 : net au zoom 400 %)
+       pxPerCm : pixels du fond par centimètre du document d'origine
+                 (à renseigner UNIQUEMENT si une échelle doit être mesurable ;
+                  active alors l'affichage de la longueur tracée)
+       decorate(ctx)   : annotations présentes sur le DR vierge (repères, forces,
+                         échelle, axes) — visibles aussi sur les DR imprimés
+       correction(ctx) : tracé corrigé superposé, ou null s'il n'y en a pas
+     Primitives disponibles : arrow, line, text, vlabel (vecteur surmonté d'une
+     flèche), cross, dot.
+     ======================================================================= */
+  var DECOR = {
+    DEMO: {
+      pad: { t: 20, r: 180, b: 20, l: 20 }, rs: 2.4,
+      decorate: function (c) {
+        cross(c, 260, 190, 6, "#000", 2); text(c, "A", 278, 205, "#000", 20, "center", "700");
+        arrow(c, 260, 190, 260, 60, "#000", 3); vlabel(c, 272, 110, "F", "", "#000", 20);
+        text(c, "Repère", 640, 40, "#000", 18, "left", "700");
+        arrow(c, 640, 150, 720, 150, "#000", 2); arrow(c, 640, 150, 640, 70, "#000", 2);
+        vlabel(c, 728, 156, "x", "", "#000", 18); vlabel(c, 652, 74, "y", "", "#000", 18);
+      },
+      correction: "chiffre"
+    }
+  };
+
+  function distSeg(px, py, x1, y1, x2, y2) {
+    var dx = x2 - x1, dy = y2 - y1, L2 = dx * dx + dy * dy;
+    var t = L2 ? ((px - x1) * dx + (py - y1) * dy) / L2 : 0;
+    t = Math.max(0, Math.min(1, t));
+    var qx = x1 + t * dx, qy = y1 + t * dy;
+    return Math.hypot(px - qx, py - qy);
+  }
+  function strokeHit(ctx, s, x, y, r) {
+    var i;
+    if (s.t === "pen") {
+      for (i = 1; i < s.pts.length; i++)
+        if (distSeg(x, y, s.pts[i - 1][0], s.pts[i - 1][1], s.pts[i][0], s.pts[i][1]) <= r + s.w / 2) return true;
+      return s.pts.length === 1 && Math.hypot(x - s.pts[0][0], y - s.pts[0][1]) <= r + s.w / 2;
+    }
+    if (s.t === "line" || s.t === "arrow")
+      return distSeg(x, y, s.a[0], s.a[1], s.b[0], s.b[1]) <= r + s.w / 2;
+    if (s.t === "text") {
+      ctx.save(); ctx.font = "700 " + s.size + "px system-ui, Segoe UI, Arial, sans-serif";
+      var w = ctx.measureText(s.s).width; ctx.restore();
+      return x >= s.x - r && x <= s.x + w + r && y >= s.y - s.size / 2 - r && y <= s.y + s.size / 2 + r;
+    }
+    return false;
+  }
+
+  function Sketch(root) {
+    var self = this;
+    this.root = root; this.id = root.getAttribute("data-sketch");
+    this.cfg = SKCFG[this.id]; this.dec = DECOR[this.cfg.bg];
+    this.img = $(".sk-bg", root);
+    this.canvas = $("canvas", root); this.ctx = this.canvas.getContext("2d");
+    var p = this.dec.pad;
+    this.iw = +this.img.getAttribute("width"); this.ih = +this.img.getAttribute("height");
+    this.W = this.iw + p.l + p.r; this.H = this.ih + p.t + p.b; this.rs = this.dec.rs;
+    this.canvas.width = Math.round(this.W * this.rs); this.canvas.height = Math.round(this.H * this.rs);
+    this.strokes = []; this.cur = null; this.tool = "pen"; this.color = COLORS[0][0];
+    this.wFactor = 1; this.zoom = 1; this.erasing = false;
+    this.locked = false; this.revealed = false; this.showCorr = false;
+    state[this.id] = { validated: false, sketch: true, score: 0 };
+    this.selfDone = false;
+
+    $$("[data-tool]", root).forEach(function (b) {
+      b.addEventListener("click", function () { self.setTool(b.getAttribute("data-tool")); });
+    });
+    $$("[data-color]", root).forEach(function (b) {
+      b.addEventListener("click", function () {
+        self.color = b.getAttribute("data-color");
+        $$("[data-color]", root).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      });
+    });
+    $$("[data-width]", root).forEach(function (b) {
+      b.addEventListener("click", function () {
+        self.wFactor = { fin: 0.5, moyen: 1, epais: 2.1 }[b.getAttribute("data-width")];
+        $$("[data-width]", root).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      });
+    });
+    $$("[data-zoom]", root).forEach(function (b) {
+      b.addEventListener("click", function () { self.setZoom(b.getAttribute("data-zoom")); });
+    });
+    $("[data-act=drprint]", root).addEventListener("click", printDR);
+    $("[data-act=undo]", root).addEventListener("click", function () { if (!self.locked) { self.strokes.pop(); self.draw(); } });
+    var clr = $("[data-act=clear]", root), clrT;
+    clr.addEventListener("click", function () {
+      if (self.locked) return;
+      if (clr.dataset.armed) { self.strokes = []; self.draw(); delete clr.dataset.armed; clr.textContent = "Tout effacer"; clearTimeout(clrT); return; }
+      clr.dataset.armed = "1"; clr.textContent = "Confirmer l'effacement";
+      clrT = setTimeout(function () { delete clr.dataset.armed; clr.textContent = "Tout effacer"; }, 3000);
+    });
+    $("[data-act=full]", root).addEventListener("click", function () { self.toggleFull(); });
+    $(".btn-sketch", root).addEventListener("click", function () { if (MODE === "training") self.validate(); });
+    var tg = $(".sk-corr-toggle input", root);
+    tg.addEventListener("change", function () { self.showCorr = tg.checked; self.draw(); });
+    var sbtn = $(".btn-self", root);
+    if (sbtn) sbtn.addEventListener("click", function () { self.selfAssess(); });
+    this.lierCriteres();
+
+    var cv = this.canvas;
+    cv.addEventListener("pointerdown", function (e) { self.down(e); });
+    cv.addEventListener("pointermove", function (e) { self.move(e); });
+    cv.addEventListener("pointerup", function (e) { self.up(e); });
+    cv.addEventListener("pointercancel", function () { self.cur = null; self.erasing = false; self.draw(); });
+
+    if (this.img.complete && this.img.naturalWidth) this.draw();
+    else this.img.addEventListener("load", function () { self.draw(); });
+    if (!this.dec.correction) $(".sk-corr-toggle", root).remove();
+  }
+  Sketch.prototype.lierCriteres = function () {
+    var self = this;
+    $$(".selfeval input[data-crit]", this.root).forEach(function (cb) {
+      if (cb.dataset.lie) return;
+      cb.dataset.lie = "1";
+      cb.addEventListener("change", function () { dirty = true; self.refreshSelf(); });
+    });
+  };
+  // Tracé révélé d'un fichier protégé : correction écrite, grille d'auto-évaluation et dessin de correction.
+  Sketch.prototype.devoiler = function () {
+    if (!CHARGE) return;
+    var secret = dechiffrer("s:" + this.id) || {};
+    poserCorrection($(".q-expl", this.root), secret.e);
+    var se = $(".selfeval", this.root);
+    if (se && secret.c != null && se.hasAttribute("data-chiffre")) {
+      var pied = $(".se-foot", se), modele = document.createElement("div");
+      modele.innerHTML = secret.c;
+      while (modele.firstChild) se.insertBefore(modele.firstChild, pied);
+      se.removeAttribute("data-chiffre");
+      this.lierCriteres();
+      nommerChamps(this.root);
+    }
+    if (this.dec.correction === "chiffre") {
+      var dessin = dechiffrer("d:" + this.cfg.bg);
+      if (dessin) {
+        var f = new Function(dessin.p, "arrow", "line", "text", "vlabel", "cross", "dot", "CORR", "TEAL", "PURP", "ORNG", dessin.b);
+        this.dec.correction = function (c) { f(c, arrow, line, text, vlabel, cross, dot, CORR, TEAL, PURP, ORNG); };
+      } else this.dec.correction = null;
+    }
+  };
+  Sketch.prototype.setTool = function (t) {
+    this.tool = t;
+    this.root.classList.toggle("tool-erase", t === "erase");
+    $$("[data-tool]", this.root).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-tool") === t ? "true" : "false"); });
+  };
+  var SK_ZOOMS = [1, 1.5, 2, 3, 4];
+  Sketch.prototype.setZoom = function (what) {
+    var i = SK_ZOOMS.indexOf(this.zoom); if (i < 0) i = 0;
+    if (what === "in") i = Math.min(SK_ZOOMS.length - 1, i + 1);
+    else if (what === "out") i = Math.max(0, i - 1);
+    else if (what !== "keep") i = 0;
+    this.zoom = SK_ZOOMS[i];
+    var stage = $(".sk-stage", this.root);
+    // conserve le centre de la vue d'un palier à l'autre
+    var cx = (stage.scrollLeft + stage.clientWidth / 2) / Math.max(1, stage.scrollWidth);
+    var cy = (stage.scrollTop + stage.clientHeight / 2) / Math.max(1, stage.scrollHeight);
+    stage.classList.toggle("zoomed", this.zoom > 1);
+    if (this.zoom > 1) { this.canvas.style.width = this.zoom * 100 + "%"; this.canvas.style.maxWidth = "none"; }
+    else { this.canvas.style.width = ""; this.canvas.style.maxWidth = ""; }
+    $(".zoom-val", this.root).textContent = Math.round(this.zoom * 100) + " %";
+    $("[data-zoom=out]", this.root).disabled = this.zoom === SK_ZOOMS[0];
+    $("[data-zoom=in]", this.root).disabled = this.zoom === SK_ZOOMS[SK_ZOOMS.length - 1];
+    requestAnimationFrame(function () {
+      stage.scrollLeft = cx * stage.scrollWidth - stage.clientWidth / 2;
+      stage.scrollTop = cy * stage.scrollHeight - stage.clientHeight / 2;
+    });
+  };
+  Sketch.prototype.pos = function (e) {
+    var r = this.canvas.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * this.W / r.width, y: (e.clientY - r.top) * this.H / r.height, k: this.W / r.width };
+  };
+  Sketch.prototype.down = function (e) {
+    if (this.locked || e.button > 0) return;
+    var p = this.pos(e), w = Math.max(0.6, 2.6 * this.wFactor * p.k);
+    dirty = true;
+    if (this.tool === "text") { e.preventDefault(); this.textAt(e, p); return; }
+    if (this.tool === "erase") {
+      e.preventDefault(); this.canvas.setPointerCapture(e.pointerId);
+      this.erasing = true; this.eraseAt(p); return;
+    }
+    this.canvas.setPointerCapture(e.pointerId);
+    if (this.tool === "pen") this.cur = { t: "pen", pts: [[p.x, p.y]], c: this.color, w: w };
+    else this.cur = { t: this.tool, a: [p.x, p.y], b: [p.x, p.y], c: this.color, w: w };
+    e.preventDefault();
+  };
+  Sketch.prototype.eraseAt = function (p) {
+    var r = Math.max(6, 11 * p.k), ctx = this.ctx, before = this.strokes.length;
+    this.strokes = this.strokes.filter(function (s) { return !strokeHit(ctx, s, p.x, p.y, r); });
+    if (this.strokes.length !== before) this.draw();
+  };
+  Sketch.prototype.move = function (e) {
+    if (this.erasing) { this.eraseAt(this.pos(e)); return; }
+    if (!this.cur) return;
+    var p = this.pos(e);
+    if (this.cur.t === "pen") this.cur.pts.push([p.x, p.y]);
+    else { this.cur.b = [p.x, p.y]; this.measure(); }
+    this.draw();
+  };
+  Sketch.prototype.up = function () {
+    if (this.erasing) { this.erasing = false; return; }
+    if (!this.cur) return;
+    var s = this.cur; this.cur = null;
+    var keep = s.t === "pen" ? s.pts.length > 1 : Math.hypot(s.b[0] - s.a[0], s.b[1] - s.a[1]) > 3;
+    if (keep) this.strokes.push(s);
+    this.draw();
+  };
+  Sketch.prototype.measure = function () {
+    var el = $(".sk-meas", this.root);
+    if (!this.dec.pxPerCm || !this.cur || !this.cur.b) return;
+    var L = Math.hypot(this.cur.b[0] - this.cur.a[0], this.cur.b[1] - this.cur.a[1]) / this.dec.pxPerCm;
+    el.textContent = "Longueur tracée : " + fr(L, 1) + " cm";
+  };
+  Sketch.prototype.textAt = function (e, p) {
+    var self = this, stage = $(".sk-stage", this.root), r = stage.getBoundingClientRect();
+    var inp = document.createElement("input");
+    inp.className = "sk-text"; inp.type = "text"; inp.name = "texte-" + this.id; inp.setAttribute("aria-label", "Texte à placer sur le tracé");
+    inp.style.left = (e.clientX - r.left) + "px"; inp.style.top = (e.clientY - r.top - 12) + "px"; inp.style.color = this.color;
+    stage.appendChild(inp); setTimeout(function () { inp.focus(); }, 0);
+    var done = false;
+    function commit(save) {
+      if (done) return; done = true;
+      if (save && inp.value.trim()) self.strokes.push({ t: "text", x: p.x, y: p.y, s: inp.value.trim(), c: self.color, size: 17 * p.k * (0.8 + 0.3 * self.wFactor) });
+      inp.remove(); self.draw();
+    }
+    inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") commit(true); if (ev.key === "Escape") commit(false); });
+    inp.addEventListener("blur", function () { commit(true); });
+  };
+  Sketch.prototype.paint = function (ctx, opts) {
+    var p = this.dec.pad;
+    ctx.setTransform(this.rs, 0, 0, this.rs, 0, 0);
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, this.W, this.H);
+    if (this.img.naturalWidth) ctx.drawImage(this.img, p.l, p.t, this.iw, this.ih);
+    ctx.save(); ctx.translate(p.l, p.t); this.dec.decorate(ctx); ctx.restore();
+    if (opts.student) {
+      var list = this.cur ? this.strokes.concat([this.cur]) : this.strokes;
+      list.forEach(function (s) {
+        if (s.t === "pen") {
+          ctx.save(); ctx.strokeStyle = s.c; ctx.lineWidth = s.w; ctx.lineCap = "round"; ctx.lineJoin = "round";
+          ctx.beginPath(); ctx.moveTo(s.pts[0][0], s.pts[0][1]);
+          for (var i = 1; i < s.pts.length; i++) ctx.lineTo(s.pts[i][0], s.pts[i][1]);
+          ctx.stroke(); ctx.restore();
+        } else if (s.t === "line") line(ctx, s.a[0], s.a[1], s.b[0], s.b[1], s.c, s.w);
+        else if (s.t === "arrow") arrow(ctx, s.a[0], s.a[1], s.b[0], s.b[1], s.c, s.w);
+        else if (s.t === "text") text(ctx, s.s, s.x, s.y, s.c, s.size, "left", "700");
+      });
+    }
+    if (opts.corr && typeof this.dec.correction === "function") { ctx.save(); ctx.translate(p.l, p.t); this.dec.correction(ctx); ctx.restore(); }
+  };
+  Sketch.prototype.draw = function () {
+    this.paint(this.ctx, { student: true, corr: this.showCorr && this.revealed });
+  };
+  Sketch.prototype.snapshot = function (opts, maxpx) {
+    var c = document.createElement("canvas");
+    var s = Math.min(Math.max(this.rs, (maxpx || 1600) / this.W), (maxpx || 1600) / this.W);
+    c.width = Math.round(this.W * s); c.height = Math.round(this.H * s);
+    var saved = this.rs; this.rs = s;
+    this.paint(c.getContext("2d"), opts); this.rs = saved;
+    try { return c.toDataURL("image/png"); } catch (e) { return ""; }
+  };
+  Sketch.prototype.validate = function () {
+    if (this.locked) return;
+    this.locked = true; state[this.id].validated = true;
+    this.root.classList.add("locked");
+    if (this.cur) this.cur = null;
+    $$(".sk-toolbar button", this.root).forEach(function (b) {
+      var keep = ["full", "drprint"].indexOf(b.getAttribute("data-act")) >= 0 || b.hasAttribute("data-zoom");
+      if (!keep) b.disabled = true;
+    });
+    this.setZoom("keep");
+    var btn = $(".btn-sketch", this.root); btn.disabled = true; btn.textContent = "Tracé validé";
+    $(".q-status", this.root).textContent = this.strokes.length ? "Tracé enregistré" : "Tracé validé vide";
+    this.checkReveal(); this.draw();
+  };
+  Sketch.prototype.checkReveal = function () {
+    if (!this.locked || this.revealed) return;
+    var missing = (this.cfg.deps || []).filter(function (d) { return !(state[d] && state[d].validated); });
+    var wait = $(".sk-wait", this.root);
+    if (missing.length) {
+      wait.textContent = "La correction et l'auto-évaluation s'afficheront après validation de : " +
+        missing.map(function (d) { return QCFG[d].label; }).join(", ") + ".";
+      return;
+    }
+    wait.textContent = "";
+    this.devoiler();
+    this.revealed = true; this.root.classList.add("revealed");
+    var tg = $(".sk-corr-toggle input", this.root);
+    if (tg) { tg.checked = true; this.showCorr = true; }
+    var ex = $(".q-expl", this.root); ex.hidden = false; ex.classList.add("reveal");
+    var se = $(".selfeval", this.root); if (se) { se.hidden = false; se.classList.add("reveal"); }
+    this.refreshSelf();
+    this.draw();
+  };
+  Sketch.prototype.critBoxes = function () { return $$(".selfeval input[data-crit]", this.root); };
+  Sketch.prototype.refreshSelf = function () {
+    if (this.selfDone) return;
+    var n = this.critBoxes().filter(function (c) { return c.checked; }).length;
+    $(".se-score", this.root).textContent = n + " / " + this.cfg.pts + " critère" + (this.cfg.pts > 1 ? "s" : "") + " coché" + (n > 1 ? "s" : "");
+  };
+  Sketch.prototype.selfAssess = function () {
+    if (this.selfDone) return;
+    var boxes = this.critBoxes(), n = boxes.filter(function (c) { return c.checked; }).length;
+    this.selfDone = true;
+    state[this.id] = { validated: true, sketch: true, score: this.cfg.pts ? n / this.cfg.pts : 0, self: n };
+    boxes.forEach(function (c) { c.disabled = true; });
+    var btn = $(".btn-self", this.root); btn.disabled = true; btn.textContent = "Auto-évaluation validée";
+    var txt = n + " point" + (n > 1 ? "s" : "") + " sur " + this.cfg.pts + " attribué" + (n > 1 ? "s" : "") + " à ce tracé";
+    $(".se-score", this.root).textContent = txt;
+    var pr = $(".se-print", this.root); if (pr) pr.textContent = "Auto-évaluation : " + txt + ".";
+    this.root.classList.add(n === this.cfg.pts ? "is-ok" : (n ? "is-half" : "is-ko"));
+    updateScore();
+    envoyerResultat(this.cfg.label, MODE === "exam");
+  };
+
+  Sketch.prototype.toggleFull = function () {
+    var on = !this.root.classList.contains("is-full");
+    this.setZoom("reset");
+    this.root.classList.toggle("is-full", on);
+    document.body.classList.toggle("sk-full-open", on);
+    var b = $("[data-act=full]", this.root);
+    b.textContent = on ? "Quitter le plein écran" : "Plein écran";
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    if (on) this.root.scrollTop = 0; else this.root.scrollIntoView({ block: "start" });
+  };
+  Sketch.prototype.preparePrint = function () {
+    $(".sk-print-student", this.root).src = this.snapshot({ student: true, corr: false });
+    var pc = $(".sk-print-corr", this.root);
+    // Fichier protégé : le dessin de correction n'existe qu'une fois le tracé révélé.
+    if (pc) pc.src = typeof this.dec.correction === "function" ? this.snapshot({ student: false, corr: true }) : "";
+  };
+
+  $$(".sketch[data-sketch]").forEach(function (root) { var s = new Sketch(root); sketches[s.id] = s; });
+
+  // ====================== CORRECTION GLOBALE (MODE EXAMEN) ======================
+  function gradeAll() {
+    if (graded) return;
+    graded = true;
+    document.body.classList.add("graded", "corrections-open");
+    stopTimer();
+    $$(".q[data-q]").forEach(function (root) {
+      var id = root.getAttribute("data-q");
+      if (state[id] && state[id].validated) return;
+      var v = $(".q-input", root).value;
+      var secret = questionSecrete(id);
+      var r = v.trim() ? G.grade(v, secret.g) : { ok: false, score: 0 };
+      if (r.invalid) r = { ok: false, score: 0, empty: !v.trim() };
+      if (!v.trim()) r.empty = true;
+      $(".q-msg", root).textContent = "";
+      applyResult(root, id, r, secret.e);
+    });
+    $$(".fast-q").forEach(function (root) { if (root.__gradeFast) root.__gradeFast(); });
+    Object.keys(sketches).forEach(function (k) {
+      var s = sketches[k];
+      if (!s.locked) s.validate(); else s.checkReveal();
+    });
+    updateScore();
+    envoyerResultat(null, true);
+    var r = $("#recap");
+    if (r) r.scrollIntoView({ block: "start" });
+  }
+
+  var submitBtn = $("#exam-submit");
+  if (submitBtn) {
+    submitBtn.addEventListener("click", function () {
+      var missing = 0;
+      $$(".q[data-q]").forEach(function (root) { if (!$(".q-input", root).value.trim()) missing++; });
+      $$(".fast-q .sol input").forEach(function (i) { if (!i.value.trim()) missing++; });
+      if (!submitBtn.dataset.armed) {
+        submitBtn.dataset.armed = "1";
+        submitBtn.textContent = "Confirmer : corriger définitivement ma copie";
+        $("#exam-warn").textContent = (missing ? missing + " réponse(s) encore vide(s), comptée(s) fausse(s). " : "") +
+          "Après correction, plus aucune réponse ne pourra être modifiée.";
+        return;
+      }
+      $("#exam-warn").textContent = "";
+      submitBtn.disabled = true;
+      gradeAll();
+    });
+  }
+
+  // ====================== CHRONOMÈTRE ======================
+  var tStart = 0, tAcc = 0, tPaused = false, tTick = null;
+  function elapsedMs() { return tAcc + (tPaused || !tStart ? 0 : Date.now() - tStart); }
+  function hms(ms) {
+    var s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+    return h + ":" + String(m).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  }
+  function longTime(ms) {
+    var s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+    return (h ? h + " h " + String(m).padStart(2, "0") + " min" : m + " min " + String(s % 60).padStart(2, "0") + " s");
+  }
+  function renderTimer() {
+    var el = $("#timer-val");
+    if (!el) return;
+    el.textContent = hms(elapsedMs());
+    el.classList.toggle("over", elapsedMs() > CONSEIL_MIN * 60000);
+  }
+  function startTimer() { tStart = Date.now(); tTick = setInterval(renderTimer, 1000); renderTimer(); }
+  function stopTimer() {
+    if (!tPaused && tStart) { tAcc += Date.now() - tStart; tPaused = true; }
+    if (tTick) { clearInterval(tTick); tTick = null; }
+    renderTimer();
+  }
+  // ====================== RÉSULTATS (gabarit v2) ======================
+  /* À chaque validation en entraînement (question, groupe FAST, auto-évaluation
+     d'un tracé), à la remise de la copie en examen (question : null), puis après
+     chaque auto-évaluation de tracé faite après la remise : événement
+     « industrie-education:resultat » sur window, et le même contenu transmis
+     par postMessage à la fenêtre parente si le fichier est dans un cadre.
+     Aucun réseau, aucun stockage, aucune donnée personnelle (ni nom, ni réponse).
+     note_sur_20 : note globale pondérée du récapitulatif (items non validés
+     comptés à zéro) ; termine : copie remise (examen) ou tout validé. */
+  var FICHE_ID = (function () {
+    var el = document.getElementById("fiche-industrie-education");
+    try { var f = el ? JSON.parse(el.textContent) : null; if (f && typeof f.id === "string" && f.id) return f.id; } catch (e) { }
+    var nom = decodeURIComponent((location.pathname || "").split("/").pop() || "");
+    return nom.replace(/\.html?$/i, "") || document.title;
+  })();
+  function envoyerResultat(question, termine) {
+    var stats = partStats(), t = totals(stats), fin = weighted(stats, false);
+    var detail = {
+      id: FICHE_ID, mode: MODE, question: question,
+      note_sur_20: fin === null ? 0 : fin,
+      parties: stats.map(function (s) { return { num: s.num, points: s.possible, obtenus: Math.round(s.earned * 100) / 100 }; }),
+      duree_s: Math.round(elapsedMs() / 1000),
+      termine: !!termine || (MODE === "training" && t.done === t.count)
+    };
+    try { window.dispatchEvent(new CustomEvent("industrie-education:resultat", { detail: detail })); } catch (e) { }
+    try {
+      if (window.parent && window.parent !== window) window.parent.postMessage({ type: "industrie-education:resultat", resultat: detail }, "*");
+    } catch (e) { }
+  }
+
+  // ====================== CHOIX DU MODE ======================
+  function startMode(mode) {
+    MODE = mode;
+    document.body.classList.remove("no-mode");
+    document.body.classList.add(mode === "exam" ? "mode-exam" : "mode-training");
+    if (mode === "training") { graded = true; document.body.classList.add("corrections-open"); }
+    startTimer();
+    updateScore();
+    window.scrollTo(0, 0);
+    var h1 = $(".cartouche h1"); if (h1) h1.setAttribute("tabindex", "-1"), h1.focus();
+  }
+  $$(".btn-mode").forEach(function (b) {
+    b.addEventListener("click", function () { startMode(b.getAttribute("data-mode")); });
+  });
+
+  // ====================== IMPRESSION DES DOCUMENTS RÉPONSES ======================
+  /* Intitulés des documents réponses dans la fenêtre « Imprimer les DR ».
+     Clé = nom du fond ; scale:true ajoute l'avertissement d'échelle. */
+  var DR_NAMES = {
+    DEMO: { doc: "DR1", q: "Q2.1", t: "Intitulé du document réponse", scale: false }
+  };
+
+  function printDR() {
+    var order = $$(".sketch[data-sketch]").map(function (el) { return el.getAttribute("data-sketch"); });
+    var w = window.open("", "_blank");
+    if (!w) { alert("La fenêtre d'impression a été bloquée par le navigateur. Autorise les fenêtres surgissantes pour ce fichier, puis réessaie."); return; }
+    var sheets = order.map(function (id) {
+      var s = sketches[id], n = DR_NAMES[s.cfg.bg] || { doc: "DR", q: s.cfg.label, t: "" };
+      var img = s.snapshot({ student: false, corr: false }, 2400);
+      return '<section class="sheet"><header><h2><span class="dr">' + n.doc + "</span> " + n.q + " — " + n.t + "</h2>" +
+        (n.scale ? '<p class="sc">Échelle : le segment repère de la figure vaut 1 m·s<sup>-1</sup>. Imprime à 100 % (sans « ajuster à la page ») pour conserver 1 m·s<sup>-1</sup> = 3 cm ; sinon, mesure ce segment et raisonne par proportion.</p>' : "") +
+        '<p class="nm">Nom : ______________________________</p></header>' +
+        '<div class="fig"><img src="' + img + '" alt="' + n.doc + " " + n.q + '"></div></section>';
+    }).join("");
+    var css = "@page{size:A4 landscape;margin:8mm}" +
+      "*{box-sizing:border-box}body{margin:0;font:14px/1.4 system-ui,Segoe UI,Arial,sans-serif;color:#1C2530;background:#E3E5E0}" +
+      ".bar{position:sticky;top:0;display:flex;gap:12px;align-items:center;background:#1C2530;color:#fff;padding:10px 16px;z-index:5}" +
+      ".bar b{font-size:15px}.bar p{margin:0;font-size:13px;color:#D7DDE2;flex:1}" +
+      ".bar button{border:0;background:#F2B705;color:#1C2530;font-weight:700;padding:9px 16px;border-radius:2px;cursor:pointer}" +
+      ".sheet{background:#fff;width:281mm;height:194mm;margin:14px auto;padding:4mm 2mm;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(0,0,0,.15)}" +
+      ".sheet header{flex:0 0 auto;border-bottom:1.5px solid #1C2530;padding-bottom:3mm;margin-bottom:3mm}" +
+      "h2{margin:0;font-size:13pt}.dr{background:#1C2530;color:#fff;padding:1px 7px;margin-right:4px}" +
+      ".sc{margin:2mm 0 0;font-size:9.5pt}.nm{margin:2mm 0 0;font-size:10pt}" +
+      ".fig{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}" +
+      ".fig img{max-width:100%;max-height:100%;width:auto;height:auto}" +
+      "@media print{body{background:#fff}.bar{display:none}.sheet{width:auto;height:190mm;margin:0;padding:0;box-shadow:none;break-after:page}" +
+      ".sheet:last-child{break-after:auto}}";
+    w.document.write('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">' +
+      "<title>Documents réponses à imprimer</title><style>" + css + "</style></head><body>" +
+      '<div class="bar"><b>Documents réponses</b><p>Quatre pages, une par document, à imprimer en A4 paysage à 100 %.</p>' +
+      '<button type="button" onclick="window.print()">Imprimer</button></div>' + sheets +
+      "<script>window.addEventListener('load',function(){setTimeout(function(){window.print();},400);});<" + "/script></body></html>");
+    w.document.close();
+  }
+
+  // ====================== PANNEAU DOCUMENTS ======================
+  var panel = $("#docpanel"), body = $(".dp-body"), zoom = 1, currentDoc = null, lastOpener = null;
+  var ZOOMS = [0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3];
+  function setZoom(z) {
+    zoom = Math.max(ZOOMS[0], Math.min(ZOOMS[ZOOMS.length - 1], z));
+    body.style.setProperty("--z", zoom);
+    $("#dp-zoom").textContent = Math.round(zoom * 100) + " %";
+  }
+  function openDoc(key, opener) {
+    var sec = document.getElementById("doc-" + key);
+    if (!sec) return;
+    if (currentDoc === key && document.body.classList.contains("panel-open")) { closeDoc(); return; }
+    $$(".doc", panel).forEach(function (d) { d.classList.toggle("active", d === sec); });
+    $("#dp-title").innerHTML = sec.getAttribute("data-title") + "<small>" + sec.getAttribute("data-kind") + "</small>";
+    $$("[data-doc]").forEach(function (b) {
+      var on = b.getAttribute("data-doc") === key;
+      if (b.classList.contains("tab") || b.parentNode.classList.contains("dp-tabs")) b.setAttribute("aria-selected", on ? "true" : "false");
+      else b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (currentDoc !== key) { body.scrollTop = 0; setZoom(1); }
+    currentDoc = key; lastOpener = opener || lastOpener;
+    document.body.classList.add("panel-open");
+    panel.setAttribute("aria-hidden", "false");
+  }
+  function closeDoc() {
+    document.body.classList.remove("panel-open");
+    panel.setAttribute("aria-hidden", "true");
+    $$("[data-doc]").forEach(function (b) { b.setAttribute(b.classList.contains("doc-chip") ? "aria-pressed" : "aria-selected", "false"); });
+    currentDoc = null;
+    if (lastOpener && document.contains(lastOpener)) lastOpener.focus();
+  }
+  $$("[data-doc]").forEach(function (b) {
+    b.addEventListener("click", function () { openDoc(b.getAttribute("data-doc"), b); });
+  });
+  $("#dp-close").addEventListener("click", closeDoc);
+  $("#dp-in").addEventListener("click", function () { var i = ZOOMS.indexOf(zoom); setZoom(ZOOMS[Math.min(ZOOMS.length - 1, i + 1)]); });
+  $("#dp-out").addEventListener("click", function () { var i = ZOOMS.indexOf(zoom); setZoom(ZOOMS[Math.max(0, i - 1)]); });
+  $("#dp-fit").addEventListener("click", function () { setZoom(1); });
+  $("#btn-docs").addEventListener("click", function () { openDoc(currentDoc || "DP1", this); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    var full = $(".sketch.is-full"); if (full) { sketches[full.getAttribute("data-sketch")].toggleFull(); return; }
+    if (document.body.classList.contains("panel-open")) closeDoc();
+  });
+
+  // ====================== IMPRESSION ======================
+  function preparePrint() {
+    updateScore();
+    Object.keys(sketches).forEach(function (k) { sketches[k].preparePrint(); });
+    var nom = $("#nom-eleve").value.trim();
+    $$(".print-nom").forEach(function (el) { el.textContent = nom || "________________"; });
+    var d = new Date();
+    $$(".print-date").forEach(function (el) { el.textContent = d.toLocaleDateString("fr-FR"); });
+    $$(".print-mode").forEach(function (el) {
+      el.textContent = MODE === "exam" ? (graded ? "examen (copie corrigée)" : "examen — copie non corrigée") : "entraînement";
+    });
+    $$(".print-time").forEach(function (el) { el.textContent = longTime(elapsedMs()); });
+  }
+  window.addEventListener("beforeprint", preparePrint);
+  $$(".btn-print").forEach(function (b) { b.addEventListener("click", function () { preparePrint(); window.print(); }); });
+
+  window.addEventListener("beforeunload", function (e) {
+    if (!dirty) return;
+    e.preventDefault(); e.returnValue = "";
+  });
+
+  renderTimer();
+  updateScore();
+  nommerChamps(document);
+  document.documentElement.setAttribute("data-gabarit", "2");
+  window.__app__ = { state: state, sketches: sketches, openDoc: openDoc, closeDoc: closeDoc,
+                     partStats: partStats, weighted: weighted, updateScore: updateScore,
+                     startMode: startMode, gradeAll: gradeAll, elapsedMs: elapsedMs,
+                     mode: function () { return MODE; }, isGraded: function () { return graded; } };
+})();
+</script>
+</body>
+</html>

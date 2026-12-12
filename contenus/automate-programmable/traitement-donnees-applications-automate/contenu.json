@@ -1,0 +1,26 @@
+{
+  "id": "traitement-donnees-applications-automate",
+  "titre": "Traiter des données et piloter des actionneurs",
+  "type": "cours",
+  "duree_min": 80,
+  "description": "Comparer, calculer, convertir et mettre à l'échelle les valeurs d'un capteur, puis programmer des commandes classiques : inverseur de sens, démarrage étoile-triangle, télérupteur, niveau de cuve à hystérésis, et une méthode de dépannage. 4 parties, 18 questions corrigées.",
+  "theme": "automatisme",
+  "publics": [
+    "sti2d",
+    "bac-pro-mspc",
+    "bts-ms"
+  ],
+  "image": {
+    "fichier": "medias/cartes/automate-programmable-traitement-donnees-applications-automate.webp",
+    "alt": "Droite de mise à l'échelle d'un capteur de pression",
+    "licence": "oeuvre-personnelle",
+    "auteur": "industrie.education",
+    "source": ""
+  },
+  "fichier": "/medias/depots/traitement-donnees-applications-automate.html",
+  "statut": "brouillon",
+  "source": {
+    "editeur": "industrie.education",
+    "licence": "oeuvre-personnelle"
+  }
+}

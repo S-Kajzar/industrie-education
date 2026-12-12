@@ -94,7 +94,7 @@ MODULES_ADMIN = {
 # TRAME § 3 : adresses prises par les pages du site. Les identifiants des thèmes et des publics s'y ajoutent.
 NOMS_RESERVES = (
     "catalogue", "annales", "labo", "maquettes", "methodes", "si", "sti2d", "bac-pro-mspc", "bts-ms", "mecanique",
-    "energie", "numerique", "systemes", "habitat", "enseignants", "partenaires", "a-propos", "mentions-legales",
+    "energie", "numerique", "systemes", "habitat", "automatisme", "enseignants", "partenaires", "a-propos", "mentions-legales",
     "credits", "medias", "_", "admin", "classe", "compte",
 )
 
