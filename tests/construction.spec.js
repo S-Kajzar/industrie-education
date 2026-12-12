@@ -19,7 +19,7 @@ const REPRIS = '<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8"
 // Pages du site public (le back-office /admin/ en est exclu : ni GoatCounter, ni règles du site public ; les pages de
 // correspondance aussi : redirections noindex, sans mesure d'audience).
 function pagesHtml(dossier) {
-  return fs.readdirSync(dossier, { recursive: true }).filter((f) => f.endsWith('.html') && !f.startsWith(`admin${path.sep}`))
+  return fs.readdirSync(dossier, { recursive: true }).filter((f) => f.endsWith('.html') && !f.startsWith(`admin${path.sep}`) && !f.startsWith(`_${path.sep}`))
     .map((f) => path.join(dossier, f))
     .filter((f) => !/<html[^>]*\sdata-correspondance[\s>]/.test(fs.readFileSync(f, 'utf8').slice(0, 400)));
 }

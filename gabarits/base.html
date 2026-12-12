@@ -31,7 +31,8 @@
 <a href="{{ racine }}"{% if rubrique == 'accueil' %} aria-current="page"{% endif %}>Accueil</a>
 <a href="{{ racine }}annales/"{% if rubrique == 'annales' %} aria-current="page"{% endif %}>Annales</a>
 <a href="{{ racine }}labo/"{% if rubrique == 'labo' %} aria-current="page"{% endif %}>Labo</a>
-</nav>
+{% if avec_atelier %}<a href="{{ racine }}atelier/"{% if rubrique == 'atelier' %} aria-current="page"{% endif %}>Atelier</a>
+{% endif %}</nav>
 <div class="site-outils">{{ bouton_qr() }}{{ bouton_theme() }}</div>
 </div>
 </header>

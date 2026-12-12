@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Maquette 3D - industrie.education</title>
+<!-- Thème du site (clé ie-theme), appliqué avant l'affichage ; rechargé si le visiteur change de thème. -->
+<script>try{var t=localStorage.getItem("ie-theme");if(t!=="sombre"&&t!=="clair")t=matchMedia("(prefers-color-scheme: dark)").matches?"sombre":"clair";document.documentElement.setAttribute("data-theme",t)}catch(e){}addEventListener("storage",function(e){if(e.key==="ie-theme")location.reload()});</script>
+<link rel="stylesheet" href="css/sheet.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+</head>
+<!-- Atelier d'industrie.education : moteur de maquettes adapté d'Inkworks (licence MIT, LICENSE-inkworks), three.js r169 (licence MIT, vendor/three/LICENSE). Tout est servi par le site. -->
+<body data-mechanism="moteur">
+  <noscript><p class="nojs">Cette maquette 3D a besoin de JavaScript.</p></noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
