@@ -4,6 +4,13 @@
   "type": "etude",
   "niveau": 2,
   "description": "Étude de cas corrigée et interactive : Pont transbordeur.",
+  "image": {
+    "fichier": "medias/cartes/rdm-etude-transbordeur.webp",
+    "alt": "Vue d'artiste d'un pont transbordeur : deux pylônes, une travée et une nacelle suspendue",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/RDM/?ex=etude-transbordeur",
+    "auteur": "industrie.education"
+  },
   "mots_cles": [
     "Câbles",
     "Allongement",

@@ -5,11 +5,11 @@
   "niveau": 1,
   "description": "Activité corrigée et interactive : Remonte-pente et bateau.",
   "image": {
-    "fichier": "medias/cartes/energetique-remonte-pente-bateau.webp",
-    "alt": "Skieurs en vol au-dessus du tremplin",
-    "licence": "oeuvre-personnelle",
-    "source": "https://s-kajzar.github.io/Energetique/?ex=remonte-pente-bateau",
-    "auteur": "industrie.education"
+    "fichier": "medias/cartes/energetique-remonte-pente-bateau.jpg",
+    "alt": "Télécabine suspendue à son câble, passant un pylône",
+    "licence": "pixabay",
+    "source": "https://pixabay.com/photos/gondola-8055036/",
+    "auteur": "ignartonosbg"
   },
   "mots_cles": [
     "Puissance moyenne",

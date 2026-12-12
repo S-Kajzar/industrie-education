@@ -3,6 +3,13 @@
   "titre": "Cric hydraulique roulant",
   "type": "exercice",
   "description": "Statique graphique : isolements successifs d'un cric hydraulique, actions mutuelles, deux dynamiques des forces, effort du vérin.",
+  "image": {
+    "fichier": "medias/cartes/statique-cric-hydraulique.jpg",
+    "alt": "Tige chromée d'un vérin hydraulique",
+    "licence": "pixabay",
+    "source": "https://pixabay.com/photos/crane-473712/",
+    "auteur": "blickpixel"
+  },
   "statut": "relu",
   "mode": "repris",
   "source": "S-Kajzar/STATIQUE : cric-hydraulique.html",

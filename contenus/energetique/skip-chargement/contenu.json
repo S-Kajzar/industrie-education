@@ -5,11 +5,11 @@
   "niveau": 1,
   "description": "Activité corrigée et interactive : Skip de chargement.",
   "image": {
-    "fichier": "medias/cartes/energetique-skip-chargement.webp",
-    "alt": "Wagonnet guidé sur un rail incliné à 70°",
-    "licence": "oeuvre-personnelle",
-    "source": "https://s-kajzar.github.io/Energetique/?ex=skip-chargement",
-    "auteur": "industrie.education"
+    "fichier": "medias/cartes/energetique-skip-chargement.jpg",
+    "alt": "Moufle et crochet de levage sous une charpente industrielle",
+    "licence": "pixabay",
+    "source": "https://pixabay.com/photos/lost-places-3994109/",
+    "auteur": "652234"
   },
   "mots_cles": [
     "Dénivellation",

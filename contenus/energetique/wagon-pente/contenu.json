@@ -5,11 +5,11 @@
   "niveau": 2,
   "description": "Activité corrigée et interactive : Wagon sur une pente de 2 %.",
   "image": {
-    "fichier": "medias/cartes/energetique-wagon-pente.webp",
-    "alt": "Amortisseur à ressort en bout de rail",
-    "licence": "oeuvre-personnelle",
-    "source": "https://s-kajzar.github.io/Energetique/?ex=wagon-pente",
-    "auteur": "industrie.education"
+    "fichier": "medias/cartes/energetique-wagon-pente.jpg",
+    "alt": "Ressorts à gaz et leurs embouts de fixation",
+    "licence": "pixabay",
+    "source": "https://pixabay.com/photos/gas-spring-3706958/",
+    "auteur": "gasfedershop"
   },
   "mots_cles": [
     "Conservation",

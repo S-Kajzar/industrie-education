@@ -5,11 +5,11 @@
   "niveau": 2,
   "description": "Activité corrigée et interactive : Freinage dans une pente.",
   "image": {
-    "fichier": "medias/cartes/energetique-freinage-pente.webp",
-    "alt": "Automobile descendant une pente",
-    "licence": "oeuvre-personnelle",
-    "source": "https://s-kajzar.github.io/Energetique/?ex=freinage-pente",
-    "auteur": "industrie.education"
+    "fichier": "medias/cartes/energetique-freinage-pente.jpg",
+    "alt": "Voiture de rallye freinant sur une piste en terre",
+    "licence": "pixabay",
+    "source": "https://pixabay.com/photos/car-4511117/",
+    "auteur": "dimitrisvetsikas1969"
   },
   "mots_cles": [
     "Distance d'arrêt",
