@@ -1,0 +1,82 @@
+{
+  "id": "station-hydro-eolienne-vehicule-electrique",
+  "titre": "Station hydro-éolienne et véhicule V2G — Bac STI2D 2026",
+  "presentation": "Étude d'une station hydro-éolienne insulaire : stockage d'énergie par pompage, part des énergies renouvelables et émissions de CO2, véhicules électriques connectés au réseau, réseau IP du parc éolien, puis technologies des turbines et des pompes, et réversibilité de la chaîne de puissance d'un véhicule électrique. Sept parties, 3 h 30 conseillées.",
+  "fichier": "/medias/depots/station-hydro-eolienne-vehicule-electrique.html",
+  "image": {
+    "fichier": "/medias/cartes/station-hydro-eolienne-vehicule-electrique.webp",
+    "alt": "Éoliennes du parc de la station alignées sur une crête verdoyante, au-dessus de l'océan",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19487/19487-26-2d2ideepo1-127817.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "sti2d"
+  ],
+  "theme": "energie",
+  "notions": [
+    "statique"
+  ],
+  "notions_proposees": [
+    {
+      "id": "energie-potentielle",
+      "nom": "Énergie potentielle de pesanteur"
+    },
+    {
+      "id": "stockage-step",
+      "nom": "Stockage par pompage (STEP)"
+    },
+    {
+      "id": "intensite-carbone",
+      "nom": "Intensité carbone"
+    },
+    {
+      "id": "vehicle-to-grid",
+      "nom": "Véhicule électrique et réseau (V2G)"
+    },
+    {
+      "id": "adressage-ip",
+      "nom": "Adressage IP et masque"
+    },
+    {
+      "id": "choix-turbine-pompe",
+      "nom": "Choix d'une technologie de turbine ou de pompe"
+    },
+    {
+      "id": "grandeurs-effort-flux",
+      "nom": "Grandeurs effort et flux"
+    },
+    {
+      "id": "quadrants-machine-electrique",
+      "nom": "Quadrants de fonctionnement d'une machine électrique"
+    }
+  ],
+  "requetes": [
+    "annale corrigée sti2d énergies et environnement",
+    "exercice station de transfert d'énergie par pompage corrigé",
+    "choix turbine pelton exercice corrigé",
+    "quadrants moteur générateur véhicule électrique exercice",
+    "chaîne de puissance véhicule électrique effort flux corrigé",
+    "adresse ip masque sous-réseau exercice corrigé sti2d"
+  ],
+  "pistes_image": [
+    "Éoliennes sur une crête au bord de l'océan",
+    "Turbine Pelton d'une centrale hydroélectrique",
+    "Voiture électrique branchée à une borne"
+  ],
+  "duree_min": 210,
+  "origine": {
+    "diplome": "Bac STI2D",
+    "epreuve": "EE · Polynésie",
+    "session": 2026
+  },
+  "afficher_origine": false,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19487/19487-26-2d2ideepo1-127817.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-12"
+}
