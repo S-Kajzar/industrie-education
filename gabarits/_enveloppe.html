@@ -3,7 +3,8 @@
     - contenus repris et annales : outils/construire.py insère « tete » avant </head>, « haut » après <body…> et
       « bas » avant </body> (pour une annale, aussi « debut_tete » juste après <meta charset>), sans rien changer
       d'autre au fichier. Chaque insertion est bornée par deux commentaires repères.
-    L'icône vide (data:) évite au navigateur de demander /favicon.ico, absent du site (erreur 404 en console). -#}
+    Icônes (favicon « E », 12/12/2026) : servies sous _/icones/, et favicon.ico copié à la racine du site pour les
+    navigateurs qui le demandent d'office. -#}
 
 {#- c.fil : liste d'étapes {libelle, chemin} ; la dernière (chemin vide) est la page elle-même. -#}
 {% macro fil_ariane(c, racine) -%}
@@ -128,7 +129,10 @@
 {{ debut() }}
 {% if not site.indexable %}<meta name="robots" content="noindex, nofollow">
 {% endif %}{% if ref %}{% from "_referencement.html" import referencement %}{{ referencement(ref, site) }}
-{% endif %}<link rel="icon" href="data:,">
+{% endif %}<link rel="icon" href="{{ racine }}_/icones/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="{{ racine }}_/icones/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ racine }}_/icones/apple-touch-icon.png">
+<link rel="manifest" href="{{ racine }}_/icones/manifeste.webmanifest">
 <style>@import url("{{ racine }}_/commun.css{{ v('commun.css') }}") layer(site);</style>
 <script src="{{ racine }}_/commun.js{{ v('commun.js') }}" defer></script>
 <script src="{{ racine }}_/projeter.js{{ v('projeter.js') }}" defer></script>
