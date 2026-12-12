@@ -485,6 +485,171 @@
    "filiere": "bac-pro-trpm",
    "annee": 2024,
    "titre": "Palonnier"
+  },
+  {
+   "filiere": "bac-pro-mspc",
+   "annee": 2018,
+   "titre": "Ancien bac MEI · E11 · DROM-COM"
+  },
+  {
+   "filiere": "bac-pro-mspc",
+   "annee": 2018,
+   "titre": "Ancien bac MEI · E11 · Métropole"
+  },
+  {
+   "filiere": "bac-pro-mspc",
+   "annee": 2018,
+   "titre": "Ancien bac MEI · E11 · Métropole · septembre"
+  },
+  {
+   "filiere": "bac-pro-mspc",
+   "annee": 2019,
+   "titre": "Ancien bac MEI · E11 · DROM-COM"
+  },
+  {
+   "filiere": "bac-pro-mspc",
+   "annee": 2019,
+   "titre": "Ancien bac MEI · E11 · Métropole"
+  },
+  {
+   "filiere": "bac-pro-mspc",
+   "annee": 2019,
+   "titre": "Ancien bac MEI · E11 · Métropole · septembre"
+  },
+  {
+   "filiere": "bac-pro-mspc",
+   "annee": 2020,
+   "titre": "Ancien bac MEI · E11 · Métropole · septembre"
+  },
+  {
+   "filiere": "bac-pro-mspc",
+   "annee": 2021,
+   "titre": "Ancien bac MEI · E11 · DROM-COM"
+  },
+  {
+   "filiere": "bac-pro-mspc",
+   "annee": 2021,
+   "titre": "Ancien bac MEI · E11 · Métropole"
+  },
+  {
+   "filiere": "bac-pro-mspc",
+   "annee": 2022,
+   "titre": "Ancien bac MEI · E11 · Métropole"
+  },
+  {
+   "filiere": "bac-pro-mspc",
+   "annee": 2023,
+   "titre": "Ancien bac MEI · E11 · Métropole"
+  },
+  {
+   "filiere": "bac-pro-mspc",
+   "annee": 2018,
+   "titre": "Ancien bac MEI · E2 · DROM-COM"
+  },
+  {
+   "filiere": "bac-pro-mspc",
+   "annee": 2018,
+   "titre": "Ancien bac MEI · E2 · Métropole"
+  },
+  {
+   "filiere": "bac-pro-mspc",
+   "annee": 2018,
+   "titre": "Ancien bac MEI · E2 · Métropole · septembre"
+  },
+  {
+   "filiere": "bac-pro-mspc",
+   "annee": 2019,
+   "titre": "Ancien bac MEI · E2 · DROM-COM"
+  },
+  {
+   "filiere": "bac-pro-mspc",
+   "annee": 2019,
+   "titre": "Ancien bac MEI · E2 · Métropole"
+  },
+  {
+   "filiere": "bac-pro-mspc",
+   "annee": 2019,
+   "titre": "Ancien bac MEI · E2 · Métropole · septembre"
+  },
+  {
+   "filiere": "bac-pro-mspc",
+   "annee": 2020,
+   "titre": "Ancien bac MEI · E2 · DROM-COM · septembre"
+  },
+  {
+   "filiere": "bac-pro-mspc",
+   "annee": 2020,
+   "titre": "Ancien bac MEI · E2 · Métropole · septembre"
+  },
+  {
+   "filiere": "bac-pro-mspc",
+   "annee": 2021,
+   "titre": "Ancien bac MEI · E2 · DROM-COM"
+  },
+  {
+   "filiere": "bac-pro-mspc",
+   "annee": 2021,
+   "titre": "Ancien bac MEI · E2 · Métropole"
+  },
+  {
+   "filiere": "bac-pro-mspc",
+   "annee": 2022,
+   "titre": "Ancien bac MEI · E2 · DROM-COM"
+  },
+  {
+   "filiere": "bac-pro-mspc",
+   "annee": 2022,
+   "titre": "Ancien bac MEI · E2 · Métropole"
+  },
+  {
+   "filiere": "bac-pro-mspc",
+   "annee": 2023,
+   "titre": "Ancien bac MEI · E2 · DROM-COM"
+  },
+  {
+   "filiere": "bac-pro-mspc",
+   "annee": 2023,
+   "titre": "Ancien bac MEI · E2 · Métropole"
+  },
+  {
+   "filiere": "bac-pro-trpm",
+   "annee": 2021,
+   "titre": "Ancien bac TU · Concours général des métiers"
+  },
+  {
+   "filiere": "bac-pro-trpm",
+   "annee": 2023,
+   "titre": "Ancien bac TU · Concours général des métiers"
+  },
+  {
+   "filiere": "bac-pro-trpm",
+   "annee": 2021,
+   "titre": "Ancien bac TU · E11 · Métropole"
+  },
+  {
+   "filiere": "bac-pro-trpm",
+   "annee": 2022,
+   "titre": "Ancien bac TU · E11 · Métropole"
+  },
+  {
+   "filiere": "bac-pro-trpm",
+   "annee": 2023,
+   "titre": "Ancien bac TU · E11 · Métropole"
+  },
+  {
+   "filiere": "bac-pro-trpm",
+   "annee": 2021,
+   "titre": "Ancien bac TU · E2 · Métropole"
+  },
+  {
+   "filiere": "bac-pro-trpm",
+   "annee": 2022,
+   "titre": "Ancien bac TU · E2 · Métropole"
+  },
+  {
+   "filiere": "bac-pro-trpm",
+   "annee": 2023,
+   "titre": "Ancien bac TU · E2 · Métropole"
   }
  ]
 }
