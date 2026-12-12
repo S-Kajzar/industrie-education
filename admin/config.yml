@@ -214,6 +214,7 @@ collections:
           - { value: si, label: SI }
           - { value: sti2d, label: STI2D }
           - { value: bac-pro-mspc, label: Bac Pro MSPC }
+          - { value: bac-pro-trpm, label: Bac Pro TRPM }
           - { value: bts-ms, label: BTS MS }
           - { value: bts-cpi, label: BTS CPI }
           - { value: bts-cprp, label: BTS CPRP }

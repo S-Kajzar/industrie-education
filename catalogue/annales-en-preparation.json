@@ -460,6 +460,31 @@
    "filiere": "sti2d",
    "annee": 2024,
    "titre": "Téléphérique urbain, option SIN"
+  },
+  {
+   "filiere": "bac-pro-mspc",
+   "annee": 2022,
+   "titre": "Empileur-dépileur Multitec (sujet 0, E2a)"
+  },
+  {
+   "filiere": "bac-pro-mspc",
+   "annee": 2022,
+   "titre": "Empileur-dépileur Multitec (sujet 0, E2b)"
+  },
+  {
+   "filiere": "bac-pro-trpm",
+   "annee": 2026,
+   "titre": "Pince pneumatique"
+  },
+  {
+   "filiere": "bac-pro-trpm",
+   "annee": 2025,
+   "titre": "Ébavureuse de rail, traverse mobile"
+  },
+  {
+   "filiere": "bac-pro-trpm",
+   "annee": 2024,
+   "titre": "Palonnier"
   }
  ]
 }

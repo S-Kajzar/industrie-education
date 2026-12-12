@@ -482,6 +482,9 @@ html.projeter-ouvert{overflow:hidden}
 :where(.vitrine,.atelier) .renvoi-annales{margin:16px 0 0; display:flex; flex-wrap:wrap; gap:12px 24px; align-items:center; justify-content:space-between}
 :where(.vitrine,.atelier) .annales-filieres{margin:40px 0 0; font:700 1.45rem/1.15 var(--f-titre)}
 :where(.vitrine,.atelier) .annales-retour{margin:24px 0 0}
+:where(.vitrine,.atelier) .annales-mot{margin:0 0 32px; padding:16px 20px; border:1px solid var(--bordure); border-left:4px solid var(--trait)}
+:where(.vitrine,.atelier) .annales-mot h2{margin:0 0 8px; font:700 1.2rem/1.2 var(--f-titre)}
+:where(.vitrine,.atelier) .annales-mot p{margin:0; max-width:none}
 
 /* ---------- fiche d'annale, au-dessus du fichier autonome (enveloppe) ---------- */
 /* Bandeau d'informations compact (lot 1c) : le titre et la présentation sont ceux du fichier, juste en dessous. */
