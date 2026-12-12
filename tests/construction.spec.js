@@ -205,6 +205,12 @@ test('indexable : robots.txt ouvert avec le sitemap, plus de noindex (sauf le ca
     expect(resultat.status, resultat.stderr).toBe(0);
     const robots = fs.readFileSync(path.join(racine, '_site', 'robots.txt'), 'utf8');
     expect(robots).toMatch(/^Allow: \/$/m);
+    // Assistants IA nommés (12/12/2026), llms.txt, questions fréquentes de l'accueil en FAQPage.
+    for (const robot of ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']) expect(robots).toMatch(new RegExp(`^User-agent: ${robot}$`, 'm'));
+    expect(fs.readFileSync(path.join(racine, '_site', 'llms.txt'), 'utf8')).toMatch(/^# .+\n\n> /);
+    const accueil = fs.readFileSync(path.join(racine, '_site', 'index.html'), 'utf8');
+    expect(accueil).toContain('"@type":"FAQPage"');
+    expect(accueil).toContain('<h2 id="faq-titre">Questions fréquentes</h2>');
     // Seul le back-office reste interdit aux moteurs.
     // Réglages du dépôt factice (base et origine propres), pas ceux du site réel.
     const essai = lireEssai('site.json');

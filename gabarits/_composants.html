@@ -175,3 +175,15 @@
 </div>
 </section>
 {%- endmacro %}
+
+{#- Questions et réponses d'une page pivot (référencement par les IA, 12/12/2026) : visibles, reprises en FAQPage
+    dans le JSON-LD (outils/construire.py, faq_*). -#}
+{% macro bloc_faq(faq) -%}
+<section class="faq page-large-corps" aria-labelledby="faq-titre">
+<h2 id="faq-titre">Questions fréquentes</h2>
+<dl>
+{% for q in faq %}<dt>{{ q.q }}</dt><dd>{{ q.r }}</dd>
+{% endfor -%}
+</dl>
+</section>
+{%- endmacro %}

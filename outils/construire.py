@@ -166,6 +166,9 @@ def adresse_de_banque(adresse, licence):
     return hote == nom_hote or hote.endswith("." + nom_hote)
 # Mentions légales exigées avant l'ouverture aux moteurs (indexable: true) : champ de site.json, libellé du
 # back-office (rubrique « Réglages du site »).
+# Robots des assistants IA autorisés nommément dans robots.txt (décision de Sébastien du 12/12/2026).
+ROBOTS_IA = ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot",
+             "Google-Extended")
 MENTIONS_OBLIGATOIRES = (
     (("editeur", "nom"), "Nom de l'éditeur"),
     (("editeur", "directeur_publication"), "Directeur de la publication"),
@@ -2444,7 +2447,7 @@ class Constructeur:
     def url_absolue(self, chemin):
         return self.site["origine"] + self.site["base"] + chemin
 
-    def referencement(self, chemin, titre, description, ressource=None, fil=None):
+    def referencement(self, chemin, titre, description, ressource=None, fil=None, faq=None):
         """Audit SEO du 11/12/2026 : adresse canonique, aperçu de partage (Open Graph) et données structurées
         (BreadcrumbList ; LearningResource pour un contenu ou une annale). Adresses absolues, construites depuis
         site.json (origine + base) ; aucune requête vers un tiers. L'image de partage est la vignette de carte."""
@@ -2484,6 +2487,11 @@ class Constructeur:
             if ressource.get("mis_a_jour"):
                 objet["dateModified"] = str(ressource["mis_a_jour"])
             graphe.append(objet)
+        if faq:
+            # Questions et réponses visibles sur la page (référencement par les IA, 12/12/2026).
+            graphe.append({"@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q["q"], "acceptedAnswer": {"@type": "Answer", "text": q["r"]}}
+                for q in faq]})
         donnees = ""
         if graphe:
             # « </ » échappé : le bloc ne peut pas fermer la balise <script> qui le contient.
@@ -2513,7 +2521,8 @@ class Constructeur:
             rubrique=contexte.pop("rubrique", ""),
             hors_index=hors_index,
             ref=None if chemin == "404.html" or hors_index else self.referencement(
-                chemin, titre, description, contexte.get("c"), contexte.get("fil") or (contexte.get("c") or {}).get("fil")),
+                chemin, titre, description, contexte.get("c"), contexte.get("fil") or (contexte.get("c") or {}).get("fil"),
+                contexte.get("faq")),
             **contexte,
         )
         self.ecrire(chemin, page)
@@ -2576,7 +2585,7 @@ class Constructeur:
             f"{self.site['nom']} — cours et exercices de sciences industrielles",
             "Cours, exercices interactifs, études de cas et annales en sciences industrielles : SI, STI2D, "
             "Bac Pro MSPC, BTS MS. Gratuit, sans compte, sans cookie.",
-            registre="vitrine", avec_bande=False, rubrique="accueil",
+            registre="vitrine", avec_bande=False, rubrique="accueil", faq=self.faq_accueil(),
             titres=self.site["titres_accueil"], accroches=self.site["accroches_accueil"], nb_contenus=len(self.contenus),
             photos=self.accueil["photos"], disciplines=self.disciplines_accueil(), rangees=self.rangees_accueil(),
         )
@@ -2931,6 +2940,61 @@ class Constructeur:
             par_filiere[s["filiere"]].append({"titre": s["titre"].strip(), "annee": s.get("annee") or ""})
         return par_filiere
 
+    # --- questions et réponses des pages pivots (référencement par les IA, décision de Sébastien du 12/12/2026) ---
+    # Courtes, factuelles, tirées des données du site ; affichées sur la page et reprises en FAQPage (JSON-LD).
+
+    def faq_accueil(self):
+        filieres = ", ".join(p["nom"] for p in self.publics if p["actif"])
+        return [
+            {"q": f"Qu’est-ce que {self.site['nom']} ?",
+             "r": "Un site gratuit de cours, d’exercices interactifs, d’études de cas et d’annales corrigées en sciences "
+                  f"industrielles et technologiques, pour les élèves et les enseignants ({filieres})."},
+            {"q": "Faut-il créer un compte ?",
+             "r": "Non. Tout est accessible sans compte, sans cookie et sans publicité ciblée."},
+            {"q": "Combien de ressources sont disponibles ?",
+             "r": f"{pluriel(len(self.contenus), 'contenu')} et {pluriel(len(self.annales), 'annale corrigée', 'annales corrigées')}, "
+                  "complétés au fil de l’année."},
+            {"q": "Peut-on utiliser les ressources en classe ?",
+             "r": "Oui : projeter une page, l’imprimer pour une séance et partager son lien sont libres en classe et pour "
+                  "le travail personnel des élèves."},
+        ]
+
+    def faq_annales(self):
+        avec = [p["nom"] for p in self.publics if p["nb_annales"]]
+        faq = [
+            {"q": "Que contiennent les annales ?",
+             "r": "Des sujets d’examen officiels publiés par éduscol, transformés en entraînement interactif : en mode "
+                  "entraînement, chaque question se corrige à la validation ; en mode examen, la correction arrive à la "
+                  "remise de la copie."},
+            {"q": "Les annales sont-elles gratuites ?", "r": "Oui, sans compte et sans inscription."},
+        ]
+        if avec:
+            faq.append({"q": "Pour quelles filières ?", "r": f"Annales disponibles : {', '.join(avec)}."})
+        return faq
+
+    def faq_filiere(self, nom, annales, sessions):
+        if not annales:
+            return []
+        return [
+            {"q": f"Où trouver des annales {nom} corrigées ?",
+             "r": f"Ici : {pluriel(len(annales), 'sujet')} {nom}"
+                  + (f" (sessions {', '.join(map(str, sessions))})" if sessions else "")
+                  + ", corrigés question par question, en entraînement ou en conditions d’examen."},
+            {"q": f"Les sujets {nom} sont-ils officiels ?",
+             "r": "Oui : chaque annale reprend un sujet officiel publié par éduscol ; la source et la licence sont citées "
+                  "sur sa page."},
+        ]
+
+    def faq_session(self, nom, session, annales):
+        return [
+            {"q": f"Où trouver les sujets {nom} {session} corrigés ?",
+             "r": f"{pluriel(len(annales), 'sujet')} {nom} {session} en version interactive corrigée : "
+                  + "; ".join(a["titre"] for a in annales) + "."},
+            {"q": "Comment s’entraîner sur ces sujets ?",
+             "r": "Choisis le mode entraînement pour une correction à chaque question, ou le mode examen pour une "
+                  "correction à la remise de la copie."},
+        ]
+
     def pages_annales(self):
         lignes = ["Sujets d’examen corrigés et interactifs, par filière."]
         preparation = self.annales_en_preparation()
@@ -2939,7 +3003,7 @@ class Constructeur:
             "Annales de sciences industrielles, corrigées et interactives, classées par filière.",
             registre="vitrine", avec_bande=False, rubrique="annales", h1="Annales interactives", lignes=lignes, photo_page=self.accueil["pages_publiees"].get("annales"),
             filiere=None, publics=self.publics, annales=self.annales, preparation=preparation,
-            sessions_filiere=[], session_page=None,
+            sessions_filiere=[], session_page=None, faq=self.faq_annales(),
             photos_filieres=self.accueil["filieres_publiees"],
         )
         for public in self.publics:
@@ -2959,7 +3023,7 @@ class Constructeur:
                 filiere=public, publics=self.publics, annales=annales, filtres=filtres_annales(annales),
                 preparation=preparation[public["id"]],
                 sessions_filiere=sessions, session_page=None,
-                photo_page=photo_filiere,
+                photo_page=photo_filiere, faq=self.faq_filiere(nom, annales, sessions),
             )
             for session in sessions:
                 du_jour = [a for a in annales if a["session"] == session]
@@ -2967,7 +3031,7 @@ class Constructeur:
                 self.rendre(
                     "annales.html", f"annales/{public['id']}/{session}/",
                     f"Annales {public['nom']} {session} : sujets corrigés et interactifs",
-                    f"Sujets du bac {public['nom']} {session} corrigés et interactifs"
+                    f"Sujets d'examen {public['nom']} {session} corrigés et interactifs"
                     + (f" ({', '.join(specialites)})" if specialites else "")
                     + " : entraînement question par question, gratuit et sans compte.",
                     registre="vitrine", avec_bande=False, rubrique="annales",
@@ -2975,6 +3039,7 @@ class Constructeur:
                     photo_page=photo_filiere,
                     filiere=public, publics=self.publics, annales=du_jour, filtres=filtres_annales(du_jour),
                     sessions_filiere=sessions, session_page=session, preparation=[],
+                    faq=self.faq_session(public["nom"], session, du_jour),
                     fil=[{"libelle": "Annales", "chemin": "annales/"},
                          {"libelle": public["nom"], "chemin": f"annales/{public['id']}/"},
                          {"libelle": str(session), "chemin": None}],
@@ -3017,6 +3082,30 @@ class Constructeur:
             fichier.write_text(gabarit.render(site=self.site, racine=racine, cible=f"{racine}{cible}", titre=titre,
                                               ancien=f"/{ancien}"), encoding="utf-8")
 
+    def ecrire_llms(self):
+        """llms.txt (proposition llmstxt.org, 12/12/2026) : présentation du site et liens vers les pages pivots, en
+        Markdown, pour les assistants IA. Écrit seulement quand le site est ouvert aux moteurs."""
+        u = self.url_absolue
+        lignes = [f"# {self.site['nom']}", "",
+                  "> Cours, exercices interactifs, études de cas et annales corrigées en sciences industrielles et "
+                  "technologiques (SI, STI2D, Bac Pro MSPC, BTS MS). Gratuit, sans compte, sans cookie. Contenus en "
+                  "français, testés en classe.", "",
+                  "## Annales corrigées et interactives", "",
+                  f"- [Toutes les annales]({u('annales/')}): sujets officiels d’éduscol en entraînement interactif"]
+        for p in self.publics:
+            if p["nb_annales"]:
+                nom = p.get("nom_annales") or p["nom"]
+                lignes.append(f"- [Annales {nom}]({u('annales/' + p['id'] + '/')}): {pluriel(p['nb_annales'], 'sujet')}")
+        for a in self.annales:
+            lignes.append(f"- [{a['titre']}]({u(a['chemin'])}): {couper(a['presentation'], DESCRIPTION_PAGE_MAX)}")
+        lignes += ["", "## Cours et exercices", ""]
+        for t in self.themes:
+            if t.get("actif"):
+                lignes.append(f"- [{t['nom']}]({u(t['id'] + '/')})")
+        lignes += ["", "## Informations", "", f"- [Mentions légales et licences]({u('mentions-legales/')})",
+                   f"- [Plan du site (sitemap)]({u('sitemap.xml')})"]
+        (self.sortie / "llms.txt").write_text("\n".join(lignes) + "\n", encoding="utf-8")
+
     def ecrire_sitemap_robots(self):
         lignes = ['<?xml version="1.0" encoding="UTF-8"?>',
                   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -3026,8 +3115,12 @@ class Constructeur:
         (self.sortie / "sitemap.xml").write_text("\n".join(lignes) + "\n", encoding="utf-8")
         admin = f"{self.site['base']}admin/"
         if self.site["indexable"]:
-            robots = (f"User-agent: *\nAllow: /\n# Back-office, hors du site public.\nDisallow: {admin}\n\n"
-                      f"Sitemap: {self.url_absolue('sitemap.xml')}\n")
+            # Robots des assistants IA nommés explicitement (décision de Sébastien du 12/12/2026) : même règle que les
+            # moteurs, citer le site dans leurs réponses.
+            robots = "".join(f"User-agent: {r}\n" for r in ("*", *ROBOTS_IA))
+            robots += (f"Allow: /\n# Back-office, hors du site public.\nDisallow: {admin}\n\n"
+                       f"Sitemap: {self.url_absolue('sitemap.xml')}\n")
+            self.ecrire_llms()
         else:
             robots = ("# Préproduction : indexation interdite (site.json, « indexable » : false).\nUser-agent: *\n"
                       f"Disallow: /\n# Back-office, hors du site public.\nDisallow: {admin}\n")
