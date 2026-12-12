@@ -2,6 +2,56 @@
  "_lisez_moi": "Sujets en stock dans S-Kajzar/annales-d-pot (inventaire.json, statut « stock »), pas encore convertis : une carte « Work in progress » par sujet sur les pages Annales. Retirer une ligne quand l'annale est publiée (la construction écarte aussi un titre déjà publié).",
  "sujets": [
   {
+   "filiere": "bts-cpi",
+   "annee": 2026,
+   "titre": "Foreuse de rail à serrage rapide"
+  },
+  {
+   "filiere": "bts-cpi",
+   "annee": 2025,
+   "titre": "Véhicule électrique de livraison urbaine"
+  },
+  {
+   "filiere": "bts-cpi",
+   "annee": 2024,
+   "titre": "Pompe doseuse à piston"
+  },
+  {
+   "filiere": "bts-cprp",
+   "annee": 2025,
+   "titre": "Pivot de fusée de suspension automobile"
+  },
+  {
+   "filiere": "bts-cprp",
+   "annee": 2024,
+   "titre": "Prothèse de hanche"
+  },
+  {
+   "filiere": "bts-electrotechnique",
+   "annee": 2026,
+   "titre": "Data center à faible impact environnemental"
+  },
+  {
+   "filiere": "bts-electrotechnique",
+   "annee": 2025,
+   "titre": "Parc zoologique : alimentation et pompage"
+  },
+  {
+   "filiere": "bts-electrotechnique",
+   "annee": 2024,
+   "titre": "Ligne d'impression d'emballages"
+  },
+  {
+   "filiere": "bts-ms",
+   "annee": 2025,
+   "titre": "Élévateur à ciseaux pour personne à mobilité réduite"
+  },
+  {
+   "filiere": "bts-ms",
+   "annee": 2025,
+   "titre": "Éolienne terrestre de 2 MW : multiplicateur et réglage du pas des pales"
+  },
+  {
    "filiere": "bts-ms",
    "annee": 2025,
    "titre": "Production d'eau glacée et traitement d'air d'un hôpital"
@@ -13,13 +63,18 @@
   },
   {
    "filiere": "bts-ms",
-   "annee": 2025,
-   "titre": "Élévateur à ciseaux pour personne à mobilité réduite"
+   "annee": 2024,
+   "titre": "Ascenseur de service : diagnostic d'un défaut récurrent"
   },
   {
    "filiere": "bts-ms",
-   "annee": 2025,
-   "titre": "Éolienne terrestre de 2 MW : multiplicateur et réglage du pas des pales"
+   "annee": 2024,
+   "titre": "Géothermie marine : réseaux urbains de chaud et de froid"
+  },
+  {
+   "filiere": "bts-ms",
+   "annee": 2024,
+   "titre": "Ligne de fabrication de tubes en aluminium"
   },
   {
    "filiere": "si",
@@ -90,6 +145,41 @@
    "filiere": "si",
    "annee": 2025,
    "titre": "Robot humanoïde téléopéré sur base mobile"
+  },
+  {
+   "filiere": "si",
+   "annee": 2024,
+   "titre": "Aéronef électrique de déplacement urbain"
+  },
+  {
+   "filiere": "si",
+   "annee": 2024,
+   "titre": "Attelle de rééducation d'épaule"
+  },
+  {
+   "filiere": "si",
+   "annee": 2024,
+   "titre": "Capsule de transport urbain autonome sur rail"
+  },
+  {
+   "filiere": "si",
+   "annee": 2024,
+   "titre": "Dérailleur électronique de vélo de course"
+  },
+  {
+   "filiere": "si",
+   "annee": 2024,
+   "titre": "Robot logistique intelligent"
+  },
+  {
+   "filiere": "si",
+   "annee": 2024,
+   "titre": "Robot nettoyeur de piscine"
+  },
+  {
+   "filiere": "si",
+   "annee": 2024,
+   "titre": "Siège de relevage"
   },
   {
    "filiere": "sti2d",
@@ -184,6 +274,11 @@
   {
    "filiere": "sti2d",
    "annee": 2025,
+   "titre": "Attraction aquatique à sensations d'un parc de loisirs"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2025,
    "titre": "Attraction aquatique de parc de loisirs : canal, élévateur et fondations"
   },
   {
@@ -195,11 +290,6 @@
    "filiere": "sti2d",
    "annee": 2025,
    "titre": "Attraction aquatique de parc de loisirs : élévateur et ombrières photovoltaïques"
-  },
-  {
-   "filiere": "sti2d",
-   "annee": 2025,
-   "titre": "Attraction aquatique à sensations d'un parc de loisirs"
   },
   {
    "filiere": "sti2d",
@@ -270,6 +360,106 @@
    "filiere": "sti2d",
    "annee": 2025,
    "titre": "Station de traitement des eaux usées avec unité de méthanisation"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2024,
+   "titre": "Complexe multisports et escalade, option AC"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2024,
+   "titre": "Complexe multisports et escalade, option EE"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2024,
+   "titre": "Complexe multisports et escalade, option ITEC"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2024,
+   "titre": "Complexe multisports et escalade, option SIN"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2024,
+   "titre": "Parc photovoltaïque flottant, option AC"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2024,
+   "titre": "Parc photovoltaïque flottant, option EE"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2024,
+   "titre": "Parc photovoltaïque flottant, option ITEC"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2024,
+   "titre": "Parc photovoltaïque flottant, option SIN"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2024,
+   "titre": "Radiateur numérique, option AC"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2024,
+   "titre": "Radiateur numérique, option EE"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2024,
+   "titre": "Radiateur numérique, option ITEC"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2024,
+   "titre": "Radiateur numérique, option SIN"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2024,
+   "titre": "Rénovation d'un stade nautique, option AC"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2024,
+   "titre": "Rénovation d'un stade nautique, option EE"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2024,
+   "titre": "Rénovation d'un stade nautique, option ITEC"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2024,
+   "titre": "Rénovation d'un stade nautique, option SIN"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2024,
+   "titre": "Téléphérique urbain, option AC"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2024,
+   "titre": "Téléphérique urbain, option EE"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2024,
+   "titre": "Téléphérique urbain, option ITEC"
+  },
+  {
+   "filiere": "sti2d",
+   "annee": 2024,
+   "titre": "Téléphérique urbain, option SIN"
   }
  ]
 }
