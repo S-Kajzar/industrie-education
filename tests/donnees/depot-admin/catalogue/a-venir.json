@@ -3,8 +3,8 @@
     "titre": "Labo",
     "promesse": "Des travaux pratiques guidés sur des systèmes réels : mesurer, régler, diagnostiquer."
   },
-  "maquettes": {
-    "titre": "Maquettes",
-    "promesse": "Des maquettes numériques à manipuler : démonter, animer, mesurer."
+  "atelier": {
+    "titre": "Atelier",
+    "promesse": "Des maquettes 3D animées de systèmes : ralentir, avancer phase par phase, tourner la vue."
   }
 }

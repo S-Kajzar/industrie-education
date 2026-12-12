@@ -331,9 +331,11 @@ test.describe('Labo et Maquettes : rubrique ou « à venir »', () => {
   // Chantier Labo (11/12/2026) : une section dont « contenus » cite des outils devient une rubrique (cartes, lien dans la
   // navigation principale) ; sinon elle reste « à venir » (promesse, bloc « Bientôt » de l'accueil). Les tests suivent
   // l'état de catalogue/a-venir.json au lieu de le figer.
-  const enLigne = (id) => (A_VENIR[id].contenus || []).length > 0;
+  // En ligne = au moins un contenu cité ET publié : on lit la page construite (un brouillon cité la laisse « à venir »).
+  const enLigne = (id) => (A_VENIR[id].contenus || []).length > 0
+    && !fs.readFileSync(path.join(DEPOT, '_site', id, 'index.html'), 'utf8').includes('bientot-page');
 
-  for (const id of ['labo', 'maquettes']) {
+  for (const id of ['labo', 'atelier'].filter((x) => A_VENIR[x])) {
     test(`/${id}/ : rubrique avec ses cartes, ou promesse « Bientôt » sans date ni formulaire`, async ({ page }) => {
       await page.goto(`${id}/`);
       await expect(page.locator('h1')).toHaveText(A_VENIR[id].titre);
@@ -352,7 +354,6 @@ test.describe('Labo et Maquettes : rubrique ou « à venir »', () => {
     await page.goto('');
     const liens = await page.locator('.site-nav a').allTextContents();
     expect(liens.indexOf(A_VENIR.labo.titre)).toBe(liens.indexOf('Annales') + 1);
-    await expect(page.locator('.site-nav').getByRole('link', { name: A_VENIR.maquettes.titre })).toHaveCount(0);
   });
 
   // Atelier (12/12/2026) : maquettes 3D animées, lien juste après le Labo.
@@ -367,12 +368,13 @@ test.describe('Labo et Maquettes : rubrique ou « à venir »', () => {
   test('accueil : rangée « Ça arrive bientôt » après « Annales », seulement pour les sections encore à venir', async ({ page }) => {
     await page.goto('');
     const bloc = page.locator('.rangee-a-venir');
-    for (const id of ['labo', 'maquettes']) {
+    const sections = ['labo', 'atelier'].filter((x) => A_VENIR[x]);
+    for (const id of sections) {
       const lien = bloc.getByRole('link', { name: new RegExp(A_VENIR[id].titre) });
       if (enLigne(id)) await expect(lien).toHaveCount(0);
       else await expect(lien).toHaveAttribute('href', `./${id}/`);
     }
-    if (!enLigne('labo') || !enLigne('maquettes')) {
+    if (sections.some((id) => !enLigne(id))) {
       const titres = await page.locator('main h2').allTextContents();
       expect(titres.indexOf('Ça arrive bientôt')).toBe(titres.indexOf('Annales') + 1);
     }

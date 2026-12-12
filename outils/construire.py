@@ -146,6 +146,8 @@ LICENCES = {
     # sujet ; le crédit n'est complet qu'avec l'adresse du document d'origine.
     "cc-by-nc-sa-2.0-fr": "CC BY-NC-SA 2.0 FR (sujet éduscol)",
     "etalab-2.0": "Licence ouverte Etalab 2.0 (sujet éduscol)",
+    # Capture d'une maquette 3D de l'Atelier, rendue par le code libre Inkworks (décision de Sébastien, 12/12/2026).
+    "mit": "Licence MIT (capture d'une maquette 3D de l'Atelier)",
 }
 LICENCES_SUJET = ("cc-by-nc-sa-2.0-fr", "etalab-2.0")
 # Lot 1h : deux banques d'images acceptées, sous leur propre licence (usage commercial et modification permis, sans
@@ -182,8 +184,9 @@ MENTIONS_OBLIGATOIRES_ANONYME = (
     (("hebergeur", "adresse"), "Adresse de l'hébergeur"),
 )
 # Pages « à venir » (TRAME § 3 et § 6) : identifiant dans catalogue/a-venir.json = adresse de la page.
-A_VENIR = ("labo", "atelier", "maquettes")
-# Atelier (12/12/2026) : maquettes 3D animées ; section facultative dans catalogue/a-venir.json.
+A_VENIR = ("labo", "atelier")
+# Atelier (12/12/2026) : maquettes 3D animées ; section facultative dans catalogue/a-venir.json. Il remplace la
+# rubrique « Maquettes » prévue (décision de Sébastien, 12/12/2026) : /maquettes/ renvoie vers /atelier/.
 A_VENIR_FACULTATIFS = ("atelier",)
 # DESIGN.md § 7 : les six moments du titre d'accueil ; « cours » est le titre par défaut.
 MOMENTS = ("cours", "matin", "midi", "soir", "nuit", "week-end")
@@ -934,7 +937,7 @@ def charger_accueil(lecteur, themes):
     bandeau = [image_declaree(v, ou, "Photo du bandeau de l’accueil", "Accueil → Photos du bandeau")
                for v in (donnees.get("bandeau") or []) if isinstance(v, dict)]
     vignettes_brutes = donnees.get("vignettes") if isinstance(donnees.get("vignettes"), dict) else {}
-    noms = {t["id"]: t["nom"] for t in themes} | {k: n for k, n, _ in VIGNETTES_RUBRIQUES} | {"maquettes": "Maquettes"}
+    noms = {t["id"]: t["nom"] for t in themes} | {k: n for k, n, _ in VIGNETTES_RUBRIQUES} | {"atelier": "Atelier"}
     vignettes = {k: image_declaree(v, ou, f"Vignette « {noms.get(k, k)} » de l’accueil", "Accueil → Vignettes")
                  for k, v in vignettes_brutes.items()}
     # Pages harmonisées avec l'accueil (11/12/2026) : photo du bandeau de chaque page (Annales, Labo, À propos,
@@ -2601,7 +2604,7 @@ class Constructeur:
         )
 
     def disciplines_accueil(self):
-        """Vignettes sous le bandeau : un thème actif par vignette, puis Annales et Labo (photo, sinon bandeau
+        """Vignettes sous le bandeau : un thème actif par vignette, puis Annales, Labo et Atelier (photo, sinon bandeau
         typographique)."""
         photos = self.accueil["vignettes_publiees"]
         liste = [{"nom": t["nom"], "chemin": f"{t['id']}/", "photo": photos.get(t["id"]), "nb": t["nb"] + t["nb_annales"]}
@@ -2609,6 +2612,8 @@ class Constructeur:
         if self.annales:
             liste.append({"nom": "Annales", "chemin": "annales/", "photo": photos.get("annales"), "nb": len(self.annales)})
         liste.append({"nom": "Labo", "chemin": "labo/", "photo": photos.get("labo"), "nb": None})
+        if self.env.globals["avec_atelier"]:
+            liste.append({"nom": "Atelier", "chemin": "atelier/", "photo": photos.get("atelier"), "nb": None})
         return liste
 
     def note_illustration(self, carte):
@@ -3056,14 +3061,14 @@ class Constructeur:
                 )
 
     def page_a_venir(self, section):
-        """/labo/, /atelier/ et /maquettes/ tant qu'ils sont « à venir » : promesse, sans date ni formulaire (TRAME § 6)."""
+        """/labo/ et /atelier/ tant qu'ils sont « à venir » : promesse, sans date ni formulaire (TRAME § 6)."""
         self.rendre(
             "vitrine-section.html", section["chemin"], section["titre"], section["promesse"],
             registre="vitrine", avec_bande=False, section=section,
         )
 
     def page_rubrique(self, section):
-        """/labo/, /atelier/ (puis /maquettes/) dès qu'un contenu publié y est cité : promesse et cartes des outils."""
+        """/labo/ et /atelier/ dès qu'un contenu publié y est cité : promesse et cartes des outils."""
         contenus = section["contenus"]
         self.rendre(
             "rubrique.html", section["chemin"], section["titre"], section["promesse"],
@@ -3085,7 +3090,8 @@ class Constructeur:
             annales=annales,
         )
         gabarit = self.env.get_template("correspondance.html")
-        for ancien, cible, titre in SERVICE_RETIRES:
+        retires = SERVICE_RETIRES + ((("maquettes/", "atelier/", "Atelier"),) if self.env.globals["avec_atelier"] else ())
+        for ancien, cible, titre in retires:
             racine = self.prefixe(ancien)
             fichier = self.sortie / ancien / "index.html"
             fichier.parent.mkdir(parents=True, exist_ok=True)
