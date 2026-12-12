@@ -1,0 +1,36 @@
+{
+  "id": "binaire-hexadecimal-ascii",
+  "titre": "Convertisseur binaire, hexadécimal, décimal et ASCII",
+  "type": "activite",
+  "description": "Convertir un octet entre décimal, binaire, hexadécimal et caractère ASCII, basculer les bits un par un, lire des octets little-endian et consulter la table ASCII.",
+  "image": {
+    "fichier": "medias/cartes/convertisseur-binaire-hexadecimal-ascii.webp",
+    "alt": "Convertisseur d'un octet : champs décimal, binaire, hexadécimal et ASCII",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/LABO-TP-chaine-information/#bases",
+    "auteur": "industrie.education"
+  },
+  "mots_cles": [
+    "Convertisseur binaire",
+    "Binaire",
+    "Hexadécimal",
+    "Décimal",
+    "ASCII",
+    "Table ASCII",
+    "Octet",
+    "Little-endian",
+    "Base 2",
+    "Base 16"
+  ],
+  "requetes": [
+    "convertisseur binaire hexadécimal",
+    "convertir binaire en décimal",
+    "convertir décimal en binaire",
+    "convertisseur hexadécimal ascii",
+    "table ascii hexadécimal",
+    "binaire en hexa"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/LABO-TP-chaine-information : index.html#bases (poste extrait en page autonome)"
+}

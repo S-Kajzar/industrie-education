@@ -1,6 +1,6 @@
 {
-  "id": "labo-tp-chaine-information",
-  "titre": "Laboratoire virtuel CAN · CNA",
+  "id": "module",
+  "titre": "Laboratoire virtuel CAN · CNA : tous les postes",
   "type": "exercice",
   "description": "Laboratoire virtuel hors ligne : CAN, CNA, roue codeuse, échantillonnage sonore, entête WAV, maquette R/2R et DAC08.",
   "image": {
@@ -12,5 +12,9 @@
   },
   "statut": "relu",
   "mode": "repris",
-  "source": "S-Kajzar/LABO-TP-chaine-information : index.html"
+  "source": "S-Kajzar/LABO-TP-chaine-information : index.html",
+  "module": true,
+  "anciennes_adresses": [
+    "labo-tp-chaine-information/labo-tp-chaine-information"
+  ]
 }

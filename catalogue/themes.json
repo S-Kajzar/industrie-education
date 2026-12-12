@@ -302,7 +302,8 @@
         "nom": "Réseaux et codage",
         "collections": [
           "reseau-informatique",
-          "binaire-hexa-ipv4-ipv6"
+          "binaire-hexa-ipv4-ipv6",
+          "convertisseur"
         ],
         "illustration": {
           "fichier": "medias/illustrations/bandeau-internet-8198761.jpg",

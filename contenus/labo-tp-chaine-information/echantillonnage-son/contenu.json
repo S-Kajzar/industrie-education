@@ -1,0 +1,24 @@
+{
+  "id": "echantillonnage-son",
+  "titre": "Échantillonnage d'un son",
+  "type": "activite",
+  "description": "Rééchantillonner un enregistrement de 32 000 à 8 000 Hz, écouter le résultat et comparer les spectres. Remplace Audacity en classe.",
+  "image": {
+    "fichier": "medias/cartes/labo-tp-chaine-information-echantillonnage-son.webp",
+    "alt": "Spectrogramme d'un son original et de sa version rééchantillonnée",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/LABO-TP-chaine-information/#echantillonnage",
+    "auteur": "industrie.education"
+  },
+  "mots_cles": [
+    "Échantillonnage",
+    "Fréquence d'échantillonnage",
+    "Shannon",
+    "Spectre",
+    "Audacity"
+  ],
+  "ancre": "echantillonnage",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/LABO-TP-chaine-information : index.html#echantillonnage"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "roue-codeuse",
+  "titre": "Roue codeuse et afficheur à LED",
+  "type": "activite",
+  "description": "Tourner une roue codeuse hexadécimale et voir le code binaire allumer les LED D1 à D4. Remplace le montage Proteus dac_8 version 0.",
+  "image": {
+    "fichier": "medias/cartes/labo-tp-chaine-information-roue-codeuse.webp",
+    "alt": "Roue codeuse reliée à quatre LED",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/LABO-TP-chaine-information/#roue",
+    "auteur": "industrie.education"
+  },
+  "mots_cles": [
+    "Roue codeuse",
+    "Code binaire",
+    "Hexadécimal",
+    "LED"
+  ],
+  "ancre": "roue",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/LABO-TP-chaine-information : index.html#roue"
+}

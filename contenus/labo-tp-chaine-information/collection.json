@@ -7,9 +7,16 @@
   ],
   "description": "Laboratoire virtuel hors ligne : CAN, CNA, roue codeuse, échantillonnage sonore, entête WAV, maquette R/2R et DAC08.",
   "ordre": [
-    "labo-tp-chaine-information"
+    "module",
+    "can-adc8",
+    "echantillonnage-son",
+    "roue-codeuse",
+    "cna-dac8",
+    "cna-moteur",
+    "maquette-r2r",
+    "circuit-dac08"
   ],
   "pages_d_origine": {
-    "index.html": "labo-tp-chaine-information"
+    "index.html": "module"
   }
 }

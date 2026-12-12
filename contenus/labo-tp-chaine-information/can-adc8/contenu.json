@@ -1,0 +1,24 @@
+{
+  "id": "can-adc8",
+  "titre": "CAN ADC_8 : convertisseur analogique-numérique",
+  "type": "activite",
+  "description": "Simuler le convertisseur ADC_8 : régler la tension d'entrée au millivolt, piloter HOLD et OE, lire le mot binaire D7 à D0. Remplace le montage Proteus adc_8.",
+  "image": {
+    "fichier": "medias/cartes/labo-tp-chaine-information-can-adc8.webp",
+    "alt": "Schéma du convertisseur analogique-numérique ADC_8 avec voltmètre",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/LABO-TP-chaine-information/#can",
+    "auteur": "industrie.education"
+  },
+  "mots_cles": [
+    "CAN",
+    "ADC",
+    "Quantification",
+    "Résolution",
+    "Proteus"
+  ],
+  "ancre": "can",
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/LABO-TP-chaine-information : index.html#can"
+}
