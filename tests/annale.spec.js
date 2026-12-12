@@ -16,7 +16,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { test: base, expect } = require('@playwright/test');
-const { ANNALE_REFERENCE, depotFactice, construire, servirSite, stylesDuCorps } = require('./outils');
+const { ANNALE_REFERENCE, depotFactice, construire, servirSite, stylesDuCorps, commeExternalise } = require('./outils');
 
 const ANNALE = {
   id: 'levage-dechargement-sacs-linge',
@@ -103,7 +103,7 @@ test('le fichier publié est l’original, plus les seuls ajouts de l’envelopp
   const publie = fs.readFileSync(path.join(essai.site, CHEMIN, 'index.html'), 'utf8');
   const [debutTete, tete, haut, bas, ...reste] = publie.match(ENVELOPPE) || [];
   expect(reste).toHaveLength(0);
-  expect(publie.replace(ENVELOPPE, '')).toBe(original);
+  expect(publie.replace(ENVELOPPE, '')).toBe(commeExternalise(original));
   const meta = publie.match(/<meta charset="utf-8">/)[0];
   expect(publie.indexOf(meta) + meta.length).toBe(publie.indexOf(debutTete));
   expect(debutTete).toMatch(/<title>Système de levage et de déchargement des sacs de linge : sujet corrigé interactif \(BTS MS\)/);

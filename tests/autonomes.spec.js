@@ -11,7 +11,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { test, expect } = require('@playwright/test');
-const { DEPOT, SITE, contenus, annales, stylesDuCorps } = require('./outils');
+const { DEPOT, SITE, contenus, annales, stylesDuCorps, commeExternalise } = require('./outils');
 
 const ENVELOPPE = /<!-- début de l’enveloppe industrie\.education -->[\s\S]*?<!-- fin de l’enveloppe industrie\.education -->/g;
 
@@ -33,7 +33,8 @@ test.describe('le fichier publié est l’original, plus les seuls ajouts de l�
       expect(reste).toHaveLength(0);
       expect(bas).toBeTruthy();
       if (annale) expect(debutTete).toContain('<title>');
-      expect(publie.replace(ENVELOPPE, '')).toBe(source);
+      // Annale : images intégrées servies à côté de la page (outils/outils.js, commeExternalise).
+      expect(publie.replace(ENVELOPPE, '')).toBe(annale ? commeExternalise(source) : source);
       // Tête juste avant </head>, bandeau juste après <body…>, pied juste avant le dernier </body>. Le texte d'un
       // script peut contenir « </head> » ou « <body> » (annale qui imprime ses documents réponses) : on vérifie ce qui
       // entoure chaque bloc, pas la première occurrence de la balise.

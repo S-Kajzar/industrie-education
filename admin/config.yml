@@ -751,6 +751,7 @@ collections:
           - { name: nom, widget: hidden }
           - { name: base, widget: hidden }
           - { name: origine, widget: hidden }
+          - { name: indexnow, widget: hidden }
           - name: editeur
             label: Éditeur (mentions légales)
             widget: object

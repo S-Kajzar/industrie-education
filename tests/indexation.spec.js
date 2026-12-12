@@ -51,3 +51,19 @@ test('canonical et données structurées : une adresse canonique par page du sit
     }
   }
 });
+
+// Audit SEO du 11/12/2026 : les images d'une annale sont servies à côté de la page (outils/construire.py,
+// externaliser_images), jamais intégrées en base64 au-delà de 4 Ko hors des <script>.
+test('annales : aucune image intégrée lourde, images servies à côté de la page', async ({ request }) => {
+  for (const chemin of pagesConstruites()) {
+    const html = fs.readFileSync(fichierDePage(chemin), 'utf8');
+    if (!/<header class="enveloppe-tete"[^>]*data-annale/.test(html)) continue;
+    const horsScripts = html.replace(/<script\b[\s\S]*?<\/script>/gi, '');
+    for (const [, donnees] of horsScripts.matchAll(/<img\b[^>]*?\ssrc="data:image\/[a-z]+;base64,([A-Za-z0-9+/=\s]+)"/gi)) {
+      expect(donnees.replace(/\s/g, '').length * 3 / 4, chemin).toBeLessThan(4096);
+    }
+    for (const [, src] of horsScripts.matchAll(/<img\b[^>]*?\ssrc="(i\/[0-9a-f]{12}\.[a-z]+)"/g)) {
+      expect((await request.get(chemin + src)).status(), chemin + src).toBe(200);
+    }
+  }
+});

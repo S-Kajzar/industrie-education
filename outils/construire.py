@@ -45,6 +45,7 @@ Usage :
 """
 
 import argparse
+import base64
 import datetime
 import difflib
 import hashlib
@@ -680,6 +681,12 @@ def charger_site(lecteur):
         raise ErreurConstruction("site.json : « origine » doit être de la forme « https://hote », sans « / » final.")
     if not isinstance(site.get("indexable"), bool):
         raise ErreurConstruction("site.json : « indexable » doit valoir true ou false.")
+    # IndexNow (audit SEO du 11/12/2026) : clé publique du protocole (32 caractères hexadécimaux), servie à la racine
+    # (<clé>.txt) ; outils/indexnow.py signale à Bing les pages modifiées après chaque mise en ligne.
+    cle = site.get("indexnow") or ""
+    if not isinstance(cle, str) or (cle and not re.fullmatch(r"[0-9a-f]{32}", cle)):
+        raise ErreurConstruction("site.json : « indexnow » doit être vide ou une clé de 32 caractères hexadécimaux.")
+    site["indexnow"] = cle
     site.pop("umami_script", None)  # ancien réglage, ignoré : l'adresse d'envoi est fixe (mesure.js)
     umami = site.get("umami") or ""
     if not isinstance(umami, str) or (umami.strip() and not re.match(UMAMI_ID, umami.strip().lower())):
@@ -1919,6 +1926,41 @@ class Reperes(HTMLParser):
             self.fins_body.append(self.position())
 
 
+IMAGE_INTEGREE = re.compile(
+    r'(<img\b[^>]*?\ssrc=")data:image/(png|jpeg|jpg|webp|gif);base64,([A-Za-z0-9+/=\s]+)(")', re.IGNORECASE)
+IMAGE_INTEGREE_MIN = 4096  # octets : en dessous (pictogrammes), l'image reste dans la page
+IMAGES_IMMEDIATES = 2  # premières images chargées tout de suite (haut de page, LCP) ; les suivantes à la demande
+
+
+def externaliser_images(source, dossier):
+    """Audit SEO du 11/12/2026 : les images d'une annale sont intégrées en base64 (0,7 à 2,8 Mo par page, 85 % du
+    poids). À la publication, chaque balise <img> visible dont l'image dépasse IMAGE_INTEGREE_MIN est écrite à côté
+    de la page (dossier/i/<empreinte>.<ext>, mise en cache par le navigateur) et sa source devient ce fichier ; à
+    partir de la troisième, loading="lazy". Mêmes pixels, même affichage. Le contenu des <script> (corrections
+    encodées) n'est jamais touché. Le fichier déposé (medias/depots/) n'est pas modifié. Renvoie la page."""
+    morceaux = re.split(r"(<script\b.*?</script>)", source, flags=re.IGNORECASE | re.DOTALL)
+    ecrites = {}
+
+    def remplacer(m):
+        donnees = base64.b64decode(re.sub(r"\s", "", m.group(3)))
+        if len(donnees) < IMAGE_INTEGREE_MIN:
+            return m.group(0)
+        ext = {"jpg": "jpeg"}.get(m.group(2).lower(), m.group(2).lower())
+        nom = f"{hashlib.sha256(donnees).hexdigest()[:12]}.{'jpg' if ext == 'jpeg' else ext}"
+        if nom not in ecrites:
+            (dossier / "i").mkdir(parents=True, exist_ok=True)
+            (dossier / "i" / nom).write_bytes(donnees)
+            ecrites[nom] = len(ecrites)
+        balise = f"{m.group(1)}i/{nom}{m.group(4)}"
+        if ecrites[nom] >= IMAGES_IMMEDIATES and not re.search(r"\sloading=", m.group(1), re.IGNORECASE):
+            balise = balise.replace("<img", '<img loading="lazy" decoding="async"', 1)
+        return balise
+
+    for i in range(0, len(morceaux), 2):  # indices pairs : hors <script>
+        morceaux[i] = IMAGE_INTEGREE.sub(remplacer, morceaux[i])
+    return "".join(morceaux)
+
+
 def envelopper(source, ou, tete, haut, bas, debut_tete=""):
     """Insère debut_tete juste après <meta charset> (ou <head>), tete avant </head>, haut après <body…> et bas avant
     </body> ; le reste du fichier est inchangé."""
@@ -2845,8 +2887,8 @@ class Constructeur:
 
     def page_annale(self, annale):
         """Le fichier autonome, enveloppé ; la fiche indexable est placée au-dessus de lui, dans l'enveloppe."""
-        source = annale["html"].read_text(encoding="utf-8")
         chemin = annale["chemin"]
+        source = externaliser_images(annale["html"].read_text(encoding="utf-8"), self.sortie / chemin)
         module = self.env.get_template("_enveloppe.html").module
         racine = self.prefixe(chemin)
         page = envelopper(
@@ -2990,6 +3032,17 @@ class Constructeur:
             robots = ("# Préproduction : indexation interdite (site.json, « indexable » : false).\nUser-agent: *\n"
                       f"Disallow: /\n# Back-office, hors du site public.\nDisallow: {admin}\n")
         (self.sortie / "robots.txt").write_text(robots, encoding="utf-8")
+        if self.site["indexable"] and self.site["indexnow"]:
+            # Fichier de clé IndexNow, et empreinte de chaque page du sitemap (version en ligne : outils/indexnow.py
+            # compare pour ne signaler que les pages modifiées). Les paramètres de version (?v=) sont ignorés.
+            (self.sortie / f"{self.site['indexnow']}.txt").write_text(self.site["indexnow"], encoding="utf-8")
+            empreintes = {}
+            for chemin in self.pages:
+                fichier = self.sortie / (chemin if chemin.endswith(".html") else chemin + "index.html")
+                texte = re.sub(r"\?v=[0-9a-f]+", "", fichier.read_text(encoding="utf-8"))
+                empreintes[self.url_absolue(chemin)] = hashlib.sha256(texte.encode("utf-8")).hexdigest()[:16]
+            (self.sortie / "indexnow.json").write_text(json.dumps(empreintes, indent=0, sort_keys=True) + "\n",
+                                                        encoding="utf-8")
 
     # --- état de la publication (lot 1e) ---
 
