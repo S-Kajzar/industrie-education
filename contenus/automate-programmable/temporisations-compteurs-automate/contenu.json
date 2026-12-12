@@ -1,0 +1,26 @@
+{
+  "id": "temporisations-compteurs-automate",
+  "titre": "Temporiser et compter avec un automate",
+  "type": "cours",
+  "duree_min": 70,
+  "description": "Les temporisations et compteurs normalisés d'un automate, chronogramme à l'appui : retard à la montée, à la retombée, impulsion, temps cumulé, clignoteur, puis compteurs et deux applications industrielles. 4 parties, 15 questions corrigées.",
+  "theme": "automatisme",
+  "publics": [
+    "sti2d",
+    "bac-pro-mspc",
+    "bts-ms"
+  ],
+  "image": {
+    "fichier": "medias/cartes/automate-programmable-temporisations-compteurs-automate.webp",
+    "alt": "Chronogramme d'une temporisation à la montée",
+    "licence": "oeuvre-personnelle",
+    "auteur": "industrie.education",
+    "source": ""
+  },
+  "fichier": "/medias/depots/temporisations-compteurs-automate.html",
+  "statut": "brouillon",
+  "source": {
+    "editeur": "industrie.education",
+    "licence": "oeuvre-personnelle"
+  }
+}

@@ -35,7 +35,7 @@ Dans le `<head>` du fichier, une seule fois, sous cette forme exacte :
 | `titre` | non | Titre de la fiche, en entier, neutre. Absent : le `h1` de l'accueil. Aucune longueur maximale : le site raccourcit lui-même son titre de page. |
 | `presentation` | non | Deux ou trois phrases : le système étudié, les parties, la durée (description pour les moteurs de recherche et sur la carte ; le site la raccourcit à 160 caractères). Absente : le premier paragraphe de l'accueil, ou une phrase générée. |
 | `publics` | non | Liste d'identifiants de filières : `si`, `sti2d`, `bac-pro-mspc`, `bts-ms` |
-| `theme` | non | Un identifiant de thème : `mecanique`, `energie`, `numerique`, `systemes`, `habitat`. Absent : déduit des mots-clés de chaque thème. |
+| `theme` | non | Un identifiant de thème : `mecanique`, `energie`, `numerique`, `systemes`, `habitat`, `automatisme`. Absent : déduit des mots-clés de chaque thème. |
 | `notions` | conseillé | Liste d'identifiants de `catalogue/notions.json` (voir plus bas). Absentes : rapprochées du texte. |
 | `notions_proposees` | non | Notions absentes de la liste : `[{"id": "couple-moteur", "nom": "Couple moteur"}]`. Elles ne sont **jamais créées automatiquement** : Sébastien décide. |
 | `duree_min` | non | Durée conseillée en minutes, nombre entier (`300`). Absente : la somme des parties du gabarit. |

@@ -1,0 +1,15 @@
+{
+  "titre": "Automate programmable",
+  "theme": "automatisme",
+  "publics": [
+    "sti2d",
+    "bac-pro-mspc",
+    "bts-ms"
+  ],
+  "description": "Cours interactifs d'automatisme : cycle automate, schéma à contacts, temporisations, compteurs, traitement des données et commandes classiques.",
+  "ordre": [
+    "automate-programmable-logique-contacts",
+    "temporisations-compteurs-automate",
+    "traitement-donnees-applications-automate"
+  ]
+}

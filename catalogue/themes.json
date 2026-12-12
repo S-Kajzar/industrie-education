@@ -464,5 +464,57 @@
         }
       }
     ]
+  },
+  {
+    "id": "automatisme",
+    "nom": "Automatisme",
+    "court": "Automatisme",
+    "exemples": [
+      "Automate programmable",
+      "schéma à contacts",
+      "temporisations"
+    ],
+    "mots_cles": [
+      "automatisme",
+      "automate",
+      "API",
+      "ladder",
+      "schéma à contacts",
+      "contact",
+      "bobine",
+      "auto-maintien",
+      "bascule",
+      "front montant",
+      "temporisation",
+      "TON",
+      "TOF",
+      "compteur",
+      "CTU",
+      "cycle automate",
+      "TIA Portal",
+      "STEP 7",
+      "mise à l'échelle",
+      "entrée analogique",
+      "étoile-triangle",
+      "inverseur",
+      "télérupteur",
+      "hystérésis"
+    ],
+    "familles": [
+      {
+        "id": "automate-programmable",
+        "nom": "Automate programmable",
+        "collections": [
+          "automate-programmable"
+        ],
+        "illustration": {
+          "fichier": "medias/illustrations/bandeau-pupitre-2791670.jpg",
+          "alt": "Pupitre de commande : boutons et arrêt d'urgence",
+          "licence": "pixabay",
+          "source": "https://pixabay.com/photos/robot-2791670/",
+          "auteur": "jarmoluk"
+        }
+      }
+    ]
   }
 ]

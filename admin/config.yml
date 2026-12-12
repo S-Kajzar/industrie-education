@@ -223,8 +223,8 @@ collections:
         label: Thème (facultatif)
         widget: select
         required: false
-        # Cinq thèmes et « (Aucun) » : des boutons radio, comme avant le lot 1g, plutôt qu'une liste déroulante.
-        dropdown_threshold: 6
+        # Six thèmes et « (Aucun) » : des boutons radio, comme avant le lot 1g, plutôt qu'une liste déroulante.
+        dropdown_threshold: 7
         hint: "Vide : le thème est déduit des mots-clés du titre et de la présentation (rubrique Thèmes), sinon la valeur par défaut des Réglages."
         options:
           - { value: mecanique, label: Mécanique et conception }
@@ -232,6 +232,7 @@ collections:
           - { value: numerique, label: Information et numérique }
           - { value: systemes, label: Analyse des systèmes }
           - { value: habitat, label: Habitat et construction }
+          - { value: automatisme, label: Automatisme }
       - &collection-depot
         name: collection
         label: Collection des exercices (facultatif)
