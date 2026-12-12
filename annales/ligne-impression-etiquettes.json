@@ -1,0 +1,80 @@
+{
+  "id": "ligne-impression-etiquettes",
+  "titre": "Ligne d'impression d'étiquettes — BTS Électrotechnique 2024",
+  "presentation": "Modernisation d'une ligne d'impression d'étiquettes et raccordement au TGBT : bilan de puissances, taux de charge du transformateur et compensation d'énergie réactive, protection contre les contacts indirects en TNS, courants de court-circuit, choix d'un disjoncteur, filiation et section d'un câble, couple et vitesse du moteur d'un dérouleur, réseau EtherCAT, capteur 4-20 mA et identification de Broïda, retour sur investissement. Cinq parties, 4 heures conseillées.",
+  "fichier": "/medias/depots/ligne-impression-etiquettes.html",
+  "image": {
+    "fichier": "/medias/cartes/ligne-impression-etiquettes.webp",
+    "alt": "Rendu 3D en gris du dérouleur de la ligne : bobine de matière première, moteur et réducteur, rouleaux de guidage et vérins",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17200/17200-24eqcep-sujet.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "bts-electrotechnique"
+  ],
+  "theme": "energie",
+  "notions_proposees": [
+    {
+      "id": "bilan-de-puissances",
+      "nom": "Bilan de puissances (Boucherot) et taux de charge d'un transformateur"
+    },
+    {
+      "id": "compensation-energie-reactive",
+      "nom": "Compensation d'énergie réactive"
+    },
+    {
+      "id": "schema-liaison-terre",
+      "nom": "Schémas de liaison à la terre et contacts indirects"
+    },
+    {
+      "id": "courant-court-circuit",
+      "nom": "Courant de court-circuit et pouvoir de coupure"
+    },
+    {
+      "id": "section-conducteurs",
+      "nom": "Détermination de la section des conducteurs"
+    },
+    {
+      "id": "couple-vitesse-enrouleur",
+      "nom": "Couple et vitesse d'un dérouleur à vitesse de bande constante"
+    },
+    {
+      "id": "methode-broida",
+      "nom": "Identification d'un système par la méthode de Broïda"
+    },
+    {
+      "id": "retour-sur-investissement",
+      "nom": "Retour sur investissement"
+    }
+  ],
+  "requetes": [
+    "annale corrigée bts électrotechnique e4",
+    "exercice compensation énergie réactive taux de charge transformateur corrigé",
+    "courant de défaut schéma TN exercice corrigé",
+    "section câble lettre de sélection K1 K2 K3 exercice",
+    "méthode de Broïda exercice corrigé",
+    "couple moteur dérouleur bobine exercice"
+  ],
+  "pistes_image": [
+    "Ligne d'impression d'étiquettes en bobines",
+    "Batterie de condensateurs de compensation dans un TGBT",
+    "Dérouleur de bobine avec rouleau tenseur"
+  ],
+  "duree_min": 240,
+  "lieu": "Métropole",
+  "origine": {
+    "diplome": "BTS Électrotechnique",
+    "epreuve": "E4 – Conception, étude préliminaire · Métropole",
+    "session": 2024
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17200/17200-24eqcep-sujet.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-12"
+}
