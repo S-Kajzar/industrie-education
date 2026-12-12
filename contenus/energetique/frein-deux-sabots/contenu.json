@@ -5,11 +5,11 @@
   "niveau": 2,
   "description": "Activité corrigée et interactive : Frein à deux sabots.",
   "image": {
-    "fichier": "medias/cartes/energetique-frein-deux-sabots.webp",
-    "alt": "Frein à deux sabots",
-    "licence": "oeuvre-personnelle",
-    "source": "https://s-kajzar.github.io/Energetique/?ex=frein-deux-sabots",
-    "auteur": "industrie.education"
+    "fichier": "medias/cartes/energetique-frein-deux-sabots.jpg",
+    "alt": "Disque de frein et cassette d'une roue de vélo",
+    "licence": "pixabay",
+    "source": "https://pixabay.com/photos/mountain-bike-1679955/",
+    "auteur": "markusspiske"
   },
   "mots_cles": [
     "Deux sabots",

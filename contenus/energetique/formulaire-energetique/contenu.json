@@ -3,6 +3,13 @@
   "titre": "Formulaire d'énergétique",
   "type": "formulaire",
   "description": "Formulaire interactif : Formulaire d'énergétique.",
+  "image": {
+    "fichier": "medias/cartes/energetique-formulaire-energetique.jpg",
+    "alt": "Mur couvert de formules écrites à la craie",
+    "licence": "pixabay",
+    "source": "https://pixabay.com/photos/school-6096819/",
+    "auteur": "kerut"
+  },
   "mots_cles": [
     "Formules",
     "Unités",

@@ -5,11 +5,11 @@
   "niveau": 2,
   "description": "Activité corrigée et interactive : Levage de balancier.",
   "image": {
-    "fichier": "medias/cartes/energetique-balancier.webp",
-    "alt": "Vérin relié à un balancier articulé",
-    "licence": "oeuvre-personnelle",
-    "source": "https://s-kajzar.github.io/Energetique/?ex=balancier",
-    "auteur": "industrie.education"
+    "fichier": "medias/cartes/energetique-balancier.jpg",
+    "alt": "Tige chromée d'un vérin hydraulique",
+    "licence": "pixabay",
+    "source": "https://pixabay.com/photos/crane-473712/",
+    "auteur": "blickpixel"
   },
   "mots_cles": [
     "Rotation",

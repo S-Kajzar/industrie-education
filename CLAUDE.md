@@ -61,6 +61,12 @@ la note de livraison du lot (`livraisons/<lot>.md`) ; on ne la tranche pas seul.
   l'ancien site. Sont écartées : photos de produits ou d'ouvrages réels (auteur inconnu), images avec marque ou logo
   lisible, personnes reconnaissables, graphiques repris d'un organisme tiers. Sans image conforme, la carte garde son
   bandeau. Chaque ajout est listé dans la PR pour que Sébastien retire ce qui ne serait pas de lui.
+  Exception (décision de Sébastien, 12/12/2026, lot « illustrations-energetique ») : quand le schéma de l'exercice fait
+  « scan bas de gamme », la carte peut porter une photo Pixabay de la banque fournie par Sébastien
+  (`medias/illustrations/bandeau-*.jpg`), représentative du système ou de la notion. Claude la recadre en 16/9
+  (`medias/cartes/<collection>-<id>.jpg`, marques masquées autant que possible), licence `pixabay`, auteur = compte
+  Pixabay, source = page de la photo sur pixabay.com. Les photos de la banque ne servent qu'à ça et aux tuiles ;
+  jamais d'image générée par IA, même déposée dans la banque.
 - **Annales, jusqu'à un nombre critique de sujets en ligne** (décision de Sébastien du 10/12/2026, maintenue après
   l'ouverture aux moteurs le 12/12/2026) : une annale produite depuis S-Kajzar/annales-d-pot qui passe les contrôles
   et le 20/20 est publiée directement, sans relecture préalable. Claude la verse sur `main` (fiche au statut `relu`,

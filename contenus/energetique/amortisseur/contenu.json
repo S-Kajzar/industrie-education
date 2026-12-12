@@ -5,11 +5,11 @@
   "niveau": 2,
   "description": "Activité corrigée et interactive : Amortisseur de fin de course.",
   "image": {
-    "fichier": "medias/cartes/energetique-amortisseur.webp",
-    "alt": "Wagonnet arrivant sur un amortisseur à ressort",
-    "licence": "oeuvre-personnelle",
-    "source": "https://s-kajzar.github.io/Energetique/?ex=amortisseur",
-    "auteur": "industrie.education"
+    "fichier": "medias/cartes/energetique-amortisseur.jpg",
+    "alt": "Vérins à gaz alignés, tiges chromées",
+    "licence": "pixabay",
+    "source": "https://pixabay.com/photos/gas-springs-7655115/",
+    "auteur": "gasspringsshop"
   },
   "mots_cles": [
     "Énergie cinétique",

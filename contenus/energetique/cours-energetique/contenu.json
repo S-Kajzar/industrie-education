@@ -4,11 +4,11 @@
   "type": "cours",
   "description": "Cours interactif : Énergétique : travail, énergies, puissance.",
   "image": {
-    "fichier": "medias/cartes/energetique-cours-energetique.webp",
-    "alt": "Skieur sur un tremplin",
-    "licence": "oeuvre-personnelle",
-    "source": "https://s-kajzar.github.io/Energetique/?ex=cours-energetique",
-    "auteur": "industrie.education"
+    "fichier": "medias/cartes/energetique-cours-energetique.jpg",
+    "alt": "Tableau noir couvert de formules de physique",
+    "licence": "pixabay",
+    "source": "https://pixabay.com/photos/mathematics-6784616/",
+    "auteur": "geralt"
   },
   "mots_cles": [
     "Travail",
