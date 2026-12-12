@@ -88,5 +88,6 @@
 <p class="etat-vide page-large-corps">Premières annales en préparation : les sujets seront classés par filière, épreuve et session.</p>
 {%- endif %}
 {%- endif %}
-</main>
+{% if faq is defined and faq %}{% from "_composants.html" import bloc_faq %}{{ bloc_faq(faq) }}
+{% endif %}</main>
 {% endblock %}

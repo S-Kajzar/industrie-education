@@ -90,5 +90,6 @@
 </div>
 </section>
 {% endfor -%}
-</main>
+{% if faq is defined and faq %}{% from "_composants.html" import bloc_faq %}{{ bloc_faq(faq) }}
+{% endif %}</main>
 {% endblock %}
