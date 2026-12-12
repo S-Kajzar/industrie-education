@@ -61,12 +61,13 @@ la note de livraison du lot (`livraisons/<lot>.md`) ; on ne la tranche pas seul.
   l'ancien site. Sont écartées : photos de produits ou d'ouvrages réels (auteur inconnu), images avec marque ou logo
   lisible, personnes reconnaissables, graphiques repris d'un organisme tiers. Sans image conforme, la carte garde son
   bandeau. Chaque ajout est listé dans la PR pour que Sébastien retire ce qui ne serait pas de lui.
-- **Annales, tant que le site n'est pas ouvert** (`site.json` : `indexable` vaut `false` ; décision de Sébastien,
-  10/12/2026) : une annale produite depuis S-Kajzar/annales-d-pot qui passe les contrôles et le 20/20 est publiée
-  directement. Claude la verse sur `main` (fiche au statut `relu`, ou dépôt avec « Déjà relus et testés » coché),
-  sans pull request ni validation dans le back-office. Sébastien relit en ligne et signale les corrections. Le titre
-  de la fiche finit par la filière et l'année (« Station d'épuration et dégrilleur — Bac STI2D 2025 », 60 caractères
-  au plus) ; le fichier HTML, lui, reste neutre. À l'ouverture du site, la règle ci-dessous redevient la seule.
+- **Annales, jusqu'à un nombre critique de sujets en ligne** (décision de Sébastien du 10/12/2026, maintenue après
+  l'ouverture aux moteurs le 12/12/2026) : une annale produite depuis S-Kajzar/annales-d-pot qui passe les contrôles
+  et le 20/20 est publiée directement, sans relecture préalable. Claude la verse sur `main` (fiche au statut `relu`,
+  ou dépôt avec « Déjà relus et testés » coché), sans pull request ni validation dans le back-office. Sébastien relit
+  en ligne et signale les corrections. Le titre de la fiche finit par la filière et l'année (« Station d'épuration et
+  dégrilleur — Bac STI2D 2025 », 60 caractères au plus) ; le fichier HTML, lui, reste neutre. Quand Sébastien estime
+  le nombre critique atteint, il le dit et la règle ci-dessous redevient la seule.
 - **Relecture humaine** : une annale ou un article au statut `brouillon` n'est jamais publié. Les réponses
   attendues d'une annale ne sont jamais publiées sans le statut `relu` posé par Sébastien. Claude ne pose jamais le
   statut `relu`. Seul Sébastien le pose, depuis le back-office. L'import des fichiers déposés (`outils/importer.py`)
