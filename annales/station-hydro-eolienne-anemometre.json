@@ -1,0 +1,86 @@
+{
+  "id": "station-hydro-eolienne-anemometre",
+  "titre": "Station hydro-éolienne et anémomètre — Bac STI2D 2026",
+  "presentation": "Étude d'une station hydro-éolienne insulaire : stockage d'énergie par pompage, part des énergies renouvelables et émissions de CO2, véhicules électriques connectés au réseau, réseau IP du parc éolien, puis acquisition de la vitesse et de la direction du vent par un anémomètre à ultrasons (composition de vecteurs, trame CIBus, pseudo-code, programme Arduino) et liaisons série d'une éolienne (modèle OSI, RS-485, ModBus et Can-Bus). Sept parties, 3 h 30 conseillées.",
+  "fichier": "/medias/depots/station-hydro-eolienne-anemometre.html",
+  "image": {
+    "fichier": "/medias/cartes/station-hydro-eolienne-anemometre.webp",
+    "alt": "Éoliennes du parc de la station alignées sur une crête verdoyante, au-dessus de l'océan",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19489/19489-26-2d2idsinpo1-127823.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "sti2d"
+  ],
+  "theme": "energie",
+  "notions": [
+    "statique"
+  ],
+  "notions_proposees": [
+    {
+      "id": "energie-potentielle",
+      "nom": "Énergie potentielle de pesanteur"
+    },
+    {
+      "id": "stockage-step",
+      "nom": "Stockage par pompage (STEP)"
+    },
+    {
+      "id": "intensite-carbone",
+      "nom": "Intensité carbone"
+    },
+    {
+      "id": "vehicle-to-grid",
+      "nom": "Véhicule électrique et réseau (V2G)"
+    },
+    {
+      "id": "adressage-ip",
+      "nom": "Adressage IP et masque"
+    },
+    {
+      "id": "composition-vecteurs",
+      "nom": "Composition de vecteurs vitesse"
+    },
+    {
+      "id": "programmation-arduino",
+      "nom": "Pseudo-code et programme Arduino"
+    },
+    {
+      "id": "modele-osi",
+      "nom": "Modèle OSI"
+    },
+    {
+      "id": "liaisons-serie",
+      "nom": "Liaisons série RS-232, RS-422, RS-485"
+    }
+  ],
+  "requetes": [
+    "annale corrigée sti2d systèmes d'information et numérique",
+    "anémomètre ultrason vitesse direction du vent exercice corrigé",
+    "trame cibus anémomètre exercice",
+    "pseudo-code arduino liaison série exercice corrigé sti2d",
+    "modèle osi modbus can bus exercice corrigé",
+    "rs485 rs422 nombre de récepteurs exercice"
+  ],
+  "pistes_image": [
+    "Anémomètre à ultrasons sur un mât devant des éoliennes",
+    "Nacelle d'éolienne et ses calculateurs",
+    "Éoliennes sur une crête au bord de l'océan"
+  ],
+  "duree_min": 210,
+  "origine": {
+    "diplome": "Bac STI2D",
+    "epreuve": "SIN · Polynésie",
+    "session": 2026
+  },
+  "afficher_origine": false,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19489/19489-26-2d2idsinpo1-127823.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-12"
+}
