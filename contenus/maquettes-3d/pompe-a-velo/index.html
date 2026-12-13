@@ -8,16 +8,22 @@
 <title>Pompe à vélo : maquette 3D animée</title>
 <meta name="description" content="Observer une pompe à pied en coupe : joint coupelle, clapet anti-retour, compression de l'air et montée de la pression du pneu, coup après coup.">
 <style>
-/* Atelier : titre court puis la maquette en plein cadre (servie par le site, /_/atelier/). Couleurs : jetons de commun.css. */
+/* Atelier : titre court puis la maquette en plein cadre (servie par le site, /_/atelier/). Fichier autonome : ses
+   propres jetons, mêmes valeurs que le gabarit des exercices (clair, puis sombre « néon rétro », DESIGN § 2 bis). */
+:root{--beton:#E3E5E0;--encre:#1C2530;--encre-2:#46525C;--trait-fin:#D3D8D5;
+  --f-titre:"Bahnschrift","DIN Alternate","DIN Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  --f-texte:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@media screen and (prefers-color-scheme:dark){html:not([data-theme="clair"]){--beton:#07080B;--encre:#ECEFF3;--encre-2:#A9B4BE;--trait-fin:#262C35;color-scheme:dark}}
+@media screen{html[data-theme="sombre"]{--beton:#07080B;--encre:#ECEFF3;--encre-2:#A9B4BE;--trait-fin:#262C35;color-scheme:dark}}
 html,body{margin:0}
 body{background:var(--beton);color:var(--encre);font-family:var(--f-texte)}
-.maquette-tete{max-width:var(--largeur,1200px);margin:0 auto;padding:12px var(--marge,16px) 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.maquette-tete{max-width:1200px;margin:0 auto;padding:12px 16px 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
 .maquette-tete h1{font-family:var(--f-titre);font-size:clamp(1.3rem,2.4vw,1.8rem);margin:0;line-height:1.1}
-.maquette-tete p{margin:0;color:var(--encre-2,var(--encre));font-size:.95rem}
-.maquette-cadre{display:block;width:100%;height:calc(100dvh - 120px);min-height:560px;border:0;border-top:1px solid var(--bordure,var(--trait-fin))}
+.maquette-tete p{margin:0;color:var(--encre-2);font-size:.95rem}
+.maquette-cadre{display:block;width:100%;height:calc(100dvh - 120px);min-height:560px;border:0;border-top:1px solid var(--trait-fin)}
 </style>
 </head>
-<body class="atelier">
+<body>
 <header class="maquette-tete">
 <h1>Pompe à vélo en 3D</h1>
 <p>Lecture, pause, phase par phase, ralenti ; glisser pour tourner la vue.</p>
