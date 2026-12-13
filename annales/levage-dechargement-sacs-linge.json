@@ -29,5 +29,13 @@
     "licence": "cc-by-nc-sa-2.0-fr"
   },
   "statut": "relu",
-  "mis_a_jour": "2026-12-11"
+  "mis_a_jour": "2026-12-11",
+  "image": {
+    "fichier": "/medias/cartes/levage-dechargement-sacs-linge.webp",
+    "alt": "Vue en perspective de la zone humide : sacs de linge suspendus à un rail de stockage, poste de déchargement et tunnel de lavage",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/5111/5111-dossier-questionnaire-epreuve-e4-bts-mi-2013-metropole.docx",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  }
 }
