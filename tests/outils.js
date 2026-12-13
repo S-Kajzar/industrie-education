@@ -194,7 +194,9 @@ async function stylesDuCorps(browser, adresse, apres) {
   await page.goto(adresse);
   if (apres) await apres(page);
   const styles = await page.evaluate((proprietes) => [...document.body.querySelectorAll('*')]
-    .filter((e) => !e.closest('.enveloppe-tete, .enveloppe-pied, .enveloppe-fiche, .enveloppe-ancre'))
+    // Bouton « Signaler / commenter » du gabarit ([data-ie-signaler]) : caché dans le fichier seul, montré par
+    // l'enveloppe (statique/contact.js) ; seul écart voulu.
+    .filter((e) => !e.closest('.enveloppe-tete, .enveloppe-pied, .enveloppe-fiche, .enveloppe-ancre, [data-ie-signaler]'))
     .map((e) => {
       const s = getComputedStyle(e);
       return `${e.tagName}.${typeof e.className === 'string' ? e.className : ''} ${proprietes.map((p) => s[p]).join('|')}`;
