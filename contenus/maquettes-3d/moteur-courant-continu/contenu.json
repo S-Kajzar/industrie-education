@@ -1,0 +1,23 @@
+{
+  "id": "moteur-courant-continu",
+  "titre": "Moteur à courant continu : maquette 3D animée",
+  "type": "activite",
+  "description": "Faire tourner un moteur CC en coupe : aimants, rotor bobiné, collecteur et balais, courant dans les bobines et champ magnétique, avantages et usages.",
+  "image": {
+    "fichier": "medias/cartes/maquettes-3d-moteur-courant-continu.webp",
+    "alt": "Maquette 3D d'un moteur à courant continu en coupe, aimants et rotor bobiné",
+    "licence": "mit",
+    "source": "https://github.com/Moh4696/inkworks-skill",
+    "auteur": "industrie.education, d'après Inkworks (exploraX)"
+  },
+  "mots_cles": [
+    "Moteur à courant continu",
+    "Collecteur",
+    "Balais",
+    "Champ magnétique",
+    "Couple"
+  ],
+  "statut": "brouillon",
+  "mode": "repris",
+  "source": "Atelier industrie.education, moteur de maquettes adapté d'Inkworks (licence MIT)"
+}

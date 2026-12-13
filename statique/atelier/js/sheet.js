@@ -137,7 +137,7 @@ export function createSheet(mech, { layout: forcedLayout } = {}) {
   document.querySelectorAll('#slowSeg button').forEach((b) => b.addEventListener('click', () => {
     state.slow = +b.dataset.s;
     document.querySelectorAll('#slowSeg button').forEach((x) => x.classList.toggle('on', x === b));
-    const sv = $('slowVal'); if (sv) sv.textContent = `${speedLabel(state.slow)} speed`;
+    const sv = $('slowVal'); if (sv) sv.textContent = speedLabel(state.slow);
   }));
 
   (mech.actions || []).forEach((a, k) => {
@@ -155,6 +155,7 @@ export function createSheet(mech, { layout: forcedLayout } = {}) {
   function applyLayers() {
     for (const l of mech.layers || []) model.setLayer?.(l.key, layers[l.key]);
     stageEl.classList.toggle('no-callouts', !layers.callouts);
+    if ($('fiche')) $('fiche').hidden = !layers.fiche;
     controls.autoRotate = layers.orbit;
   }
   applyLayers();
@@ -601,7 +602,7 @@ export function createSheet(mech, { layout: forcedLayout } = {}) {
    ========================================================================= */
 function buildDom(mech, figure) {
   const m = mech.meta, P = mech.phases, N = mech.instances.count;
-  const layerBtns = [...(mech.layers || []), { key: 'callouts', label: 'Repères', on: true }, { key: 'orbit', label: 'Rotation auto', on: false }]
+  const layerBtns = [...(mech.layers || []), ...(mech.fiche ? [{ key: 'fiche', label: 'Fiche', on: false }] : []), { key: 'callouts', label: 'Repères', on: true }, { key: 'orbit', label: 'Rotation auto', on: false }]
     .map((l) => `<button class="tog${l.on !== false ? ' on' : ''}" data-layer="${l.key}" aria-pressed="${l.on !== false}">${esc(l.label)}</button>`).join('');
   const speeds = mech.speeds.map((s) => `<button data-s="${s}"${s === (mech.speed ?? mech.speeds[1] ?? mech.speeds[0]) ? ' class="on"' : ''}>${speedLabel(s)}</button>`).join('');
   const focusSeg = N > 1
@@ -614,6 +615,8 @@ function buildDom(mech, figure) {
     </div>`;
   const D = mech.driver;
   const actions = (mech.actions || []).map((a, k) => `<button class="act" id="act${k}" type="button">${esc(a.label)}</button>`).join('');
+  const listeFiche = (t, l) => (l && l.length ? `<h3>${esc(t)}</h3><ul>${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
+  if (mech.fiche) document.body.insertAdjacentHTML('beforeend', `<aside class="fiche" id="fiche" hidden aria-label="Fiche"><h2>${esc(mech.fiche.titre || 'Fiche')}</h2>${listeFiche('Avantages', mech.fiche.avantages)}${listeFiche('Inconvénients', mech.fiche.inconvenients)}${listeFiche('Cas d’usage typiques', mech.fiche.usages)}</aside>`);
   const stage = `<div class="stage" id="stage"><canvas id="gl" aria-label="${esc(m.alt || 'Maquette 3D interactive')}"></canvas><svg class="leaders" id="leaders"></svg><div class="callouts" id="callouts"></div></div>`;
 
   if (figure) {
