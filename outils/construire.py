@@ -2598,9 +2598,9 @@ class Constructeur:
     def page_accueil(self):
         self.rendre(
             "accueil.html", "",
-            f"{self.site['nom']} — cours et exercices de sciences industrielles",
-            "Cours, exercices interactifs, études de cas et annales en sciences industrielles : SI, STI2D, "
-            "Bac Pro MSPC, BTS MS. Gratuit, sans compte, sans cookie.",
+            f"{self.site['nom']} - Annales corrigées et cours SI, STI2D, BTS",
+            "Cours, exercices interactifs et annales corrigées de sciences industrielles pour le bac SI, STI2D et le "
+            "BTS. Gratuit, sans compte, utilisable en classe.",
             registre="vitrine", avec_bande=False, rubrique="accueil", faq=self.faq_accueil(),
             titres=self.site["titres_accueil"], accroches=self.site["accroches_accueil"], nb_contenus=len(self.contenus),
             photos=self.accueil["photos"], disciplines=self.disciplines_accueil(), rangees=self.rangees_accueil(),

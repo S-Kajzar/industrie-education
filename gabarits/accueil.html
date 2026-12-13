@@ -90,6 +90,12 @@
 </div>
 </section>
 {% endfor -%}
+<section class="presentation page-large-corps" aria-labelledby="presentation-titre">
+<h2 id="presentation-titre">Le site en bref</h2>
+<p>{{ site.nom }} rassemble des cours, des exercices interactifs, des études de cas et des <a href="{{ racine }}annales/">annales corrigées</a> en sciences industrielles et technologiques. Les ressources couvrent le bac général <a href="{{ racine }}si/">sciences de l’ingénieur (SI)</a>, le bac <a href="{{ racine }}sti2d/">STI2D</a> et le BTS (<a href="{{ racine }}bts-ms/">BTS MS</a>, Électrotechnique) : mécanique, énergie, automatisme, information et numérique, habitat.</p>
+<p>Les annales reprennent les sujets officiels du bac et du BTS publiés par éduscol. Chaque question se corrige à la validation, ou à la remise de la copie en mode examen. Les contenus sont écrits et testés en classe par un formateur en sciences industrielles.</p>
+<p>Gratuit, sans compte et sans cookie, le site se projette au tableau et fonctionne sur téléphone.</p>
+</section>
 {% if faq is defined and faq %}{% from "_composants.html" import bloc_faq %}{{ bloc_faq(faq) }}
 {% endif %}</main>
 {% endblock %}
