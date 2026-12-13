@@ -150,14 +150,14 @@ test('plein écran du tracé : couvre l’écran, par-dessus l’enveloppe ; Éc
   expect(erreurs).toEqual([]);
 });
 
-test('enveloppe : fil d’Ariane, suite de la collection, Signaler une erreur', async ({ page }) => {
+test('enveloppe : fil d’Ariane, suite de la collection, Signaler / commenter', async ({ page }) => {
   await ouvrir(page);
   const fil = page.locator('.enveloppe-tete .fil-ariane');
   await expect(fil.getByRole('link', { name: 'Mécanique' })).toHaveAttribute('href', '../../mecanique/');
   await expect(fil.getByRole('link', { name: 'Statique' })).toHaveAttribute('href', '../../statique/');
   await expect(fil.locator('[aria-current="page"]')).toHaveText('Cadre de vélo tout terrain');
   await expect(page.locator('.enveloppe-pied .contenu-suite a')).toHaveAttribute('href', '../../statique/');
-  await expect(page.locator('.enveloppe-pied .signaler')).toHaveText('Signaler une erreur');
+  await expect(page.locator('.enveloppe-pied .signaler')).toHaveText('Signaler / commenter');
 });
 
 test('mode projection : touche P et interrupteur, sauf dans un champ de saisie', async ({ page }) => {

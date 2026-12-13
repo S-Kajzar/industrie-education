@@ -30,6 +30,8 @@ L'accueil est écrit dans le HTML, jamais construit par script : le h1 (titre), 
 
 En bas de l'accueil, une seule ligne de crédit, en petit, à la place prévue (paragraphe .home-credit) ; son texte est donné par les compléments (bloc A). Elle reste neutre : ni diplôme, ni session, ni épreuve.
 
+Le bouton « Signaler / commenter » du gabarit (pied du récapitulatif, attribut data-ie-signaler, masqué) reste tel quel : ne pas le retirer ni l'afficher. Sur le site, il ouvre le formulaire de contact, sujet déjà choisi ; hors du site, il reste masqué.
+
 Fiche intégrée : le bloc invisible <script type="application/json" id="fiche-industrie-education">, juste avant </head>, au format de FICHE-INTEGREE.md (tout y est facultatif sauf "format": 1). C'est lui qui remplit la fiche du site au dépôt.
 
 Aucune mention de l'origine du sujet : ni diplôme, ni session, ni code d'épreuve, ni intitulé d'épreuve, ni sur l'accueil, ni dans le cartouche, ni dans le titre de l'onglet, ni dans le nom du fichier. Les exercices doivent pouvoir servir dans différentes filières et à différents niveaux.

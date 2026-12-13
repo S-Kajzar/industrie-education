@@ -430,6 +430,14 @@ body:where(.vitrine,.atelier),.enveloppe-tete,.enveloppe-pied,.enveloppe-fiche,.
 :where(.vitrine,.atelier,.enveloppe-pied) .signaler-etat:empty{display:none}
 :where(.vitrine,.atelier,.enveloppe-pied) .signaler-etat{margin:0; padding:8px 10px; border-left:var(--trait-fort) solid var(--vert); background:var(--vert-pale)}
 :where(.vitrine,.atelier,.enveloppe-pied) .signaler-etat[data-erreur]{border-left-color:var(--rouge); background:var(--rouge-pale)}
+/* Bouton « Signaler / commenter » (13/12/2026) : bouton à contour, comme « Imprimer », à la place du lien discret. */
+:where(.vitrine,.atelier,.enveloppe-tete,.enveloppe-pied,.enveloppe-fiche,.projeter) .signaler.btn-contour{font-size:.875rem; color:var(--encre); text-decoration:none}
+:where(.vitrine,.atelier,.enveloppe-pied) .signaler-boite>summary{list-style:none; display:inline-flex}
+:where(.vitrine,.atelier,.enveloppe-pied) .signaler-boite>summary::-webkit-details-marker{display:none}
+:where(.vitrine,.atelier,.enveloppe-pied) .signaler-boite[open]>summary{background:var(--jaune-pale)}
+:where(.vitrine,.atelier,.enveloppe-pied) .signaler-ressource{display:flex; flex-wrap:wrap; gap:4px 10px; align-items:baseline; font-weight:600}
+:where(.vitrine,.atelier,.enveloppe-pied) .signaler-ressource-terme{font-weight:400; color:var(--encre-2)}
+:where(.vitrine,.atelier,.enveloppe-pied) .signaler-reponse{font-size:.875rem; padding:8px 10px; border-left:var(--trait-fort) solid var(--jaune); background:var(--jaune-pale)}
 :where(.vitrine,.atelier) .demonstration{margin:0 0 26px; background:var(--jaune-pale); border:var(--trait-fort) solid var(--bordure); padding:10px 14px}
 :where(.vitrine,.atelier) .correction{margin:8px 0 18px; max-width:72ch; border:1px solid var(--trait-fin); background:var(--papier)}
 :where(.vitrine,.atelier) .correction>summary{cursor:pointer; padding:10px 12px; font-weight:600}

@@ -224,6 +224,9 @@ SERVICE = (
     ("a-propos/", "a-propos", "À propos",
      "industrie.education : la connaissance en sciences industrielles pour tous les élèves, sans distinction ni "
      "barrière financière. Gratuit, sans compte, sans cookie."),
+    ("contact/", "contact", "Contact",
+     "Écrire à industrie.education : signaler une erreur, commenter un exercice ou une annale, exprimer un besoin, "
+     "proposer un partenariat. Sans compte, sans adresse demandée."),
     ("mentions-legales/", "mentions-legales", "Mentions légales",
      "Mentions légales d’industrie.education : éditeur, hébergeur, données personnelles, source et licence de "
      "chaque image et de chaque annale."),
@@ -3078,10 +3081,16 @@ class Constructeur:
 
     def pages_service(self):
         annales = sorted(self.annales, key=lambda a: cle_tri(a["titre"]))
+        # Page Contact : liste « Sujet » du formulaire, ressources publiées par thème (ordre des thèmes), puis titre.
+        sujets = []
+        for theme in self.themes:
+            liste = [c for c in [*self.contenus, *self.annales] if c["theme"] is theme]
+            if liste:
+                sujets.append((theme["nom"], sorted(((c["id"], c["titre"]) for c in liste), key=lambda x: cle_tri(x[1]))))
         for chemin, page, titre, description in SERVICE:
             self.rendre(
                 "service.html", chemin, titre, description, registre="vitrine", avec_bande=False,
-                h1=titre, sous_titre="", page=page, annales=annales,
+                h1=titre, sous_titre="", page=page, annales=annales, sujets=sujets,
                 photo_page=self.accueil["pages_publiees"].get(chemin.strip("/")),
             )
         self.rendre(

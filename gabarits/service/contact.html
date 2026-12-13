@@ -1,0 +1,21 @@
+{#- Page Contact (13/12/2026) : ouverte à tous ; un seul formulaire, trié par motif (_enveloppe.formulaire_contact).
+    sujets : exercices, cours et annales publiés, par thème (outils/construire.py, pages_service). -#}
+{% import "_enveloppe.html" as enveloppe %}
+<p>Élève, enseignant, entreprise ou simple curieux : une erreur repérée, un sujet à commenter, une ressource qui vous manque, une idée de partenariat ? Écrivez ici. Chaque message est lu.</p>
+<p>Pour une erreur dans une ressource, le bouton « Signaler / commenter » en bas de la page concernée la désigne automatiquement.</p>
+
+<section class="service-bloc" aria-labelledby="ecrire">
+<h2 id="ecrire">Écrire</h2>
+{% if site.signalement or site.contact %}{{ enveloppe.formulaire_contact(site, racine, url_absolue, sujets=sujets, ouvert=true) }}
+{% else %}<p><span class="a-renseigner">Adresse de contact à renseigner.</span></p>
+{% endif %}</section>
+
+{% if site.contact %}<section class="service-bloc" aria-labelledby="courriel">
+<h2 id="courriel">Par courriel</h2>
+<p>Pour une demande qui attend une réponse (partenariat, presse, établissement) : <a href="mailto:{{ site.contact }}">{{ site.contact }}</a>.</p>
+</section>
+{% endif %}
+<section class="service-bloc" aria-labelledby="donnees">
+<h2 id="donnees">Vos données</h2>
+<p>Le formulaire ne demande ni nom, ni adresse électronique{% if site.signalement %}, et l’adresse IP n’est pas conservée{% endif %}. Merci de n’écrire dans le message aucune information sur vous ou sur une autre personne. Le détail figure dans les <a href="{{ racine }}mentions-legales/#donnees">mentions légales</a>.</p>
+</section>
