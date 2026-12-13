@@ -126,7 +126,7 @@ const pagesDeModule = () => contenus().filter((c) => c.module === true).map((c) 
 
 const fichierDePage = (chemin) => path.join(SITE, chemin.endsWith('.html') ? chemin : `${chemin}index.html`);
 const estRepris = (chemin) => contenus().some((c) => c.chemin === chemin && (c.mode === 'repris' || c.fichier));
-// Fichier autonome publié tel quel (contenu repris ou annale) : exclu de la limite de 1 Mo (TRAME § 8).
+// Fichier autonome publié tel quel (contenu repris ou annale) : seule son enveloppe est vérifiée (TRAME § 8).
 const estAutonome = (chemin) => estRepris(chemin) || annales().some((a) => a.chemin === chemin);
 
 // Dépôt factice minimal, modifiable par une fonction avant la construction : site.json et catalogue/ du dépôt d'essai

@@ -243,7 +243,9 @@ Chaque lot : une session Claude Code, des tests verts, une pull request, une `NO
 
 - Accueil : Core Web Vitals en 4G mobile simulée, LCP < 2,5 s et CLS < 0,1 (décision de Sébastien, 11/12/2026 : le
   plafond de 300 Ko est abandonné, le réseau des lycées le permet ; la photo du bandeau est en haute qualité, jusqu'à
-  2560 px) ; aucune page > 1 Mo hors fichiers autonomes (contenus repris, annales) ; image de carte ≤ 40 Ko.
+  2560 px). Décision de Sébastien du 13/12/2026 : plus aucun plafond de poids des pages (l'ancienne limite de 1 Mo est
+  retirée) ; Google retient les Core Web Vitals, pas le poids. Restent : images en WebP, chargement différé hors du
+  premier écran, image de carte ≤ 40 Ko.
 - Aucune requête vers un tiers, sauf le compteur GoatCounter quand il est configuré (test automatique). Le back-office `/admin/`,
   hors du site public, est une exception documentée (§ 9).
 - Aucun lien interne cassé (test automatique).
