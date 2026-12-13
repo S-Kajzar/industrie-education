@@ -683,6 +683,7 @@ html[data-mode="projection"] :where(.vitrine,.atelier) .bandeau-accueil{color:va
    lignes lisibles, les rubriques se rangent côte à côte sur grand écran, l'une sous l'autre sur mobile. */
 :where(.vitrine,.atelier) .page-large .service-corps:has(.service-bloc){display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr)); gap:0 56px; align-items:start}
 :where(.vitrine,.atelier) .page-large .service-corps>:not(.service-bloc){grid-column:1/-1}
+:where(.vitrine,.atelier) .service-note{margin:24px 0 0; font-size:.75rem; color:var(--encre-2)}
 :where(.vitrine,.atelier) .page-large .service-corps p,:where(.vitrine,.atelier) .page-large .service-corps li{max-width:none}
 :where(.vitrine,.atelier) 
 /* Sujets en stock (11/12/2026) : carte sans lien, « Work in progress » à la place de l'image. */

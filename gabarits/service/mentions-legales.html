@@ -42,17 +42,9 @@
 <p>L’hébergeur peut conserver des journaux techniques, dont l’adresse IP des visiteurs, pour la sécurité et le bon fonctionnement du service, selon sa propre politique de confidentialité.</p>
 </section>
 
-<section class="service-bloc" aria-labelledby="propriete">
-<h2 id="propriete">Propriété intellectuelle</h2>
-<p>Les cours, exercices, études de cas, textes et images produits pour {{ site.nom }} sont protégés par le droit d’auteur, tous droits réservés. Leur usage est libre en classe et pour le travail personnel des élèves : projeter, imprimer pour une séance, partager le lien. Toute autre reproduction ou republication, en tout ou partie, demande une autorisation écrite. Les annales adaptées gardent la licence de leur sujet d’origine, indiquée sur chacune d’elles.</p>
-
-{#- Plus de liste de crédits (décision de Sébastien, 11/12/2026) : le crédit de chaque image reste saisi dans sa fiche
-    (TRAME § 10) ; chaque annale cite son sujet d'origine sur sa propre page, comme ses licences l'exigent
-    (CC BY-NC-SA, Licence Ouverte : attribution). Les textes des licences des polices et programmes sont servis avec
-    leurs fichiers (_/polices/OFL.txt, _/lib/LICENCE-qrcode.txt). -#}
-</section>
-
-<section class="service-bloc" aria-labelledby="sources-et-licences">
-<h2 id="sources-et-licences">Sources et licences</h2>
-<p>Les annales sont adaptées de sujets publiés sous licence Creative Commons ou Licence Ouverte (éduscol), ou avec l’autorisation écrite de leur éditeur : chacune cite son sujet d’origine et sa licence au bas de sa page. Les images sont des planches techniques anciennes du domaine public ou sous CC0, des photos et dessins de l’auteur, des photos des banques Pexels, Unsplash et Pixabay, sous leur licence, ou des images publiées avec l’autorisation écrite de leur propriétaire. Aucune n’est générée par une intelligence artificielle.</p>
-</section>
+{#- Blocs « Propriété intellectuelle » et « Sources et licences » remplacés par une seule ligne discrète (demande de
+    Sébastien, 13/12/2026). Restent obligatoires et conservés ailleurs : la source et la licence de chaque annale au
+    bas de sa page (CC BY-NC-SA, Licence Ouverte : attribution), le crédit de chaque image dans sa fiche (TRAME § 10),
+    les textes des licences servis avec leurs fichiers (_/polices/OFL.txt, _/lib/LICENCE-qrcode.txt,
+    _/atelier/LICENSE-inkworks). L'ancre #sources-et-licences reste : /credits/ y redirige. -#}
+<p class="service-note" id="sources-et-licences">© {{ site.nom }}, tous droits réservés, usage libre en classe. Chaque annale cite au bas de sa page son sujet d’origine et sa licence.</p>
