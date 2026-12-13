@@ -728,6 +728,9 @@ html[data-mode="projection"] :where(.vitrine,.atelier) .contenu-barre .conteneur
 }
 
 /* Questions fréquentes des pages pivots (référencement par les IA, 12/12/2026). */
+:where(.vitrine,.atelier) .presentation{margin:40px auto 0; padding-top:16px; border-top:var(--trait-fort) solid var(--bordure)}
+:where(.vitrine,.atelier) .presentation h2{font:700 1.4rem/1.2 var(--f-titre); margin:0 0 12px; color:var(--encre)}
+:where(.vitrine,.atelier) .presentation p{margin:0 0 12px; font:1rem/1.6 var(--f-texte); color:var(--encre-2)}
 :where(.vitrine,.atelier) .faq{margin:40px auto 0; padding-top:16px; border-top:var(--trait-fort) solid var(--bordure)}
 :where(.vitrine,.atelier) .faq h2{font:700 1.4rem/1.2 var(--f-titre); margin:0 0 12px; color:var(--encre)}
 :where(.vitrine,.atelier) .faq dt{font:700 1rem/1.4 var(--f-texte); color:var(--encre); margin:16px 0 4px}
