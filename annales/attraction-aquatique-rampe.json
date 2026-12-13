@@ -1,0 +1,82 @@
+{
+  "id": "attraction-aquatique-rampe",
+  "titre": "Attraction aquatique à rampe de montée — Bac STI2D 2025",
+  "presentation": "Attraction aquatique d'un parc de loisirs : rentabilité de l'investissement, durée des phases et débit du canal, pertes de charge et choix d'une pompe, chaîne d'information et de puissance, diagramme d'états de la gare, accélération d'un bateau, évaporation d'un bassin (Penman-Monteith, diagramme de l'air humide), volume d'un bassin ; puis semelles de fondation à l'ELU et résistance du sol, résistances thermiques et bilan des flux d'un local technique semi-enterré. Sept parties, 5 heures conseillées.",
+  "fichier": "/medias/depots/attraction-aquatique-rampe.html",
+  "image": {
+    "fichier": "/medias/cartes/attraction-aquatique-rampe.webp",
+    "alt": "Embarcation de huit places de l'attraction en perspective : sièges en quatre rangées, coque et galets de guidage",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17883/17883-2025cgl2i2darco.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "sti2d"
+  ],
+  "theme": "habitat",
+  "notions_proposees": [
+    {
+      "id": "retour-sur-investissement",
+      "nom": "Retour sur investissement"
+    },
+    {
+      "id": "pertes-de-charge",
+      "nom": "Pertes de charge régulières et singulières"
+    },
+    {
+      "id": "puissance-hydraulique",
+      "nom": "Puissance hydraulique et débit d'une pompe"
+    },
+    {
+      "id": "diagramme-etats-transitions",
+      "nom": "Diagramme d'états"
+    },
+    {
+      "id": "mouvement-uniformement-accelere",
+      "nom": "Mouvement uniformément accéléré"
+    },
+    {
+      "id": "diagramme-air-humide",
+      "nom": "Diagramme de l'air humide et évaporation"
+    },
+    {
+      "id": "descente-de-charges-elu",
+      "nom": "Combinaison de charges à l'ELU et semelles de fondation"
+    },
+    {
+      "id": "resistance-thermique-paroi",
+      "nom": "Résistance thermique d'une paroi et flux thermique"
+    }
+  ],
+  "requetes": [
+    "annale corrigée sti2d architecture et construction",
+    "exercice pertes de charge canal pompe corrigé",
+    "calcul semelle de fondation ELU exercice corrigé",
+    "résistance thermique paroi flux thermique exercice corrigé",
+    "diagramme de l'air humide évaporation bassin exercice",
+    "diagramme d'états embarquement attraction",
+    "retour sur investissement exercice sti2d"
+  ],
+  "pistes_image": [
+    "Embarcation de l'attraction en perspective",
+    "Profil en long de l'attraction",
+    "Station d'embarquement"
+  ],
+  "duree_min": 300,
+  "lieu": "Concours général",
+  "specialite": "AC",
+  "origine": {
+    "diplome": "Bac STI2D",
+    "epreuve": "Concours général des lycées · AC",
+    "session": 2025
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17883/17883-2025cgl2i2darco.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-13"
+}

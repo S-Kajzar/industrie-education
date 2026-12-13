@@ -1,0 +1,78 @@
+{
+  "id": "presse-a-dechets-aluminium",
+  "titre": "Presse à déchets d'aluminium — BTS MS 2024",
+  "presentation": "Presse à déchets d'aluminium d'une usine de tubes : lecture d'un schéma hydraulique à deux pompes et parcours du fluide, débits et vitesses du vérin compacteur, diagramme d'états-transitions, force d'un vérin en entrée de tige, bilan de puissances (Boucherot), choix de la section d'un câble et réglage d'un disjoncteur, choix et câblage d'une barrière immatérielle avec relais de sécurité, distance de sécurité, adressage IP. Cinq parties, 4 heures conseillées.",
+  "fichier": "/medias/depots/presse-a-dechets-aluminium.html",
+  "image": {
+    "fichier": "/medias/cartes/presse-a-dechets-aluminium.webp",
+    "alt": "Vue en perspective de la presse à déchets : convoyeur de chargement, trémie, compacteur, porte, basculeur de benne et convoyeur de sortie",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17067/17067-24msu4a-v4-v1.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "bts-ms"
+  ],
+  "theme": "systemes",
+  "notions_proposees": [
+    {
+      "id": "schema-hydraulique",
+      "nom": "Lecture d'un schéma hydraulique et parcours du fluide"
+    },
+    {
+      "id": "verin-hydraulique",
+      "nom": "Vitesse et force d'un vérin hydraulique"
+    },
+    {
+      "id": "bilan-de-puissances",
+      "nom": "Bilan de puissances (théorème de Boucherot)"
+    },
+    {
+      "id": "section-de-cable",
+      "nom": "Détermination de la section d'un câble"
+    },
+    {
+      "id": "reglage-disjoncteur",
+      "nom": "Réglage d'un déclencheur de disjoncteur"
+    },
+    {
+      "id": "barriere-immaterielle",
+      "nom": "Barrière immatérielle, relais de sécurité et distance de sécurité"
+    },
+    {
+      "id": "adressage-ip",
+      "nom": "Adressage IP et masque de sous-réseau"
+    }
+  ],
+  "requetes": [
+    "annale corrigée bts ms systèmes de production",
+    "presse à déchets schéma hydraulique exercice corrigé",
+    "vitesse vérin débit pompe exercice",
+    "bilan de puissance boucherot exercice corrigé",
+    "section de câble lettre de sélection facteurs de correction",
+    "barrière immatérielle distance de sécurité ISO 13855 exercice",
+    "relais de sécurité câblage OSSD"
+  ],
+  "pistes_image": [
+    "Vérin hydraulique de la porte",
+    "Vue en perspective de la presse",
+    "Barrière immatérielle"
+  ],
+  "duree_min": 240,
+  "lieu": "Métropole",
+  "specialite": "Option A · Systèmes de production",
+  "origine": {
+    "diplome": "BTS MS",
+    "epreuve": "E8 – Intégration d'un bien (ex E4) · option A, systèmes de production · Métropole",
+    "session": 2024
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17067/17067-24msu4a-v4-v1.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-13"
+}
