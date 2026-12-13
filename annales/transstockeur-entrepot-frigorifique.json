@@ -1,0 +1,83 @@
+{
+  "id": "transstockeur-entrepot-frigorifique",
+  "titre": "Transstockeur d'entrepôt frigorifique — BTS MS 2025",
+  "presentation": "Transstockeurs d'un entrepôt de surgelés : schémas des liaisons à la terre TN-C et TN-S, réglage des déclencheurs d'un disjoncteur après remplacement, longueur maximale protégée et section du câble d'alimentation, guidage en rotation de la roue motrice et schéma cinématique, principe fondamental de la statique, durée de vie des roulements, cône d'adhérence, mouvement en trapèze de vitesse et temps de cycle, usure des joints. Trois parties, 4 heures conseillées.",
+  "fichier": "/medias/depots/transstockeur-entrepot-frigorifique.html",
+  "image": {
+    "fichier": "/medias/cartes/transstockeur-entrepot-frigorifique.webp",
+    "alt": "Simulation par éléments finis de l'arbre du galet moteur d'un transstockeur : arbre fléchi coloré du bleu au rouge selon la déformation, efforts du galet figurés par des flèches",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18908/18908-25msu4a-nc.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "bts-ms"
+  ],
+  "theme": "systemes",
+  "notions": [
+    "roulements",
+    "liaisons",
+    "statique",
+    "pfs"
+  ],
+  "notions_proposees": [
+    {
+      "id": "regimes-de-neutre",
+      "nom": "Schémas des liaisons à la terre"
+    },
+    {
+      "id": "reglage-disjoncteur",
+      "nom": "Réglage des déclencheurs d'un disjoncteur"
+    },
+    {
+      "id": "section-de-cable",
+      "nom": "Détermination de la section d'un câble"
+    },
+    {
+      "id": "longueur-maximale-cable",
+      "nom": "Longueur maximale protégée d'un câble"
+    },
+    {
+      "id": "duree-de-vie-roulement",
+      "nom": "Durée de vie d'un roulement"
+    },
+    {
+      "id": "mouvement-trapeze-vitesse",
+      "nom": "Mouvement en trapèze de vitesse"
+    },
+    {
+      "id": "cone-adherence",
+      "nom": "Cône d'adhérence et roulement sans glissement"
+    }
+  ],
+  "requetes": [
+    "annale corrigée bts ms systèmes de production",
+    "réglage disjoncteur Ir Ii exercice corrigé",
+    "section câble lettre de sélection K1 K2 K3 exercice",
+    "durée de vie roulement L10 exercice corrigé",
+    "cône d'adhérence roue rail exercice",
+    "mouvement trapèze de vitesse temps de cycle exercice"
+  ],
+  "pistes_image": [
+    "Transstockeur dans un entrepôt automatisé",
+    "Galet moteur de transstockeur sur son rail",
+    "Roulement à rotule sur rouleaux"
+  ],
+  "duree_min": 240,
+  "lieu": "Nouvelle-Calédonie",
+  "specialite": "Option A · Systèmes de production",
+  "origine": {
+    "diplome": "BTS MS",
+    "epreuve": "E8 – Intégration d'un bien (ex E4) · option A, systèmes de production · Nouvelle-Calédonie",
+    "session": 2025
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18908/18908-25msu4a-nc.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-13"
+}

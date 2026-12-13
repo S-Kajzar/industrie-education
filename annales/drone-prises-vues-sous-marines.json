@@ -1,0 +1,86 @@
+{
+  "id": "drone-prises-vues-sous-marines",
+  "titre": "Drone de prises de vues sous-marines — Bac SI 2025",
+  "presentation": "Étude d'un drone submersible de prises de vues : énergie de la batterie et autonomie, flottabilité et lest, équilibre statique en tangage et roulis, principe fondamental de la dynamique et poussée des propulseurs, modèle multiphysique, taille des images et des vidéos, fonction Python ; puis sciences physiques : diffraction et incertitude, mouvement circulaire d'une exoplanète. Sujet complet, 3 h 30 conseillées.",
+  "fichier": "/medias/depots/drone-prises-vues-sous-marines.html",
+  "image": {
+    "fichier": "/medias/cartes/drone-prises-vues-sous-marines.webp",
+    "alt": "Drone sous-marin blanc et bleu en plongée, relié à la surface par un câble jaune",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18188/18188-si-2025-drone-de-prises-de-vues-sous-marines-25-scipcj1me1.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "si"
+  ],
+  "theme": "systemes",
+  "notions": [
+    "statique",
+    "dynamique",
+    "pfs"
+  ],
+  "notions_proposees": [
+    {
+      "id": "energie-batterie",
+      "nom": "Énergie stockée dans une batterie"
+    },
+    {
+      "id": "bilan-energetique-autonomie",
+      "nom": "Bilan énergétique et autonomie"
+    },
+    {
+      "id": "poussee-archimede",
+      "nom": "Poussée d'Archimède et flottabilité"
+    },
+    {
+      "id": "modele-multiphysique",
+      "nom": "Modèle multiphysique"
+    },
+    {
+      "id": "codage-image-numerique",
+      "nom": "Codage d'une image numérique"
+    },
+    {
+      "id": "programmation-python",
+      "nom": "Programmation Python"
+    },
+    {
+      "id": "diffraction",
+      "nom": "Diffraction et incertitude-type"
+    },
+    {
+      "id": "mouvement-circulaire-gravitation",
+      "nom": "Mouvement circulaire et gravitation"
+    }
+  ],
+  "requetes": [
+    "annale corrigée sciences de l'ingénieur spécialité drone sous-marin",
+    "énergie batterie autonomie parcours exercice corrigé",
+    "poussée d'Archimède flottabilité exercice SI",
+    "principe fondamental de la statique centre de gravité exercice",
+    "taille image numérique vidéo exercice corrigé",
+    "diffraction diamètre d'un fil incertitude exercice",
+    "mouvement circulaire exoplanète troisième loi de Kepler exercice"
+  ],
+  "pistes_image": [
+    "Drone sous-marin de prises de vues",
+    "Propulseur d'un drone sous-marin",
+    "Inspection sous-marine par drone filoguidé"
+  ],
+  "duree_min": 210,
+  "lieu": "Métropole",
+  "origine": {
+    "diplome": "Bac SI",
+    "epreuve": "Jour 1 · Métropole",
+    "session": 2025
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18188/18188-si-2025-drone-de-prises-de-vues-sous-marines-25-scipcj1me1.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-13"
+}

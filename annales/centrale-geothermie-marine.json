@@ -1,0 +1,77 @@
+{
+  "id": "centrale-geothermie-marine",
+  "titre": "Centrale de géothermie marine — BTS MS 2024",
+  "presentation": "Centrale de géothermie marine alimentant un réseau de chaleur et un réseau de froid : diagramme des exigences, bilans de puissance d'une thermo-frigo pompe, tracé de cycles R134a sur le diagramme enthalpique et diagnostic d'un manque de fluide, COP de Carnot et raccordement des évaporateurs en série, pertes de charge et puissance de pompage, dimensionnement d'une conduite gaz et de sa capacité tampon, encrassement d'un échangeur à plaques (ΔTLM), groupe de maintien de pression et chronogrammes. Cinq parties, 4 heures conseillées.",
+  "fichier": "/medias/depots/centrale-geothermie-marine.html",
+  "image": {
+    "fichier": "/medias/cartes/centrale-geothermie-marine.webp",
+    "alt": "Échangeur à plaques bleu à tirants rouges, raccordé côté eau de mer dans un local technique de la centrale",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18790/18790-e4sef-2024-version-11-01-2024.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "bts-ms"
+  ],
+  "theme": "energie",
+  "notions_proposees": [
+    {
+      "id": "diagramme-enthalpique",
+      "nom": "Tracé d'un cycle frigorifique sur le diagramme enthalpique"
+    },
+    {
+      "id": "surchauffe-sous-refroidissement",
+      "nom": "Surchauffe et sous-refroidissement"
+    },
+    {
+      "id": "cop-carnot",
+      "nom": "Coefficient de performance de Carnot"
+    },
+    {
+      "id": "puissance-thermique-debit",
+      "nom": "Puissance thermique, débit et écart de température"
+    },
+    {
+      "id": "pertes-de-charge",
+      "nom": "Pertes de charge et puissance de pompage"
+    },
+    {
+      "id": "echangeur-dtlm",
+      "nom": "Échangeur de chaleur : ΔTLM et coefficient d'échange"
+    },
+    {
+      "id": "maintien-de-pression",
+      "nom": "Groupe de maintien de pression"
+    }
+  ],
+  "requetes": [
+    "annale corrigée bts ms systèmes énergétiques et fluidiques",
+    "thermo-frigo pompe exercice corrigé",
+    "tracé cycle R134a diagramme enthalpique surchauffe sous-refroidissement",
+    "COP de Carnot exercice corrigé",
+    "échangeur à plaques DTLM coefficient d'échange encrassement",
+    "groupe de maintien de pression exercice"
+  ],
+  "pistes_image": [
+    "Échangeur à plaques côté eau de mer",
+    "Thermo-frigo pompe en chaufferie",
+    "Groupe de maintien de pression"
+  ],
+  "duree_min": 240,
+  "lieu": "Métropole",
+  "specialite": "Option B · Systèmes énergétiques et fluidiques",
+  "origine": {
+    "diplome": "BTS MS",
+    "epreuve": "E8 – Intégration d'un bien (ex E4) · option B, systèmes énergétiques et fluidiques · Métropole",
+    "session": 2024
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18790/18790-e4sef-2024-version-11-01-2024.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-13"
+}
