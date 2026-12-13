@@ -2,12 +2,15 @@
 
 Chaîne complète, gratuite :
 
-1. Un visiteur ouvre « Signaler une erreur » en bas d'un contenu (ou dans À propos pour une remarque générale),
-   choisit un type, précise l'endroit s'il veut, écrit son message. Ni nom, ni e-mail, ni cookie.
+1. Un visiteur ouvre « Signaler / commenter » en bas d'une ressource, ou la page Contact. Il choisit un motif
+   (erreur, commentaire sur un sujet, besoin, partenariat, autre), dit s'il veut qui il est (élève, enseignant,
+   entreprise), choisit le sujet pour une erreur ou un commentaire, écrit son message. Ni nom, ni e-mail, ni cookie ;
+   pour une réponse, il écrit à contact@industrie.education.
 2. Le **service de signalement** (`worker.mjs`, Cloudflare Worker, offre gratuite : 100 000 requêtes par jour) crée
-   une issue étiquetée **à trier** dans le dépôt privé `S-Kajzar/industrie-education-tickets`. Il ne lit ni ne
+   une issue étiquetée **à trier** et par motif dans le dépôt privé `S-Kajzar/industrie-education-tickets`. Il ne lit ni ne
    transmet l'adresse IP ; aucun journal n'est gardé chez Cloudflare.
-3. Sébastien lit le ticket. Faux ou inutile : il le ferme. Juste : il ajoute si besoin une précision en commentaire,
+3. Sébastien lit le ticket (GitHub l'en avertit par e-mail). Besoin, partenariat, autre : il le traite, puis le ferme.
+   Erreur ou commentaire : Faux ou inutile : il le ferme. Juste : il ajoute si besoin une précision en commentaire,
    puis pose l'étiquette **validé**.
 4. L'Action « Corriger un ticket validé » du dépôt des tickets lance Claude Code (abonnement Claude), qui corrige le
    contenu visé et ouvre **une pull request** sur le site. « Vérifier le code » y lance les tests. Sébastien relit et
@@ -16,8 +19,8 @@ Chaîne complète, gratuite :
 5. Chaque mois, le texte des tickets fermés depuis plus de 180 jours est effacé (Action « Effacer les tickets
    anciens »).
 
-Tant que `site.json` → `signalement` est vide, rien ne change sur le site : « Signaler une erreur » ouvre un courriel
-prérempli (ou renvoie à À propos).
+Tant que `site.json` → `signalement` est vide, le même formulaire prépare un courriel prérempli vers l'adresse de
+contact (`site.json` → `contact`).
 
 ## À faire une fois (environ 45 minutes)
 
@@ -25,7 +28,7 @@ prérempli (ou renvoie à À propos).
 
 github.com → New repository : nom `industrie-education-tickets`, **Private**, sans README. Puis y verser le contenu
 de `signalement/depot-tickets/` (les deux workflows de `.github/workflows/` et le README), et créer les étiquettes
-`à trier`, `validé`, `en cours`, `pr ouverte`, `sans modification`, `enonce`, `correction`, `affichage`, `remarque`
+`à trier`, `validé`, `en cours`, `pr ouverte`, `sans modification`, `erreur`, `commentaire`, `besoin`, `partenariat`, `autre`
 (Issues → Labels). Claude peut faire ce versement et les étiquettes dès que le dépôt existe.
 
 ### 1. Jeton de Claude Code (5 min)

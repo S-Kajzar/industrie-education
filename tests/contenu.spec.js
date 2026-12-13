@@ -1,5 +1,5 @@
 // Gabarit « contenu » pour un contenu natif (contenus de démonstration) : fil d'Ariane, cartouche, contenu
-// précédent / suivant, « Signaler une erreur », mode projection, corrections lisibles sans JavaScript.
+// précédent / suivant, « Signaler / commenter », mode projection, corrections lisibles sans JavaScript.
 // Lot 1h : sur le site d'essai « démonstration » (copie figée, tests/site-demo.js), jamais sur le contenu réel ;
 // suite « code ».
 'use strict';
@@ -23,12 +23,13 @@ test('fil d’Ariane, cartouche, précédent et suivant dans l’ordre de la col
   await expect(page.locator('.contenu-suite .suivant')).toHaveCount(0);
 });
 
-test('« Signaler une erreur » en bas de chaque contenu', async ({ page }) => {
+test('« Signaler / commenter » en bas de chaque contenu', async ({ page }) => {
   await page.goto(`demo-leviers/${milieu}/`);
   const lien = page.locator('.contenu-signaler .signaler');
-  await expect(lien).toHaveText('Signaler une erreur');
-  if (site.contact) await expect(lien).toHaveAttribute('href', new RegExp(`^mailto:${site.contact}`));
-  else await expect(lien).toHaveAttribute('href', '../../a-propos/#signaler');
+  await expect(lien).toHaveText('Signaler / commenter');
+  // Avec une adresse de contact ou un service : formulaire replié (tests/signalement.spec.js) ; sinon, page Contact.
+  if (site.contact || site.signalement) await expect(page.locator('.contenu-signaler form[data-signaler]')).toHaveCount(1);
+  else await expect(lien).toHaveAttribute('href', '../../contact/');
 });
 
 test('mode projection : texte de base 20 px, traits de 3 px, navigation masquée', async ({ page }) => {

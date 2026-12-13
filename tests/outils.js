@@ -96,7 +96,7 @@ function pagesAttendues() {
   for (const a of annales()) pages.push([a.chemin, 'annale']);
   pages.push(['labo/', 'vitrine-section']);
   if (lireJSON('catalogue/a-venir.json').atelier) pages.push(['atelier/', 'vitrine-section']);
-  for (const s of ['a-propos/', 'mentions-legales/', '404.html']) pages.push([s, 'service']);
+  for (const s of ['a-propos/', 'contact/', 'mentions-legales/', '404.html']) pages.push([s, 'service']);
   return pages;
 }
 
