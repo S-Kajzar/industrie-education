@@ -360,3 +360,13 @@ html[data-theme="sombre"] {
   --fond-figure: #07080b;
   color-scheme: dark;
 }
+
+/* ---------- industrie.education : panneau « Fiche » (avantages, inconvénients, cas d'usage) ---------- */
+.fiche { position: fixed; z-index: 8; right: 46px; top: 96px; width: min(360px, calc(100vw - 32px)); max-height: calc(100vh - 140px); overflow: auto;
+  background: var(--paper); border: 1.5px solid var(--ink); padding: 14px 18px; font-size: 13px; line-height: 1.45; box-shadow: 0 6px 24px rgb(var(--ink-rgb) / .15); }
+.fiche[hidden] { display: none; }
+.fiche h2 { font: 400 22px/1.1 var(--serif); margin: 0 0 6px; }
+.fiche h3 { font: 500 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); margin: 12px 0 6px; }
+.fiche ul { margin: 0; padding-left: 18px; }
+.fiche li + li { margin-top: 3px; }
+@media (max-width: 700px) { .fiche { right: 16px; left: 16px; width: auto; top: 70px; } }

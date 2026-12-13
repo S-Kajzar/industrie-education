@@ -19,7 +19,10 @@
     "promesse": "Des maquettes 3D animées de systèmes : ralentir, avancer phase par phase, tourner la vue, lire les grandeurs.",
     "contenus": [
       "moteur-4-temps",
-      "pompe-a-velo"
+      "pompe-a-velo",
+      "moteur-courant-continu",
+      "moteur-asynchrone-3d",
+      "moteur-brushless"
     ]
   }
 }

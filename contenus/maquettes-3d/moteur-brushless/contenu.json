@@ -1,0 +1,23 @@
+{
+  "id": "moteur-brushless",
+  "titre": "Moteur brushless : maquette 3D animée",
+  "type": "activite",
+  "description": "Suivre la commutation électronique d'un moteur brushless en 6 pas : aimants au rotor, capteurs à effet Hall, champ du stator, avantages et usages.",
+  "image": {
+    "fichier": "medias/cartes/maquettes-3d-moteur-brushless.webp",
+    "alt": "Maquette 3D d'un moteur brushless, aimants du rotor et bobines du stator",
+    "licence": "mit",
+    "source": "https://github.com/Moh4696/inkworks-skill",
+    "auteur": "industrie.education, d'après Inkworks (exploraX)"
+  },
+  "mots_cles": [
+    "Moteur brushless",
+    "Commutation électronique",
+    "Capteur à effet Hall",
+    "Aimants permanents",
+    "MLI"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "Atelier industrie.education, moteur de maquettes adapté d'Inkworks (licence MIT)"
+}

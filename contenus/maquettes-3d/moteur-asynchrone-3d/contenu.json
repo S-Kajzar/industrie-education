@@ -1,0 +1,23 @@
+{
+  "id": "moteur-asynchrone-3d",
+  "titre": "Moteur asynchrone : maquette 3D animée",
+  "type": "activite",
+  "description": "Observer le champ tournant d'un moteur asynchrone triphasé : courants U, V, W, cage d'écureuil, glissement selon la charge, avantages et usages.",
+  "image": {
+    "fichier": "medias/cartes/maquettes-3d-moteur-asynchrone-3d.webp",
+    "alt": "Maquette 3D d'un moteur asynchrone triphasé, bobines du stator et cage d'écureuil",
+    "licence": "mit",
+    "source": "https://github.com/Moh4696/inkworks-skill",
+    "auteur": "industrie.education, d'après Inkworks (exploraX)"
+  },
+  "mots_cles": [
+    "Moteur asynchrone",
+    "Champ tournant",
+    "Triphasé",
+    "Glissement",
+    "Cage d'écureuil"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "Atelier industrie.education, moteur de maquettes adapté d'Inkworks (licence MIT)"
+}
