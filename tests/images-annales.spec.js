@@ -434,6 +434,7 @@ test.describe('site factice illustré, dans le navigateur', () => {
     await expect(page.locator('h1')).toHaveText('Mentions légales');
     await expect(page.locator('#credits, .credits')).toHaveCount(0);
     await expect(page.locator('#sources-et-licences')).toBeVisible();
+    await expect(page.locator('#propriete')).toHaveCount(0); // blocs retirés le 13/12/2026, une ligne reste
     // La source de chaque annale reste citée sur sa propre page (attribution exigée par les licences des sujets).
     await page.goto(`${serveur.adresse}annales/essai-relu/`);
     await expect(page.locator('.enveloppe-fiche-credit')).toHaveText(
