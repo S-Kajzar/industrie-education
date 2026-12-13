@@ -51,10 +51,10 @@ reçu le nouveau `corriger.yml` et les étiquettes des motifs.
 
 ## Écarts
 
-- **Poids de l'accueil** : sur `main`, l'accueil pèse environ 998 Ko pour une limite de 1 Mo, à cause de la photo de
-  bandeau (`bandeau-photovoltaic-system-2742302-1280.webp`, 324 Ko). La prochaine modification de l'accueil risque de
-  dépasser la limite : réencoder cette photo (objectif : moins de 150 Ko) est à décider.
-
+- **Plus de plafond de poids** (décision de Sébastien du 13/12/2026) : le test « aucune page > 1 Mo » est retiré de
+  `tests/poids.spec.js` et la limite de `TRAME.md` § 8 (et de la copie du projet). Restent le LCP et le CLS de
+  l'accueil (critères de Google), le WebP, le chargement différé et le budget des images de carte. La photo du
+  bandeau garde sa qualité maximale.
 - Sans service, le courriel prérempli passe par la messagerie du visiteur : son adresse est alors visible de
   Sébastien (choix du visiteur, comme pour tout courriel). Le formulaire le dit (« Rien ne part tant que vous ne
   l'envoyez pas »).

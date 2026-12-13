@@ -21,7 +21,7 @@ const SUITES = {
     'liens', // aucun lien interne cassé dans le site construit
     'mobile', // lisible à 360 px, chaque page construite ; un fichier autonome : l'enveloppe n'ajoute rien
     'pages', // pages de TRAME § 3 : h1, lang, titre, description, sans JavaScript
-    'poids', // poids de l'accueil et des pages construites
+    'poids', // Core Web Vitals de l'accueil (LCP, CLS) ; plus de plafond de poids (13/12/2026)
     'projeter', // calque Projeter (projection)
     'requetes', // aucune requête vers un tiers, sur chaque page construite
     'theme', // mode sombre : système, bouton mémorisé, impression et projection en clair, contrastes AA
