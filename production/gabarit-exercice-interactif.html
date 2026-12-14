@@ -97,7 +97,10 @@ button,input{font:inherit; color:inherit}
 
 /* ---------- mise en page ---------- */
 .page{max-width:900px; margin:0 auto; padding:28px 22px 0; transition:margin .25s ease}
-body.panel-open .page{margin-right:calc(var(--panel) + var(--rail) + 24px); margin-left:24px}
+/* Grand écran (14/12/2026) : panneau ouvert, la colonne du sujet est centrée dans la place laissée à gauche du
+   panneau, au lieu d'être collée au bord gauche. */
+body.panel-open .page{margin-right:calc(var(--panel) + var(--rail) + 24px);
+  margin-left:max(24px, calc((100vw - var(--panel) - var(--rail) - 24px - 900px) / 2))}
 @media (max-width:1180px){ body.panel-open .page{margin:0 auto} }
 
 /* ---------- cartouche ---------- */
