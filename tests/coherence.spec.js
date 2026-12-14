@@ -363,19 +363,14 @@ test.describe('Labo et Maquettes : rubrique ou « à venir »', () => {
     expect(liens.indexOf('Atelier')).toBe(liens.indexOf(A_VENIR.labo.titre) + 1);
   });
 
-  // Accueil immersif (11/12/2026) : rangée « Ça arrive bientôt », après « Annales ».
-  test('accueil : rangée « Ça arrive bientôt » après « Annales », seulement pour les sections encore à venir', async ({ page }) => {
+  // Refonte de l'accueil (14/12/2026) : une rubrique en ligne a sa rangée de cartes, « Tout voir » vers sa page ; une
+  // rubrique encore à venir n'a pas de rangée (la rangée « Ça arrive bientôt » n'est plus à l'accueil).
+  test('accueil : rangée de cartes pour chaque rubrique en ligne, aucune pour une rubrique à venir', async ({ page }) => {
     await page.goto('');
-    const bloc = page.locator('.rangee-a-venir');
-    const sections = ['labo', 'atelier'].filter((x) => A_VENIR[x]);
-    for (const id of sections) {
-      const lien = bloc.getByRole('link', { name: new RegExp(A_VENIR[id].titre) });
-      if (enLigne(id)) await expect(lien).toHaveCount(0);
-      else await expect(lien).toHaveAttribute('href', `./${id}/`);
-    }
-    if (sections.some((id) => !enLigne(id))) {
-      const titres = await page.locator('main h2').allTextContents();
-      expect(titres.indexOf('Ça arrive bientôt')).toBe(titres.indexOf('Annales') + 1);
+    for (const id of ['labo', 'atelier'].filter((x) => A_VENIR[x])) {
+      const rangee = page.locator('section.rangee-cartes', { has: page.locator('h2', { hasText: new RegExp(`^${A_VENIR[id].titre}$`) }) });
+      if (enLigne(id)) await expect(rangee.locator('a.rangee-tout')).toHaveAttribute('href', `./${id}/`);
+      else await expect(rangee).toHaveCount(0);
     }
   });
 });

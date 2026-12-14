@@ -69,11 +69,17 @@
 
 {% for r in rangees -%}
 <section class="rangee rangee-defilante{% if r.classement %} rangee-classement{% endif %} rangee-{{ r.genre }}" aria-labelledby="titre-{{ r.id }}">
-<div class="rangee-tete"><h2 id="titre-{{ r.id }}">{{ r.titre }}</h2>{% if r.genre == 'cartes' %}<a class="rangee-tout" href="{{ racine }}{{ 'annales/' if r.elements[0].type == 'annale' else 'catalogue/' }}">Tout voir</a>{% endif %}</div>
+<div class="rangee-tete"><h2 id="titre-{{ r.id }}">{{ r.titre }}</h2>{% if r.tout %}<a class="rangee-tout" href="{{ racine }}{{ r.tout }}">Tout voir</a>{% endif %}</div>
 <div class="rangee-defile">
 <ul class="piste cartes-rangee" id="piste-{{ r.id }}">
 {% if r.genre == 'cartes' -%}
 {% for c in r.elements %}{{ carte(c, racine, avec_theme=true, avec_collection=true, rang=loop.index if r.classement else none) }}
+{% endfor -%}
+{% elif r.genre == 'familles' -%}
+{#- Refonte du 14/12/2026 : une carte par famille de la discipline (illustration, nom, nombre et répartition). -#}
+{% for f in r.elements -%}
+<li><a class="carte carte-famille" href="{{ racine }}{{ f.chemin }}">{% if f.image_publiee %}{{ photo_carte(f.image_publiee, racine) }}{% else %}<span class="carte-bandeau" aria-hidden="true"><span class="theme">{{ f.theme_court }}</span><span class="collection">{{ f.nom }}</span></span>{% endif %}
+<span class="carte-corps"><span class="carte-titre">{{ f.nom }}</span><span class="carte-collection">{{ f.nb|pluriel('ressource') }} · {{ f.repartition }}</span></span></a></li>
 {% endfor -%}
 {% elif r.genre == 'a-venir' -%}
 {% for s in r.elements -%}

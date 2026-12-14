@@ -197,7 +197,7 @@ PERIODES_ACCROCHE = ("journee", "soir")
 A_LA_UNE_MIN, A_LA_UNE_MAX = 3, 6
 ANNALES_ACCUEIL = 3
 # Accueil immersif (11/12/2026, catalogue/accueil.json) : photos du bandeau, vignettes des rubriques, rangées de cartes.
-SOURCES_RANGEE = ("a-la-une", "liste", "type", "recents", "annales", "a-venir", "notions", "audience")
+SOURCES_RANGEE = ("a-la-une", "liste", "type", "recents", "annales", "a-venir", "notions", "audience", "thematiques")
 CARTES_RANGEE = 8
 # Rangées « audience » (Top 10, Ressources populaires ; décision de Sébastien, 11/12/2026) : vraies statistiques
 # GoatCounter lues par outils/audience.py dans .cache/audience.json. Une carte n'y entre qu'à partir de
@@ -966,10 +966,8 @@ def charger_accueil(lecteur, themes):
 
 
 RANGEES_DEFAUT = [
-    {"titre": "À la une", "source": "a-la-une"},
-    {"titre": "Derniers contenus ajoutés", "source": "recents"},
-    {"titre": "Annales", "source": "annales"},
-    {"titre": "Ça arrive bientôt", "source": "a-venir"},
+    {"titre": "Top 10 du moment", "source": "audience", "periode": "7", "classement": True},
+    {"titre": "Thématiques", "source": "thematiques"},
 ]
 
 
@@ -2645,23 +2643,33 @@ class Constructeur:
         """Les cartes les mieux illustrées d'abord (tri stable : à note égale, l'ordre d'origine est gardé)."""
         return sorted(cartes, key=lambda c: -self.note_illustration(c))
 
-    def par_audience(self, cartes, periode):
-        """Cartes classées par visites sur la période (« 7 » ou « 30 » jours), d'après .cache/audience.json.
-        Sans fichier (pas de jeton, essai local, dépôt factice) : aucune carte, la rangée est masquée."""
+    def visites(self, periode):
+        """Visites par chemin (sans la base du site ni barres obliques) sur la période (« 7 » ou « 30 » jours),
+        d'après .cache/audience.json. Sans fichier (pas de jeton, essai local, dépôt factice) : {}."""
         fichier = self.racine / ".cache" / "audience.json"
         try:
-            visites = json.loads(fichier.read_text(encoding="utf-8"))["periodes"][periode]
+            brutes = json.loads(fichier.read_text(encoding="utf-8"))["periodes"][periode]
         except (OSError, ValueError, KeyError, TypeError):
-            return []
+            return {}
         base = self.site["base"].strip("/")
-        par_chemin = {c["chemin"].strip("/"): c for c in cartes}
-        compte = {}
-        for chemin, nb in visites.items():
+        visites = {}
+        if not isinstance(brutes, dict):
+            return visites
+        for chemin, nb in brutes.items():
             if not isinstance(chemin, str) or not isinstance(nb, int):
                 continue
             chemin = chemin.strip("/")
             if base and (chemin == base or chemin.startswith(base + "/")):
                 chemin = chemin[len(base):].strip("/")
+            visites[chemin] = visites.get(chemin, 0) + nb
+        return visites
+
+    def par_audience(self, cartes, periode):
+        """Cartes classées par visites sur la période (« 7 » ou « 30 » jours), d'après .cache/audience.json.
+        Sans fichier (pas de jeton, essai local, dépôt factice) : aucune carte, la rangée est masquée."""
+        par_chemin = {c["chemin"].strip("/"): c for c in cartes}
+        compte = {}
+        for chemin, nb in self.visites(periode).items():
             carte = par_chemin.get(chemin)
             if carte is not None:
                 compte[chemin] = (compte.get(chemin, (0, carte))[0] + nb, carte)
@@ -2709,10 +2717,65 @@ class Constructeur:
                         compte[n] = compte.get(n, 0) + 1
                 elements = [{"nom": self.notions[n], "nb": nb} for n, nb in
                             sorted(compte.items(), key=lambda x: -x[1]) if n in self.notions][:CARTES_RANGEE]
+            elif r["source"] == "thematiques":
+                for t in self.rangees_thematiques():
+                    resultat.append({**t, "classement": False, "id": f"rangee-{len(resultat) + 1}"})
+                continue
             if elements:
                 resultat.append({"titre": r["titre"], "genre": genre, "classement": r["classement"],
-                                 "elements": elements, "id": f"rangee-{len(resultat) + 1}"})
+                                 "elements": elements, "tout": None, "id": f"rangee-{len(resultat) + 1}"})
         return resultat
+
+    def rangees_thematiques(self):
+        """Refonte de l'accueil (décision de Sébastien, 14/12/2026) : une rangée par discipline active, avec les cartes
+        de ses familles (pas les ressources), puis Annales, Labo et Atelier. Rangées et cartes classées par visites
+        GoatCounter sur 30 jours : une discipline compte sa page, celles de ses familles et de ses ressources (page de
+        module comprise) ; une famille, sa page et ses ressources. Sous AUDIENCE_SEUIL visites, un élément compte 0 :
+        tant que les données sont maigres, l'ordre par défaut (catalogue/themes.json, puis Annales, Labo, Atelier)
+        est gardé (tri stable)."""
+        visites = self.visites("30")
+
+        def score(chemins):
+            total = sum(visites.get(c.strip("/"), 0) for c in set(chemins))
+            return total if total >= AUDIENCE_SEUIL else 0
+
+        def chemins_contenus(contenus):
+            liste = []
+            for c in contenus:
+                liste.append(c["chemin"].split("?")[0].split("#")[0])
+            return liste
+
+        rangees = []
+        for t in self.themes:
+            if not t["actif"] or not t.get("tuiles"):
+                continue
+            familles = []
+            # « Autres » (contenus sans famille, sans illustration) reste sur la page du thème, pas à l'accueil.
+            for f in (x for x in t["tuiles"] if not x.get("autres")):
+                chemins = [f["chemin"], *chemins_contenus(f["contenus"])]
+                familles.append((score(chemins), f, chemins))
+            familles.sort(key=lambda x: -x[0])
+            chemins_theme = [f"{t['id']}/", *(c for _, _, ch in familles for c in ch)]
+            rangees.append((score(chemins_theme), {
+                "titre": t["nom"], "genre": "familles", "tout": f"{t['id']}/",
+                "elements": [{**f, "theme_court": t["court"]} for _, f, _ in familles]}))
+        if self.annales:
+            annales = self.mieux_illustrees(self.annales)
+            par_visites = sorted(annales, key=lambda a: -score([a["chemin"]]))
+            chemins = ["annales/", *(a["chemin"] for a in self.annales),
+                       *(c for c in visites if c == "annales" or c.startswith("annales/"))]
+            rangees.append((score(chemins), {"titre": "Annales", "genre": "cartes", "tout": "annales/",
+                                             "elements": par_visites[:CARTES_RANGEE]}))
+        for section in self.a_venir:
+            contenus = section.get("contenus") or []
+            if not contenus:
+                continue
+            par_visites = sorted(contenus, key=lambda c: -score(chemins_contenus([c])))
+            chemins = [section["chemin"], *chemins_contenus(contenus)]
+            rangees.append((score(chemins), {"titre": section["titre"], "genre": "cartes", "tout": section["chemin"],
+                                             "elements": par_visites}))
+        rangees.sort(key=lambda x: -x[0])
+        return [r for _, r in rangees if r["elements"]]
 
     def page_catalogue(self):
         cartes = [*self.contenus, *self.annales]
