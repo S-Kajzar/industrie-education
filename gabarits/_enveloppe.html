@@ -153,6 +153,17 @@
 {{ fin() }}
 {%- endmacro %}
 
+{#- Module (?ex= ou #ancre) et page propre de chacune de ses ressources (14/12/2026) : pour une ressource, son titre et sa
+    description en tête de <head> (comme une annale) ; puis le script qui donne son adresse à chaque ressource, placé
+    avant tout script du fichier. -#}
+{% macro debut_tete_module(script, titre=none, description=none) -%}
+{{ debut() }}
+{% if titre %}<title>{{ titre }}</title>
+<meta name="description" content="{{ description }}">
+{% endif %}{{ script|safe }}
+{{ fin() }}
+{%- endmacro %}
+
 {#- Ajouts dans <head> : commun.css est importé dans une couche (layer) placée après les styles du fichier,
     pour qu'aucune de ses règles ne l'emporte sur celles du fichier. -#}
 {% macro tete(racine, site, ref=none) -%}

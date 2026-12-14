@@ -7,7 +7,7 @@
 //   - M3 : page /<thème>/<famille>/ : fil d'Ariane, cours, formulaires, exercices et activités par niveau, QCM, études ;
 //     dans le sitemap, titre et description uniques ; une famille d'une seule collection n'a pas de page ;
 //   - M4 : filtre Famille du catalogue (?theme=mecanique&famille=…), seulement pour un thème présenté par familles ;
-//   - M5 : page de module : publiée, hors du sitemap, sans carte, non comptée ; ses exercices ?ex= gardent leur adresse ;
+//   - M5 : page de module : publiée, hors du sitemap, sans carte, non comptée ; ses exercices ont leur page (14/12/2026) ;
 //   - M6 : anciennes adresses d'un contenu : pages de correspondance noindex vers lui, hors du sitemap ;
 //   - S1 : même ordre sur la page d'une collection ; S2 : nombre de familles et de contenus sur l'accueil.
 'use strict';
@@ -183,16 +183,17 @@ test.describe('site factice à familles', () => {
     expect(avertissements.avertissements.map((a) => a.message).join('\n')).toContain('Famille inconnue « inconnue »');
   });
 
-  test('M5 : page de module publiée, hors du sitemap, sans carte ni compte ; ?ex= garde son adresse', async ({ page }) => {
+  test('M5 : page de module publiée, hors du sitemap, sans carte ni compte ; ?ex= renvoie à la page de l’exercice', async ({ page }) => {
     const sitemap = fs.readFileSync(path.join(racine, '_site', 'sitemap.xml'), 'utf8');
     expect(fs.existsSync(path.join(racine, '_site', 'delta', 'module', 'index.html'))).toBe(true);
     expect(sitemap).not.toContain('/delta/module/');
     await page.goto(`${serveur.adresse}delta/`);
     await expect(page.locator('.page-titre p').last()).toContainText('· 2 contenus');
     expect(await page.locator('main a.carte').evaluateAll((as) => as.map((a) => a.getAttribute('href'))))
-      .toEqual(['../delta/module/?ex=1', '../delta/module/?ex=2']);
-    const reponse = await page.goto(`${serveur.adresse}delta/module/?ex=2`);
-    expect(reponse.status()).toBe(200);
+      .toEqual(['../delta/d-ex1/', '../delta/d-ex2/']);
+    expect(sitemap).toContain('/delta/d-ex2/</loc>');
+    await page.goto(`${serveur.adresse}delta/module/?ex=2`);
+    await expect(page).toHaveURL(/\/delta\/d-ex2\/\?ex=2$/);
     await expect(page.locator('h1')).toHaveText('Module delta');
   });
 
@@ -283,7 +284,8 @@ test.describe('M1 : familles invalides, construction arrêtée avec la correctio
 });
 
 // 11/12/2026 : mini-site découpé dont le module ouvre un exercice par l'ancre (#…) ; ancienne adresse du module.
-test('module à ancres : carte vers /<collection>/module/#ancre, ancienne adresse du module redirigée', () => {
+// 14/12/2026 : l'exercice a sa page, qui pose l'ancre ; /delta/module/#partie-3 y renvoie.
+test('module à ancres : carte vers la page de l’exercice, #ancre du module redirigée, ancienne adresse du module redirigée', () => {
   const racine = depotFamilles((ecrire) => {
     ecrire('contenus/delta/module/contenu.json', { id: 'module', titre: 'Module delta', type: 'exercice', mode: 'repris',
       module: true, anciennes_adresses: ['delta/ancien-module'], description: 'Page unique du module delta, pour les tests.' });
@@ -294,7 +296,9 @@ test('module à ancres : carte vers /<collection>/module/#ancre, ancienne adress
     const r = construire(racine);
     expect(r.status, r.stderr).toBe(0);
     const html = lire(racine, 'delta/');
-    expect(html).toContain('href="../delta/module/#partie-3"');
+    expect(html).toContain('href="../delta/d-ex3/"');
+    expect(lire(racine, 'delta/module/')).toContain('a={"partie-3":"d-ex3"}');
+    expect(lire(racine, 'delta/d-ex3/')).toContain('"#"+"partie-3"');
     expect(html).not.toContain('Titre d-ex4');
     expect(lire(racine, 'delta/ancien-module/')).toContain('data-correspondance');
   } finally {
