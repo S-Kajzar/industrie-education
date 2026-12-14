@@ -1,0 +1,74 @@
+{
+  "id": "presse-pneumatique-modules",
+  "titre": "Presse pneumatique d'assemblage — Bac Pro TRPM 2022",
+  "presentation": "Presse pneumatique d'assemblage de connecteurs : ajustements et sous-ensembles cinématiques, liaisons et schéma, dimensionnement du vérin, statique et flexion du guide (moment quadratique, condition de résistance), trajectoire et vitesse, choix d'un vérin électrique, lecture du dessin de définition, exigence de l'enveloppe et spécification de parallélisme. Cinq parties, 4 heures.",
+  "fichier": "/medias/depots/presse-pneumatique-modules.html",
+  "image": {
+    "fichier": "/medias/cartes/presse-pneumatique-modules.webp",
+    "alt": "Rendu 3D en couleur de la presse pneumatique : vérin vertical, guide, plaque support des cinq modules et bâti à deux boutons",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/concours_examens/sous-epreuve-e11-bac-pro-tu-juin-2022",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "bac-pro-trpm"
+  ],
+  "theme": "mecanique",
+  "notions": [
+    "liaisons",
+    "statique",
+    "pfs"
+  ],
+  "notions_proposees": [
+    {
+      "id": "ajustements",
+      "nom": "Ajustements et tolérances ISO"
+    },
+    {
+      "id": "flexion",
+      "nom": "Flexion d'une poutre"
+    },
+    {
+      "id": "verin-pneumatique",
+      "nom": "Effort d'un vérin pneumatique"
+    },
+    {
+      "id": "lecture-dessin-definition",
+      "nom": "Lecture d'un dessin de définition"
+    },
+    {
+      "id": "specification-geometrique",
+      "nom": "Spécification géométrique (ISO GPS)"
+    }
+  ],
+  "requetes": [
+    "annale bac pro technicien d'usinage E11 corrigée",
+    "bac pro TU 2022 E11 presse pneumatique",
+    "ajustement H7 p6 serré exercice",
+    "flexion poutre moment quadratique exercice bac pro",
+    "exigence de l'enveloppe exercice",
+    "tolérance de parallélisme analyse exercice"
+  ],
+  "pistes_image": [
+    "Presse pneumatique d'atelier",
+    "Guide en aluminium usiné",
+    "Vérin électrique"
+  ],
+  "duree_min": 240,
+  "lieu": "Métropole",
+  "specialite": "Ancien Bac Pro TU · E11 Analyse et exploitation de données t",
+  "origine": {
+    "diplome": "Bac Pro TU (ancien Bac Pro TRPM)",
+    "epreuve": "E11 – Analyse et exploitation de données techniques (ancien Bac Pro TU) · Métropole",
+    "session": 2022
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/concours_examens/sous-epreuve-e11-bac-pro-tu-juin-2022",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-14"
+}
