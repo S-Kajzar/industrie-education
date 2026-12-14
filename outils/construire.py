@@ -225,8 +225,8 @@ SERVICE = (
      "industrie.education : la connaissance en sciences industrielles pour tous les élèves, sans distinction ni "
      "barrière financière. Gratuit, sans compte, sans cookie."),
     ("contact/", "contact", "Contact",
-     "Écrire à industrie.education : signaler une erreur, commenter un exercice ou une annale, exprimer un besoin, "
-     "proposer un partenariat. Sans compte, sans adresse demandée."),
+     "Écrire à industrie.education : signaler une erreur, commenter un exercice ou une annale, exprimer un besoin. "
+     "Sans compte, sans adresse demandée."),
     ("mentions-legales/", "mentions-legales", "Mentions légales",
      "Mentions légales d’industrie.education : éditeur, hébergeur, données personnelles, source et licence de "
      "chaque image et de chaque annale."),
@@ -236,7 +236,7 @@ SERVICE = (
 # correspondance noindex garde chaque adresse publiée valable (CLAUDE.md : aucune URL publiée ne change).
 SERVICE_RETIRES = (
     ("enseignants/", "a-propos/#partager", "À propos"),
-    ("partenaires/", "a-propos/#financement", "À propos"),
+    ("partenaires/", "a-propos/", "À propos"),
     ("credits/", "mentions-legales/#sources-et-licences", "Mentions légales"),
 )
 

@@ -1,7 +1,7 @@
 {#- Page Contact (13/12/2026) : ouverte à tous ; un seul formulaire, trié par motif (_enveloppe.formulaire_contact).
     sujets : exercices, cours et annales publiés, par thème (outils/construire.py, pages_service). -#}
 {% import "_enveloppe.html" as enveloppe %}
-<p>Élève, enseignant, entreprise ou simple curieux : une erreur repérée, un sujet à commenter, une ressource qui vous manque, une idée de partenariat ? Écrivez ici. Chaque message est lu.</p>
+<p>Élève, enseignant ou simple curieux : une erreur repérée, un sujet à commenter, une ressource qui vous manque, une idée ? Écrivez ici. Chaque message est lu.</p>
 <p>Pour une erreur dans une ressource, le bouton « Signaler / commenter » en bas de la page concernée la désigne automatiquement.</p>
 
 <section class="service-bloc" aria-labelledby="ecrire">
@@ -12,7 +12,7 @@
 
 {% if site.contact %}<section class="service-bloc" aria-labelledby="courriel">
 <h2 id="courriel">Par courriel</h2>
-<p>Pour une demande qui attend une réponse (partenariat, presse, établissement) : <a href="mailto:{{ site.contact }}">{{ site.contact }}</a>.</p>
+<p>Pour une demande qui attend une réponse (presse, établissement) : <a href="mailto:{{ site.contact }}">{{ site.contact }}</a>.</p>
 </section>
 {% endif %}
 <section class="service-bloc" aria-labelledby="donnees">

@@ -75,7 +75,7 @@ test.describe('site avec le service de signalement', () => {
     const reponse = page.locator('[data-si-reponse]');
     await expect(sujet).toBeVisible();
     await expect(reponse).toBeHidden();
-    await page.selectOption('#signaler-motif', 'partenariat');
+    await page.selectOption('#signaler-motif', 'autre');
     await expect(sujet).toBeHidden();
     await expect(reponse).toBeVisible();
     await expect(reponse.locator('a')).toHaveAttribute('href', new RegExp(`^mailto:${CONTACT}\\?subject=`));
