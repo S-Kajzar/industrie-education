@@ -22,7 +22,7 @@ Décision de Sébastien, 14/12/2026.
 
 ## Testé
 
-- `npm test` : 1 178 réussis, 4 ignorés. Nouveaux tests (`tests/audience.spec.js`, suite « code ») : ordre par défaut
+- `npm test` : 1 732 réussis, 4 ignorés (après fusion de main et de la PR #72). Nouveaux tests (`tests/audience.spec.js`, suite « code ») : ordre par défaut
   sans audience, cartes de familles et pas de ressources, plus de « Notions à maîtriser » ; avec audience, la
   discipline et la famille les plus visitées passent devant. `tests/coherence.spec.js` : la rangée « Ça arrive
   bientôt » remplacée par les rangées Labo et Atelier.
