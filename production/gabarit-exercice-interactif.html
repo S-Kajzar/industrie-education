@@ -296,11 +296,22 @@ table.nomencl td:first-child{font-weight:700; text-align:center}
 .sketch.is-full .sk-stage.zoomed{max-height:calc(100vh - 150px); width:100%; align-self:stretch}
 .sketch.is-full .sk-stage canvas{width:auto; max-width:100%; max-height:calc(100vh - 120px)}
 body.sk-full-open{overflow:hidden}
-body.sk-full-open .banner,body.sk-full-open .rail{display:none}
+body.sk-full-open .banner,body.sk-full-open .rail,body.sk-full-open .rail-fleche{display:none}
 
 /* ---------- rail d'onglets ---------- */
 .rail{position:fixed; right:0; top:0; bottom:var(--banner); width:var(--rail); z-index:40; display:flex; flex-direction:column;
-  justify-content:center; gap:3px; padding:8px 0}
+  justify-content:safe center; gap:3px; padding:8px 0;
+  /* Nombreux documents (14/12/2026) : le rail défile (molette, glisser au doigt, barre fine) ; les boutons ▲ ▼
+     apparaissent seulement s'il déborde. */
+  overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:var(--encre) transparent}
+.rail .tab{flex:none}
+.rail-fleche{position:fixed; right:0; width:var(--rail); z-index:41; height:26px; border:1.5px solid var(--encre);
+  background:var(--fond-bandeau); color:var(--jaune); font:700 .8rem/1 var(--f-titre); cursor:pointer; display:none}
+.rail-fleche.haut{top:0}
+.rail-fleche.bas{bottom:var(--banner)}
+body.rail-deborde .rail-fleche{display:block}
+body.rail-deborde .rail{top:26px; bottom:calc(var(--banner) + 26px)}
+.rail-fleche[disabled]{opacity:.35; cursor:default}
 .rail .grp{height:14px}
 .tab{display:block; width:100%; border:1.5px solid var(--encre); border-right:0; background:var(--papier); color:var(--encre);
   font:700 .9rem/1 var(--f-titre); padding:10px 0 10px 4px; cursor:pointer; border-radius:4px 0 0 4px; text-align:center;
@@ -308,7 +319,7 @@ body.sk-full-open .banner,body.sk-full-open .rail{display:none}
 .tab.dt{background:var(--jaune); color:var(--sur-jaune)}
 .tab:hover{transform:translateX(0)}
 .tab[aria-selected="true"]{transform:translateX(0); background:var(--fond-bandeau); color:var(--jaune)}
-@media (max-width:760px){ .rail{display:none} }
+@media (max-width:760px){ .rail,.rail-fleche{display:none!important} }
 
 /* ---------- panneau documents ---------- */
 #docpanel{position:fixed; top:0; bottom:var(--banner); right:var(--rail); width:var(--panel); z-index:45; background:var(--papier);
@@ -383,7 +394,7 @@ dl.steps dd{margin:2px 0 0 0}
   @page{size:A4; margin:12mm}
   :root{--banner:0px}
   body{background:#fff; padding:0; font-size:10.5pt}
-  .rail,#docpanel,.banner,.btn,.sk-toolbar,.sk-stage,.sk-foot,.fast-foot button,.se-foot,.no-print,.q-msg,.sk-corr-toggle{display:none!important}
+  .rail,.rail-fleche,#docpanel,.banner,.btn,.sk-toolbar,.sk-stage,.sk-foot,.fast-foot button,.se-foot,.no-print,.q-msg,.sk-corr-toggle{display:none!important}
   .print-only{display:block!important}
   span.print-only{display:inline!important}
   .page{max-width:none; margin:0!important; padding:0}
@@ -418,7 +429,7 @@ dl.steps dd{margin:2px 0 0 0}
 
 
 /* ==================== PAGE D'ACCUEIL ==================== */
-body.no-mode .page,body.no-mode .rail,body.no-mode .banner,body.no-mode #docpanel{display:none!important}
+body.no-mode .page,body.no-mode .rail,body.no-mode .rail-fleche,body.no-mode .banner,body.no-mode #docpanel{display:none!important}
 body.no-mode{padding-bottom:0}
 body:not(.no-mode) #home{display:none}
 #home{min-height:100vh; padding:32px 20px 48px}
@@ -1152,6 +1163,8 @@ if (typeof module !== "undefined") module.exports = Grading;
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function fr(x, d) { return G.fmt(x, d); }
+  // Barème (14/12/2026) : total de points arrondi au centième, virgule décimale, sans zéros inutiles (5,5 ; 7,1 ; 8).
+  function pts(x) { return (Math.round(x * 100) / 100).toLocaleString("fr-FR", { maximumFractionDigits: 2 }); }
 
   // ====================== SCORE ======================
   var gradedIds = Object.keys(QCFG);
@@ -1205,7 +1218,7 @@ if (typeof module !== "undefined") module.exports = Grading;
       var contrib = s.possible ? Math.round(s.earned / s.possible * 20 * s.weight * 100) / 100 : 0;
       return '<tr><th scope="row">Partie ' + s.num + " — " + s.title + "</th>" +
         "<td>" + s.duration + "</td><td>" + fr(s.weight * 100, 1) + " %</td>" +
-        "<td>" + fr(s.earned, 1) + " / " + s.possible + " <span class=\"small\">(" + s.done + "/" + s.count + " validés)</span></td>" +
+        "<td>" + fr(s.earned, 1) + " / " + pts(s.possible) + " <span class=\"small\">(" + s.done + "/" + s.count + " validés)</span></td>" +
         '<td class="rc-note">' + fr(n, 1) + "</td><td>" + fr(contrib, 2) + " pt</td></tr>";
     });
     body.innerHTML = rows.join("");
@@ -1225,13 +1238,13 @@ if (typeof module !== "undefined") module.exports = Grading;
       return;
     }
     $("#score-count").textContent = t.done + " item" + (t.done > 1 ? "s" : "") + " validé" + (t.done > 1 ? "s" : "") +
-      " sur " + t.count + " · " + fr(t.earned, 1) + " / " + fr(t.possible, 0) + " points · " +
+      " sur " + t.count + " · " + fr(t.earned, 1) + " / " + pts(t.possible) + " points · " +
       (parts ? parts + " partie" + (parts > 1 ? "s" : "") + " entamée" + (parts > 1 ? "s" : "") : "aucune partie entamée") +
       (t.half ? " · " + t.half + " demi-point(s) d'unité" : "");
     $$(".final-note").forEach(function (el) { el.textContent = fin === null ? "0,0/20" : fr(fin, 1) + "/20"; });
     renderRecap(stats, t);
     $$(".final-detail").forEach(function (el) {
-      el.textContent = fr(t.earned, 1) + " point(s) sur " + t.possible + " au total, dont " + t.half +
+      el.textContent = fr(t.earned, 1) + " point(s) sur " + pts(t.possible) + " au total, dont " + t.half +
         " demi-point(s) perdu(s) sur les unités. " + (t.count - t.done) + " item(s) non validé(s), comptés à zéro. " +
         "La note globale n'est pas la moyenne des points : chaque partie est ramenée sur 20 puis pondérée par sa durée conseillée.";
     });
@@ -1823,7 +1836,7 @@ if (typeof module !== "undefined") module.exports = Grading;
     var detail = {
       id: FICHE_ID, mode: MODE, question: question,
       note_sur_20: fin === null ? 0 : fin,
-      parties: stats.map(function (s) { return { num: s.num, points: s.possible, obtenus: Math.round(s.earned * 100) / 100 }; }),
+      parties: stats.map(function (s) { return { num: s.num, points: Math.round(s.possible * 100) / 100, obtenus: Math.round(s.earned * 100) / 100 }; }),
       duree_s: Math.round(elapsedMs() / 1000),
       termine: !!termine || (MODE === "training" && t.done === t.count)
     };
@@ -1922,6 +1935,41 @@ if (typeof module !== "undefined") module.exports = Grading;
   $$("[data-doc]").forEach(function (b) {
     b.addEventListener("click", function () { openDoc(b.getAttribute("data-doc"), b); });
   });
+  // Rail défilable (14/12/2026) : avec beaucoup de documents, boutons ▲ ▼ et onglet actif ramené en vue.
+  (function () {
+    var rail = $(".rail");
+    if (!rail) return;
+    function fleche(cls, txt, label, sens) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "rail-fleche " + cls; b.textContent = txt; b.setAttribute("aria-label", label);
+      b.addEventListener("click", function () { rail.scrollBy({ top: sens * rail.clientHeight * 0.8, behavior: "smooth" }); });
+      rail.parentNode.insertBefore(b, rail.nextSibling);
+      return b;
+    }
+    var haut = fleche("haut", "▲", "Faire défiler les documents vers le haut", -1);
+    var bas = fleche("bas", "▼", "Faire défiler les documents vers le bas", 1);
+    function maj() {
+      var deborde = rail.scrollHeight > rail.clientHeight + 2;
+      document.body.classList.toggle("rail-deborde", deborde);
+      haut.disabled = rail.scrollTop <= 1;
+      bas.disabled = rail.scrollTop + rail.clientHeight >= rail.scrollHeight - 1;
+    }
+    rail.addEventListener("scroll", maj, { passive: true });
+    window.addEventListener("resize", maj);
+    $$(".tab", rail).forEach(function (t) {
+      t.addEventListener("click", function () { if (t.scrollIntoView) t.scrollIntoView({ block: "nearest" }); });
+    });
+    $$(".doc-chip").forEach(function (c) {
+      c.addEventListener("click", function () {
+        var t = rail.querySelector('.tab[data-doc="' + c.getAttribute("data-doc") + '"]');
+        if (t && t.scrollIntoView) t.scrollIntoView({ block: "nearest" });
+      });
+    });
+    // Le rail est caché avant le choix du mode : on remesure dès qu'il change de taille (affichage, fenêtre).
+    if (window.ResizeObserver) new ResizeObserver(maj).observe(rail);
+    document.addEventListener("click", function () { setTimeout(maj, 0); }, true);
+    maj();
+  })();
   $("#dp-close").addEventListener("click", closeDoc);
   $("#dp-in").addEventListener("click", function () { var i = ZOOMS.indexOf(zoom); setZoom(ZOOMS[Math.min(ZOOMS.length - 1, i + 1)]); });
   $("#dp-out").addEventListener("click", function () { var i = ZOOMS.indexOf(zoom); setZoom(ZOOMS[Math.max(0, i - 1)]); });
