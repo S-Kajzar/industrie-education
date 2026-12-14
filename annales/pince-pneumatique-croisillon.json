@@ -1,0 +1,89 @@
+{
+  "id": "pince-pneumatique-croisillon",
+  "titre": "Pince pneumatique de robot — Bac Pro TRPM 2026",
+  "presentation": "Pince pneumatique de robot à industrialiser : ajustements et sous-ensembles cinématiques, liaisons et schéma cinématique, course d'ouverture par tracé de trajectoires, statique graphique (croisillon et mâchoire), cisaillement d'un axe en aluminium, choix entre brut scié et brut moulé, centre d'usinage 5 axes et robots, mise en position, choix de forets et conditions de coupe, gain de productivité d'une fraise, programme de surfaçage, capabilité machine (droite de Henry) et carte de contrôle. Trois parties, 6 heures avec la lecture.",
+  "fichier": "/medias/depots/pince-pneumatique-croisillon.html",
+  "image": {
+    "fichier": "/medias/cartes/pince-pneumatique-croisillon.webp",
+    "alt": "Rendu 3D en couleur de la pince pneumatique : support de vérin, croisillon, bielles et mâchoires articulées",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/concours_examens/epreuve-dadmissibilite-concours-general-des-metiers-trpm-session-2026",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "bac-pro-trpm"
+  ],
+  "theme": "mecanique",
+  "notions": [
+    "liaisons",
+    "cinematique-graphique",
+    "statique",
+    "solide-deux-forces",
+    "pfs"
+  ],
+  "notions_proposees": [
+    {
+      "id": "ajustements",
+      "nom": "Ajustements et tolérances ISO"
+    },
+    {
+      "id": "cisaillement",
+      "nom": "Cisaillement d'un axe"
+    },
+    {
+      "id": "cout-de-fabrication",
+      "nom": "Coût de fabrication et choix du brut"
+    },
+    {
+      "id": "conditions-de-coupe",
+      "nom": "Conditions de coupe"
+    },
+    {
+      "id": "mise-en-position-isostatique",
+      "nom": "Mise en position isostatique"
+    },
+    {
+      "id": "programmation-commande-numerique",
+      "nom": "Programmation en commande numérique"
+    },
+    {
+      "id": "capabilite-machine",
+      "nom": "Capabilité machine"
+    },
+    {
+      "id": "carte-de-controle",
+      "nom": "Carte de contrôle"
+    }
+  ],
+  "requetes": [
+    "annale bac pro trpm corrigée",
+    "concours général des métiers trpm sujet",
+    "ajustement H7 g6 jeu maxi jeu mini exercice",
+    "statique graphique dynamique des forces exercice bac pro",
+    "conditions de coupe foret vitesse de rotation exercice",
+    "capabilité machine droite de Henry exercice",
+    "carte de contrôle moyenne étendue exercice corrigé"
+  ],
+  "pistes_image": [
+    "Pince pneumatique montée sur un robot",
+    "Croisillon usiné en aluminium",
+    "Centre d'usinage 5 axes"
+  ],
+  "duree_min": 360,
+  "lieu": "Concours général",
+  "specialite": "TRPM",
+  "origine": {
+    "diplome": "Bac Pro TRPM",
+    "epreuve": "Concours général des métiers · épreuve écrite d'admissibilité",
+    "session": 2026
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/concours_examens/epreuve-dadmissibilite-concours-general-des-metiers-trpm-session-2026",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-14"
+}
