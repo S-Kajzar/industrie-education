@@ -1,0 +1,93 @@
+{
+  "id": "station-hydro-eolienne-calage-pales",
+  "titre": "Station hydro-éolienne et calage des pales — Bac STI2D 2026",
+  "presentation": "Étude d'une station hydro-éolienne insulaire : stockage d'énergie par pompage, part des énergies renouvelables et émissions de CO2, véhicules électriques connectés au réseau, réseau IP du parc éolien, puis dimensionnement des vérins hydrauliques de calage des pales (liaisons, loi entrée-sortie, diamètre du piston), validation des servomoteurs d'orientation de la nacelle (couple, réducteur) et résistance du mât (actions mécaniques, sollicitations, simulation par éléments finis). Huit parties, 3 h 30 conseillées.",
+  "fichier": "/medias/depots/station-hydro-eolienne-calage-pales.html",
+  "image": {
+    "fichier": "/medias/cartes/station-hydro-eolienne-calage-pales.webp",
+    "alt": "Éoliennes du parc de la station sur une crête de l'île, émergeant d'une mer de nuages",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19488/19488-26-2d2iditecpo1-127820.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "sti2d"
+  ],
+  "theme": "mecanique",
+  "notions": [
+    "liaisons",
+    "statique"
+  ],
+  "notions_proposees": [
+    {
+      "id": "energie-potentielle",
+      "nom": "Énergie potentielle de pesanteur"
+    },
+    {
+      "id": "stockage-step",
+      "nom": "Stockage par pompage (STEP)"
+    },
+    {
+      "id": "intensite-carbone",
+      "nom": "Intensité carbone"
+    },
+    {
+      "id": "vehicle-to-grid",
+      "nom": "Véhicule électrique et réseau (V2G)"
+    },
+    {
+      "id": "adressage-ip",
+      "nom": "Adressage IP et masque"
+    },
+    {
+      "id": "loi-entree-sortie",
+      "nom": "Loi entrée-sortie d'un mécanisme"
+    },
+    {
+      "id": "verin-hydraulique",
+      "nom": "Dimensionnement d'un vérin hydraulique"
+    },
+    {
+      "id": "reducteur-couple",
+      "nom": "Réducteur, rendement et couple transmis"
+    },
+    {
+      "id": "sollicitations-simples",
+      "nom": "Sollicitations simples (compression, flexion)"
+    },
+    {
+      "id": "coefficient-securite",
+      "nom": "Contrainte admissible et coefficient de sécurité"
+    }
+  ],
+  "requetes": [
+    "annale corrigée sti2d innovation technologique et écoconception",
+    "exercice vérin hydraulique diamètre piston corrigé",
+    "loi entrée-sortie mécanisme vérin exercice sti2d",
+    "couple réducteur rendement servomoteur exercice corrigé",
+    "éolienne calage des pales exercice sti2d",
+    "résistance du mât éolienne flexion compression corrigé"
+  ],
+  "pistes_image": [
+    "Éoliennes sur une crête au-dessus des nuages",
+    "Vérin hydraulique de calage d'une pale",
+    "Couronne d'orientation d'une nacelle d'éolienne"
+  ],
+  "duree_min": 210,
+  "lieu": "Polynésie",
+  "specialite": "ITEC",
+  "origine": {
+    "diplome": "Bac STI2D",
+    "epreuve": "ITEC · Polynésie",
+    "session": 2026
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19488/19488-26-2d2iditecpo1-127820.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-14"
+}
