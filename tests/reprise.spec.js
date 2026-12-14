@@ -182,7 +182,7 @@ test('pages multiples : ressources à côté de chaque page, pages de correspond
   expect(lire(racine, '_site/sitemap.xml')).not.toContain('exo-cle.html');
 }));
 
-test('gros dépôt : page copiée une fois dans module/, une fiche par ?ex=, cartes vers module/?ex=…', () => avecSite(CONFIG, (racine) => {
+test('gros dépôt : page copiée une fois dans module/, une fiche par ?ex=, une page propre par exercice', () => avecSite(CONFIG, (racine) => {
   const r = reprendre(racine, 'Gros-Module');
   expect(r.status, r.stderr).toBe(0);
   const base = 'contenus/gros-module';
@@ -205,15 +205,21 @@ test('gros dépôt : page copiée une fois dans module/, une fiche par ?ex=, car
   const c = construire(racine);
   expect(c.status, c.stderr).toBe(0);
   const etat = etatSite(racine);
-  // La page du module est publiée (sans carte), les exercices n'ont pas de page à eux.
-  expect(etat.publiees).toContain('gros-module/module/');
-  expect(etat.publiees.filter((p) => p.startsWith('gros-module/'))).toEqual(['gros-module/module/']);
+  // La page du module est publiée (sans carte) ; 14/12/2026 : chaque exercice a sa page (copie du module qui l'ouvre),
+  // avec canonical et entrée au sitemap ; l'ancienne adresse ?ex= y renvoie.
+  expect(etat.publiees.filter((p) => p.startsWith('gros-module/')).sort()).toEqual(['gros-module/cisaillement-n2/',
+    'gros-module/cours-traction/', 'gros-module/etude-pont/', 'gros-module/module/', 'gros-module/traction-n1/']);
   expect(existe(racine, '_site/gros-module/module/index.html')).toBe(true);
-  expect(existe(racine, '_site/gros-module/traction-n1')).toBe(false);
+  const exercice = lire(racine, '_site/gros-module/traction-n1/index.html');
+  expect(exercice).toMatch(/<link rel="canonical" href="[^"]*\/gros-module\/traction-n1\/">/);
+  expect(exercice).toContain('?ex="+encodeURIComponent(s)');
+  expect(lire(racine, '_site/gros-module/module/index.html')).toContain('"traction-n1":"traction-n1"');
+  expect(lire(racine, '_site/sitemap.xml')).toContain('/gros-module/traction-n1/</loc>');
+  expect(lire(racine, '_site/sitemap.xml')).not.toContain('/gros-module/module/</loc>');
   const collection = lire(racine, '_site/gros-module/index.html');
-  expect(collection).toContain('href="../gros-module/module/?ex=traction-n1"');
-  expect(collection).not.toMatch(/href="[^"]*gros-module\/module\/"/);
-  expect(lire(racine, '_site/catalogue/index.html')).toContain('gros-module/module/?ex=etude-pont');
+  expect(collection).toContain('href="../gros-module/traction-n1/"');
+  expect(collection).not.toMatch(/href="[^"]*gros-module\/module\//);
+  expect(lire(racine, '_site/catalogue/index.html')).toContain('gros-module/etude-pont/');
   // Un second gros dépôt : sa page « module » est publiée aussi (l'identifiant « module » se répète d'une collection à
   // l'autre) ; un identifiant ?ex= déjà pris ailleurs (« cours-traction ») reçoit le nom de sa collection.
   expect(reprendre(racine, 'Etiquettes').status).toBe(0);
