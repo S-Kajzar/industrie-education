@@ -83,6 +83,56 @@ test.describe('Top 10 d’après l’audience GoatCounter', () => {
   });
 });
 
+// Refonte de l'accueil (décision de Sébastien, 14/12/2026) : une rangée par discipline, avec les cartes de ses familles
+// (jamais les ressources), rangées et cartes classées par visites GoatCounter sur 30 jours ; ordre de themes.json tant
+// que les données manquent ou restent sous le seuil.
+test.describe('accueil par thématiques, classé par fréquentation', () => {
+  function thematiques(audience) {
+    const racine = depotFactice((ecrire) => {
+      ecrire('catalogue/accueil.json', { rangees: [{ titre: 'Thématiques', source: 'thematiques' }] });
+      const themes = JSON.parse(fs.readFileSync(path.join(CODE, 'tests', 'donnees', 'depot-admin', 'catalogue', 'themes.json'), 'utf8'));
+      const familles = {
+        mecanique: [{ id: 'fam-essai', nom: 'Famille essai', collections: ['essai'] },
+          { id: 'fam-gamma', nom: 'Famille gamma', collections: ['gamma'] }],
+        energie: [{ id: 'fam-beta', nom: 'Famille beta', collections: ['beta'] }],
+      };
+      ecrire('catalogue/themes.json', themes.map((t) => (familles[t.id] ? { ...t, familles: familles[t.id] } : t)));
+      for (const [col, theme] of [['gamma', 'mecanique'], ['beta', 'energie']]) {
+        ecrire(`contenus/${col}/collection.json`, { titre: `Collection ${col}`, theme, publics: ['si'], description: 'Collection factice.' });
+        ecrire(`contenus/${col}/${col}1/contenu.json`, {
+          id: `${col}1`, titre: `Contenu ${col}`, type: 'exercice', niveau: 1, description: 'Contenu factice pour les tests.', mode: 'natif',
+        });
+        ecrire(`contenus/${col}/${col}1/index.html`, '<p>Contenu factice.</p>\n');
+      }
+      if (audience) ecrire('.cache/audience.json', audience);
+    });
+    const resultat = construire(racine);
+    const html = resultat.status === 0 ? fs.readFileSync(path.join(racine, '_site', 'index.html'), 'utf8') : '';
+    fs.rmSync(racine, { recursive: true, force: true });
+    const rangees = [...html.matchAll(/<h2 id="titre-rangee-\d+">([^<]+)<\/h2>/g)].map((m) => m[1]);
+    return { resultat, html, rangees };
+  }
+
+  test('sans audience : ordre des thèmes, cartes de familles (pas de ressources), sans « Notions »', () => {
+    const { resultat, html, rangees } = thematiques(null);
+    expect(resultat.status, resultat.stderr).toBe(0);
+    expect(rangees.slice(0, 2)).toEqual(['Mécanique et conception', 'Énergie']);
+    expect(cartesDe(html, 'Mécanique et conception')).toEqual(['Famille essai', 'Famille gamma']);
+    expect(html).toContain('class="carte carte-famille"');
+    expect(html).not.toContain('Contenu gamma');
+    expect(html).not.toContain('Notions à maîtriser');
+  });
+
+  test('avec audience sur 30 jours : la discipline et la famille les plus visitées passent devant', () => {
+    const { resultat, html, rangees } = thematiques({
+      periodes: { 7: {}, 30: { [`${BASE}beta/beta1/`]: 20, [`${BASE}gamma/gamma1/`]: 5, [`${BASE}essai/un/`]: 2 } },
+    });
+    expect(resultat.status, resultat.stderr).toBe(0);
+    expect(rangees.slice(0, 2)).toEqual(['Énergie', 'Mécanique et conception']);
+    expect(cartesDe(html, 'Mécanique et conception')).toEqual(['Famille gamma', 'Famille essai']);
+  });
+});
+
 test.describe('thème sombre des futurs exercices (gabarit de production)', () => {
   const GABARIT = fs.readFileSync(path.join(CODE, 'production', 'gabarit-exercice-interactif.html'), 'utf8');
   const CSS = fs.readFileSync(path.join(CODE, 'statique', 'commun.css'), 'utf8');

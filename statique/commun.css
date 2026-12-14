@@ -625,6 +625,8 @@ html.projeter-ouvert{overflow:hidden}
 /* Nombre de cartes visibles selon la largeur : 6 au-delà de 1600 px, 5, 4, 3, puis 1,6 sur téléphone (la suivante dépasse). */
 :where(.vitrine,body.atelier) .rangee-defile{--visibles:5; --ecart:16px}
 :where(.vitrine,body.atelier) .piste{list-style:none; margin:0; display:flex; gap:var(--ecart); overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scroll-padding-inline:var(--marge); padding:8px var(--marge) 18px; scrollbar-width:none}
+/* Texte masqué (« N° 1 : ») d'une carte : contenu dans sa carte, sinon il sort de la piste et élargit la page. */
+:where(.vitrine,body.atelier) .piste > li{position:relative}
 :where(.vitrine,body.atelier) .piste::-webkit-scrollbar{display:none}
 :where(.vitrine,body.atelier) .piste>li{flex:0 0 calc((100% - 2 * var(--marge) - (var(--visibles) - 1) * var(--ecart)) / var(--visibles)); min-width:0; display:flex; scroll-snap-align:start}
 @media (min-width:1600px){:where(.vitrine,body.atelier) .rangee-defile{--visibles:6}}

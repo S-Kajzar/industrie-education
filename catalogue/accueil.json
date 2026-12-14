@@ -467,50 +467,14 @@
   },
   "rangees": [
     {
-      "titre": "À la une",
-      "source": "a-la-une"
-    },
-    {
       "titre": "Top 10 du moment",
       "source": "audience",
       "periode": "7",
       "classement": true
     },
     {
-      "titre": "Les cours incontournables",
-      "source": "type",
-      "types": [
-        "cours"
-      ]
-    },
-    {
-      "titre": "Derniers contenus ajoutés",
-      "source": "recents"
-    },
-    {
-      "titre": "Exercices pour s’entraîner",
-      "source": "type",
-      "types": [
-        "exercice",
-        "qcm"
-      ]
-    },
-    {
-      "titre": "Annales",
-      "source": "annales"
-    },
-    {
-      "titre": "Ressources populaires",
-      "source": "audience",
-      "periode": "30"
-    },
-    {
-      "titre": "Ça arrive bientôt",
-      "source": "a-venir"
-    },
-    {
-      "titre": "Notions à maîtriser",
-      "source": "notions"
+      "titre": "Thématiques",
+      "source": "thematiques"
     }
   ],
   "pages": {
