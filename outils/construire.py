@@ -1489,7 +1489,11 @@ def charger_contenu(lecteur, organisation, chemin, collection, themes_par_id, pu
         "ex": ex,
         # Lot 1-A : page du module d'un gros dépôt repris : publiée, sans carte (ses exercices ont les leurs).
         "module": donnees.get("module") is True and not ex,
-        "page": not ex,
+        "page": True,
+        # 14/12/2026 (référencement) : un exercice de module a sa propre adresse /<collection>/<id>/ : copie de la page
+        # du module qui ouvre directement l'exercice (?ex= ou ancre), avec titre, canonical et sitemap. L'ancienne
+        # adresse /<collection>/module/?ex=… (ou #ancre) y renvoie.
+        "dans_module": {"cle": ex, "ancre": par_ancre} if ex else None,
         "type": type_,
         "type_nom": TYPES[type_],
         "niveau": niveau,
@@ -1505,8 +1509,7 @@ def charger_contenu(lecteur, organisation, chemin, collection, themes_par_id, pu
         "collection": collection,
         "famille": famille,
         "anciennes_adresses": anciennes,
-        "chemin": (f"{collection['id']}/{DOSSIER_MODULE}/{'#' if par_ancre else '?ex='}{ex}" if ex
-                   else f"{collection['id']}/{ident}/"),
+        "chemin": f"{collection['id']}/{ident}/",
         "html": source_html,
         "ressources": dossier_ressources if organisation == "dossier" else None,
         "dossier_ressources": dossier_ressources,
@@ -1945,7 +1948,7 @@ IMAGE_INTEGREE_MIN = 4096  # octets : en dessous (pictogrammes), l'image reste d
 IMAGES_IMMEDIATES = 2  # premières images chargées tout de suite (haut de page, LCP) ; les suivantes à la demande
 
 
-def externaliser_images(source, dossier):
+def externaliser_images(source, dossier, prefixe="i/"):
     """Audit SEO du 11/12/2026 : les images d'une annale sont intégrées en base64 (0,7 à 2,8 Mo par page, 85 % du
     poids). À la publication, chaque balise <img> visible dont l'image dépasse IMAGE_INTEGREE_MIN est écrite à côté
     de la page (dossier/i/<empreinte>.<ext>, mise en cache par le navigateur) et sa source devient ce fichier ; à
@@ -1964,7 +1967,7 @@ def externaliser_images(source, dossier):
             (dossier / "i").mkdir(parents=True, exist_ok=True)
             (dossier / "i" / nom).write_bytes(donnees)
             ecrites[nom] = len(ecrites)
-        balise = f"{m.group(1)}i/{nom}{m.group(4)}"
+        balise = f"{m.group(1)}{prefixe}{nom}{m.group(4)}"
         # Une image cachée (fond de tracé « sk-bg », lu par le moteur du gabarit) ne se charge jamais en « lazy » :
         # elle reste chargée tout de suite, sinon la zone de tracé reste blanche.
         cachee = re.search(r"\shidden\b|class=\"[^\"]*\bsk-", m.group(0), re.IGNORECASE)
@@ -2574,7 +2577,9 @@ class Constructeur:
                 if collection["contenus"]:
                     self.page_collection(collection)
                 for contenu in [*collection["contenus"], *collection["modules"]]:
-                    if contenu["page"]:
+                    if contenu.get("dans_module"):
+                        self.page_exercice_module(contenu, collection)
+                    elif contenu["page"]:
                         self.page_contenu(contenu)
                 self.pages_de_correspondance(collection)
             self.pages_annales()
@@ -2831,17 +2836,86 @@ class Constructeur:
             ref = None if contenu["module"] else self.referencement(
                 chemin, f"{contenu['titre']} — {contenu['collection']['titre']}", contenu["description"], contenu,
                 contenu["fil"])
+            debut_tete = ""
+            if contenu["module"]:
+                # 14/12/2026 : images intégrées sorties dans module/i/, partagées avec les pages des exercices ;
+                # l'ancienne adresse d'un exercice (?ex=… ou #ancre) renvoie vers sa page.
+                source = externaliser_images(source, self.sortie / chemin)
+                script = self.aiguillage_module(contenu["collection"], None)
+                if script:
+                    debut_tete = str(module.debut_tete_module(script))
             page = envelopper(
                 source, self.lecteur.rel(contenu["html"]),
                 str(module.tete(racine, self.site, ref)),
                 str(module.haut(contenu, racine, self.site)),
                 str(module.bas(contenu, racine, self.site, self.url_absolue(chemin))),
+                debut_tete,
             )
             self.ecrire(chemin, page)
             if not contenu["module"]:  # lot 3a : la page d'un module (?ex=) est publiée, hors du sitemap
                 self.pages.append(chemin)
         if contenu["ressources"]:
             self.copier_ressources(contenu)
+
+    def exercices_du_module(self, collection):
+        return [c for c in collection["contenus"] if c.get("dans_module")]
+
+    def aiguillage_module(self, collection, exercice):
+        """14/12/2026 : script placé en tête de la page du module (exercice None) ou de la page d'un exercice, avant
+        tout script du fichier. Page du module : ?ex=X (ou #X à l'ouverture) connu → page de l'exercice X. Page d'un
+        exercice : sans ?ex= (ou sans ancre), l'adresse reçoit celle de l'exercice, que le moteur du module lit ; un
+        lien interne vers un autre exercice (?ex=Y) mène à sa page, « ? » ou ?ex= vide à l'accueil du module."""
+        exercices = self.exercices_du_module(collection)
+        if not exercices:
+            return ""
+
+        def table(par_ancre):
+            return json.dumps({c["dans_module"]["cle"]: c["chemin"].strip("/").split("/")[-1] for c in exercices
+                               if c["dans_module"]["ancre"] is par_ancre},
+                              ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        if exercice is None:
+            code = (f'var t={table(False)},a={table(True)},x=new URLSearchParams(location.search).get("ex"),'
+                    'h=decodeURIComponent(location.hash.slice(1));'
+                    'if(x&&t[x])location.replace("../"+t[x]+"/"+location.hash);'
+                    'else if(!x&&h&&a[h])location.replace("../"+a[h]+"/"+location.search);')
+        elif exercice["dans_module"]["ancre"]:
+            code = (f'if(!location.hash)history.replaceState(null,"",location.pathname+location.search+"#"+'
+                    f'{json.dumps(exercice["dans_module"]["cle"])});')
+        else:
+            code = (f'var t={table(False)},s={json.dumps(exercice["dans_module"]["cle"])},'
+                    'x=new URLSearchParams(location.search).get("ex"),sans=location.href.split("#")[0];'
+                    'if(x===null&&!/\\?$/.test(sans))history.replaceState(null,"","?ex="+encodeURIComponent(s)+location.hash);'
+                    'else if(!x)location.replace("../module/");'
+                    'else if(x!==s)location.replace(t[x]?"../"+t[x]+"/"+location.hash:"../module/?ex="+encodeURIComponent(x)+location.hash);')
+        return f'<script>/* industrie.education : adresse propre de chaque exercice */(function(){{{code}}})()</script>'
+
+    def page_exercice_module(self, contenu, collection):
+        """14/12/2026 (référencement) : page d'un exercice de module, /<collection>/<id>/ : la page du module,
+        enveloppée avec la fiche de l'exercice (titre, description, canonical, données structurées), qui ouvre
+        directement l'exercice. Fichier inchangé : le titre et la description de l'exercice sont placés en tête de <head>
+        (comme pour une annale) ; les images intégrées sont celles, partagées, de la page du module (../module/i/)."""
+        modules = [m for m in collection["modules"] if m["id"] == DOSSIER_MODULE]
+        if not modules or not modules[0]["html"]:
+            return
+        module_fiche = modules[0]
+        chemin = contenu["chemin"]
+        source = module_fiche["html"].read_text(encoding="utf-8")
+        source = externaliser_images(source, self.sortie / f"{collection['id']}/{DOSSIER_MODULE}/",
+                                     f"../{DOSSIER_MODULE}/i/")
+        titre_page = f"{contenu['titre']} — {collection['titre']}"
+        module = self.env.get_template("_enveloppe.html").module
+        racine = self.prefixe(chemin)
+        ref = self.referencement(chemin, titre_page, contenu["description"], contenu, contenu["fil"])
+        page = envelopper(
+            source, self.lecteur.rel(module_fiche["html"]),
+            str(module.tete(racine, self.site, ref)),
+            str(module.haut(contenu, racine, self.site)),
+            str(module.bas(contenu, racine, self.site, self.url_absolue(chemin))),
+            str(module.debut_tete_module(self.aiguillage_module(collection, contenu), titre_page,
+                                         couper(contenu["description"], DESCRIPTION_PAGE_MAX))),
+        )
+        self.ecrire(chemin, page)
+        self.pages.append(chemin)
 
     def pages_de_correspondance(self, collection):
         """Lot 1-A (TRAME § 5) : dans le dossier de chaque contenu repris de la collection, une page noindex par ancien
@@ -2853,7 +2927,7 @@ class Constructeur:
         publies = {c["id"]: c for c in [*collection["contenus"], *collection["modules"]]}
         gabarit = self.env.get_template("correspondance.html")
         for contenu in publies.values():
-            if not contenu["page"] or contenu["mode"] != "repris":
+            if not contenu["page"] or contenu["mode"] != "repris" or contenu.get("dans_module"):
                 continue
             dossier = self.sortie / contenu["chemin"]
             racine = self.prefixe(contenu["chemin"])
