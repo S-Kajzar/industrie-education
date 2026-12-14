@@ -14,6 +14,6 @@ Masquer une annale = passer sa fiche au statut `brouillon` : plus de page, de ca
 sitemap ; le fichier de `medias/depots/` reste dans le dépôt. La réactiver = repasser le statut à « Relu » dans le
 back-office (Sébastien seul).
 
-- 13/12/2026, à la demande de Sébastien (sujets composés en classe) : `transbordeur-caisses-ligne-peinture`
-  (BTS MS 2025 Métropole) et `renovation-energetique-hotel-extension` (BTS MS 2026 Métropole). Ne pas les republier
-  ni les repasser en relu sans sa demande.
+- 14/12/2026, à la demande de Sébastien (BTS blanc) : `transbordeur-caisses-ligne-peinture` (BTS MS 2025 Métropole,
+  option A) et `presse-a-dechets-aluminium` (BTS MS 2024 Métropole, option A). Ne pas les republier ni les repasser
+  en relu sans sa demande. `renovation-energetique-hotel-extension`, masquée le 13/12 par erreur, est remise en ligne.
