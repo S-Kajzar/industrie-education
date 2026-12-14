@@ -41,7 +41,7 @@
   /* Titre du bandeau de l'accueil : Barlow Condensed d'abord, même sous Windows (Bahnschrift installée). */
   --f-affiche:"Barlow Condensed","Bahnschrift","Roboto Condensed","Arial Narrow",sans-serif;
   --f-texte:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --trait-fort:2px; --rail-carte:8px; --rail-titre:10px;
+  --trait-fort:2px; --rail-carte:8px; --carte-min:272px; --rail-titre:10px;
   --marge:40px; --gouttiere:20px; --largeur:1360px;
   /* Textes venus des données (lot 1g) : coupure d'un mot trop long pour sa ligne ; nombre de lignes d'une carte. */
   --coupure:anywhere; --lignes-carte-titre:4; --lignes-carte-texte:2;
@@ -161,7 +161,7 @@ body:where(.vitrine,.atelier),.enveloppe-tete,.enveloppe-pied,.enveloppe-fiche,.
 :where(.vitrine,body.atelier) .filiere-voir{font:700 .95rem/1.3 var(--f-texte); color:var(--bleu); white-space:nowrap}
 :where(.vitrine,body.atelier) .filiere-tete:hover .filiere-sigle,:where(.vitrine,body.atelier) .filiere-tete:hover .filiere-voir{text-decoration:underline}
 :where(.vitrine,body.atelier) .carrousel{position:relative}
-:where(.vitrine,body.atelier) .cartes.carrousel-piste{display:grid; grid-auto-flow:column; grid-template-columns:none; grid-auto-columns:minmax(260px, 300px); overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scroll-padding-left:2px; padding:2px 2px 12px; scrollbar-width:thin}
+:where(.vitrine,body.atelier) .cartes.carrousel-piste{display:grid; grid-auto-flow:column; grid-template-columns:none; grid-auto-columns:minmax(var(--carte-min), 300px); overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scroll-padding-left:2px; padding:2px 2px 12px; scrollbar-width:thin}
 :where(.vitrine,body.atelier) .carrousel-piste>li{scroll-snap-align:start}
 :where(.vitrine,body.atelier) .carrousel-piste .carte-badges{flex-wrap:nowrap; overflow:hidden}
 :where(.vitrine,body.atelier) .carrousel-piste .badge{white-space:nowrap; flex:none}
@@ -210,7 +210,7 @@ body:where(.vitrine,.atelier),.enveloppe-tete,.enveloppe-pied,.enveloppe-fiche,.
 :where(.vitrine,body.atelier) .filtre button[aria-pressed="true"]{background:var(--jaune-pale); font-weight:700}
 
 /* ---------- cartes ---------- */
-:where(.vitrine,body.atelier) .cartes{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px}
+:where(.vitrine,body.atelier) .cartes{display:grid; grid-template-columns:repeat(auto-fill,minmax(var(--carte-min),1fr)); gap:16px}
 :where(.vitrine,body.atelier) .carte{background:var(--papier); border:var(--trait-fort) solid var(--bordure); border-left:var(--rail-carte) solid var(--jaune); display:flex; flex-direction:column; text-decoration:none; transition:transform .15s ease, box-shadow .15s ease}
 :where(.vitrine,body.atelier) .carte:hover{transform:translateY(-2px); box-shadow:4px 4px 0 var(--ombre), var(--lueur)}
 :where(.vitrine,body.atelier) .carte-bandeau{aspect-ratio:16/9; display:flex; flex-direction:column; justify-content:space-between; padding:12px 14px; background:var(--aplat); color:var(--titre-bandeau); border-bottom:var(--trait-fort) solid var(--bordure); font-family:var(--f-titre)}
@@ -223,7 +223,11 @@ body:where(.vitrine,.atelier),.enveloppe-tete,.enveloppe-pied,.enveloppe-fiche,.
 :where(.vitrine,body.atelier) .carte-bandeau .theme{font-size:.8125rem; font-weight:700; letter-spacing:.06em; color:var(--sur-aplat-2)}
 :where(.vitrine,body.atelier) .carte-bandeau .collection{font-size:1.75rem; font-weight:800; line-height:1}
 :where(.vitrine,body.atelier) .carte-corps{padding:14px; display:flex; flex-direction:column; gap:8px; flex:1}
-:where(.vitrine,body.atelier) .carte-badges{display:flex; gap:6px; flex-wrap:wrap}
+:where(.vitrine,body.atelier) .carte-badges{display:flex; gap:4px; flex-wrap:wrap}
+/* 14/12/2026 : quatre étiquettes d'annale (année, Annale, spécialité, thème) sur une ligne dans une carte de
+   --carte-min de large ; étiquettes resserrées dans les cartes. */
+:where(.vitrine,body.atelier) .carte-badges .badge{font-size:.6875rem; padding:2px 6px}
+:where(.vitrine,body.atelier) .carte-badges .badge-theme,:where(.vitrine,body.atelier) .carte-badges .badge-specialite{padding:1px 5px}
 :where(.vitrine,body.atelier) .carte-titre{font:700 1.5rem/1.05 var(--f-titre)}
 :where(.vitrine,body.atelier) .carte-collection{margin-top:auto; font-size:.8125rem; color:var(--encre-2)}
 /* Lot 1g : un titre ou un nom de collection long est tronqué à l'affichage (la page garde le texte entier). */
@@ -278,7 +282,7 @@ body:where(.vitrine,.atelier),.enveloppe-tete,.enveloppe-pied,.enveloppe-fiche,.
 :where(.vitrine,body.atelier) .rangee{padding-top:56px; align-items:start}
 :where(.vitrine,body.atelier) .rangee-etiquette{grid-column:span 2; margin:0; font-size:.875rem; font-weight:600; color:var(--encre-2)}
 :where(.vitrine,body.atelier) .rangee-corps{grid-column:span 10; min-width:0}
-:where(.vitrine,body.atelier) .rangee-corps.cartes{grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:20px}
+:where(.vitrine,body.atelier) .rangee-corps.cartes{grid-template-columns:repeat(auto-fill,minmax(var(--carte-min),1fr)); gap:20px}
 :where(.vitrine,body.atelier) .publics{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}
 :where(.vitrine,body.atelier) .publics>li{display:flex; min-width:0}
 :where(.vitrine,body.atelier) .public{flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:6px; min-height:96px; border:var(--trait-fort) solid var(--bordure); border-left:var(--rail-carte) solid var(--jaune); background:var(--papier); padding:12px 14px; text-decoration:none}
@@ -628,6 +632,10 @@ html.projeter-ouvert{overflow:hidden}
 /* Texte masqué (« N° 1 : ») d'une carte : contenu dans sa carte, sinon il sort de la piste et élargit la page. */
 :where(.vitrine,body.atelier) .piste > li{position:relative}
 :where(.vitrine,body.atelier) .piste::-webkit-scrollbar{display:none}
+/* Une carte de contenu ou d'annale ne descend pas sous --carte-min (étiquettes sur une ligne) : sur téléphone, environ
+   1,2 carte visible au lieu de 1,6. Les flèches suivent la hauteur de l'image. */
+:where(.vitrine,body.atelier) .piste>li:has(>.carte){flex-basis:max(var(--carte-min), (100% - 2 * var(--marge) - (var(--visibles) - 1) * var(--ecart)) / var(--visibles))}
+:where(.vitrine,body.atelier) .rangee-defile:has(.piste>li>.carte) .rangee-fleche{height:calc(max(var(--carte-min), (100cqw - 4 * var(--marge) - (var(--visibles) - 1) * var(--ecart)) / var(--visibles)) * 9 / 16)}
 :where(.vitrine,body.atelier) .piste>li{flex:0 0 calc((100% - 2 * var(--marge) - (var(--visibles) - 1) * var(--ecart)) / var(--visibles)); min-width:0; display:flex; scroll-snap-align:start}
 @media (min-width:1600px){:where(.vitrine,body.atelier) .rangee-defile{--visibles:6}}
 @media (max-width:1200px){:where(.vitrine,body.atelier) .rangee-defile{--visibles:4}}
