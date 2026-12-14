@@ -1,0 +1,14 @@
+{
+  "type": "annale",
+  "deja_relus": true,
+  "ressources": [
+    {
+      "fichier": "/medias/import/station-hydro-eolienne-calage-pales.html",
+      "image": "/medias/import/station-hydro-eolienne-calage-pales.webp",
+      "alt": "Éoliennes du parc de la station sur une crête de l'île, émergeant d'une mer de nuages",
+      "licence": "cc-by-nc-sa-2.0-fr",
+      "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19488/19488-26-2d2iditecpo1-127820.pdf",
+      "auteur": "Sujet d'examen publié par éduscol"
+    }
+  ]
+}
