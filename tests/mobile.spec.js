@@ -10,7 +10,7 @@
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { test, expect } = require('@playwright/test');
-const { DEPOT, pagesConstruites, contenus, annales } = require('./outils');
+const { pagesConstruites, autonomes } = require('./outils');
 
 test.use({ viewport: { width: 360, height: 740 } });
 
@@ -19,12 +19,8 @@ const debordement = (page) => page.evaluate(async () => {
   return document.documentElement.scrollWidth - document.documentElement.clientWidth;
 });
 
-// Fichier brut de chaque page autonome publiée.
-const BRUTS = new Map([
-  ...contenus().filter((c) => c.mode === 'repris' || c.fichier)
-    .map((c) => [c.chemin, c.fichier ? path.join(DEPOT, c.fichier) : path.join(DEPOT, 'contenus', c.chemin, 'index.html')]),
-  ...annales().map((a) => [a.chemin, a.fichier ? path.join(DEPOT, a.fichier) : path.join(DEPOT, 'annales', a.id, 'index.html')]),
-]);
+// Fichier brut de chaque page autonome publiée (ressource d'un module : fichier du module ouvert sur elle).
+const BRUTS = new Map(autonomes().map(([chemin, fichier, , suffixe]) => [chemin, pathToFileURL(fichier).href + suffixe]));
 
 const PRIORITAIRES = ['', 'catalogue/'];
 const pages = [...PRIORITAIRES, ...pagesConstruites().filter((c) => !PRIORITAIRES.includes(c))];
@@ -38,7 +34,7 @@ for (const chemin of pages) {
       expect(await debordement(page)).toBeLessThanOrEqual(0);
       return;
     }
-    await page.goto(pathToFileURL(brut).href);
+    await page.goto(brut);
     const original = await debordement(page);
     await page.goto(chemin);
     expect(await debordement(page)).toBeLessThanOrEqual(Math.max(0, original));

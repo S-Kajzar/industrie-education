@@ -193,6 +193,10 @@ async function stylesDuCorps(browser, adresse, apres) {
   page.on('dialog', (d) => d.accept());
   await page.goto(adresse);
   if (apres) await apres(page);
+  // Animations et transitions menées à leur fin (14/12/2026) : une page relevée en cours d'animation (apparition
+  // progressive) donnait une opacité différente d'un relevé à l'autre. Même règle des deux côtés de la comparaison.
+  await page.addStyleTag({ content: '*,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation-duration:0s!important;animation-delay:0s!important}' });
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
   const styles = await page.evaluate((proprietes) => [...document.body.querySelectorAll('*')]
     // Bouton « Signaler / commenter » du gabarit ([data-ie-signaler]) : caché dans le fichier seul, montré par
     // l'enveloppe (statique/contact.js) ; seul écart voulu.
@@ -213,10 +217,27 @@ function construire(racine, env = {}) {
     '--sortie', path.join(racine, '_site')], { encoding: 'utf8', env: { ...process.env, ...env } });
 }
 
+// Fichiers autonomes publiés : [chemin, fichier brut, genre, suffixe d'adresse]. 14/12/2026 : la page d'un module (?ex=
+// ou #ancre) et la page propre de chacune de ses ressources viennent du même fichier, celui du module ; genre
+// « module » ou « exercice », suffixe ?ex=… ou #ancre qui ouvre la ressource dans le fichier brut.
+function autonomes() {
+  const fichierDe = (c) => (c.fichier ? path.join(DEPOT, c.fichier) : path.join(DEPOT, 'contenus', c.chemin, 'index.html'));
+  const tous = contenus();
+  const modules = Object.fromEntries(tous.filter((c) => c.module === true).map((c) => [c.collection, c]));
+  const avecRessources = new Set(tous.filter((c) => c.ex || c.ancre).map((c) => c.collection));
+  return [
+    ...tous.filter((c) => !(c.ex || c.ancre) && (c.mode === 'repris' || c.fichier))
+      .map((c) => [c.chemin, fichierDe(c), c.module === true && avecRessources.has(c.collection) ? 'module' : '', '']),
+    ...tous.filter((c) => (c.ex || c.ancre) && modules[c.collection])
+      .map((c) => [c.chemin, fichierDe(modules[c.collection]), 'exercice', c.ex ? `?ex=${encodeURIComponent(c.ex)}` : `#${c.ancre}`]),
+    ...annales().map((a) => [a.chemin, a.fichier ? path.join(DEPOT, a.fichier) : path.join(DEPOT, 'annales', a.id, 'index.html'), '', '']),
+  ];
+}
+
 // Annales (audit SEO du 11/12/2026) : outils/construire.py (externaliser_images) sort de la page chaque <img> intégrée
 // en base64 de 4 Ko au moins (hors <script>) vers i/<empreinte>.<ext>, avec loading="lazy" dès la troisième image, sauf les fonds de tracé (« sk-bg »).
 // Même transformation sur le fichier d'origine, pour comparer « original + enveloppe » au fichier publié.
-function commeExternalise(source) {
+function commeExternalise(source, prefixe = 'i/') {
   const crypto = require('node:crypto');
   const ecrites = new Map();
   return source.split(/(<script\b[\s\S]*?<\/script>)/i).map((morceau, i) => (i % 2 ? morceau : morceau.replace(
@@ -227,7 +248,7 @@ function commeExternalise(source) {
       const ext = type.toLowerCase() === 'jpeg' || type.toLowerCase() === 'jpg' ? 'jpg' : type.toLowerCase();
       const nom = `${crypto.createHash('sha256').update(donnees).digest('hex').slice(0, 12)}.${ext}`;
       if (!ecrites.has(nom)) ecrites.set(nom, ecrites.size);
-      let balise = `${avant}i/${nom}${apres}`;
+      let balise = `${avant}${prefixe}${nom}${apres}`;
       const cachee = /\shidden\b|class="[^"]*\bsk-/i.test(tout);  // fond de tracé : jamais différé
       if (ecrites.get(nom) >= 2 && !cachee && !/\sloading=/i.test(avant)) balise = balise.replace('<img', '<img loading="lazy" decoding="async"');
       return balise;
@@ -237,5 +258,5 @@ function commeExternalise(source) {
 module.exports = {
   CODE, DEPOT, SITE, ANNALE_REFERENCE, site, themes, publics, collections, contenus, annales, etat, cartesCatalogue, themeActif, themesActifs, pagesAttendues,
   pagesConstruites, pagesDeCorrespondance, pagesDeModule, fichiersHtml, fichierDePage, estRepris, estAutonome, depotFactice, construire, servirSite, stylesDuCorps, lireJSON,
-  DONNEES_ESSAI, lireEssai, commeExternalise,
+  DONNEES_ESSAI, lireEssai, commeExternalise, autonomes,
 };

@@ -56,7 +56,9 @@ MOTEURS = {
 }
 STYLES = {
     "v1": "fd1ad8c6ba113cb85b2933444ee3ff8a7ae8c2ae848ba74260539bbcb50d570e",
-    "v2": "f8f5ae9295b6b753b335e44e7535d4f3a5aa7d165cc5b39d7a2c3d7729c7ebf7",
+    "v2": "c26412b2bd57a6e0879e7094322c4323da949f0573019832a7449871302a9335",
+    # v2 du 13/12/2026 avant le centrage sur grand écran (panneau ouvert) : style remplacé par celui du gabarit
+    "v2-3": "f8f5ae9295b6b753b335e44e7535d4f3a5aa7d165cc5b39d7a2c3d7729c7ebf7",
     # v2 du 11/12/2026 avant le thème sombre : style remplacé par celui du gabarit, repère « ie-theme » ajouté
     "v2-2": "f07d4af279bc58cd38dacfdfda81a7d1286e0520fba452a37d20a6ebdcf91df3",
     # v2 du 10/12/2026 avant le centrage des images : style remplacé par celui du gabarit
@@ -371,7 +373,7 @@ def mettre_a_niveau(texte, gabarit=GABARIT):
                      (p["grading"]["debut_contenu"], p["grading"]["fin_contenu"], g["grading"]["contenu"])]
     notes = []
     style_v = next((v for v, e in STYLES.items() if e == empreinte_style(p["style"].group(1))), None)
-    if style_v in ("v1", "v2-0", "v2-1", "v2-2"):
+    if style_v in ("v1", "v2-0", "v2-1", "v2-2", "v2-3"):
         remplacements.append((p["style"].start(1), p["style"].end(1), g["style"].group(1)))
         # Le style du gabarit porte le thème sombre (11/12/2026) : le fichier reçoit aussi le repère et le script qui
         # lisent le réglage du site (clé « ie-theme »), placés juste avant le bloc <style>.

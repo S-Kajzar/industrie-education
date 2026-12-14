@@ -57,7 +57,6 @@
   ('erreur', 'Signaler une erreur', true, false),
   ('commentaire', 'Commenter un sujet', true, false),
   ('besoin', 'Exprimer un besoin, une ressource manquante', false, false),
-  ('partenariat', 'Partenariat (entreprise, école)', false, true),
   ('autre', 'Autre demande', false, true),
 ] %}
 
@@ -151,6 +150,17 @@
 {{ debut() }}
 <title>{{ titre }}</title>
 <meta name="description" content="{{ description }}">
+{{ fin() }}
+{%- endmacro %}
+
+{#- Module (?ex= ou #ancre) et page propre de chacune de ses ressources (14/12/2026) : pour une ressource, son titre et sa
+    description en tête de <head> (comme une annale) ; puis le script qui donne son adresse à chaque ressource, placé
+    avant tout script du fichier. -#}
+{% macro debut_tete_module(script, titre=none, description=none) -%}
+{{ debut() }}
+{% if titre %}<title>{{ titre }}</title>
+<meta name="description" content="{{ description }}">
+{% endif %}{{ script|safe }}
 {{ fin() }}
 {%- endmacro %}
 
