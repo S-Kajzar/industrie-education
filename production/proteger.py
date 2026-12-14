@@ -52,11 +52,15 @@ TAILLE_MAX = 5 * 1024 * 1024
 # Celle de la v2 est vérifiée par les tests du dépôt contre production/gabarit-exercice-interactif.html.
 MOTEURS = {
     "v1": "3d442494ec6a982d3bf52f5e8e6a54f70bf458f99dd11811eca8ba9686b22498",
-    "v2": "9f4cfbcc3c97c99775781fdc193bc10f05509737a8ac6dd8b6d0a10d13ec1c46",
+    "v2": "881fea940c0c7c3bb49e2838a0f9865388f5b352edb681556606f3983cceed0f",
+    # moteur v2 d'avant le 14/12/2026 (points non arrondis, rail non défilable) : accepté tel quel
+    "v2-a": "9f4cfbcc3c97c99775781fdc193bc10f05509737a8ac6dd8b6d0a10d13ec1c46",
 }
 STYLES = {
     "v1": "fd1ad8c6ba113cb85b2933444ee3ff8a7ae8c2ae848ba74260539bbcb50d570e",
-    "v2": "c26412b2bd57a6e0879e7094322c4323da949f0573019832a7449871302a9335",
+    "v2": "000cc84cd8d2188f9200c24aa878cd2b00fe8c371a19c583122436d67b4d3cc7",
+    # v2 du 14/12/2026 avant le rail défilable : style remplacé par celui du gabarit
+    "v2-4": "c26412b2bd57a6e0879e7094322c4323da949f0573019832a7449871302a9335",
     # v2 du 13/12/2026 avant le centrage sur grand écran (panneau ouvert) : style remplacé par celui du gabarit
     "v2-3": "f8f5ae9295b6b753b335e44e7535d4f3a5aa7d165cc5b39d7a2c3d7729c7ebf7",
     # v2 du 11/12/2026 avant le thème sombre : style remplacé par celui du gabarit, repère « ie-theme » ajouté
@@ -373,7 +377,7 @@ def mettre_a_niveau(texte, gabarit=GABARIT):
                      (p["grading"]["debut_contenu"], p["grading"]["fin_contenu"], g["grading"]["contenu"])]
     notes = []
     style_v = next((v for v, e in STYLES.items() if e == empreinte_style(p["style"].group(1))), None)
-    if style_v in ("v1", "v2-0", "v2-1", "v2-2", "v2-3"):
+    if style_v in ("v1", "v2-0", "v2-1", "v2-2", "v2-3", "v2-4"):
         remplacements.append((p["style"].start(1), p["style"].end(1), g["style"].group(1)))
         # Le style du gabarit porte le thème sombre (11/12/2026) : le fichier reçoit aussi le repère et le script qui
         # lisent le réglage du site (clé « ie-theme »), placés juste avant le bloc <style>.
