@@ -1,0 +1,76 @@
+{
+  "id": "station-epuration-methaniseur-structure",
+  "titre": "Station d'épuration et méthaniseur — Bac STI2D 2025",
+  "presentation": "Étude d'une station d'épuration qui méthanise ses boues : choix du type de traitement, bilan carbone de la digestion, réseau IP de surveillance, centrifugation, implantation d'une torchère ; puis affaiblissement acoustique des murs du local des compresseurs, surface d'influence, moment fléchissant et flèche de la poutre IPE qui porte les centrifugeuses, résistance thermique et bilan de chaleur du méthaniseur. Huit parties, 4 heures conseillées.",
+  "fichier": "/medias/depots/station-epuration-methaniseur-structure.html",
+  "image": {
+    "fichier": "/medias/cartes/station-epuration-methaniseur-structure.webp",
+    "alt": "Centrifugeuse de déshydratation des boues en inox sur son bâti bleu, avec ses tuyauteries",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18388/18388-btn-sujet-2i2d-ac-me3-v1-0.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "sti2d"
+  ],
+  "theme": "habitat",
+  "notions": [
+    "statique"
+  ],
+  "notions_proposees": [
+    {
+      "id": "bilan-carbone",
+      "nom": "Bilan carbone"
+    },
+    {
+      "id": "affaiblissement-acoustique",
+      "nom": "Affaiblissement acoustique d'une paroi"
+    },
+    {
+      "id": "surface-influence",
+      "nom": "Surface d'influence et descente de charges"
+    },
+    {
+      "id": "flexion-poutre",
+      "nom": "Moment fléchissant et flèche d'une poutre"
+    },
+    {
+      "id": "resistance-thermique",
+      "nom": "Résistance thermique d'une paroi"
+    },
+    {
+      "id": "flux-thermique",
+      "nom": "Flux de chaleur et bilan thermique"
+    }
+  ],
+  "requetes": [
+    "annale corrigée sti2d architecture et construction",
+    "exercice surface d'influence poutre corrigé",
+    "moment fléchissant admissible poutre ipe exercice",
+    "affaiblissement acoustique mur béton exercice sti2d",
+    "résistance thermique paroi flux de chaleur exercice corrigé",
+    "bilan carbone station d'épuration méthanisation"
+  ],
+  "pistes_image": [
+    "Méthaniseur d'une station d'épuration",
+    "Centrifugeuse de déshydratation des boues",
+    "Poutre métallique IPE"
+  ],
+  "duree_min": 240,
+  "lieu": "Métropole",
+  "specialite": "AC",
+  "origine": {
+    "diplome": "Bac STI2D",
+    "epreuve": "AC · Métropole · sujet de remplacement (septembre)",
+    "session": 2025
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18388/18388-btn-sujet-2i2d-ac-me3-v1-0.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-15"
+}

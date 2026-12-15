@@ -1,0 +1,65 @@
+{
+  "id": "station-epuration-relevage-pompes",
+  "titre": "Station d'épuration et relevage des eaux — Bac STI2D 2025",
+  "presentation": "Étude d'une station d'épuration qui méthanise ses boues : choix du type de traitement, bilan carbone de la digestion, réseau IP de surveillance, centrifugation, implantation d'une torchère ; puis poste de relevage des eaux brutes : chaîne de puissance, puissance hydraulique et rendement d'une motopompe, couplage des pompes, démarreur progressif et variateur de vitesse (choix et réglages), diagramme d'état et consignes de pilotage des pompes. Huit parties, 4 heures conseillées.",
+  "fichier": "/medias/depots/station-epuration-relevage-pompes.html",
+  "publics": [
+    "sti2d"
+  ],
+  "theme": "energie",
+  "notions_proposees": [
+    {
+      "id": "bilan-carbone",
+      "nom": "Bilan carbone"
+    },
+    {
+      "id": "puissance-hydraulique",
+      "nom": "Puissance hydraulique d'une pompe"
+    },
+    {
+      "id": "couplage-pompes",
+      "nom": "Couplage de pompes en série et en parallèle"
+    },
+    {
+      "id": "modulateurs-energie",
+      "nom": "Modulateurs d'énergie : gradateur, redresseur, onduleur"
+    },
+    {
+      "id": "demarreur-variateur",
+      "nom": "Démarreur progressif et variateur de vitesse"
+    },
+    {
+      "id": "diagramme-etat",
+      "nom": "Diagramme d'état"
+    }
+  ],
+  "requetes": [
+    "annale corrigée sti2d énergies et environnement",
+    "exercice puissance hydraulique pompe corrigé",
+    "couplage pompes parallèle exercice",
+    "démarreur progressif gradateur exercice sti2d",
+    "variateur de vitesse redresseur onduleur exercice corrigé",
+    "poste de relevage station d'épuration"
+  ],
+  "pistes_image": [
+    "Pompe de relevage immergée",
+    "Poste de relevage d'une station d'épuration",
+    "Variateur de vitesse industriel"
+  ],
+  "duree_min": 240,
+  "lieu": "Métropole",
+  "specialite": "EE",
+  "origine": {
+    "diplome": "Bac STI2D",
+    "epreuve": "EE · Métropole · sujet de remplacement (septembre)",
+    "session": 2025
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18389/18389-btn-sujet-2i2d-ee-me3-v1-0.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-15"
+}

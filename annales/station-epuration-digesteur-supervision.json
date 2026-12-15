@@ -1,0 +1,65 @@
+{
+  "id": "station-epuration-digesteur-supervision",
+  "titre": "Station d'épuration et digesteur — Bac STI2D 2025",
+  "presentation": "Étude d'une station d'épuration qui méthanise ses boues : choix du type de traitement, bilan carbone de la digestion, réseau IP de surveillance, centrifugation, implantation d'une torchère ; puis surveillance du digesteur : chaîne d'information d'une sonde PT100, conditionnement, quantum et résolution d'un CAN, choix d'un bus de terrain en zone ATEX, adresse binaire, trame et codage ASCII, script Python d'alarmes et volume de stockage. Huit parties, 4 heures conseillées.",
+  "fichier": "/medias/depots/station-epuration-digesteur-supervision.html",
+  "publics": [
+    "sti2d"
+  ],
+  "theme": "numerique",
+  "notions_proposees": [
+    {
+      "id": "bilan-carbone",
+      "nom": "Bilan carbone"
+    },
+    {
+      "id": "chaine-information",
+      "nom": "Chaîne d'information"
+    },
+    {
+      "id": "conversion-analogique-numerique",
+      "nom": "Conversion analogique-numérique : quantum et résolution"
+    },
+    {
+      "id": "bus-de-terrain",
+      "nom": "Bus de terrain et trame"
+    },
+    {
+      "id": "codage-binaire-ascii",
+      "nom": "Codage binaire, hexadécimal et ASCII"
+    },
+    {
+      "id": "programmation-python",
+      "nom": "Programmation en Python"
+    }
+  ],
+  "requetes": [
+    "annale corrigée sti2d systèmes d'information et numérique",
+    "exercice quantum convertisseur analogique numérique corrigé",
+    "exercice trame bus de terrain parité sti2d",
+    "décoder trame ascii hexadécimal exercice",
+    "script python alarme température exercice sti2d",
+    "sonde pt100 chaîne d'information exercice"
+  ],
+  "pistes_image": [
+    "Digesteur de station d'épuration",
+    "Sonde de température PT100",
+    "Écran de supervision industrielle"
+  ],
+  "duree_min": 240,
+  "lieu": "Métropole",
+  "specialite": "SIN",
+  "origine": {
+    "diplome": "Bac STI2D",
+    "epreuve": "SIN · Métropole · sujet de remplacement (septembre)",
+    "session": 2025
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18391/18391-btn-sujet-2i2d-sin-me3-v1-0.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-15"
+}
