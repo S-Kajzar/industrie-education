@@ -1,0 +1,77 @@
+{
+  "id": "ascenseur-service-patinage",
+  "titre": "Ascenseur de service : patinage en montée — BTS MS 2024",
+  "presentation": "Diagnostic d'un ascenseur de service qui signale un patinage en montée : lecture des schémas électriques (chaîne de sécurité, alimentation et chronogramme du frein), protections, puissance et courant du moteur, paramétrage d'un variateur de fréquence, temporisation d'antipatinage, frein à tambour (liaisons, couple de freinage, ressorts de compression), contacts de frein en SysML. Quatre parties, 4 heures.",
+  "fichier": "/medias/depots/ascenseur-service-patinage.html",
+  "image": {
+    "fichier": "/medias/cartes/ascenseur-service-patinage.webp",
+    "alt": "Afficheur à cristaux liquides de la carte contrôleur d'ascenseur indiquant « PATINAGE EN MONTEE GV », au-dessus de quatre boutons",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18839/18839-24msu4d.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "bts-ms"
+  ],
+  "theme": "systemes",
+  "notions": [
+    "liaisons",
+    "statique"
+  ],
+  "notions_proposees": [
+    {
+      "id": "variateur-frequence",
+      "nom": "Choix et paramétrage d'un variateur de fréquence"
+    },
+    {
+      "id": "lecture-schema-electrique",
+      "nom": "Lecture d'un schéma électrique"
+    },
+    {
+      "id": "chronogramme",
+      "nom": "Chronogramme d'une séquence de commande"
+    },
+    {
+      "id": "frein-tambour",
+      "nom": "Couple de freinage d'un frein à tambour"
+    },
+    {
+      "id": "ressort-compression",
+      "nom": "Raideur et réglage d'un ressort de compression"
+    },
+    {
+      "id": "sysml-ibd",
+      "nom": "Diagramme de blocs internes (SysML)"
+    }
+  ],
+  "requetes": [
+    "annale bts ms option ascenseurs",
+    "ascenseur patinage en montée diagnostic",
+    "paramétrage variateur ascenseur exercice",
+    "couple de freinage frein à tambour exercice",
+    "raideur ressort compression réglage frein",
+    "chaîne de sécurité ascenseur schéma"
+  ],
+  "pistes_image": [
+    "Treuil d'ascenseur",
+    "Armoire de manœuvre d'ascenseur",
+    "Frein à tambour de treuil"
+  ],
+  "duree_min": 240,
+  "lieu": "Métropole",
+  "specialite": "Option D · Systèmes ascenseurs et élévateurs",
+  "origine": {
+    "diplome": "BTS MS",
+    "epreuve": "E8 – Intégration d'un bien (ex E4) · option D, systèmes ascenseurs et élévateurs · Métropole",
+    "session": 2024
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18839/18839-24msu4d.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-15"
+}
