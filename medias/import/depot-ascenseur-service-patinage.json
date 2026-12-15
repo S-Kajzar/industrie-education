@@ -1,0 +1,14 @@
+{
+ "type": "annale",
+ "deja_relus": true,
+ "ressources": [
+  {
+   "fichier": "/medias/import/ascenseur-service-patinage.html",
+   "image": "/medias/import/ascenseur-service-patinage.webp",
+   "alt": "Afficheur à cristaux liquides de la carte contrôleur d'ascenseur indiquant « PATINAGE EN MONTEE GV », au-dessus de quatre boutons",
+   "licence": "cc-by-nc-sa-2.0-fr",
+   "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18839/18839-24msu4d.pdf",
+   "auteur": "Sujet d'examen publié par éduscol"
+  }
+ ]
+}
