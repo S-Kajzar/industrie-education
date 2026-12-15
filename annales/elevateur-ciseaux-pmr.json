@@ -1,0 +1,79 @@
+{
+  "id": "elevateur-ciseaux-pmr",
+  "titre": "Élévateur à ciseaux pour PMR — BTS MS 2025",
+  "presentation": "Élévateur à ciseaux pour personne à mobilité réduite à réimplanter : liaisons et natures de mouvement, course des vérins et vitesse de sortie de tige par construction graphique (CIR, composition des vitesses), débit, statique et pression, choix d'une pompe ; câbles RJ45 T568B, programmation d'une intercommunication, limitation de charge par cellules et programme automate ; choix et paramétrage d'un variateur, schéma hydraulique et diviseur de débit. Quatre parties, 4 heures.",
+  "fichier": "/medias/depots/elevateur-ciseaux-pmr.html",
+  "image": {
+    "fichier": "/medias/cartes/elevateur-ciseaux-pmr.webp",
+    "alt": "Rendu 3D en couleur de l'élévateur à ciseaux en position haute : cadre, plateau, ciseaux, deux vérins hydrauliques et motopompe",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18796/18796-25msu4d-v1.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "bts-ms"
+  ],
+  "theme": "systemes",
+  "notions": [
+    "liaisons",
+    "statique",
+    "pfs",
+    "cinematique-graphique"
+  ],
+  "notions_proposees": [
+    {
+      "id": "verin-hydraulique",
+      "nom": "Débit et pression d'un vérin hydraulique"
+    },
+    {
+      "id": "choix-pompe-hydraulique",
+      "nom": "Choix d'une pompe hydraulique"
+    },
+    {
+      "id": "variateur-frequence",
+      "nom": "Choix et paramétrage d'un variateur de fréquence"
+    },
+    {
+      "id": "schema-hydraulique",
+      "nom": "Lecture d'un schéma hydraulique"
+    },
+    {
+      "id": "cablage-rj45",
+      "nom": "Câblage RJ45 (T568A, T568B)"
+    },
+    {
+      "id": "entree-analogique-automate",
+      "nom": "Entrée analogique d'un automate"
+    }
+  ],
+  "requetes": [
+    "annale bts ms option ascenseurs",
+    "élévateur PMR ciseaux exercice vérin",
+    "construction graphique CIR vitesse vérin exercice",
+    "choix pompe hydraulique débit pertes de charge exercice",
+    "câble RJ45 T568B droit couleurs",
+    "paramétrage variateur ACC dEC HSP exercice"
+  ],
+  "pistes_image": [
+    "Élévateur pour personne à mobilité réduite",
+    "Plateforme élévatrice à ciseaux",
+    "Vérin hydraulique double effet"
+  ],
+  "duree_min": 240,
+  "lieu": "Métropole",
+  "specialite": "Option D · Systèmes ascenseurs et élévateurs",
+  "origine": {
+    "diplome": "BTS MS",
+    "epreuve": "E8 – Intégration d'un bien (ex E4) · option D, systèmes ascenseurs et élévateurs · Métropole",
+    "session": 2025
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18796/18796-25msu4d-v1.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-15"
+}
