@@ -1,0 +1,77 @@
+{
+  "id": "vehicule-livraison-urbaine",
+  "titre": "Véhicule électrique de livraison urbaine — BTS CPI 2025",
+  "presentation": "Étude d'un véhicule électrique de livraison à pédalier générateur : CIR et rayon de braquage, épure de Jeantaud et conception d'une biellette de direction réglable, bilan énergétique et autonomie, génératrice à pédales (transmission à engrenages, train épicycloïdal), amortisseur (statique graphique, hyperstatisme), freinage en descente (théorèmes généraux, adhérence) et simulation par éléments finis du triangle avant. Six parties, 6 heures.",
+  "fichier": "/medias/depots/vehicule-livraison-urbaine.html",
+  "image": {
+    "fichier": "/medias/cartes/vehicule-livraison-urbaine.webp",
+    "alt": "Rendu 3D en écorché d'un petit véhicule électrique de livraison : conducteur assis, colonne de direction, amortisseur avant à ressort rouge, roues à moteur et caisson de chargement à l'arrière",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18375/18375-e4-u42-bts-cpi-2025-sujet.zip",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "bts-cpi"
+  ],
+  "theme": "mecanique",
+  "notions": [
+    "cinematique-graphique",
+    "liaisons",
+    "statique",
+    "pfs",
+    "solide-deux-forces",
+    "dynamique"
+  ],
+  "notions_proposees": [
+    {
+      "id": "chaine-energie",
+      "nom": "Chaîne énergétique : puissances, couples et rendements"
+    },
+    {
+      "id": "engrenages",
+      "nom": "Trains d'engrenages et train épicycloïdal"
+    },
+    {
+      "id": "hyperstatisme",
+      "nom": "Degré d'hyperstatisme d'un mécanisme"
+    },
+    {
+      "id": "adherence",
+      "nom": "Frottement et adhérence (lois de Coulomb)"
+    },
+    {
+      "id": "elements-finis",
+      "nom": "Simulation par éléments finis et coefficient de sécurité"
+    }
+  ],
+  "requetes": [
+    "annale bts cpi conception préliminaire",
+    "rayon de braquage CIR exercice",
+    "épure de Jeantaud exercice",
+    "génératrice à pédales rendement exercice",
+    "train épicycloïdal nombre de dents exercice",
+    "freinage pente adhérence exercice corrigé"
+  ],
+  "pistes_image": [
+    "Véhicule électrique de livraison à pédales",
+    "Triangle de suspension simulé par éléments finis",
+    "Épure de Jeantaud"
+  ],
+  "duree_min": 360,
+  "lieu": "Métropole",
+  "specialite": "U42 · Conception préliminaire",
+  "origine": {
+    "diplome": "BTS CPI",
+    "epreuve": "E4 – Étude préliminaire de produit, U42 – Conception préliminaire · Métropole",
+    "session": 2025
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18375/18375-e4-u42-bts-cpi-2025-sujet.zip",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-17"
+}
