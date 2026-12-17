@@ -1,0 +1,64 @@
+{
+  "id": "empileur-depileur-palettes-intervention",
+  "titre": "Empileur-dépileur : préparation — Bac Pro MSPC 2022",
+  "presentation": "Préparation du remplacement de la motorisation hydraulique d'un empileur-dépileur de palettes par un motoréducteur : opérations et documents, planning de l'intervention, risques et moyens de prévention, équipements, consignations électrique, pneumatique et mécanique, habilitation électrique. Partie écrite de 30 minutes ; la partie pratique sur le système réel est rappelée.",
+  "fichier": "/medias/depots/empileur-depileur-palettes-intervention.html",
+  "image": {
+    "fichier": "/medias/cartes/empileur-depileur-palettes-intervention.webp",
+    "alt": "Rendu 3D en couleur de l'empileur-dépileur de palettes : armoire électrique, colonne lumineuse, magasin bleu, convoyeur à rouleaux et barrières jaunes",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/concours_examens/epreuve-e2b-bac-pro-mspc-sujet-0",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "bac-pro-mspc"
+  ],
+  "theme": "systemes",
+  "notions_proposees": [
+    {
+      "id": "consignation",
+      "nom": "Consignation des énergies"
+    },
+    {
+      "id": "prevention-risques",
+      "nom": "Prévention des risques professionnels"
+    },
+    {
+      "id": "habilitation-electrique",
+      "nom": "Habilitation électrique"
+    },
+    {
+      "id": "planification-intervention",
+      "nom": "Planification d'une intervention"
+    }
+  ],
+  "requetes": [
+    "sujet zéro E2b bac pro MSPC corrigé",
+    "bac pro MSPC préparation d'une intervention de maintenance",
+    "exercice consignation électrique bac pro",
+    "étapes de la consignation électrique exercice",
+    "habilitation BR B1V exercice"
+  ],
+  "pistes_image": [
+    "Empileur-dépileur de palettes en atelier",
+    "Cadenas de consignation",
+    "Grue d'atelier"
+  ],
+  "duree_min": 30,
+  "lieu": "Métropole",
+  "specialite": "E2b · Préparation d'une intervention de maintenance",
+  "origine": {
+    "diplome": "Bac Pro MSPC",
+    "epreuve": "E2b – Préparation d'une intervention de maintenance · sujet zéro",
+    "session": 2022
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/concours_examens/epreuve-e2b-bac-pro-mspc-sujet-0",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-17"
+}

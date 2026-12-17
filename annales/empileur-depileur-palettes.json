@@ -1,0 +1,73 @@
+{
+  "id": "empileur-depileur-palettes",
+  "titre": "Empileur-dépileur de palettes — Bac Pro MSPC 2022",
+  "presentation": "Empileur-dépileur de palettes dont la motorisation hydraulique est remplacée par un motoréducteur : ensembles cinématiques et liaisons, gamme de dépose, chaînes d'énergie et d'information, montage de l'arbre de transmission, statique de l'élévateur, GEMMA, schéma électrique, FAST, plaque signalétique et Grafcet point de vue API. Cinq parties, 2 heures.",
+  "fichier": "/medias/depots/empileur-depileur-palettes.html",
+  "image": {
+    "fichier": "/medias/cartes/empileur-depileur-palettes.webp",
+    "alt": "Rendu 3D en couleur de l'empileur-dépileur : motoréducteur, arbre de transmission, chaînes et palier vert sur le bâti, magasin à rouleaux",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/concours_examens/epreuve-e2a-bac-pro-mspc-sujet-0",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "bac-pro-mspc"
+  ],
+  "theme": "systemes",
+  "notions": [
+    "liaisons",
+    "statique",
+    "pfs"
+  ],
+  "notions_proposees": [
+    {
+      "id": "chaine-energie-information",
+      "nom": "Chaînes d'énergie et d'information"
+    },
+    {
+      "id": "gemma",
+      "nom": "GEMMA"
+    },
+    {
+      "id": "grafcet",
+      "nom": "Grafcet"
+    },
+    {
+      "id": "gamme-demontage",
+      "nom": "Gamme de démontage et de montage"
+    },
+    {
+      "id": "plaque-signaletique-moteur",
+      "nom": "Plaque signalétique d'un moteur asynchrone"
+    }
+  ],
+  "requetes": [
+    "sujet zéro E2a bac pro MSPC corrigé",
+    "bac pro MSPC E2a empileur dépileur",
+    "exercice GEMMA bac pro maintenance",
+    "chaîne d'énergie motoréducteur exercice corrigé",
+    "grafcet point de vue API exercice bac pro"
+  ],
+  "pistes_image": [
+    "Empileur-dépileur de palettes en atelier",
+    "Motoréducteur à arbre creux",
+    "Palier applique en fonte"
+  ],
+  "duree_min": 120,
+  "lieu": "Métropole",
+  "specialite": "E2a · Analyse et exploitation des données techniques",
+  "origine": {
+    "diplome": "Bac Pro MSPC",
+    "epreuve": "E2a – Analyse et exploitation des données techniques · sujet zéro",
+    "session": 2022
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/concours_examens/epreuve-e2a-bac-pro-mspc-sujet-0",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-17"
+}

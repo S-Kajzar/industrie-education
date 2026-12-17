@@ -1,0 +1,73 @@
+{
+  "id": "entraineur-plaque-ligne-decoupe",
+  "titre": "Entraineur plaque de ligne de découpe — Bac Pro MSPC 2023",
+  "presentation": "Entraineur plaque d'une ligne de découpe de tapis isolants : analyse fonctionnelle, classes d'équivalence et glissière, effort d'un vérin pneumatique, chaîne d'énergie et effort d'entrainement d'un motoréducteur, roulements et ajustements, gamme de démontage, clavetage et commande d'un pignon. Huit parties, 4 heures.",
+  "fichier": "/medias/depots/entraineur-plaque-ligne-decoupe.html",
+  "image": {
+    "fichier": "/medias/cartes/entraineur-plaque-ligne-decoupe.webp",
+    "alt": "Rendu 3D en couleur de l'ensemble rouleau presseur : potence, rouleau monté sur son arbre, pignons aux deux extrémités",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/15842/15842-bp-mei-e11-2023-dossier-candidat-copie.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "bac-pro-mspc"
+  ],
+  "theme": "mecanique",
+  "notions": [
+    "liaisons",
+    "roulements"
+  ],
+  "notions_proposees": [
+    {
+      "id": "verin-pneumatique",
+      "nom": "Effort d'un vérin pneumatique"
+    },
+    {
+      "id": "ajustements",
+      "nom": "Ajustements et tolérances ISO"
+    },
+    {
+      "id": "puissance-couple-rendement",
+      "nom": "Puissance, couple et rendement d'une transmission"
+    },
+    {
+      "id": "gamme-demontage",
+      "nom": "Gamme de démontage et de montage"
+    },
+    {
+      "id": "clavetage",
+      "nom": "Clavetage et cotation d'un moyeu"
+    }
+  ],
+  "requetes": [
+    "annale bac pro MEI E11 2023 corrigée",
+    "bac pro MEI 2023 entraineur plaque",
+    "effort vérin pneumatique exercice bac pro",
+    "ajustement roulement arbre tournant exercice",
+    "gamme de démontage roulements exercice",
+    "désignation clavette forme C exercice"
+  ],
+  "pistes_image": [
+    "Rouleau presseur d'une ligne de découpe",
+    "Roulement 6205 2RSH",
+    "Pignon droit claveté"
+  ],
+  "duree_min": 240,
+  "lieu": "Métropole",
+  "specialite": "Ancien Bac Pro MEI · E11 Analyse et exploitation de données ",
+  "origine": {
+    "diplome": "Bac Pro MEI (ancien Bac Pro MSPC)",
+    "epreuve": "E11 – Analyse et exploitation de données techniques (ancien Bac Pro MEI) · Métropole",
+    "session": 2023
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/15842/15842-bp-mei-e11-2023-dossier-candidat-copie.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-17"
+}
