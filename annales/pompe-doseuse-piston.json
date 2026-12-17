@@ -1,0 +1,81 @@
+{
+  "id": "pompe-doseuse-piston",
+  "titre": "Pompe doseuse à piston — BTS CPI 2024",
+  "presentation": "Étude d'une pompe doseuse volumétrique à course réglable par excentrique : classes d'équivalence, liaisons et degré d'hyperstatisme du mécanisme de réglage, vitesses par équiprojectivité, débit et puissances, statique graphique du coulisseau, chaîne énergétique, simulation et indices de performance de la bielle, estampage, roulements à contact oblique et coussinet, clavette et manchon d'accouplement. Cinq parties, 6 heures.",
+  "fichier": "/medias/depots/pompe-doseuse-piston.html",
+  "image": {
+    "fichier": "/medias/cartes/pompe-doseuse-piston.webp",
+    "alt": "Rendu 3D d'une pompe doseuse à deux corps : têtes de pompe inox boulonnées, manomètres, carter jaune et moteur électrique noir sur un socle",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17245/17245-e4-u42-bts-cpi-2024-sujet.zip",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "bts-cpi"
+  ],
+  "theme": "mecanique",
+  "notions": [
+    "liaisons",
+    "cinematique-graphique",
+    "statique",
+    "pfs",
+    "solide-deux-forces",
+    "roulements"
+  ],
+  "notions_proposees": [
+    {
+      "id": "hyperstatisme",
+      "nom": "Degré d'hyperstatisme d'un mécanisme"
+    },
+    {
+      "id": "chaine-energie",
+      "nom": "Chaîne énergétique : puissances, couples et rendements"
+    },
+    {
+      "id": "indice-performance-materiau",
+      "nom": "Indices de performance et choix des matériaux"
+    },
+    {
+      "id": "estampage",
+      "nom": "Estampage et fibrage"
+    },
+    {
+      "id": "coussinet-pv",
+      "nom": "Coussinet : pression diamétrale et facteur pV"
+    },
+    {
+      "id": "clavette",
+      "nom": "Dimensionnement d'une clavette (matage, cisaillement)"
+    }
+  ],
+  "requetes": [
+    "annale bts cpi conception préliminaire",
+    "pompe doseuse bielle manivelle exercice",
+    "degré d'hyperstatisme exercice corrigé",
+    "équiprojectivité bielle manivelle",
+    "durée de vie roulement contact oblique exercice",
+    "clavette matage cisaillement exercice"
+  ],
+  "pistes_image": [
+    "Simulation par éléments finis d'une bielle",
+    "Pompe doseuse à membrane",
+    "Excentrique réglable"
+  ],
+  "duree_min": 360,
+  "lieu": "Métropole",
+  "specialite": "U42 · Conception préliminaire",
+  "origine": {
+    "diplome": "BTS CPI",
+    "epreuve": "E4 – Étude préliminaire de produit, U42 – Conception préliminaire · Métropole",
+    "session": 2024
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17245/17245-e4-u42-bts-cpi-2024-sujet.zip",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-17"
+}
