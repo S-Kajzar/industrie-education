@@ -6,10 +6,10 @@
     "energie/rendements-ressources/": "energie/chaine-energie/",
     "energie/energie-electrique/": "energie/chaine-energie/",
     "numerique/capteurs-conversion/": "numerique/chaine-information/",
-    "chaine-energie-information-diagramme/": "chaine-fonctionnelle/chaines-information-energie/",
-    "chaine-energie-information-diagramme/chaine-energie-information-diagramme/": "chaine-fonctionnelle/chaines-information-energie/",
-    "qcm-chaine-info-et-energie/": "chaine-fonctionnelle/qcm-energie/",
-    "qcm-chaine-info-et-energie/qcm-chaine-info-et-energie/": "chaine-fonctionnelle/qcm-energie/",
+    "chaine-energie-information-diagramme/": "energie/chaine-energie/chaines-information-et-energie/",
+    "chaine-energie-information-diagramme/chaine-energie-information-diagramme/": "energie/chaine-energie/chaines-information-et-energie/",
+    "qcm-chaine-info-et-energie/": "energie/chaine-energie/qcm-energie/",
+    "qcm-chaine-info-et-energie/qcm-chaine-info-et-energie/": "energie/chaine-energie/qcm-energie/",
     "etude-systeme-dechargement-et-levage-de-linge/": "annales/levage-dechargement-sacs-linge/",
     "etude-systeme-dechargement-et-levage-de-linge/etude-systeme-dechargement-et-levage-de-linge/": "annales/levage-dechargement-sacs-linge/"
   }

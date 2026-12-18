@@ -54,8 +54,8 @@ const CONSTANTES = JSON.parse(spawnSync('python3', ['-c', [
 // Clés techniques volontairement non modifiables dans le back-office (champs cachés, recopiés tels quels).
 const TECHNIQUES = {
   annales: ['nouvelle_version'],
-  contenus: ['nouvelle_version', 'mode', 'source', 'ex', 'ancre', 'module'],
-  reglages: ['nom', 'base', 'origine', 'indexnow', 'hebergeur'],
+  contenus: ['nouvelle_version', 'mode', 'source', 'ex', 'ancre', 'module', 'adresse', 'aussi_dans', 'section', 'ouvrir_ancre'],
+  reglages: ['nom', 'base', 'origine', 'indexnow', 'adresses', 'hebergeur'],
 };
 
 // --------------------------------------------------------------------------------------------------------------

@@ -5,5 +5,6 @@
   "description": "Conversions entre binaire, décimal et hexadécimal à partir des adresses IPv4 et IPv6, puis décodage de nombres flottants sur 32 bits.",
   "statut": "relu",
   "mode": "repris",
-  "source": "S-Kajzar/binaire-hexa-IPv4-IPv6 : index.html"
+  "source": "S-Kajzar/binaire-hexa-IPv4-IPv6 : index.html",
+  "adresse": "binaire-hexadecimal-ipv4-ipv6"
 }

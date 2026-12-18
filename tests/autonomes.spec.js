@@ -18,7 +18,7 @@ const ENVELOPPE = /<!-- début de l’enveloppe industrie\.education -->[\s\S]*?
 const AUTONOMES = autonomes();
 
 test.describe('le fichier publié est l’original, plus les seuls ajouts de l’enveloppe', () => {
-  for (const [chemin, original, genre] of AUTONOMES) {
+  for (const [chemin, original, genre, , images] of AUTONOMES) {
     test(chemin, () => {
       const source = fs.readFileSync(original, 'utf8');
       const publie = fs.readFileSync(path.join(SITE, chemin, 'index.html'), 'utf8');
@@ -37,7 +37,7 @@ test.describe('le fichier publié est l’original, plus les seuls ajouts de l�
       // Annale, module : images intégrées servies à côté de la page (outils/outils.js, commeExternalise) ; ressource
       // d'un module : celles de la page du module.
       if (genre === 'exercice') expect(debutTete).toContain('<title>');
-      expect(publie.replace(ENVELOPPE, '')).toBe(genre === 'exercice' ? commeExternalise(source, '../module/i/')
+      expect(publie.replace(ENVELOPPE, '')).toBe(genre === 'exercice' ? commeExternalise(source, images)
         : (annale || (genre && genre !== 'vue') ? commeExternalise(source) : source));
       // Tête juste avant </head>, bandeau juste après <body…>, pied juste avant le dernier </body>. Le texte d'un
       // script peut contenir « </head> » ou « <body> » (annale qui imprime ses documents réponses) : on vérifie ce qui

@@ -362,6 +362,8 @@ CHAMPS_CONTENU = {
                    "« thème/famille » (ex. : numerique/chaine-information)."),
     "section": ("Section (champ technique, sur GitHub)", "Corrigez « section » sur GitHub : « cours », « formulaires », "
                 "« exercices », « labo » ou « etudes », ou retirez-la."),
+    "adresse": ("Adresse (champ technique, sur GitHub)", "Corrigez « adresse » sur GitHub : minuscules sans accent, "
+                "chiffres et tirets (dernier mot de l'adresse de la page)."),
     "ouvrir_ancre": ("Ancre d'ouverture (champ technique, sur GitHub)", "Corrigez « ouvrir_ancre » sur GitHub : "
                      "l'ancre (sans #) de la vue du fichier à ouvrir, ex. formulaire."),
 }
@@ -1196,6 +1198,7 @@ def charger_contenus(lecteur, themes, publics, reserves, notions, verifications=
             "theme": lire_theme(donnees.get("theme"), themes_par_id, ou, c, theme_defaut, cle="collection"),
             "publics": lire_publics(donnees.get("publics"), publics_par_id, ou, c, cle="collection"),
             "contenus": [],
+            "chemin": f"{nom}/",  # 18/12/2026 : page de la famille quand la collection n'a plus de page à elle
         }
         if c.avertissements:
             resultat["a_completer"].append({"fiche": ou, "id": nom, "titre": titre_collection, "rubrique": "Contenus",
@@ -1465,6 +1468,12 @@ def charger_contenu(lecteur, organisation, chemin, collection, themes_par_id, pu
     anciennes = lire_anciennes_adresses(donnees.get("anciennes_adresses"), ou, c,
                                         f"{collection['id']}/{ident}/")
     aussi_dans = c.doux("aussi_dans", liste_textes, donnees, "aussi_dans", ou, sinon=[])
+    # 18/12/2026 : dernier mot de l'adresse /<thème>/<famille>/<adresse>/ (site.json → adresses « familles ») ; à
+    # défaut, l'identifiant du contenu.
+    adresse = donnees.get("adresse")
+    if not vide(adresse) and not (isinstance(adresse, str) and IDENTIFIANT.match(adresse)):
+        c.avertir("adresse", f"Adresse invalide « {str(adresse)[:60]} » dans {ou}, ignorée : l'identifiant est pris.")
+        adresse = None
     # 18/12/2026 : fichier repris à plusieurs vues (#formulaire, #exercices) : la page de la fiche ouvre celle-ci.
     ouvrir_ancre = donnees.get("ouvrir_ancre")
     if not vide(ouvrir_ancre) and not (isinstance(ouvrir_ancre, str) and IDENTIFIANT_EX.match(ouvrir_ancre)):
@@ -1520,6 +1529,7 @@ def charger_contenu(lecteur, organisation, chemin, collection, themes_par_id, pu
         "niveau": niveau,
         "section": section or None,  # 18/12/2026 : section propre (« labo ») sur les pages de famille
         "ouvrir_ancre": ouvrir_ancre or None,
+        "adresse": adresse or ident,
         "aussi_dans": aussi_dans,  # 18/12/2026 : « thème/famille » où la carte est montrée aussi
         "partie": partie,  # sous-partie des exercices sur les pages de famille et de collection (11/12/2026)
         "duree_min": duree_min,
@@ -2238,6 +2248,8 @@ class Constructeur:
                     f"Passez « actif » à true pour « {p['id']} » dans catalogue/publics.json (sur GitHub), ou retirez "
                     "cette filière des fiches."))
 
+        self.redirections_auto = []
+        self.adresses_par_familles()
         self.preparer_familles()
 
         # Liens entre annales et contenus publiés par les notions (« Pour réviser »).
@@ -2303,6 +2315,43 @@ class Constructeur:
                     problemes = [f"{ou} : seuls les fichiers HTML se déposent ici."]
                 self.non_importes.append({"fichier": ou, "problemes": problemes})
 
+    def adresses_par_familles(self):
+        """18/12/2026 (décision de Sébastien) : avec site.json → « adresses » : « familles », un contenu rangé dans une
+        famille a pour adresse /<thème>/<famille>/<adresse>/ (fil d'Ariane Accueil > discipline > famille > ressource).
+        Son ancienne adresse /<collection>/<id>/ devient une redirection. Les pages de module (?ex=) et les contenus
+        sans famille gardent la leur. Une collection dont tous les contenus sont dans une même famille n'a plus de page :
+        son adresse renvoie vers celle de la famille. Sans ce réglage, rien ne change (dépôts d'essai)."""
+        if self.site.get("adresses") != "familles":
+            return
+        prises = {}
+        for collection in self.collections:
+            familles = set()
+            for c in collection["contenus"]:
+                f = c["famille"]
+                if not f:
+                    familles.add(None)
+                    continue
+                t = c["theme"]
+                familles.add((t["id"], f["id"]))
+                ancien, nouveau = c["chemin"], f"{t['id']}/{f['id']}/{c['adresse']}/"
+                if nouveau in prises:
+                    raise ErreurConstruction(
+                        f"{c['source']} : l'adresse /{nouveau} est déjà celle de « {prises[nouveau]} ».",
+                        "Donnez à l'un des deux contenus une autre « adresse » dans son contenu.json (sur GitHub).")
+                prises[nouveau] = c["titre"]
+                c["chemin"] = nouveau
+                if ancien != nouveau and ancien not in c["anciennes_adresses"]:
+                    c["anciennes_adresses"].append(ancien)
+                famille_chemin = f"{t['id']}/{f['id']}/"
+                c["retour"] = {"sens": "Toute la famille", "libelle": f["nom"], "chemin": famille_chemin}
+                c["fil"] = [{"libelle": t["court"], "chemin": f"{t['id']}/"},
+                            {"libelle": f["nom"], "chemin": famille_chemin}, {"libelle": c["titre"], "chemin": None}]
+            if len(familles) == 1 and None not in familles:
+                theme_id, famille_id = familles.pop()
+                collection["chemin"] = f"{theme_id}/{famille_id}/"
+                collection["sans_page"] = True
+                self.redirections_auto.append((f"{collection['id']}/", collection["chemin"]))
+
     def preparer_familles(self):
         """Lot 3a : un thème de plus de SEUIL_FAMILLES contenus publiés, et qui a des familles, est présenté par tuiles :
         une par famille ayant des contenus publiés, puis « Autres » (contenus sans famille). Une tuile mène à la page
@@ -2352,7 +2401,7 @@ class Constructeur:
                     place.get(c["collection"]["id"], len(place) + rang_collection[c["collection"]["id"]]),
                     c["position"]))
                 collections = list(dict.fromkeys(c["collection"]["id"] for c in contenus))
-                une_seule = len(collections) == 1
+                une_seule = len(collections) == 1 and self.site.get("adresses") != "familles"
                 f.update({
                     "contenus": contenus,
                     "nb": len(contenus),
@@ -2616,7 +2665,7 @@ class Constructeur:
             for collection in self.collections:
                 # Lot 1g : une collection sans contenu publié (ses contenus sont en brouillon, ou elle vient d'être
                 # créée par l'import) n'a pas de page, comme un thème sans contenu.
-                if collection["contenus"]:
+                if collection["contenus"] and not collection.get("sans_page"):
                     self.page_collection(collection)
                 for contenu in [*collection["contenus"], *collection["modules"]]:
                     if contenu.get("dans_module"):
@@ -2952,7 +3001,7 @@ class Constructeur:
                 # 14/12/2026 : images intégrées sorties dans module/i/, partagées avec les pages des exercices ;
                 # l'ancienne adresse d'un exercice (?ex=… ou #ancre) renvoie vers sa page.
                 source = externaliser_images(source, self.sortie / chemin)
-                script = self.aiguillage_module(contenu["collection"], None)
+                script = self.aiguillage_module(contenu["collection"], None, racine)
                 if script:
                     debut_tete = str(module.debut_tete_module(script))
             elif contenu["ouvrir_ancre"]:
@@ -2980,58 +3029,62 @@ class Constructeur:
     def exercices_du_module(self, collection):
         return [c for c in collection["contenus"] if c.get("dans_module")]
 
-    def aiguillage_module(self, collection, exercice):
+    def aiguillage_module(self, collection, exercice, racine):
         """14/12/2026 : script placé en tête de la page du module (exercice None) ou de la page d'un exercice, avant
         tout script du fichier. Page du module : ?ex=X (ou #X à l'ouverture) connu → page de l'exercice X. Page d'un
         exercice : sans ?ex= (ou sans ancre), l'adresse reçoit celle de l'exercice, que le moteur du module lit ; un
-        lien interne vers un autre exercice (?ex=Y) mène à sa page, « ? » ou ?ex= vide à l'accueil du module."""
+        lien interne vers un autre exercice (?ex=Y) mène à sa page, « ? » ou ?ex= vide à l'accueil du module.
+        18/12/2026 : les pages des exercices ne sont plus forcément voisines de celle du module (adresses par famille) :
+        les cibles sont écrites depuis la racine du site (racine = préfixe relatif de la page qui porte le script)."""
         exercices = self.exercices_du_module(collection)
         if not exercices:
             return ""
 
         def table(par_ancre):
-            return json.dumps({c["dans_module"]["cle"]: c["chemin"].strip("/").split("/")[-1] for c in exercices
+            return json.dumps({c["dans_module"]["cle"]: c["chemin"] for c in exercices
                                if c["dans_module"]["ancre"] is par_ancre},
                               ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        r = json.dumps(racine)
+        accueil = json.dumps(f"{racine}{collection['id']}/{DOSSIER_MODULE}/")
         if exercice is None:
-            code = (f'var t={table(False)},a={table(True)},x=new URLSearchParams(location.search).get("ex"),'
+            code = (f'var r={r},t={table(False)},a={table(True)},x=new URLSearchParams(location.search).get("ex"),'
                     'h=decodeURIComponent(location.hash.slice(1));'
-                    'if(x&&t[x])location.replace("../"+t[x]+"/"+location.hash);'
-                    'else if(!x&&h&&a[h])location.replace("../"+a[h]+"/"+location.search);')
+                    'if(x&&t[x])location.replace(r+t[x]+location.hash);'
+                    'else if(!x&&h&&a[h])location.replace(r+a[h]+location.search);')
         elif exercice["dans_module"]["ancre"]:
             code = (f'if(!location.hash)history.replaceState(null,"",location.pathname+location.search+"#"+'
                     f'{json.dumps(exercice["dans_module"]["cle"])});')
         else:
-            code = (f'var t={table(False)},s={json.dumps(exercice["dans_module"]["cle"])},'
+            code = (f'var r={r},m={accueil},t={table(False)},s={json.dumps(exercice["dans_module"]["cle"])},'
                     'x=new URLSearchParams(location.search).get("ex"),sans=location.href.split("#")[0];'
                     'if(x===null&&!/\\?$/.test(sans))history.replaceState(null,"","?ex="+encodeURIComponent(s)+location.hash);'
-                    'else if(!x)location.replace("../module/");'
-                    'else if(x!==s)location.replace(t[x]?"../"+t[x]+"/"+location.hash:"../module/?ex="+encodeURIComponent(x)+location.hash);')
+                    'else if(!x)location.replace(m);'
+                    'else if(x!==s)location.replace(t[x]?r+t[x]+location.hash:m+"?ex="+encodeURIComponent(x)+location.hash);')
         return f'<script>/* industrie.education : adresse propre de chaque exercice */(function(){{{code}}})()</script>'
 
     def page_exercice_module(self, contenu, collection):
         """14/12/2026 (référencement) : page d'un exercice de module, /<collection>/<id>/ : la page du module,
         enveloppée avec la fiche de l'exercice (titre, description, canonical, données structurées), qui ouvre
         directement l'exercice. Fichier inchangé : le titre et la description de l'exercice sont placés en tête de <head>
-        (comme pour une annale) ; les images intégrées sont celles, partagées, de la page du module (../module/i/)."""
+        (comme pour une annale) ; les images intégrées sont celles, partagées, de la page du module (<collection>/module/i/)."""
         modules = [m for m in collection["modules"] if m["id"] == DOSSIER_MODULE]
         if not modules or not modules[0]["html"]:
             return
         module_fiche = modules[0]
         chemin = contenu["chemin"]
         source = module_fiche["html"].read_text(encoding="utf-8")
+        racine = self.prefixe(chemin)
         source = externaliser_images(source, self.sortie / f"{collection['id']}/{DOSSIER_MODULE}/",
-                                     f"../{DOSSIER_MODULE}/i/")
+                                     f"{racine}{collection['id']}/{DOSSIER_MODULE}/i/")
         titre_page = f"{contenu['titre']} — {collection['titre']}"
         module = self.env.get_template("_enveloppe.html").module
-        racine = self.prefixe(chemin)
         ref = self.referencement(chemin, titre_page, contenu["description"], contenu, contenu["fil"])
         page = envelopper(
             source, self.lecteur.rel(module_fiche["html"]),
             str(module.tete(racine, self.site, ref)),
             str(module.haut(contenu, racine, self.site)),
             str(module.bas(contenu, racine, self.site, self.url_absolue(chemin))),
-            str(module.debut_tete_module(self.aiguillage_module(collection, contenu), titre_page,
+            str(module.debut_tete_module(self.aiguillage_module(collection, contenu, racine), titre_page,
                                          couper(contenu["description"], DESCRIPTION_PAGE_MAX))),
         )
         self.ecrire(chemin, page)
@@ -3056,7 +3109,7 @@ class Constructeur:
                     continue
                 visee = publies.get(cible)
                 chemin = visee["chemin"] if visee and visee is not contenu else (
-                    contenu["chemin"] if visee is contenu else f"{collection['id']}/")
+                    contenu["chemin"] if visee is contenu else collection["chemin"])
                 titre = visee["titre"] if visee else collection["titre"]
                 (dossier / nom).write_text(gabarit.render(site=self.site, racine=racine, cible=f"{racine}{chemin}",
                                                           titre=titre, ancien=nom), encoding="utf-8")
@@ -3093,9 +3146,9 @@ class Constructeur:
         correspondance noindex par ancienne adresse, hors du sitemap. Une adresse encore prise par une page publiée,
         ou une cible qui n'est pas une page du site, est signalée et sautée. Fichier facultatif."""
         fichier = self.racine / "catalogue" / "redirections.json"
-        if not fichier.is_file():
-            return
-        donnees = self.lecteur.json(fichier, dict).get("redirections") or {}
+        donnees = dict(self.redirections_auto)  # pages de collection remplacées par leur famille
+        if fichier.is_file():
+            donnees.update(self.lecteur.json(fichier, dict).get("redirections") or {})
         gabarit = self.env.get_template("correspondance.html")
         for ancienne, cible in sorted(donnees.items()):
             ancienne = ancienne.strip("/") + "/"
@@ -3447,6 +3500,10 @@ class Constructeur:
             "publiees": publiees,
             # Lot 3a : pages de famille (/<thème>/<famille>/), lues par les tests de la suite « publication ».
             "pages_de_famille": [f["chemin"] for t in self.themes for f in t["tuiles"] if f["page"]],
+            # 18/12/2026 : adresse de chaque contenu publié (« collection/dossier » → chemin), et collections sans page
+            # (adresses par famille), lues par les tests.
+            "adresses": {f"{c['collection']['id']}/{c['id']}": c["chemin"] for c in self.contenus},
+            "collections_sans_page": sorted(col["id"] for col in self.collections if col.get("sans_page")),
             "comptes": {
                 "publiees": len(publiees),
                 "fiches_retenues": len(a_corriger["fiches_retenues"]),

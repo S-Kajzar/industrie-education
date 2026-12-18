@@ -12,5 +12,6 @@
   },
   "statut": "relu",
   "mode": "repris",
-  "source": "S-Kajzar/capteurs : index.html"
+  "source": "S-Kajzar/capteurs : index.html",
+  "adresse": "capteurs-signal-de-sortie"
 }

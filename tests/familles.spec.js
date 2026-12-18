@@ -297,10 +297,49 @@ test('module à ancres : carte vers la page de l’exercice, #ancre du module re
     expect(r.status, r.stderr).toBe(0);
     const html = lire(racine, 'delta/');
     expect(html).toContain('href="../delta/d-ex3/"');
-    expect(lire(racine, 'delta/module/')).toContain('a={"partie-3":"d-ex3"}');
+    expect(lire(racine, 'delta/module/')).toContain('a={"partie-3":"delta/d-ex3/"}');
     expect(lire(racine, 'delta/d-ex3/')).toContain('"#"+"partie-3"');
     expect(html).not.toContain('Titre d-ex4');
     expect(lire(racine, 'delta/ancien-module/')).toContain('data-correspondance');
+  } finally {
+    fs.rmSync(racine, { recursive: true, force: true });
+  }
+});
+
+// 18/12/2026 (réorganisation des disciplines) : adresses par famille (site.json → adresses « familles »), cartes
+// partagées (« aussi_dans »), section imposée (« section »), redirections de catalogue/redirections.json.
+test('adresses par famille : /<thème>/<famille>/<adresse>/, anciennes adresses et collections redirigées, cartes partagées', () => {
+  const racine = depotFamilles((ecrire) => {
+    ecrire('site.json', { ...lireEssai('site.json'), adresses: 'familles' });
+    ecrireContenu(ecrire, 'beta', 'b1', { niveau: 3, adresse: 'premier-exercice' });
+    ecrireContenu(ecrire, 'beta', 'b2', { niveau: 1, section: 'labo' });
+    ecrireContenu(ecrire, 'alpha', 'a-cours', { type: 'cours', niveau: 2, aussi_dans: ['mecanique/fam-essai', 'mecanique/inconnue'] });
+    ecrireContenu(ecrire, 'delta', 'd-ex3', { ancre: 'partie-3', niveau: 2 });
+    ecrire('catalogue/redirections.json', { redirections: { 'vieux/': 'mecanique/', 'perdu/': 'inexistant/' } });
+  });
+  try {
+    const r = construire(racine);
+    expect(r.status, r.stderr).toBe(0);
+    // Adresse par famille, ancienne adresse redirigée vers elle.
+    expect(lire(racine, 'mecanique/fam-ab/premier-exercice/')).toContain('Titre b1');
+    expect(lire(racine, 'beta/b1/')).toContain('url=../../mecanique/fam-ab/premier-exercice/');
+    // Collection rangée dans une seule famille : plus de page, son adresse renvoie vers la famille.
+    expect(lire(racine, 'alpha/')).toContain('data-correspondance');
+    expect(lire(racine, 'alpha/')).toContain('url=../mecanique/fam-ab/');
+    // Section Labo, et carte partagée : montrée dans la famille Essai, une seule page.
+    const ab = lire(racine, 'mecanique/fam-ab/');
+    expect(ab).toContain('id="section-labo"');
+    expect(lire(racine, 'mecanique/fam-essai/')).toContain('href="../../mecanique/fam-ab/a-cours/"');
+    expect(fs.existsSync(path.join(racine, '_site', 'mecanique', 'fam-essai', 'a-cours'))).toBe(false);
+    // Module : reste à son adresse, ses exercices ont l'adresse de leur famille.
+    expect(lire(racine, 'delta/module/')).toContain('"partie-3":"mecanique/fam-delta/d-ex3/"');
+    expect(lire(racine, 'mecanique/fam-delta/d-ex3/')).toContain('"#"+"partie-3"');
+    // catalogue/redirections.json : cible publiée écrite, cible absente signalée.
+    expect(lire(racine, 'vieux/')).toContain('url=../mecanique/');
+    expect(fs.existsSync(path.join(racine, '_site', 'perdu'))).toBe(false);
+    const autres = JSON.stringify(lireEtat(racine).a_corriger);
+    expect(autres).toContain('inexistant/');
+    expect(autres).toContain('mecanique/inconnue');
   } finally {
     fs.rmSync(racine, { recursive: true, force: true });
   }

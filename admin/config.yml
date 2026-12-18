@@ -582,6 +582,12 @@ collections:
       - { name: ex, widget: hidden }
       - { name: ancre, widget: hidden }
       - { name: module, widget: hidden }
+      # 18/12/2026 : dernier mot de l'adresse /<thème>/<famille>/<adresse>/, familles où la carte est montrée aussi,
+      # section imposée sur la page de famille, vue ouverte d'un fichier à plusieurs vues.
+      - { name: adresse, widget: hidden }
+      - { name: aussi_dans, widget: hidden }
+      - { name: section, widget: hidden }
+      - { name: ouvrir_ancre, widget: hidden }
 
   # --------------------------------------------------------------------------------------------------------------
   - name: accueil
@@ -755,6 +761,7 @@ collections:
           - { name: base, widget: hidden }
           - { name: origine, widget: hidden }
           - { name: indexnow, widget: hidden }
+          - { name: adresses, widget: hidden }  # 18/12/2026 : adresses par famille, à ne jamais retirer
           - name: editeur
             label: Éditeur (mentions légales)
             widget: object
