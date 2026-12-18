@@ -4,7 +4,7 @@ Demande de Sébastien du 18/12/2026.
 
 ## Fait
 - **Titres du hero** (`site.json` → `accroches_accueil.journee`) : « Qu’est-ce qu’on révise aujourd’hui ? » devient
-  « Que révise-t-on aujourd’hui ? » ; « Qu’est-ce qui vous intrigue ? » devient « Quel mécanisme vous intrigue ? ».
+  « Que révise-t-on aujourd’hui ? » ; « Qu’est-ce qui vous intrigue ? » devient « Quel mécanisme vous intrigue ? ». Retouches du 18/12 : « Quel système on décortique ? », « Prêt à analyser un système ? », « On regarde comment ça fonctionne » (sans variante « marche »).
   Les autres titres sont inchangés. (La question de FAQ « Qu’est-ce que industrie.education ? » n’est pas un titre du hero.)
 - **Chiffres du Top 10** (`commun.css`, `.carte-rang`) : police `--f-affiche` (Barlow Condensed servie par le site) au
   lieu de `--f-titre`, qui prend Bahnschrift sous Windows. Le 4 et le 6 de Bahnschrift sont faits de contours qui se
