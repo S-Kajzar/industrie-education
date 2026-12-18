@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ===================================================================
+     GABARIT v2 (29/11/2026) — exercice interactif autonome (aucune dépendance
+     externe). Source unique : production/ du dépôt industrie-education.
+     À FAIRE pour un nouveau sujet :
+       1. remplacer les textes entre crochets et le contenu de démonstration ;
+       2. intégrer les images (documents, figures, fonds de DR) en data URI ;
+       3. décrire chaque question dans __QCFG__ et chaque tracé dans __SKCFG__ ;
+       4. décrire les parties et leurs durées dans __PARTS__ (la durée fixe
+          la pondération) ;
+       5. ajouter une entrée DECOR et DR_NAMES par fond de tracé ;
+       6. remplir la fiche intégrée (bloc fiche-industrie-education, juste
+          avant </head>, format de FICHE-INTEGREE.md) et la ligne de crédit
+          en bas de l'accueil ;
+       7. EN DERNIÈRE ÉTAPE : python3 proteger.py brut.html final.html. Les
+          correcteurs et corrections passent dans une charge encodée, que le
+          moteur ne décode qu'à la validation (entraînement) ou à la remise
+          (examen) : réponses illisibles à l'inspection, pas inviolables.
+     Le fichier écrit ici reste « en clair » : le moteur v2 l'accepte aussi
+     (travail et tests), mais le site signale sa publication.
+     NE PAS MODIFIER : le bloc <style>, le moteur Grading et le moteur
+     applicatif — ils portent la charte graphique et toute la mécanique
+     (modes, chronomètre, notation pondérée, impression, tracés, protection,
+     envoi des résultats).
+     =================================================================== -->
+<title>S&#x27;entraîner à convertir : décimal, binaire, hexadécimal - exercice interactif</title>
+<meta name="description" content="Exercice interactif : 22 conversions corrigées entre décimal, binaire et hexadécimal, sur des nombres de 0 à 255, avec la démarche détaillée du cours.">
+<!-- Thème sombre : ce fichier suit le réglage du site (ne pas retirer ces deux lignes ; l'enveloppe du site passe
+     aussi en sombre quand elle voit ce repère). -->
+<meta name="ie-theme" content="clair sombre">
+<script>try{var t=localStorage.getItem("ie-theme");if(t==="sombre"||t==="clair")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>:root{
+  --beton:#E3E5E0; --papier:#FFFFFF; --encre:#1C2530; --encre-2:#46525C;
+  --trait:#A5ADAA; --trait-fin:#D3D8D5;
+  --jaune:#F2B705; --jaune-pale:#FFF3C4;
+  --bleu:#1F5FA8; --bleu-pale:#E6EEF8;
+  --vert:#1B7A43; --vert-pale:#E2F1E7; --rouge:#B42318; --rouge-pale:#FBE6E4;
+  --orange:#B26A00; --orange-pale:#FCEFD8;
+  /* Surfaces et textes sur aplat : jetons pour que le thème sombre n'ait qu'à les redéfinir (11/12/2026). */
+  --fond:#FFFFFF; --fond-image:#FFFFFF; --fond-donnees:#FBFBF9; --fond-attenue:#F4F5F2; --fond-expl:#F6F7F4;
+  --fond-inactif:#F2F3F1; --fond-th:#EEF0EC; --fond-outils:#EEF1F4; --fond-docs:#E9EBE7;
+  --fond-bandeau:#1C2530; --sur-encre:#FFFFFF; --sur-jaune:#1C2530; --sur-bleu:#FFFFFF;
+  --encre-survol:#2E3B47; --bleu-survol:#17508F;
+  --f-titre:"Bahnschrift","DIN Alternate","DIN Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  --f-texte:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --rail:58px; --panel:min(900px, 47vw); --banner:58px;
+}
+/* ---------- thème sombre (11/12/2026, DESIGN § 2 bis) ----------
+   Suit le réglage du site : clé « ie-theme » du stockage local (bouton lune/soleil du site), lue par le script en tête
+   de page, sinon le réglage du système. Mêmes valeurs que le mode sombre du site. Jamais à l'impression ni en mode
+   projection. Les figures, documents et fonds de tracé gardent un fond blanc (--fond-image), comme sur papier.
+   Les deux blocs portent les mêmes valeurs. */
+@media screen and (prefers-color-scheme:dark){
+  html:not([data-theme="clair"]):not([data-mode="projection"]){
+    --beton:#07080B; --papier:#12151B; --encre:#ECEFF3; --encre-2:#A9B4BE;
+    --trait:#6B7682; --trait-fin:#262C35;
+    --jaune:#FF4FA3; --jaune-pale:#2A1020;
+    --bleu:#3DD6FF; --bleu-pale:#06303B;
+    --vert:#39FF88; --vert-pale:#062A17; --rouge:#FF5C7A; --rouge-pale:#3A0A14;
+    --orange:#FF9F1C; --orange-pale:#301E00;
+    --fond:#12151B; --fond-image:#FFFFFF; --fond-donnees:#171B22; --fond-attenue:#1C212A; --fond-expl:#171B22;
+    --fond-inactif:#20262F; --fond-th:#20262F; --fond-outils:#1C212A; --fond-docs:#07080B;
+    --fond-bandeau:#1C212A; --sur-encre:#0B0D10; --sur-jaune:#0B0D10; --sur-bleu:#0B0D10;
+    --encre-survol:#C9D1D8; --bleu-survol:#8BE8FF;
+    color-scheme:dark;
+  }
+}
+@media screen{
+  html[data-theme="sombre"]:not([data-mode="projection"]){
+    --beton:#07080B; --papier:#12151B; --encre:#ECEFF3; --encre-2:#A9B4BE;
+    --trait:#6B7682; --trait-fin:#262C35;
+    --jaune:#FF4FA3; --jaune-pale:#2A1020;
+    --bleu:#3DD6FF; --bleu-pale:#06303B;
+    --vert:#39FF88; --vert-pale:#062A17; --rouge:#FF5C7A; --rouge-pale:#3A0A14;
+    --orange:#FF9F1C; --orange-pale:#301E00;
+    --fond:#12151B; --fond-image:#FFFFFF; --fond-donnees:#171B22; --fond-attenue:#1C212A; --fond-expl:#171B22;
+    --fond-inactif:#20262F; --fond-th:#20262F; --fond-outils:#1C212A; --fond-docs:#07080B;
+    --fond-bandeau:#1C212A; --sur-encre:#0B0D10; --sur-jaune:#0B0D10; --sur-bleu:#0B0D10;
+    --encre-survol:#C9D1D8; --bleu-survol:#8BE8FF;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:16px; scroll-padding-bottom:calc(var(--banner) + 16px)}
+body{margin:0; background:var(--beton); color:var(--encre); font:16px/1.55 var(--f-texte);
+  font-variant-numeric:tabular-nums; padding-bottom:calc(var(--banner) + 40px)}
+img{max-width:100%; height:auto}
+sub,sup{line-height:0}
+button,input{font:inherit; color:inherit}
+:focus-visible{outline:3px solid var(--bleu); outline-offset:2px}
+.small{font-size:.9rem; color:var(--encre-2)}
+.print-only{display:none}
+
+/* ---------- mise en page ---------- */
+.page{max-width:900px; margin:0 auto; padding:28px 22px 0; transition:margin .25s ease}
+/* Grand écran (14/12/2026) : panneau ouvert, la colonne du sujet est centrée dans la place laissée à gauche du
+   panneau, au lieu d'être collée au bord gauche. */
+body.panel-open .page{margin-right:calc(var(--panel) + var(--rail) + 24px);
+  margin-left:max(24px, calc((100vw - var(--panel) - var(--rail) - 24px - 900px) / 2))}
+@media (max-width:1180px){ body.panel-open .page{margin:0 auto} }
+
+/* ---------- cartouche ---------- */
+.cartouche{background:var(--papier); border:2px solid var(--encre); display:grid;
+  grid-template-columns:1fr; margin-bottom:26px}
+.cartouche>div{border-right:1px solid var(--encre); border-bottom:1px solid var(--encre); padding:8px 12px}
+.cartouche>div:nth-child(3n){border-right:0}
+.cartouche .k{display:block; font:600 .72rem/1.2 var(--f-titre); letter-spacing:.02em; color:var(--encre-2)}
+.cartouche .v{font:600 1rem/1.3 var(--f-titre)}
+.cartouche .title{grid-column:1/-1; border-right:0; padding:18px 16px 16px}
+.cartouche h1{margin-top:0}
+.cartouche h1{font:700 clamp(1.6rem,3.6vw,2.35rem)/1.08 var(--f-titre); margin:2px 0 6px; letter-spacing:-.01em}
+.cartouche .title p{margin:0; color:var(--encre-2)}
+.cartouche .nom{grid-column:1/-1; border-bottom:0; display:flex; gap:10px; align-items:center}
+.cartouche .nom label{font:600 .9rem var(--f-titre)}
+.cartouche .nom input{flex:1; border:0; border-bottom:1px dashed var(--trait); padding:4px 2px; background:transparent}
+
+
+.consignes{background:var(--papier); border-left:6px solid var(--jaune); padding:12px 16px; margin:0 0 30px}
+.consignes p{margin:.2rem 0}
+
+/* ---------- parties ---------- */
+.part{background:var(--papier); margin:0 0 34px; padding:0 0 22px; border:1px solid var(--trait-fin)}
+.part-head{display:grid; grid-template-columns:64px 1fr; border-bottom:2px solid var(--encre)}
+.part-num{background:var(--fond-bandeau); color:var(--jaune); font:700 2.3rem/1 var(--f-titre);
+  display:flex; align-items:center; justify-content:center}
+.part-head h2{font:700 1.45rem/1.15 var(--f-titre); margin:0; padding:12px 16px 2px}
+.part-head .duree{padding:0 16px 10px; font-size:.9rem; color:var(--encre-2)}
+.part-body{padding:4px 22px 0}
+.part-body>p,.part-body>ul{max-width:none}
+h4.sub{font:700 1.1rem var(--f-titre); margin:26px 0 6px; padding-top:10px; border-top:1px dashed var(--trait)}
+
+/* barre de question (reprend l'en-tête du questionnaire) */
+.qbar{display:grid; grid-template-columns:auto 1fr auto; align-items:stretch; margin:30px 0 10px;
+  border:1.5px solid var(--encre); font:500 .95rem/1.2 var(--f-titre)}
+.qbar>*{padding:7px 10px; display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.qbar .qb-num{background:var(--jaune); color:var(--sur-jaune); font-weight:700; font-size:1.1rem; border-right:1.5px solid var(--encre); min-width:64px; justify-content:center}
+.qbar .qb-ans{border-left:1.5px solid var(--encre)}
+.qbar .qb-title{grid-column:1/-1; border-top:1px solid var(--encre); font-weight:700; font-style:italic}
+@media (max-width:640px){ .qbar{grid-template-columns:auto 1fr} .qbar .qb-ans{grid-column:1/-1; border-left:0; border-top:1px solid var(--encre)} }
+.doc-chip{border:1.5px solid var(--encre); background:var(--papier); padding:2px 8px; font:700 .88rem var(--f-titre);
+  cursor:pointer; border-radius:2px}
+.doc-chip:hover{background:var(--jaune-pale)}
+.doc-chip[aria-pressed="true"]{background:var(--jaune); color:var(--sur-jaune)}
+
+/* données */
+.data{border:1px solid var(--encre); padding:8px 14px; margin:12px 0; background:var(--fond-donnees)}
+.data p{margin:.25rem 0}
+.data .data-title{font:700 .95rem var(--f-titre); text-decoration:underline; text-underline-offset:3px}
+.data ul{margin:.2rem 0; padding-left:1.1rem}
+.data ul.cols{columns:2; column-gap:28px}
+@media (max-width:560px){ .data ul.cols{columns:1} }
+
+figure{margin:14px 0}
+.fig img,.fig svg{display:block; width:100%; height:auto; border:1px solid var(--trait-fin); background:var(--fond-image)}
+/* Image nette (consigne du 10/12/2026) : une image n'est jamais affichée plus large que ses pixels. Le générateur
+   peut poser style="width:100%;max-width:<px>" ; sinon, l'image garde sa taille native, réduite si la colonne est étroite. */
+.fig img{width:auto; max-width:100%}
+/* Images centrées (consigne du 10/12/2026), légende comprise. */
+.fig img,.fig svg{margin-left:auto; margin-right:auto}
+.fig figcaption{text-align:center}
+figcaption{font-size:.85rem; color:var(--encre-2); margin-top:4px}
+.fig1 .lead line{stroke:#6B7580; stroke-width:1}
+.fig1 .lab text{font:600 15px var(--f-titre); fill:var(--encre)}
+.fig1 .dir{stroke:var(--encre); stroke-width:3; fill:none}
+.fig1 .dirhead{fill:var(--encre)}
+.split{display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap}
+.small-fig{width:220px; margin:0}
+
+.chain{display:flex; align-items:center; flex-wrap:wrap; gap:0; margin:18px 0 8px}
+.chain-box{border:2px solid var(--encre); padding:8px 10px; min-width:130px; text-align:center; background:var(--fond)}
+.chain-box span{display:block; font-size:.9rem}
+.chain-box b{font:700 .95rem var(--f-titre)}
+.chain-arrow{width:34px; height:2px; background:var(--encre); position:relative; margin:0 2px}
+.chain-arrow::after{content:""; position:absolute; right:-1px; top:-5px; border:6px solid transparent; border-left:9px solid var(--encre); border-right:0}
+.chain figcaption{flex-basis:100%}
+
+table.t{border-collapse:collapse; margin:10px 0; font-size:.93rem; width:100%}
+table.t th,table.t td{border:1px solid var(--trait); padding:4px 8px; text-align:left; vertical-align:top}
+table.t th{background:var(--fond-th); font:600 .88rem var(--f-titre)}
+table.nomencl{width:auto; min-width:210px}
+table.nomencl td:first-child{font-weight:700; text-align:center}
+
+.vec{position:relative; display:inline-block; font-style:italic}
+.vec::before{content:""; position:absolute; left:0; right:-1px; top:-.12em; height:1.2px; background:currentColor}
+.vec::after{content:""; position:absolute; right:-3px; top:-.32em; border:.2em solid transparent; border-left:.36em solid currentColor; border-right:0}
+
+/* ---------- questions ---------- */
+.q{margin:14px 0 6px; padding:10px 0 12px 14px; border-left:3px solid var(--trait-fin)}
+.q.is-ok{border-left-color:var(--vert)} .q.is-ko{border-left-color:var(--rouge)} .q.is-half{border-left-color:var(--orange)}
+.q-stem{margin:0 0 3px}
+.q-num{display:inline-block; font:700 .92rem var(--f-titre); background:var(--encre); color:var(--sur-encre); padding:1px 7px; margin-right:6px; border-radius:2px}
+.q-hint{margin:0 0 8px; font-size:.88rem; color:var(--encre-2)}
+.q-row{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.q-input{flex:1 1 240px; max-width:420px; border:1.5px solid var(--encre-2); background:var(--fond); padding:7px 10px; border-radius:2px}
+.q-input:disabled{background:var(--fond-inactif); color:var(--encre); -webkit-text-fill-color:var(--encre)}
+.is-ok .q-input{border-color:var(--vert); background:var(--vert-pale)}
+.is-half .q-input{border-color:var(--orange); background:var(--orange-pale)}
+.is-ko .q-input{border-color:var(--rouge); background:var(--rouge-pale)}
+.btn{border:1.5px solid var(--encre); background:var(--encre); color:var(--sur-encre); padding:7px 14px; border-radius:2px; cursor:pointer; font-weight:600}
+.btn:hover{background:var(--encre-survol)}
+.btn:disabled{background:#9AA2A8; border-color:#9AA2A8; cursor:not-allowed}
+.btn.ghost{background:var(--fond); color:var(--encre)}
+.btn.ghost:hover{background:var(--jaune-pale)}
+.q-status{font-weight:700; font-size:.95rem}
+.is-ok .q-status{color:var(--vert)} .is-ko .q-status{color:var(--rouge)} .is-half .q-status{color:var(--orange)}
+.q-msg{margin:4px 0 0; font-size:.88rem; color:var(--rouge); min-height:0}
+.q-msg:empty{display:none}
+.q-expl{margin-top:10px; background:var(--fond-expl); border:1px solid var(--trait-fin); padding:8px 14px}
+.is-ok .q-expl{border-top:3px solid var(--vert)} .is-ko .q-expl{border-top:3px solid var(--rouge)} .is-half .q-expl{border-top:3px solid var(--orange)}
+.q-unit-msg{margin:.1rem 0 .4rem; font-weight:600; color:var(--orange)}
+.q-unit-msg[hidden]{display:none}
+.q-expl p{margin:.35rem 0}
+.q-expected span,.q-yours span.lab{font:700 .9rem var(--f-titre)}
+.q-expl ul,.q-expl ol{padding-left:1.2rem; margin:.3rem 0}
+.q-expl li{margin:.2rem 0}
+.cor-imgs{display:flex; gap:14px; flex-wrap:wrap; margin-top:8px}
+.cor-imgs figure{margin:0; flex:1 1 260px}
+.cor-imgs img{border:1px solid var(--trait-fin); background:var(--fond-image); display:block; max-width:100%; margin:0 auto}
+.reveal{animation:reveal .35s ease-out}
+@keyframes reveal{from{opacity:0; transform:translateY(-4px)}to{opacity:1; transform:none}}
+
+/* ---------- FAST ---------- */
+.fast-wrap{overflow-x:auto; padding:6px 0 4px}
+.fast{display:grid; min-width:720px; grid-template-columns:138px 24px 112px 24px minmax(180px,1fr) 18px 178px; grid-auto-rows:minmax(64px,auto);
+  font-size:.84rem; line-height:1.25}
+.fast .box{border:1.5px solid var(--encre); background:var(--fond); padding:6px 8px; align-self:center}
+.fast .fp{grid-column:1; grid-row:1/9; font-weight:700}
+.fast .ft{grid-column:3}
+.fast .ft2{grid-column:5}
+.fast .sol{grid-column:7; align-self:center}
+.fast .sol input{width:100%; border:1.5px dashed var(--encre-2); padding:9px 8px; background:var(--fond); border-radius:0; font-size:.9rem}
+.fast .sol.is-ok input{border:2px solid var(--vert); background:var(--vert-pale)}
+.fast .sol.is-ko input{border:2px solid var(--rouge); background:var(--rouge-pale)}
+.fast .sol .mark{display:block; font-size:.78rem; font-weight:700; margin-top:2px; min-height:1em}
+.fast .sol.is-ok .mark{color:var(--vert)} .fast .sol.is-ko .mark{color:var(--rouge)}
+.fast .cn{position:relative}
+.fast .cn::before{content:""; position:absolute; left:0; right:0; top:50%; border-top:1.5px solid var(--encre)}
+.fast .bus{position:relative}
+.fast .bus::before{content:""; position:absolute; left:0; right:0; top:50%; border-top:1.5px solid var(--encre)}
+.fast .bus::after{content:""; position:absolute; left:0; top:0; bottom:0; border-left:1.5px solid var(--encre)}
+.fast .bus.first::after{top:50%} .fast .bus.last::after{bottom:50%}
+.fast .bus.mid::before{display:none}
+.fast .ft.grp{position:relative}
+.fast .ft.grp::before{content:""; position:absolute; right:100%; width:24px; top:50%; border-top:1.5px solid var(--encre)}
+.fast .dash::before{border-top-style:dashed}
+.fast .note{grid-column:5/8; align-self:center; color:var(--encre-2); font-style:italic; padding-left:8px}
+.fast-foot{display:flex; gap:10px; align-items:center; margin-top:10px; flex-wrap:wrap}
+
+/* ---------- tracés ---------- */
+.sketch{margin:14px 0 6px; padding:10px 0 12px 14px; border-left:3px dashed var(--bleu)}
+.sk-layout{display:flex; flex-direction:column-reverse; gap:8px}
+.sk-main{min-width:0}
+.sk-side{max-width:none}
+.sk-side p,.sk-side ul{margin:.2rem 0}
+.nomencl-grid{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); border:1px solid var(--trait); font-size:.85rem; margin:2px 0 4px}
+.nomencl-grid span{padding:3px 8px; border-right:1px solid var(--trait-fin); border-bottom:1px solid var(--trait-fin)}
+.nomencl-grid b{font-family:var(--f-titre); margin-right:6px}
+@media (max-width:640px){ .nomencl-grid{grid-template-columns:repeat(2, minmax(0,1fr))} }
+.sk-toolbar{display:flex; flex-wrap:wrap; gap:4px; align-items:center; background:var(--fond-outils); border:1px solid var(--trait); border-bottom:0; padding:5px}
+.sk-toolbar button{border:1px solid var(--trait); background:var(--fond); padding:4px 9px; font-size:.86rem; cursor:pointer; border-radius:2px; line-height:1.2}
+.sk-toolbar button[aria-pressed="true"]{background:var(--bleu); color:var(--sur-bleu); border-color:var(--bleu)}
+.sk-toolbar button:disabled{opacity:.45; cursor:not-allowed}
+.sk-toolbar .sep{width:1px; align-self:stretch; background:var(--trait); margin:0 4px}
+.sk-toolbar .tb-group{display:inline-flex; align-items:center; gap:4px; white-space:nowrap}
+.sk-toolbar .tb-lab{font:600 .78rem var(--f-titre); color:var(--encre-2); padding:0 2px}
+.sk-toolbar .zoom-val{font:600 .82rem var(--f-titre); min-width:3.6em; text-align:center}
+.sk-toolbar .btn-drprint{font-weight:600; border-color:var(--encre)}
+.sk-toolbar .btn-drprint:hover{background:var(--jaune-pale)}
+.sk-toolbar .sw{width:24px; height:24px; padding:0; border-radius:50%; border:2px solid #fff; outline:1px solid var(--trait)}
+.sk-toolbar .sw[aria-pressed="true"]{outline:2px solid var(--encre)}
+.sk-toolbar .spacer{flex:1}
+.sk-stage{position:relative; border:1px solid var(--trait); background:var(--fond-image); line-height:0; overflow:hidden}
+.sk-stage.zoomed{overflow:auto; max-height:min(72vh,640px)}
+/* au zoom, seule la largeur pilote la taille : la hauteur suit, sinon l'image est écrasée */
+.sk-stage.zoomed canvas{max-width:none!important; max-height:none!important; height:auto!important}
+.sk-stage canvas{display:block; width:100%; height:auto; touch-action:none; cursor:crosshair}
+.sketch.locked .sk-stage canvas{cursor:default; touch-action:auto}
+.sketch.tool-erase .sk-stage canvas{cursor:cell}
+.sk-toolbar button[data-tool="erase"][aria-pressed="true"]{background:var(--rouge); border-color:var(--rouge)}
+.sk-text{position:absolute; line-height:1.2; font:600 15px var(--f-texte); border:1.5px solid var(--bleu); padding:1px 4px; min-width:90px; background:var(--fond-image); z-index:2}
+.sk-foot{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:8px}
+.sk-meas{font-size:.85rem; color:var(--bleu); font-weight:600}
+.sk-corr-toggle{display:none; align-items:center; gap:6px; font-size:.92rem; cursor:pointer}
+.sketch.revealed .sk-corr-toggle{display:inline-flex}
+.sk-note{font-size:.86rem; color:var(--encre-2)}
+.sketch.is-full{position:fixed; inset:0; z-index:60; background:var(--beton); margin:0; padding:10px; border:0; overflow:auto; display:flex; flex-direction:column}
+.sketch.is-full .sk-side,.sketch.is-full .q-stem,.sketch.is-full .q-expl,.sketch.is-full .sk-note-wrap{display:none}
+.sketch.is-full .sk-layout{flex:1; min-height:0}
+.sketch.is-full .sk-main{display:flex; flex-direction:column; align-items:center; height:100%}
+.sketch.is-full .sk-toolbar{width:100%}
+.sketch.is-full .sk-stage{max-width:100%}
+.sketch.is-full .sk-stage.zoomed{max-height:calc(100vh - 150px); width:100%; align-self:stretch}
+.sketch.is-full .sk-stage canvas{width:auto; max-width:100%; max-height:calc(100vh - 120px)}
+body.sk-full-open{overflow:hidden}
+body.sk-full-open .banner,body.sk-full-open .rail,body.sk-full-open .rail-fleche{display:none}
+
+/* ---------- rail d'onglets ---------- */
+.rail{position:fixed; right:0; top:0; bottom:var(--banner); width:var(--rail); z-index:40; display:flex; flex-direction:column;
+  justify-content:safe center; gap:3px; padding:8px 0;
+  /* Nombreux documents (14/12/2026) : le rail défile (molette, glisser au doigt, barre fine) ; les boutons ▲ ▼
+     apparaissent seulement s'il déborde. */
+  overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:var(--encre) transparent}
+.rail .tab{flex:none}
+.rail-fleche{position:fixed; right:0; width:var(--rail); z-index:41; height:26px; border:1.5px solid var(--encre);
+  background:var(--fond-bandeau); color:var(--jaune); font:700 .8rem/1 var(--f-titre); cursor:pointer; display:none}
+.rail-fleche.haut{top:0}
+.rail-fleche.bas{bottom:var(--banner)}
+body.rail-deborde .rail-fleche{display:block}
+body.rail-deborde .rail{top:26px; bottom:calc(var(--banner) + 26px)}
+.rail-fleche[disabled]{opacity:.35; cursor:default}
+.rail .grp{height:14px}
+.tab{display:block; width:100%; border:1.5px solid var(--encre); border-right:0; background:var(--papier); color:var(--encre);
+  font:700 .9rem/1 var(--f-titre); padding:10px 0 10px 4px; cursor:pointer; border-radius:4px 0 0 4px; text-align:center;
+  transform:translateX(6px); transition:transform .15s ease, background .15s}
+.tab.dt{background:var(--jaune); color:var(--sur-jaune)}
+.tab:hover{transform:translateX(0)}
+.tab[aria-selected="true"]{transform:translateX(0); background:var(--fond-bandeau); color:var(--jaune)}
+@media (max-width:760px){ .rail,.rail-fleche{display:none!important} }
+
+/* ---------- panneau documents ---------- */
+#docpanel{position:fixed; top:0; bottom:var(--banner); right:var(--rail); width:var(--panel); z-index:45; background:var(--papier);
+  border-left:2px solid var(--encre); box-shadow:-10px 0 28px rgba(28,37,48,.18); display:flex; flex-direction:column;
+  transform:translateX(calc(100% + var(--rail) + 20px)); transition:transform .25s ease; visibility:hidden}
+body.panel-open #docpanel{transform:none; visibility:visible}
+@media (max-width:1180px){ :root{--panel:min(720px, calc(100vw - var(--rail) - 40px))} }
+@media (max-width:760px){ #docpanel{right:0; width:100vw} }
+.dp-head{display:flex; align-items:center; gap:8px; padding:8px 10px; border-bottom:1.5px solid var(--encre); background:var(--fond-attenue); flex-wrap:wrap}
+.dp-head h3{margin:0; font:700 1.05rem/1.2 var(--f-titre); flex:1; min-width:180px}
+.dp-head h3 small{display:block; font:500 .78rem var(--f-titre); color:var(--encre-2)}
+.dp-head button{border:1px solid var(--trait); background:var(--fond); padding:4px 9px; cursor:pointer; border-radius:2px}
+.dp-tabs{display:flex; gap:3px; padding:6px 10px; border-bottom:1px solid var(--trait-fin); overflow-x:auto}
+.dp-tabs button{border:1px solid var(--trait); background:var(--fond); font:700 .82rem var(--f-titre); padding:3px 8px; cursor:pointer; white-space:nowrap; border-radius:2px}
+.dp-tabs button[aria-selected="true"]{background:var(--fond-bandeau); color:var(--jaune); border-color:var(--fond-bandeau)}
+.dp-body{flex:1; overflow:auto; padding:12px; --z:1; background:var(--fond-docs)}
+.doc{display:none}
+.doc.active{display:block}
+.doc .doc-img{display:block; width:calc(var(--z) * min(100%, var(--w, 100%))); max-width:none; background:var(--fond-image); border:1px solid var(--trait-fin); margin:0 auto 8px}
+.doc .doc-text{background:var(--fond); padding:6px 16px; width:calc(var(--z) * 100%); margin:0 auto 8px; font-size:calc(var(--z) * .95rem)}
+.doc .doc-text h3{font:700 1.1rem var(--f-titre)}
+.doc .doc-cap{width:calc(var(--z) * 100%); margin:-2px auto 10px; font-size:.85rem; color:var(--encre-2); background:var(--fond); padding:4px 10px}
+dl.steps dt{font:700 .98rem var(--f-titre); margin-top:10px}
+dl.steps dd{margin:2px 0 0 0}
+
+/* ---------- bandeau de note ---------- */
+.banner{position:fixed; left:0; right:0; bottom:0; height:var(--banner); z-index:50; background:var(--fond-bandeau); color:#fff;
+  display:flex; align-items:center; gap:18px; padding:0 calc(var(--rail) + 14px) 0 18px; border-top:3px solid var(--jaune)}
+.banner .score{font:700 1.7rem/1 var(--f-titre); color:var(--jaune); min-width:5.5ch; white-space:nowrap}
+.banner .score small{font-size:.95rem; color:#fff}
+.banner .lab{font:600 .8rem/1.15 var(--f-titre); color:#C9D1D8}
+.banner .count{font-size:.9rem; color:#E7EBEE}
+.banner .spacer{flex:1}
+.banner .btn-docs{display:none; background:var(--jaune); color:var(--sur-jaune); border:0; padding:8px 12px; font:700 .9rem var(--f-titre); border-radius:2px; cursor:pointer}
+@media (max-width:760px){ .banner{padding:0 12px; gap:10px} .banner .btn-docs{display:block} .banner .count{font-size:.78rem} }
+
+/* ---------- auto-évaluation des tracés ---------- */
+.selfeval{margin:12px 0 4px; border:1.5px solid var(--bleu); background:var(--bleu-pale); padding:10px 14px}
+.selfeval[hidden]{display:none}
+.se-title{margin:0 0 2px; font:700 1rem var(--f-titre)}
+.se-lead{margin:0 0 8px; font-size:.9rem; color:var(--encre-2)}
+.se-item{display:flex; gap:8px; align-items:flex-start; padding:4px 0; border-top:1px solid rgba(31,95,168,.18); cursor:pointer; font-size:.94rem}
+.se-item input{margin-top:.25rem; width:17px; height:17px; flex:0 0 auto; accent-color:var(--bleu)}
+.se-item input:disabled{cursor:default}
+.se-foot{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:10px}
+.se-score{font-weight:700; color:var(--bleu)}
+.sketch.is-ok{border-left-color:var(--vert)} .sketch.is-half{border-left-color:var(--orange)} .sketch.is-ko{border-left-color:var(--rouge)}
+
+/* ---------- récapitulatif ---------- */
+.recap{background:var(--papier); border:2px solid var(--encre); margin:0 0 36px; padding:0 0 18px}
+.recap-head{border-bottom:2px solid var(--encre); padding:14px 20px 12px; background:var(--fond-attenue)}
+.recap-head h2{margin:0 0 4px; font:700 1.5rem var(--f-titre)}
+.recap-head p{margin:0; max-width:74ch}
+.recap-wrap{overflow-x:auto; padding:14px 20px 0}
+.recap-table{min-width:620px}
+.recap-table th[scope="row"]{font-weight:600; text-align:left}
+.recap-table td,.recap-table th{vertical-align:middle}
+.recap-table .rc-note{font:700 1.05rem var(--f-titre); text-align:right; white-space:nowrap}
+.recap-table thead th{white-space:nowrap}
+.recap-table td:nth-child(2),.recap-table td:nth-child(3),.recap-table td:nth-child(6){white-space:nowrap}
+.recap-table th[scope="row"]{width:38%}
+.recap-table tfoot th{background:var(--fond-bandeau); color:#fff; font:700 1.1rem var(--f-titre); border-color:var(--fond-bandeau)}
+.recap-table tfoot th.final-note{color:var(--jaune); text-align:right; white-space:nowrap}
+.recap .final-detail{padding:8px 20px 0; margin:0; max-width:80ch}
+.recap-foot{display:flex; gap:12px; align-items:center; flex-wrap:wrap; padding:14px 20px 0}
+.recap-foot .btn{padding:10px 18px; font-size:1.02rem}
+
+@media (prefers-reduced-motion:reduce){ *{transition:none!important; animation:none!important} }
+
+/* ---------- impression ---------- */
+@media print{
+  @page{size:A4; margin:12mm}
+  :root{--banner:0px}
+  body{background:#fff; padding:0; font-size:10.5pt}
+  .rail,.rail-fleche,#docpanel,.banner,.btn,.sk-toolbar,.sk-stage,.sk-foot,.fast-foot button,.se-foot,.no-print,.q-msg,.sk-corr-toggle{display:none!important}
+  .print-only{display:block!important}
+  span.print-only{display:inline!important}
+  .page{max-width:none; margin:0!important; padding:0}
+  .part{border:0; margin:0 0 8mm; break-before:auto}
+  .part-head{break-after:avoid}
+  .qbar{break-after:avoid}
+  .q{break-inside:avoid}
+  .q-row .q-status{display:none!important}
+  .q-expl,.q-expl[hidden],.sketch .q-expl[hidden]{display:block!important; background:#fff}
+  .q-unit-msg[hidden]{display:none!important}
+  .q-expl[data-chiffre],.selfeval[data-chiffre]{display:none!important}
+  .q-input{border:1px solid #555!important}
+  .fast-wrap{overflow:visible}
+  .fast{min-width:0; grid-template-columns:120px 16px 100px 16px 1fr 12px 160px; font-size:8pt}
+  .sk-print{display:block!important; width:auto; max-width:100%; max-height:115mm; border:1px solid #999; margin:2px 0 6px; break-inside:avoid}
+  .sk-print:not([src]),.sk-print[src=""]{display:none!important}
+  .sk-print-wrap{display:grid!important; grid-template-columns:1fr; gap:4px}
+  .sk-print-wrap p{margin:2px 0; font:600 9pt var(--f-titre); break-after:avoid}
+  .cor-imgs img{max-height:120mm; width:auto}
+  .print-summary{border:2px solid #000; padding:6px 10px; margin:0 0 6mm}
+  .print-summary strong{font-size:14pt}
+  .selfeval{background:#fff!important; border:1px solid #666; break-inside:avoid}
+  .se-lead{display:none}
+  .recap{break-before:page; border:1.5px solid #000}
+  .recap-head{background:#fff}
+  .recap-wrap{overflow:visible; padding:8px 10px 0}
+  .recap-table{min-width:0; font-size:9.5pt}
+  .recap-table tfoot th{background:#000!important; color:#fff!important; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .recap-foot{display:none}
+  a{color:inherit}
+}
+
+
+/* ==================== PAGE D'ACCUEIL ==================== */
+body.no-mode .page,body.no-mode .rail,body.no-mode .rail-fleche,body.no-mode .banner,body.no-mode #docpanel{display:none!important}
+body.no-mode{padding-bottom:0}
+body:not(.no-mode) #home{display:none}
+#home{min-height:100vh; padding:32px 20px 48px}
+.home-inner{max-width:1040px; margin:0 auto}
+.home-head{background:var(--papier); border:2px solid var(--encre); border-left:10px solid var(--jaune); padding:20px 24px}
+#home h1{margin:0 0 8px; font:700 clamp(1.7rem,4vw,2.6rem)/1.06 var(--f-titre); letter-spacing:-.01em}
+.home-sub{margin:0; max-width:78ch; color:var(--encre-2)}
+.home-hero{margin:18px 0 0; background:var(--papier); border:1px solid var(--trait); padding:10px}
+.home-hero img{display:block; width:100%; height:auto}
+.home-hero figcaption{margin-top:6px; padding:0 4px}
+.home-facts{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:14px 0 26px}
+.home-facts div{background:var(--fond-bandeau); color:#fff; padding:10px 14px}
+.home-facts b{display:block; font:700 1.25rem var(--f-titre); color:var(--jaune)}
+.home-facts span{font-size:.85rem; color:#D7DDE2}
+@media (max-width:820px){ .home-facts{grid-template-columns:repeat(2,1fr)} }
+.home-choose{font:700 1.4rem var(--f-titre); margin:0 0 12px}
+.modes{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+@media (max-width:820px){ .modes{grid-template-columns:1fr} }
+.mode-card{background:var(--papier); border:2px solid var(--encre); padding:18px 20px 20px; display:flex; flex-direction:column}
+.mode-card.exam{border-color:var(--bleu)}
+.mc-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:2px}
+.mc-tag{font:700 .74rem var(--f-titre); background:var(--jaune); color:var(--sur-jaune); padding:2px 8px; letter-spacing:.04em}
+.mode-card.exam .mc-tag{background:var(--bleu); color:var(--sur-bleu)}
+.mode-card h3{margin:0; font:700 1.35rem var(--f-titre)}
+.mc-lead{margin:2px 0 8px; font-weight:600; color:var(--encre-2)}
+.mode-card ul{margin:0 0 16px; padding-left:1.1rem}
+.mode-card li{margin:.3rem 0}
+.mode-card .btn{margin-top:auto; align-self:flex-start; padding:11px 18px; font-size:1.02rem}
+.mode-card.exam .btn{background:var(--bleu); border-color:var(--bleu); color:var(--sur-bleu)}
+.mode-card.exam .btn:hover{background:var(--bleu-survol)}
+.home-note{margin:18px 0 0}
+
+/* ==================== MODES ==================== */
+body:not(.mode-training) .only-training,body:not(.mode-exam) .only-exam{display:none}
+.print-nograde{display:none}
+.mode-exam .btn-validate,.mode-exam .btn-fast,.mode-exam .btn-sketch,
+.mode-exam:not(.graded) .exam-only-hide{display:none!important}
+.mode-exam:not(.graded) .score-block,.mode-training .exam-block,.mode-exam.graded .exam-block{display:none}
+.mode-exam:not(.graded) #recap-graded,.mode-exam:not(.graded) #recap-foot,
+.mode-exam.graded #exam-submit-wrap,.mode-training #exam-submit-wrap{display:none}
+.banner .exam-state{font:700 1.05rem var(--f-titre); color:var(--jaune)}
+#exam-submit-wrap{padding:16px 20px 4px}
+.es-lead{margin:0 0 10px; max-width:74ch}
+.btn-exam{background:var(--bleu); border-color:var(--bleu); color:var(--sur-bleu); padding:12px 20px; font-size:1.05rem}
+.btn-exam:hover{background:var(--bleu-survol)}
+.es-warn{margin:8px 0 0; color:var(--rouge); font-weight:600}
+.es-warn:empty{display:none}
+
+/* ==================== CHRONOMÈTRE ==================== */
+.timer-block{padding-left:4px}
+.banner .timer{font:700 1.3rem/1 var(--f-titre); color:#fff; font-variant-numeric:tabular-nums}
+.banner .timer.over{color:var(--jaune)}
+@media (max-width:760px){ .banner .count{display:none} }
+
+@media print{
+  #home{display:none!important}
+  body:not(.corrections-open) .print-note-line{display:none!important}
+  body:not(.corrections-open) .print-nograde{display:block!important; font-weight:600}
+  .banner{display:none!important}
+  body:not(.corrections-open) .q-expl,body:not(.corrections-open) .selfeval,
+  body:not(.corrections-open) .sk-print-corr{display:none!important}
+  body:not(.corrections-open) #recap-graded{display:none!important}
+  #exam-submit-wrap{display:none!important}
+}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+<!-- FICHE INTÉGRÉE : invisible, lue par le site au dépôt (format : production/FICHE-INTEGREE.md). À remplir :
+     type ("annale" ou "exercice"), id (3 à 6 mots, minuscules sans accents, tirets ; celui d'une fiche existante en
+     fait une nouvelle version), titre et presentation en entier, filières, thème, notions, source d'une annale…
+     Un champ laissé vide est déduit par le site (identifiant tiré du titre, titre du h1, etc.). -->
+<script type="application/json" id="fiche-industrie-education">{
+  "format": 1,
+  "type": "exercice",
+  "id": "exercices-conversion-decimal-binaire-hexadecimal",
+  "titre": "S'entraîner à convertir : décimal, binaire, hexadécimal",
+  "presentation": "S'entraîner aux quatre méthodes de conversion sur des nombres de 0 à 255 : binaire vers décimal, décimal vers binaire, binaire vers hexadécimal, hexadécimal vers binaire, puis entre décimal et hexadécimal. 5 parties, 22 questions corrigées pas à pas.",
+  "publics": [
+    "si",
+    "sti2d",
+    "bac-pro-mspc",
+    "bts-ms"
+  ],
+  "theme": "numerique",
+  "notions": [],
+  "notions_proposees": [],
+  "duree_min": 40,
+  "collection": "numeration",
+  "source": {
+    "editeur": "industrie.education",
+    "url": "",
+    "licence": "oeuvre-personnelle",
+    "reference_autorisation": ""
+  },
+  "requetes": [
+    "exercice conversion binaire décimal",
+    "exercice convertir décimal en binaire corrigé",
+    "exercice binaire hexadécimal corrigé",
+    "s'entraîner conversion hexadécimal",
+    "exercice conversion octet 255"
+  ],
+  "pistes_image": []
+}</script>
+</head>
+<body class="no-mode">
+
+<nav class="rail" aria-label="Mémos">
+  <button type="button" class="tab dt" data-doc="M1" aria-selected="false" title="Les quatre méthodes">M1</button>
+</nav>
+
+<aside id="docpanel" aria-label="Mémos" aria-hidden="true">
+  <div class="dp-head">
+    <h3 id="dp-title">Mémos</h3>
+    <button type="button" id="dp-out" aria-label="Réduire">−</button><span id="dp-zoom" class="small">100 %</span>
+    <button type="button" id="dp-in" aria-label="Agrandir">+</button>
+    <button type="button" id="dp-fit">Ajuster</button>
+    <button type="button" id="dp-close">Fermer</button>
+  </div>
+  <div class="dp-tabs" role="tablist" aria-label="Choisir un mémo">
+    <button type="button" data-doc="M1" aria-selected="false">M1</button>
+  </div>
+  <div class="dp-body">
+    <section class="doc" id="doc-M1" data-title="M1 : Les quatre méthodes" data-kind="Mémo">
+      <div class="doc-text"><h3>Les quatre méthodes</h3><p><strong>Avant de commencer :</strong> écris de mémoire, sur ton brouillon, le tableau des puissances de 2 (128, 64, 32, 16, 8, 4, 2, 1) et la correspondance binaire et hexadécimal de 0 à 15.</p><h4>1. Binaire vers décimal</h4><ol><li>On dessine un tableau des puissances de 2.</li><li>On aligne les bits sous le tableau et on additionne les puissances de 2 qui sont au-dessus d'un 1.</li></ol><h4>2. Décimal vers binaire</h4><ol><li>On dessine un tableau des puissances de 2.</li><li>On soustrait la plus grande puissance de 2 possible et on retient la différence ; on recommence jusqu'à une différence nulle.</li></ol><h4>3. Binaire vers hexadécimal</h4><ol><li>On regroupe les bits par 4, en partant de la droite.</li><li>On convertit chaque groupe en un chiffre hexadécimal.</li><li>On met les chiffres bout à bout.</li></ol><h4>4. Hexadécimal vers binaire</h4><ol><li>On convertit chaque chiffre hexadécimal en 4 bits.</li><li>On met les groupes de 4 bits bout à bout.</li></ol><p>Entre décimal et hexadécimal, on passe par le binaire.</p></div>
+    </section>
+  </div>
+</aside>
+
+<section id="home" aria-labelledby="home-title">
+  <div class="home-inner">
+    <header class="home-head">
+      <h1 id="home-title">S&#x27;entraîner à convertir : décimal, binaire, hexadécimal</h1>
+      <p class="home-sub">22 conversions de nombres de 0 à 255, rangées par méthode. Commence par écrire de mémoire le tableau des puissances de 2 et la correspondance binaire et hexadécimal sur ton brouillon, comme le jour de l'évaluation.</p>
+    </header>
+    <figure class="home-hero">
+      <div class="nu-hero" role="img" aria-label="Exemple de conversion : 213 en décimal vaut 11010101 en binaire et D5 en hexadécimal"><p class="nu-big"><span class="d">213<sub>(10)</sub></span> = <span class="b">1101 0101<sub>(2)</sub></span> = <span class="h">D5<sub>(16)</sub></span></p></div>
+      <figcaption class="small">22 conversions de nombres de 0 à 255, corrigées pas à pas.</figcaption>
+    </figure>
+    <div class="home-facts">
+      <div><b>5 parties</b><span>une par méthode de conversion</span></div>
+      <div><b>40 min</b><span>durée conseillée, qui fixe la pondération</span></div>
+      <div><b>1 mémo</b><span>M1 consultable à tout moment</span></div>
+      <div><b>22 questions</b><span>corrigées et expliquées</span></div>
+    </div>
+    <h2 class="home-choose">Choisis ton mode de travail</h2>
+    <div class="modes">
+      <article class="mode-card">
+        <div class="mc-head"><span class="mc-tag">Mode 1</span><h3>Mode entraînement</h3></div>
+        <p class="mc-lead">Pour apprendre en avançant, question par question.</p>
+        <ul><li>Chaque question se valide isolément ; la démarche corrigée s'affiche aussitôt.</li>
+          <li>La note pondérée s'actualise en continu dans le bandeau.</li>
+          <li>Les documents et le chronomètre restent disponibles, sans contrainte de temps.</li></ul>
+        <button type="button" class="btn btn-mode" data-mode="training">Commencer l'entraînement</button>
+      </article>
+      <article class="mode-card exam">
+        <div class="mc-head"><span class="mc-tag">Mode 2</span><h3>Mode examen</h3></div>
+        <p class="mc-lead">Pour se placer dans les conditions de l'évaluation.</p>
+        <ul><li>Aucune correction et aucune note pendant la composition ; les réponses restent modifiables.</li>
+          <li>Le chronomètre tourne, à comparer à la durée conseillée.</li>
+          <li>En fin de sujet, le bouton « J'ai fini, je fais corriger ma copie » dévoile d'un coup les corrections, les notes par partie et la note globale.</li></ul>
+        <button type="button" class="btn btn-mode" data-mode="exam">Composer en mode examen</button>
+      </article>
+    </div>
+    <p class="home-note small">Le mode se choisit une seule fois : pour en changer, recharge la page. Rien n'est enregistré sur l'ordinateur.</p>
+        <p class="home-note small home-credit">Exercice rédigé par industrie.education.</p>
+  </div>
+</section>
+
+<main class="page">
+  <section class="print-only print-summary">
+    <p>Élève : <span class="print-nom"></span> | Copie imprimée le <span class="print-date"></span></p>
+    <p>Mode : <span class="print-mode"></span> | Temps de rédaction : <strong class="print-time"></strong> (durée conseillée : 40 min)</p>
+    <p class="print-note-line">Note finale pondérée : <strong class="final-note"></strong></p>
+    <p class="print-nograde">Copie non corrigée : les corrections et la note n'apparaissent qu'après la remise de la copie en mode examen.</p>
+  </section>
+
+  <header class="cartouche">
+    <div class="title">
+      <h1>S&#x27;entraîner à convertir : décimal, binaire, hexadécimal</h1>
+      <p>22 questions de conversion, réparties en 5 parties pondérées par leur durée.</p></div>
+    <div class="nom"><label for="nom-eleve">Nom et prénom</label><input id="nom-eleve" type="text" autocomplete="name"></div>
+  </header>
+
+  <div class="consignes">
+    <p class="only-training"><strong>Mode entraînement.</strong> Lis chaque partie, puis réponds aux questions et clique sur « Valider » : une réponse validée est définitive et son explication s'affiche aussitôt.</p>
+    <p class="only-exam"><strong>Mode examen.</strong> Réponds à toutes les questions sans correction ni note : tes réponses restent modifiables jusqu'au bout. Le bouton « J'ai fini, je fais corriger ma copie », en fin de page, dévoile d'un coup les explications et la note.</p>
+    <p>Avant la première question, écris de mémoire sur ton brouillon le tableau des puissances de 2 et la correspondance binaire et hexadécimal de 0 à 15. Les réponses binaires s'écrivent sur 8 bits (des 0 et des 1, sans espace), les réponses hexadécimales avec les chiffres 0 à 9 et les lettres A à F.</p>
+    <p>Les mémos (M1) s'ouvrent avec les onglets sur le bord droit.</p>
+  </div>
+
+  <section class="part" id="partie-1" aria-labelledby="t-partie-1">
+    <header class="part-head"><div class="part-num" aria-hidden="true">1</div>
+      <div><h2 id="t-partie-1"><span class="sr-only">Partie 1 : </span>Du binaire vers le décimal</h2>
+        <div class="duree">Durée conseillée : 8 min · Barème : 5 points, soit 20,0 % de la note</div></div></header>
+    <div class="part-body">
+      <style>
+.nu-wrap{overflow-x:auto; margin:10px 0; -webkit-overflow-scrolling:touch}
+.nu-cap{font:700 .95rem var(--f-titre); color:var(--orange); margin:14px 0 4px}
+table.nu{border-collapse:collapse; font-variant-numeric:tabular-nums; margin:0 auto}
+table.nu th,table.nu td{border:1px solid var(--trait); padding:3px 6px; text-align:center; min-width:2.3em}
+table.nu thead th{background:var(--orange-pale); color:var(--encre); font:600 .85rem var(--f-titre); line-height:1.25}
+table.nu thead th small{display:block; font:400 .8rem var(--f-texte); color:var(--encre-2)}
+table.nu td{background:var(--fond); font:600 1rem var(--f-texte)}
+table.nu td.on{background:var(--bleu-pale); color:var(--bleu)}
+table.nu caption{caption-side:top; font:600 .85rem var(--f-titre); background:var(--bleu); color:var(--sur-bleu); padding:3px 8px}
+.nu-res{display:inline-block; border:1px solid var(--trait); background:var(--fond-donnees); padding:6px 14px; margin:8px 0}
+.nu-res b{color:var(--rouge)}
+.nu-chaine{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0}
+.nu-chaine span{border:1px solid var(--trait); background:var(--orange-pale); padding:3px 8px; font-variant-numeric:tabular-nums}
+.nu-chaine i{font-style:normal; color:var(--rouge)}
+.nu-groupes{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:8px 0}
+.nu-g{display:flex; flex-direction:column; align-items:center; gap:4px}
+.nu-g .nu-calc{border:1px solid var(--trait); background:var(--fond-donnees); padding:3px 10px; font-variant-numeric:tabular-nums}
+.nu-fleche{color:var(--bleu); font-weight:700}
+.nu-par-coeur{border:2px solid var(--orange); background:var(--fond-donnees); padding:8px 14px; margin:12px 0}
+.nu-par-coeur .data-title{font:700 1.05rem var(--f-titre); color:var(--orange)}
+.nu-w{border:1px dashed var(--bleu); background:var(--fond-attenue); padding:10px 14px; margin:14px 0}
+.nu-w .nu-w-t{font:700 .95rem var(--f-titre); color:var(--bleu); margin:0 0 6px}
+.nu-w button.nu-bit{min-width:2.3em; min-height:2.3em; font:700 1rem var(--f-texte); border:1px solid var(--trait); background:var(--fond); color:var(--encre); cursor:pointer; padding:0}
+.nu-w button.nu-bit[aria-pressed="true"]{background:var(--bleu); color:var(--sur-bleu); border-color:var(--bleu)}
+.nu-w button.nu-act{font:600 .9rem var(--f-texte); border:1px solid var(--bleu); background:var(--fond); color:var(--bleu); padding:5px 12px; cursor:pointer; margin:4px 6px 4px 0}
+.nu-w button.nu-act:hover{background:var(--bleu-pale)}
+.nu-w button:focus-visible,.nu-w input:focus-visible{outline:3px solid var(--bleu); outline-offset:2px}
+.nu-w input{font:600 1rem var(--f-texte); border:1px solid var(--trait); background:var(--fond); color:var(--encre); padding:4px 6px}
+.nu-w input.nu-in{width:5.2em; text-align:center}
+.nu-w input.nu-cell{width:3.2em; text-align:center; padding:2px}
+.nu-w input.nu-cell.bon{border-color:var(--vert); background:var(--vert-pale)}
+.nu-w input.nu-cell.faux{border-color:var(--rouge); background:var(--rouge-pale)}
+.nu-w .nu-out{min-height:1.5em}
+.nu-w .nu-msg{font-weight:600}
+.nu-w .nu-msg.bon{color:var(--vert)}
+.nu-w .nu-msg.faux{color:var(--rouge)}
+.nu-hero{background:var(--fond); padding:12px 6px; text-align:center}
+.nu-hero .nu-big{font:700 clamp(1.2rem,4.5vw,2rem) var(--f-titre); letter-spacing:.04em; font-variant-numeric:tabular-nums}
+.nu-hero .nu-big span{display:inline-block; margin:0 .3em}
+.nu-hero .d{color:var(--encre)} .nu-hero .b{color:var(--bleu)} .nu-hero .h{color:var(--rouge)}
+@media print{ .nu-w{display:none!important} }
+</style>
+      <p>Applique la méthode 1 : tableau des puissances de 2, puis somme des puissances placées au-dessus d'un 1.</p>
+        <div class="q" id="q1_1" data-q="q1_1">
+          <p class="q-stem"><span class="q-num">Q1.1</span> <strong>Convertis 00101101<sub>(2)</sub> en décimal.</strong></p>
+          <p class="q-hint" id="h-q1_1">Saisis le nombre décimal.</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q1_1" aria-label="Réponse Q1.1" aria-describedby="h-q1_1" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q1_2" data-q="q1_2">
+          <p class="q-stem"><span class="q-num">Q1.2</span> <strong>Convertis 10010110<sub>(2)</sub> en décimal.</strong></p>
+          <p class="q-hint" id="h-q1_2">Saisis le nombre décimal.</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q1_2" aria-label="Réponse Q1.2" aria-describedby="h-q1_2" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q1_3" data-q="q1_3">
+          <p class="q-stem"><span class="q-num">Q1.3</span> <strong>Convertis 11001100<sub>(2)</sub> en décimal.</strong></p>
+          <p class="q-hint" id="h-q1_3">Saisis le nombre décimal.</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q1_3" aria-label="Réponse Q1.3" aria-describedby="h-q1_3" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q1_4" data-q="q1_4">
+          <p class="q-stem"><span class="q-num">Q1.4</span> <strong>Convertis 01111111<sub>(2)</sub> en décimal.</strong></p>
+          <p class="q-hint" id="h-q1_4">Saisis le nombre décimal.</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q1_4" aria-label="Réponse Q1.4" aria-describedby="h-q1_4" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q1_5" data-q="q1_5">
+          <p class="q-stem"><span class="q-num">Q1.5</span> <strong>Convertis 11100011<sub>(2)</sub> en décimal.</strong></p>
+          <p class="q-hint" id="h-q1_5">Saisis le nombre décimal.</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q1_5" aria-label="Réponse Q1.5" aria-describedby="h-q1_5" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+    </div>
+  </section>
+
+  <section class="part" id="partie-2" aria-labelledby="t-partie-2">
+    <header class="part-head"><div class="part-num" aria-hidden="true">2</div>
+      <div><h2 id="t-partie-2"><span class="sr-only">Partie 2 : </span>Du décimal vers le binaire</h2>
+        <div class="duree">Durée conseillée : 10 min · Barème : 5 points, soit 25,0 % de la note</div></div></header>
+    <div class="part-body">
+      <p>Applique la méthode 2 : soustrais la plus grande puissance de 2 possible, jusqu'à une différence nulle.</p>
+        <div class="q" id="q2_1" data-q="q2_1">
+          <p class="q-stem"><span class="q-num">Q2.1</span> <strong>Convertis 19<sub>(10)</sub> en binaire sur 8 bits.</strong></p>
+          <p class="q-hint" id="h-q2_1">Saisis le nombre binaire sur 8 bits (des 0 et des 1, sans espace).</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q2_1" aria-label="Réponse Q2.1" aria-describedby="h-q2_1" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q2_2" data-q="q2_2">
+          <p class="q-stem"><span class="q-num">Q2.2</span> <strong>Convertis 100<sub>(10)</sub> en binaire sur 8 bits.</strong></p>
+          <p class="q-hint" id="h-q2_2">Saisis le nombre binaire sur 8 bits (des 0 et des 1, sans espace).</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q2_2" aria-label="Réponse Q2.2" aria-describedby="h-q2_2" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q2_3" data-q="q2_3">
+          <p class="q-stem"><span class="q-num">Q2.3</span> <strong>Convertis 170<sub>(10)</sub> en binaire sur 8 bits.</strong></p>
+          <p class="q-hint" id="h-q2_3">Saisis le nombre binaire sur 8 bits (des 0 et des 1, sans espace).</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q2_3" aria-label="Réponse Q2.3" aria-describedby="h-q2_3" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q2_4" data-q="q2_4">
+          <p class="q-stem"><span class="q-num">Q2.4</span> <strong>Convertis 213<sub>(10)</sub> en binaire sur 8 bits.</strong></p>
+          <p class="q-hint" id="h-q2_4">Saisis le nombre binaire sur 8 bits (des 0 et des 1, sans espace).</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q2_4" aria-label="Réponse Q2.4" aria-describedby="h-q2_4" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q2_5" data-q="q2_5">
+          <p class="q-stem"><span class="q-num">Q2.5</span> <strong>Convertis 254<sub>(10)</sub> en binaire sur 8 bits.</strong></p>
+          <p class="q-hint" id="h-q2_5">Saisis le nombre binaire sur 8 bits (des 0 et des 1, sans espace).</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q2_5" aria-label="Réponse Q2.5" aria-describedby="h-q2_5" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+    </div>
+  </section>
+
+  <section class="part" id="partie-3" aria-labelledby="t-partie-3">
+    <header class="part-head"><div class="part-num" aria-hidden="true">3</div>
+      <div><h2 id="t-partie-3"><span class="sr-only">Partie 3 : </span>Du binaire vers l&#x27;hexadécimal</h2>
+        <div class="duree">Durée conseillée : 6 min · Barème : 4 points, soit 15,0 % de la note</div></div></header>
+    <div class="part-body">
+      <p>Applique la méthode 3 : groupes de 4 bits en partant de la droite, puis un chiffre hexadécimal par groupe.</p>
+        <div class="q" id="q3_1" data-q="q3_1">
+          <p class="q-stem"><span class="q-num">Q3.1</span> <strong>Convertis 10101111<sub>(2)</sub> en hexadécimal.</strong></p>
+          <p class="q-hint" id="h-q3_1">Saisis le nombre hexadécimal (chiffres 0 à 9 et lettres A à F).</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q3_1" aria-label="Réponse Q3.1" aria-describedby="h-q3_1" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q3_2" data-q="q3_2">
+          <p class="q-stem"><span class="q-num">Q3.2</span> <strong>Convertis 01011010<sub>(2)</sub> en hexadécimal.</strong></p>
+          <p class="q-hint" id="h-q3_2">Saisis le nombre hexadécimal (chiffres 0 à 9 et lettres A à F).</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q3_2" aria-label="Réponse Q3.2" aria-describedby="h-q3_2" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q3_3" data-q="q3_3">
+          <p class="q-stem"><span class="q-num">Q3.3</span> <strong>Convertis 11000011<sub>(2)</sub> en hexadécimal.</strong></p>
+          <p class="q-hint" id="h-q3_3">Saisis le nombre hexadécimal (chiffres 0 à 9 et lettres A à F).</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q3_3" aria-label="Réponse Q3.3" aria-describedby="h-q3_3" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q3_4" data-q="q3_4">
+          <p class="q-stem"><span class="q-num">Q3.4</span> <strong>Convertis 00011110<sub>(2)</sub> en hexadécimal.</strong></p>
+          <p class="q-hint" id="h-q3_4">Saisis le nombre hexadécimal (chiffres 0 à 9 et lettres A à F).</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q3_4" aria-label="Réponse Q3.4" aria-describedby="h-q3_4" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+    </div>
+  </section>
+
+  <section class="part" id="partie-4" aria-labelledby="t-partie-4">
+    <header class="part-head"><div class="part-num" aria-hidden="true">4</div>
+      <div><h2 id="t-partie-4"><span class="sr-only">Partie 4 : </span>De l&#x27;hexadécimal vers le binaire</h2>
+        <div class="duree">Durée conseillée : 6 min · Barème : 4 points, soit 15,0 % de la note</div></div></header>
+    <div class="part-body">
+      <p>Applique la méthode 4 : 4 bits par chiffre hexadécimal, puis les groupes bout à bout.</p>
+        <div class="q" id="q4_1" data-q="q4_1">
+          <p class="q-stem"><span class="q-num">Q4.1</span> <strong>Convertis 3C<sub>(16)</sub> en binaire sur 8 bits.</strong></p>
+          <p class="q-hint" id="h-q4_1">Saisis le nombre binaire sur 8 bits (des 0 et des 1, sans espace).</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q4_1" aria-label="Réponse Q4.1" aria-describedby="h-q4_1" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q4_2" data-q="q4_2">
+          <p class="q-stem"><span class="q-num">Q4.2</span> <strong>Convertis 9D<sub>(16)</sub> en binaire sur 8 bits.</strong></p>
+          <p class="q-hint" id="h-q4_2">Saisis le nombre binaire sur 8 bits (des 0 et des 1, sans espace).</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q4_2" aria-label="Réponse Q4.2" aria-describedby="h-q4_2" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q4_3" data-q="q4_3">
+          <p class="q-stem"><span class="q-num">Q4.3</span> <strong>Convertis E7<sub>(16)</sub> en binaire sur 8 bits.</strong></p>
+          <p class="q-hint" id="h-q4_3">Saisis le nombre binaire sur 8 bits (des 0 et des 1, sans espace).</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q4_3" aria-label="Réponse Q4.3" aria-describedby="h-q4_3" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q4_4" data-q="q4_4">
+          <p class="q-stem"><span class="q-num">Q4.4</span> <strong>Convertis 41<sub>(16)</sub> en binaire sur 8 bits.</strong></p>
+          <p class="q-hint" id="h-q4_4">Saisis le nombre binaire sur 8 bits (des 0 et des 1, sans espace).</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q4_4" aria-label="Réponse Q4.4" aria-describedby="h-q4_4" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+    </div>
+  </section>
+
+  <section class="part" id="partie-5" aria-labelledby="t-partie-5">
+    <header class="part-head"><div class="part-num" aria-hidden="true">5</div>
+      <div><h2 id="t-partie-5"><span class="sr-only">Partie 5 : </span>Entre décimal et hexadécimal</h2>
+        <div class="duree">Durée conseillée : 10 min · Barème : 4 points, soit 25,0 % de la note</div></div></header>
+    <div class="part-body">
+      <p>Passe par le binaire : méthodes 2 puis 3 dans un sens, méthodes 4 puis 1 dans l'autre.</p>
+        <div class="q" id="q5_1" data-q="q5_1">
+          <p class="q-stem"><span class="q-num">Q5.1</span> <strong>Convertis 92<sub>(10)</sub> en hexadécimal.</strong></p>
+          <p class="q-hint" id="h-q5_1">Saisis le nombre hexadécimal (chiffres 0 à 9 et lettres A à F).</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q5_1" aria-label="Réponse Q5.1" aria-describedby="h-q5_1" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q5_2" data-q="q5_2">
+          <p class="q-stem"><span class="q-num">Q5.2</span> <strong>Convertis 237<sub>(10)</sub> en hexadécimal.</strong></p>
+          <p class="q-hint" id="h-q5_2">Saisis le nombre hexadécimal (chiffres 0 à 9 et lettres A à F).</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q5_2" aria-label="Réponse Q5.2" aria-describedby="h-q5_2" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q5_3" data-q="q5_3">
+          <p class="q-stem"><span class="q-num">Q5.3</span> <strong>Convertis B4<sub>(16)</sub> en décimal.</strong></p>
+          <p class="q-hint" id="h-q5_3">Saisis le nombre décimal.</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q5_3" aria-label="Réponse Q5.3" aria-describedby="h-q5_3" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+        <div class="q" id="q5_4" data-q="q5_4">
+          <p class="q-stem"><span class="q-num">Q5.4</span> <strong>Convertis 6E<sub>(16)</sub> en décimal.</strong></p>
+          <p class="q-hint" id="h-q5_4">Saisis le nombre décimal.</p>
+          <div class="q-row">
+            <input type="text" class="q-input" id="in-q5_4" aria-label="Réponse Q5.4" aria-describedby="h-q5_4" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-validate">Valider</button>
+            <span class="q-status" aria-live="polite"></span>
+            <span class="print-only pstat">Non validée : comptée fausse</span>
+          </div>
+          <p class="q-msg" role="alert"></p>
+          <div class="q-expl" hidden data-chiffre></div>
+        </div>
+
+    </div>
+  </section>
+
+  <section class="recap" id="recap" aria-labelledby="t-recap">
+    <header class="recap-head"><h2 id="t-recap">Récapitulatif et note finale</h2>
+      <p class="small">Les questions non validées comptent comme fausses. Chaque partie est ramenée sur 20, puis pondérée par sa durée conseillée.</p></header>
+    <div id="exam-submit-wrap">
+      <p class="es-lead">Ta copie n'est pas encore corrigée : aucune réponse n'est verrouillée, tu peux encore revenir sur les questions et les tracés.</p>
+      <button type="button" class="btn btn-exam" id="exam-submit">J'ai fini, je fais corriger ma copie</button>
+      <p class="es-warn" id="exam-warn" role="alert"></p>
+    </div>
+    <div id="recap-graded">
+      <div class="recap-wrap">
+        <table class="t recap-table">
+          <thead><tr><th>Partie</th><th>Durée</th><th>Poids</th><th>Points</th><th>Note /20</th><th>Contribution</th></tr></thead>
+          <tbody id="recap-body"></tbody>
+          <tfoot><tr><th colspan="4">Note globale pondérée</th><th class="final-note"></th><th></th></tr></tfoot>
+        </table>
+      </div>
+      <p class="final-detail small"></p>
+    </div>
+    <div class="recap-foot" id="recap-foot"><button type="button" class="btn btn-print">Imprimer ma copie</button>
+            <button type="button" class="btn ghost no-print" data-ie-signaler hidden>Signaler / commenter</button>
+      <span class="small no-print">L'impression reprend tes réponses, les corrections, tes tracés et ce récapitulatif.</span></div>
+  </section>
+</main>
+
+<footer class="banner" aria-label="Suivi de la composition">
+  <div class="score-block"><div class="lab">Note provisoire</div><div class="score" id="score-val">–<small>/20</small></div></div>
+  <div class="exam-block"><div class="lab">Mode examen</div><div class="exam-state">Note masquée</div></div>
+  <div class="timer-block"><div class="lab">Temps</div><div class="timer" id="timer-val">0:00:00</div></div>
+  <div class="count" id="score-count" aria-live="polite"></div>
+  <div class="spacer"></div>
+  <button type="button" class="btn-docs" id="btn-docs">Documents</button>
+</footer>
+
+<script type="application/json" id="charge-industrie-education">{"v": 2, "k": "2972cf1a0470afb974912d7c923820d0", "q": {"q1_1": "Gnv6+GCsHAX8H1sYa9Y2s9YqbDA3QcCgjvW5BpKbUWyAWKJR0JW98rHR9NhDzkL+HFzFAAd9WnQJzuAi+PLnH1pEnW2cr8y/KsXBSBc6vxYBEnClPfV5WFclzN0eb62cEmVwkqOCwCQCiQB4NHOxOunHrQ5v8RBDkV+yCIkOHR+q/i2fCj3qYMYWGbd8cbT4GEENKYhePD1RvrD/yR2PqWiHgez531taLxwVp8Vt/TZ5UMA4YPAPUbB67WNSpZL677wpcFd86Ax1cYkfaSlBkK+rceEnT3mPgkbDKdLFMAJ9jdp9PF6RWIMBL8BpsdJ0Qg04Um+lifMTC6v/Ar/IWz4OWngYb7+h10cxDD8O/DX74uekQKJ7y7VfMQufGa9kehxOHTA3Sz9bZ1UJQ4xnO7uXuHevPZ1Kb1TE8cVIz7b1AEb9zWmZe43KcAdaXrH5os3ogwQ3Y/+8Vt5IjZLq6Xm90dfCEA+p46l5dVvQ7TZk2qJgSRBJStT7zkzCm+9+5fiQISjnWhN5/Y9jIJaypWBsl5dIkK8hWsadXYRNhehbYxUa6oUKF2C8LWYwpBccSA9M+T7dovulNgd5tymjDNRWRsiONflBGIPsp0/ss19gRhxUAwqJR0StaV1JdI3nZiV6kbWw9vG2sqWcNaaoyRg8olYzTs4drrEIp4jSAywQflSS2Bx6l5qyTI6QzRHV8XJtJEBGuTzZfokjvXX3/gMCx/b0IGdKfkWMcUocdAgH8vnft60ft7FletFuhC5JDW48SULr4SRiFnHePo666Pib2ryCFsJMGBznIdh0x70YwF+Xj3i5/pZtHCB1QK8isUedh0CDVa/yCjf0ZZtuaf+UFX5IJ1ujbi9RM1KzrcG3vpjVDL5RFljZ0OvoNwtmFzP2gc8W/TnNpbcjaBWoM7Mzh9jFnK9gZYzAi9LNiISMMCzaAAAjMghd4Iradx03sLPVijGF2x6IRFcN9+54uXLDH3pAiwrE7FjHSSAuM5i+aD1oecvyyzsNb/Z803a5Dbjysb2dtGwfhh6MttvNfA5sI62zidCbCACfm9pUABPaRgGBzPYLLeV1pMI3ThgLR7Uc1AMoIRMPDR95f7kvnhfXJHIQKmmLKzuW1UFhqwfDFNVHkW1fWKTLcyG6MC40rHyiZ4FUsyfroJikB2QmwhDXIVMl3uSkEq+5SmT97IR5AmI2FK4uSHTUxh5kjSol9K4WS2hAA1IwQORGAh6TF+2m/xHWOTKYr4OY5IblbAj0z9K20QUnVK8PX+HY2IJ7jZzU4dGbfA==", "q1_2": "Qn4JZf/IVz3oMzjiJ0JCLVyQkDARHEy5dEcZoImX/xagT7+gue2NQTKLq5JnevScmaCG6a2JI8abimjAuoG+q6F4W6dW6brR8zReiK/b4zVnhX/Bvh8U8TTifDOyauNOvDVGeSXwiIUwMbu8xtDKj6chfZ63rjinr36XgAvAItq0gSrgJdhEW/rovozbKVE9yLtSe5xTGZeF8l5q9lFMBv8QJyMPOu0wPXBxZnvxlw3a4FUNt8irjFyTONymZBRmPy7qR78jBEhqV9qfPAGDPVwbbKDISKV6glgN2m4ePWEPuQkzZ9Iv6m5vcgttAeQMfHMgn3UoDyJzN3t1iSUfekdYmDa7QB/HGgoS7QvJPxyBQnrmIaZ4+5ZG6OCCnkuY3a82dkD5hcBbxtGIxzCmaCwpe0AGyb7lxNl9ApPeV6IgB34w1+1yAFHSepubsQvsdN5c0lX5mvJT27QGebSp0bq8fd/r75me5L3u3vi7xdVshMMQBr3hqoFG8VX3N2W33lo0Bn3KQOs3ObTUr2o/71PijNtUFl7xCCts87IUI3r+x/iDf3Z67J5Pvc4ePVE7ggQ/GWdRdEkid1F3JsWo+poh9d5OcMNpjyV3uNM1+HLZEuAVCrfA0eViOas5xyeBVAPGCpfw5rAxJFUvNwZbyy8c08XfLABaTBLDSs4oIX5+UpnlL5kE1HlT9Km684vQQNXELHatWx0ES9fhqDN0K1yRwLP4TUWckLuOoFGA69d/ifr+Z3rFlxP7j4SiijKsf1iNo0Jg/bMdVILCsqPCQAgHS8yx/u3G5sGOCsPGaW1vB1R3bmkTeJTUx0EF2pwAUFBgmMzT3gsiTF3dGMo4vRueOP1otV82Lv5dX3D5BbxPJj+q9n5JHD1caAiEO/DOWd3OWEG63G+9e3+PELtOxAUhbiOJFOw2Jgw5aahplgrdhzmxdcI8y/NPu8mOrf+j16Zi0KVr/VetidHju9QL9Pu1wU/iJ2SfCtdB1opadgk/IXsGJ53kUAoaKIzwFMvSpkyBea58caLMJEDtNNFyxTb10f8QHFMRB9jNu4ggsErTGxO2nv6gCRVG4x94y+EDLxSDm0RSPifjXb6/meCe5yt45I3jsAfMbU95S16TC3KOKIrjDHn+zw1SLczCG792OlKI4KChzks7T7MbCOhVrnkZyGcEAFQQS+gy9m4TbXrTEaoE45rPRhxKZFON/CKb+7ZsvoFI6gy4k/6z0NwhnVNviWSlvKGFJ90FEWZ+mIAuT3Bu+q8hJheqxPdm5e7Out7XZPwZkvR0O9Zi", "q1_3": "57bIfPHXT+I3DGEWbHfa3c/V7RFaxrb1py0OwFLWHSWwfu4pa1FEpH2Oi2savLFfTWdH9T0iVL80xMr3grW279cdFQiIIrtIMVUmROX5tVGSCp5e45gqowr2jviQuXHQgxUzZLNKeqOFoHK13y224YW2EHGcqGqPRqP8fQ+qjVLeXAtZ3N/JNSkdCtP9AskgWmLJDgxK4wJgKA21ejMbjWFxoi3deMnNs4hrBLPcDyauoY/lBOIHkjMjNSnKp8tPLAusPt81DRBqsX/7W/jKGPyYV+1cLhlDlvLDQ/Hk2TGMLPDPgnJ0Kyemn512MLpyiO8KUCrM3UgBnIr4ztfWaFG8TigWJROqUXnHiHy/AACTVysgLzz1yCdmz0oURvQpvEJDtNYX9iY38okSJzPIu7AR0gnEsoQN3Xu0vch+bCB1wrtjG42dhCwibQBAaCQVbXfUKYw9zdbSuqffxc3BzIiKaF/8ZgB4R0VKRMPywp+JIp1/Xp7iqzvkqtp2i2taRVR45aRS3/LJ+sXOiGuHleF9f1h0OtB1oUnW5nAMJ3i/xNLMOozdwgkybaD3OILYcch8DTBaH9v3Jqba4MU+fD6bcs842wH4qpTBZFquV/iCtPevKv8+imPgh5rxUA6OLs8BUxjWc6i/QKu2OykY/vhM3aefvNP7jgKW8+h6fgUefG3x0GtaMkXJZlYUttVFOErVWRedVzz95QjRZeAtyojfMwPPdULKqlByHMuDjY6HrenydRxzb1zDfg+c83jhjFSu+zEbsK4sI5EzUZoaSWNU8znGNHAvht2auA4xaw4uaovKKaEISKnLYkeqZZYUqtDHrt76kxvfyPO+FK9AxFHyK92wENHVaM5nsbKDsCHtGp1iTVbhTqEKsICg/lt9YvnTDxcCcC0AWbu2TDd6oXmNJd6ddjLLNmuZ6QZq7CGQrTjN9fIcOPmyR3mEDNOlmOvnbe2JtvyGTW0953UJIk868APKtzcKNb2rAbITiNP4DPupHtXTJxhYCeo5wlpmmkrvynGTGrGaVu5wFnsTFIuq5RwhJtda+qikx/A3T0BxrmlW+cyv6iX/R+4A4V41yaD78g2dxfMhTQbxLccZ9V66Hod7gDEcgTl+0WvJkxZTjGWJujKMekWwFkn/UrnpCUua9k3CJwz1xOt5zZ0RhEp3E8x8rInZwM+IdAdEo5N+CbJ2nefX7YFHYhA6XuBIMRGhO6/YH2Z8XT1aJRymWHUPZe81JO29NVf1X3Z0/WkrVFP/xXVQCvBBzyZWJHgaHqSzUj8PwWXYEXA+", "q1_4": "9Of3M/lQmWIyN2gIAQZ98ldkCV2klykhAwsskFwDzfsSUvjrde9omgFmriSXK/YcwNdbsLqsoko2qBw1ydYP9S9klxKCTAmJ+QOgzi4Kq/G04UIGAKFqrVIlbudphn3GtwVDmJhx5LIEvYKPiZ+aK49cK5tdUs40xYJme/tg+ob8xWYCtW5RFb4hiB12pjNq0EwvS/bt6gcFqG44zpMK2E29X9DeVk0h/dWR3FwSkF8nJdT9286kVsQHozpOlCPZkqJsNeeoBUTZfBdZ20furKb8kXKLCt7ai4OXOE/fB68FPS7AJx6M4GJTNG7UWogK5JcaUyvKkIy1UYsEd7pUt1I38BqG14RwzsSjdMUVV0abCOllok5yJSkQAwCyDR3vvAl9dN2rHGo6J07rRsA00+GWhIYo4dPXt/zEv4Df3ab9+Xe429LIehTwuEmHaroC85FbFJ/F1dO4SXOQoLUXWp1RTaXuW04RYIL+mIIy018oYH1Y2/UvF/3WSOHklok7v7Tir1Ca7Yp2AeMcY8j5jPfaomJSSxomuWazZTw4YMaatFvd4DjhUWIHJROhrrLVNhQphG4S5k8rpvWQ5HlLE3I7vzOMsUpSZWCD9oBV7W4C50qbS0M3Mm7uuraJGxiT3XoSINMxujyQw8Zjpt9DFCqFjGmtlKJ3zPh7X2xxqSEeBlGck4u6jEH1Q7VwczJLTKS/AyHYkgIEZUDakqbRPtI20jUWlJCKxNz445oVki/NIdDbxRb5uQp7PSybzeSDasYRIawPlM6/S6temuY2itN2O40OkbEl3/bERVFNZncXP5usKXj+7wopjY8aI+NoL1AM6pWNUI6HcQWAUmKPwYNMoYLuU6PwoZyoYzNdo4YS6j1rYhLBu6J3raqcnZ5nhkHllMaRKJkY1o+ifVseYee8/vYKtZ5Na/vbojC51ITAC7fWYhZ4jKLpYI4TXM8ciqoMbWnSJWACvKgmg7p4ojqeFobbVTZ6l6SlfSdV2q+4HBpDwsmY1Cq66zbwrvGXnJxw9xunkKNaWpgur3chDb+IshVgm1pHLpR6SScHtiKMO2oa/DGX06nn2X8Ulu/xLNJz/hNQe9+ZewU6AxDyYyZ4lBpE9XMQu/PFlXeflR+MyprdKIiOhO/5kt86Nr5x19ArsUJUElR2mzhS0er+Wevk3XJh28DyVwd3zMdg5dqiEMnjSKwFlhZ+J+9XiU2jh5dNk/qZME4blMHOa3Ro3zCPDno9IzJ9vYye33ucMJoB4gNY3ONZlBNAPW6TkFKOUBo/ZktCP6dYd/JsxCvNeVr6b7G94tR00TbnUQWX", "q1_5": "7VkAOAvnZ+S/cjpLVf1C6aqwcsj1FxXTR5UEELWSYDNufoIZKYmiXhebaZcSYQl96ija81wpwj5S95gThyHeblejW0gZU/Cmhn322YhcY8pc3ib3X1ljdqS/QbCl3ukP+cmqkPGZLDpScAX98/NJOtql1UJ67qru+Su094AhT4na9rt7p567mcqZ1nH0mnC/1vzVH9hL/nGgBnobiH2xe22hy/BiVWGC2rQVDgMC1320widYb2P97q0TPdQhQDnwnYAW66GvWwzpBIXVtvfYyXEYfyJ3znNr80KxOIfyRo8KXQiG1sQmL7iv9IV/Z9R6e4Rkr4ywwjZBf7TwsZVsW7nRv2xw1zLxUi2XVIfQi0mws7c1SmVJdiWdyiDjMy3z9zKAr5w5+CclnSxrN0D6DX2jdBb2cIhSEMLQB9im9gd8My79qLIB4Ud1wUA79KIhlEgx6ekI5lOVvom1qoW7SXPyQYq86qLSXH+3YJmjUD7mM3ikga8R7y9C13aDxBtUr6QZZcEM/Z4UcjihbyjJQ8ZsTSts85fejhcEv4x3JunC7KlVOQWspO7i0mO0ptzKlT2Upc9CBv3FodDle9KMYmbk+9GZe+oRgLRLqIztPUhD9KNbiGwym8mzWoG59MRDgaEYzYsNFXo9JFqRKPcp6V98CSKCI+LQDhuecz/ThTdJQpfLOs6Q+Stl5zDANhVbSzglnAUq6gzx9XN30MQYZjl6+qCdaEEKhKLC73yUyFZrQSfrLTkoo+n311pW13Aofsxf7E//bR11FH+xfWzoUHohbXoO7EXRh3HxP+nBZEEo4MWe4O7kfPdQrR6oMZ91zbncC7q2nVFzLTlMPuSn75Wv3PeB2nc/lpjdtrxCPnBft5XGM/dvFnkRUsgA+WgmXncUVwRtGoMceWCgOLVITevZeRXRJHHJMqbOO3Xb+N0ZBfgqBeLqUY9Nmyds8pDTs1Q8BTX/5OZ4PdVHSduXmQnjPYXm1CZhYs3fS7UIzTze/1K7gXlfdnqvjk6pobFADYDtBr9wcTlGBJH6ZTExHLoPg6N8k8fkmkpS6g4pqMdUP1F1nVQiZdQMJxdq5UKHMR+7Q7Xw8A92hZNHunbO2ire4oCK/AAO7QiMplbfrLLKXdyqN8rdhuha/JbodSfkfWVowJjfW9heJxHxO0QPUO6UBGBa2T9vZfAhTPwXZBKUE5dsyRi9zuJfmEhiFow8F7OO3h0dXQ4G5CHf8dMbCr8jUIDBrFfs8kao519GQMNNyG7ZcmDugREH5JguBZpufg23M39Oj7Jh8jSHRQzVd4fDnQ==", "q2_1": "LZGMTzhzR6i8/bdJpElgete0LPhGMuV689BR2vqKdU1bTr4/iQ0007ov9V7UKwXUQWSNYVkK17B33pxeKg15dQqtHh09SHGLEpB7rxo6Z6rzlVITjUniKr36+933WZAYIO/VJKq5EE3TBn69gg+CKL2kmuj2DwKoL0ETmwEHMQ0US8AHAT6unXT7S4EpuQyiIl5oOpgEP/Nwkse/H1Vs7ac0s2+vkNbj4ZFdvh2y3KUbAh4SKL/MQBhn6QNiiBp4qxIEE+kNKSIGwu7x5lYhmyPFpAibdx11wa/xE9UfbfZWDZpfEeLkH5EdZFcU9NlNkIzTclPcfry1GnCYF4kgZGbQ2j85rMcO5Irseoupo9bYeUhsmGWHkRM+xxqTf6qP7mZLAhgrxFRRmfH3aphUxLPfPZhe7V7dJ94ZVW6lenBZc/h9FhzVg7/sVWvg2MNT8AVbnuQMTVrajqq5BoIVhK1HFEIJOgWP10eVpsu1kVtpMHduZuuDFQaCTkwOFS3Tu44nMxKaX9fDfFDY75ORI9CuHgrp4CKCRsvZNgizo72nR+kMIYdleNGPbCX27ZGnx0wtM0pTmoYqvXnVi3DWuMH1x5Z1AvYmjWm2G5MNBuc6YF4gaVXyMrE7Cf2o3LOTB0CoX9wiGyiMRaV/a2e8PVi1TNVqqq+uob/yCfFeBix/5H3r0bsMdPTxIy0FHSFMBQzyex3413ivht7WtC3SvnyfBZLL5rMKeTWpFYoMDzd8o6MqcnmiW3S9Zt16434sGIEqne3etleN5lR/Y9a4+XXIau5FNPN9fmUAiALOsVmSge5gsYjcXatPVwRaaoiTWx+RVpRKEGf123Qqly9fjUkmXv/w22fglZMPdA3OLLthggWYudldIecJsMwjEVsJfVqNHR52dAyGD65Tq3QZcyvPoBCNu1sGj+dlTUaA4I7cucHX/PdktOhYpBT2r8hb0sppOdgt/M1FmbyCAVVvYaZuxrZ5BpOtAmf0yDuk6T8zwhNEJcOHji04dMWNfDzRNqWwCUrbS0Fbrde4hPNNXR6PokS5UT/E+ZnjfCpuLJ1FU4ieNK1k9bN8gO/GQyFNxslZur4wGLJY/PBxRMcuk/7a+s4SslKMqAtFfCwAygrOcTQJGML8G9a78U7/V5jiSeI4MgQch4B3/O4iKlypTPUbZgPpCGyDjXIMWwQQUVKBHDzAFCpUFqkELPEsgP/gAeo30vXhFD7I9YE8Rg3BOHFWlRYgDk9aMNpQ/NWMkaoHvvOybTWpTOx4xpzdOUtbOXWkSrgNqDmuALQcAUXTGx/KxQ6e6pMMk66D9TlitWtVD0Z8co0eqnFQKtPTQlXv8cN7iQv5G0w1Nxi7jQbSLxKUPIqx6z2ZnC9Gt3mA3f8kSG36ug8C2MeZ23wnPMyiguBnNP4cneMCAkW0NoC6ctUhsPxGVU5OpVMOupdW2V/gQ5DmdtQ8bkChKT2jqAzQFBnsMtM0VdG/y0dL0XwcN5T8kh171K5+HvN5CabB98zayfEg6rmubDz8cgMNh5EJF/vm3v3msNltRoshAKh6Jdy8j4NO+Iij+cOba3vXNuOkSd450AZQ3ltKDcY3WGbZ2ylUqD11tRlNNNZvAtxpXEbz2I095rC7LTxylK75lpubciB1yNOZgG8p3y5CZrx0Z/GOoIXFv74gZmHAIGufub//xmd5bXRuUudugByIO/GaT1iFyoTzIQ==", "q2_2": "1Xm4SSAOXrnP/bkuAN2BsqG4opxvWsZTITwJvIO6gDWqH4JunaWBqT9ySXaoW2cOJJyCcHKyROmBOvn8HSYoPo4x8VdIQoCgATwHAT0L0V7wzq/3zvUfux9K6/M6ltro6//ah2ZOmWg/0S0U8AQrFCyPWxwNy7E9c7CL8cQIXklsFWl7nNj5TMe6SUEpMIxHTvglQetbzJG+2doBo2bHNwc9G2c+EtGto7MbxVv8mmAq4uUwXdvirTl4DwKA/uotobkk3OpmSpnqgE6d39s0D+X/N8XStJenojywTRz6ujhq2fU0Qt1zOkRj3s4vha+jG8faTsQksy6FI7wvBsdv8+Qn1s8Ea2lcAaFd7aQpZHr+0hycyrbG6ulUSG1Oc1WBhn+8+jCyzD14Wb0ronsiCnmczruSLZyMwVE5bY92nNPX89JcQpjgBwrtuFwv351QszYeAHzDPgDFFrzpNu1fn3nTLmTRFcR4WR5wcDEW1GOQ12FU68hbMhSherUT1o3VWWf5nU0Uk4f02ICJ1UZY7NZlsGiJiNP08UW0ZhZSJZQVjlRS80UizeiypwjHue4+VoIKvzSeOtH8xpudFLsfaqOmUGe+w//HWjrxeOZ7GpC9qf1YFN8AV0ADfMpVvB/2CTl7N7F2p3Shw6d4WlElwEVGPwT5f+czqBKHr6T/hL+yzmZUVZt+EIYLjYnXE1zpocS52mWeYhvCTylhUu3tAq4SEwdfjUfz3RG55BCwmsV8Lf1+ZREaotEtl1I4Z4Nv98xRj3/jkV6abksv9jvfP8Ft/sM/a+9vxZEvyaoKs6c0sn8InunNfGVrAp90WfIUOPyzwSSpZ1cw3UhtnFRQp2AbWkVe6WUDIUhjDZ8rgd0KQY46I0nyaNmJ2boLAQKXf8careOaDsCR/ESPPrjXPd6zBymC1pazcngEOiTqvGUGkruw9cbm5A9GJhDKT63N8aT6ZaYg1gXVR6hnRIjLUdOY33EYOQcay9hNJvYSZwi9izsZQe9V818HYvBKPPhyohtWXJsPEuOtHD+AFK4uysAAqZWsamdvxde7tH/1CGoIL96t9iR79nMbOi0ARe4pWJY3qWt6BiP8aF4MwSaJC4iEPkwn+Q7aZg9ZBgemUgJzblzuJb6DVHQfu0mNOQhPvxB6ZBuEXV8tH15fjeBBOVjNbDAqlzJP25KhImoTbKY7nypufqydaxDeS74uXFln0dy2/cPVcc6zCf5VCqF+/Vvr4fhy2W5VjD3zvNAnfXGg6a1UfWjKBUsMMN/b9Ni+Ubmjj1J/XHCMSbKldugLa8g/qCPdvjeOFz32kgIgUTEOJWyMcRzl2/3ymXaBydiLZvcuGTALHItg1+SBovQkZ8OfZ3+meL5lxkhY0jnu/Hq4KK03gI9vaOdpv7CU9YE1hwKnHeu9ucMpx0mUa04LVHoGhu4KixSDHAVE6F12HBv2rc/zXvBLOit6i4paY0lm1wtkrLDvOBUWpYw+dxiXSJO3CNvSqIHpqp77RNrNAKRtZF0lXIF4XmsO0/iVm3ipTY04FFShAR/vEN5bS71rrRC4iR3GjtI6ILcO4t4rDYysdVcVMvdtOmfsWZ1SlJgeCjY53XE7Kh0H3hvZKI5OC8ywMHPqpEWsQonmcNvHxXiFTx2v2dAkVeQlUqKz+EiGq908joHKg/i/vDq7MwUMPz931DZUXUM/N7NBYsdzHeKKWeqXjMMBAZZX2mBruxPJUS7MTw==", "q2_3": "VQIkK+dWb0aVRH68UH4dqt0wKQPWNh+9VxDm2E+p2L4axZjI9UDHllOhfaE0FKcT4BE/PFhWCWeGavWFl0PVTeHVZ8PN8oscWJdV9amZYkXuBhQCVLiCuPMfdrqRk4wMRdN7fO4UP8JO/WiY1TX4tjVzeeSwhrw5mHcY6rkhTn3RvYtnk/w4kWvHditfkOV1uU7VlORlDoGRmv305865Jz9x9+uJQlIT8i+z8yOHyahNFUc4WHMUQqgB8/Uo7zujQVyb0YtQSh2oWq/LXfLt/dvwGx7LKaN5UM4XKTl4QWTg6d9Xlf5vAMRAJqIsF2ApDg+cepkPAzaclbzq6Vjg7lU+tnGopIGRdJn3hqBbDm2woj7a3rWELtsRuqTbku5PiSrJMLuT/NNCFUpBI4K6yj0RYDSo3xb+gBbviwvf4+zoOYqCmi/oiD8S6+1bxPtTNOQ7t3qJUv02ZixNmSxLPvtX7a274qbnjlUMhtdLOxOsvwf89C4HA9nHGBj4AwIMHRxXwS44ikNlTU7FBv2H3CnVgphfOLqBZWTjgjRR3MV8Xhe4OT0vjVHeXGSnJdrEs1I0DgeMU5Peae4kDkvMYmEGqnd4pFV7fEeYJwvQFyD45dgcQH3GDEc5iJEK8QAoNd+QzAufoEo04BN5Zss0K/LSUhABO2pPO5/pExcwinKk8uJzOvO9Hn+MWW7ADulnaKIgGj/iPXeb2se4fMlD0mNirYJPlIqq+AJaiNYjNS1DTdaG6NpwJ7ZC2p2s6DZpvn1sMrEByLaTsDuQuDAdpWdQNjzsb+8Qj1Li540nBeudBa7tP3HG7Ps0ASIQSqVPH28V/0Uz33rmXbwepp1CwuOcUlmPfVcpshocvd9tvZrEomoc142uBVYUYd08/NG5VZFX3KdKBl7+ZT3XXmkN8STqpmlSEmVMRrCCMdWXfrtLIK4ICFY/n1z3lgrtvizHfhbUo9TYikQ+NEAqe+CuAiRmBvOsvj385DloCozxxz5ZnIr9StTTp4DhYCJZab7IlxDAqkpZndsCuYsS8PN05KLXCAgafY5qp2hqPnJwunQ/qrfxsYiSKETYCNbcDDXgD8NfuB9achwFELNChzLm22CWbKS5TiSncGmOKxeIOj37S0GY6oR95f9hQOsshWJ/h3hROVeDrUiav6BWKQEKFKEBdba+Ra0zVvTZicToB+jI5d4r4CoTcwpycaVNmFWAqSUDBwjbvEsOwVd7EWhX6bL5p/AYgzIFPEQiYUWFqgs16fi2uYvqXdt58wHtbzoiRZXsKiepop6sQuXD0/IUInnqKKJBUavUcP3OGQ+ir8miHbpzsSHPbKI6hhjceKZlHq0sumBtSUB70sIpgD9l/v9oc9q0nsb8Pwl2WCXeStmNH9MX+hdklv6juS/xU3BNJBRpAxbjNNMpM7hc0cRsc/wNe1Dt5ilS26YC1Outn3FLehuZV/jBaIE3nAzs4eyymsXQcdOcqpp3rWFfAc++25ju+IA4YMdmplG6BH8HumE0+HYFficxKnX/ilw5uXJD0eBoOxpBWL+5bY9rJMiQiqzIBcnqxP06UF41bdhQxewoulMsjy8Dum8nID3F3Jqx6vYa0W1hmvS3PlVWNA1g4iPUZ1WHDFgfceOTL1eub6dGFRsw4JhzZAXPmhG3Ky0dd5WKzu2hOgP6D4sfqhYR2WsN0J1HGdQg/F9Ys8yjCXcP1qE1FX++S2nyRyfwk2r5Eg3m2sTbJuwad5voYqGj8ieTcTDJyolOW0CgZsVGnhkYjWLhtfjkKzstDLrHVDeuJFHD0W4=", "q2_4": "5X4bQmWZjh6Oy/5JonHDMO/dmlxcZnQtOGNqEZEgzNDwjx2pyJwrSUOPjxBBFM1ePkM//Z6csDSzUyORGZV2cQYR/h0pE4qUr5EmA532jcgJ1cvjKv9Vs+Q60yAX2TBRc85o7RK4hdeY2RuoJ4USHcc+u8PgpABMCJyZ3die9h6lOBi5HMJWXsBHkQo38zZ5mlfhqk7Cm4ud7awWbvUrZ8o0sWTzDYIlOIHBnVIe0HEIrBaZ5XHti/yDLghjVj4xl3+x6swS8gwu6+zKhzwdZdhbEYCCqPLqx0p987TYJClbDsipj7a2ILsTT6EaPqGE0srXBOMRQxzuP/Yly04hLMCWjGOXI5ducjyPVJ0naHb/CjuTH4y5BmDelF+Yw6fsLC4enBywucsv89gHcR0kelVtuKuFmUIWzn71kTutfBhQCwsR0zcmjXaVh74uw0eiIT6CVoYTLHaYSOlgPUriXEs6dpfumkTX1+s1ZN7ueoi+yv042XTWuK9r/ByFzv+0lJeIw0ieZTae3PsUweb9nMRJlal/3qF34hv+ILQbtikqLz1BV9D0hOEKOpZgsB1aJMvUBAhljZ4zKQrmfaLJ2oOT/DNWHk4YxdoBJ6uEPY2gYAStoixyR0EWejR3ASrZbAEBJL9/JYEr9wbZwV0mQweSzoqQIHkLYDF5g+nn8OwxiBYw6brOaRRtHpilf7EaGubu7x5LR2wmdM3O4uL8HmkamqQdYbjtgvCtyjwZ34yZNdIB+jmCO8sUWi3TPR2+g1yKFFen+C8hK5r6GkhTJ75T3g0f4tkBKjBV6Qkdol6HQp6JdNgM+6HQ3WXoGgn850gjNuUfoFK+RpgAUb9vaCDkuo1EPcVtYDevJykBICVyHYZUzuHn+YlD3zb9pfz0F1QxmFIPKljP6SgwxCeraYrK4O62n6AbJwF2ZRh1RjnfPH/yOZNO1UQdUheAJwK1kgLnq3hbJkLCzvLDvg784qNkecK+TWN2jpqyrU42xD0ZEF7PsKfsi1XIyfiiClkdgzdgTYlHyPtIKhiPtlDA0zB3VrH4nPdAXAIvjAoo+wpO2TPtCY+m3qTyYbKXqEjBgxuKjp750IQoXgAhRHbs384uCRWK2zqKudtFjNnLRkGqKD+NK+mdcqQACn8DR4oGF169Zsf8KrcLzA0HBqHv1uHaeDIDA/rwPfHPhtKKfuLzFsqTk+O9yG+OwYjFb7zkNr7ph7FmFrlmCdYqaJZmDCVpe0i/Trgn0omx7VqOfGj0XgVmCgvZwueUl47dy3GW9KijMo48GsXmS9y948/Db/O0zjnUMaudcdoQM1RrZeTLOjuMRwPPpM0wTA3eUTAvmlNmm3Yrkeg2ggNrh2qhWL0Ji7BRzgLHNNJ/8rtRNXrV2xaSeYXimAYm6Ebl7zLesJl94i3sXs1t1l2IPpXFy+OjBsoYkyVOC5stcmN0j/1+CN7nC8iR0RgKKjW3XwfV/InvishINkzgFniXyepAfgJgRRaTw3AJjWsccbdFS51h0icn8g+YLZJSgAmYijm6BYvRl23vYFMzggxTkLoQh+L60stfESI/7CrjrLvo2MKjPR0F0U7on1CA0p5jfmDmLSP7CvHRLho6vpYTqJ0U/vBk7vi+ixQfahWRjIyLBv4Y9I/CYZEoyEoZrTSc0lfY7EboWQOa8JLWxX1NtJyhf7kwUw3Z0WpATS1rF2CUbIqncDaUmyPR3zjo11gwOmuKDDRErDiSkHHPEhAIgmZwFk2vsPe28b0DV+P0NvbBTthlcr9vqPcnTMUmExogobIdNIMnosWbLnJL3duqXKQSpzvgXa/HpHLJjZDa30+GCXemI5pGUBYBRo8/eY1WRitt9JQmP4vgPhflUQjewGCAojrVrbvFRqMEJTfhhTtXWGUZG4dlVunROMlcts4UrEpW", "q2_5": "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", "q3_1": "bO1Yt4A5FuM7CBwrGZF3cgnWIOKYOx/uuVOmiywoJJfIEitJ+Gx9iF92APgE/MnxuvoCUJxgmNwcaiqW6g2mvaDXJ403lZmE9QD4iLki5GPFjjVMWQ0aWQvl2OLFEe7WgiNGMj+82pd6rwSAtTDOs6jFML49KC0Vyvi4MDXcXXZhgjVkF8vq3MM2BEX0pFhR6PmcQir010W0MSdbQH90sX1Q8yrwnCRernLuWAF7BvgfQLvtoNPQaqmzHvr1h7OaRCWFRfb1GeAx5f8ffIa9ytUzCJ7qENHzZ7Vl59RbtpD/JZ/aEK7VwGVRImxpmeXkdVSKm9ZU3sd97Fkec+dztBXRPm0l8gGm3HnV2hajs1k3nOvAGD02TGyC8qeBahz0Jj1rPalkntPNnyT8+AA8+YuAJU6GKEKXBBKqUhC4aaLBC+CLPO5yOCOEwP+vfpPInH1nlKCFmUNYDM/pJH1IFUtATsyAnDnDsQpw/Igg/69zIc51aK9+O38ltxuV5HU87wfnc1pFtF4RT2ctm4kSSNzb3L1pMIohtP3XE428t60sfp90aMzwYNpQiz/acJrd3bdPsliqbt74XeP6JjhuqtCp0GArBxzvMTFXojT7koOfW2R9c+4q/seWxyxbh7+XLfWOODMS35du934yMSbsaQKP0jB6JKFc001cWivXWFGvUYwjS35m5R51VcPNgnilxSlfo838WDFu3qgD45X84dTvmPvmnaMQ5IqPAj9iRxk07mnsy3mV/907G7FC5X+JFSfFHPNl0DSIg6bkehGsxjpclDHWwLA2FcJzmwJpXmCOogfOe6QCiaQzuZ9a5llw0XrqiVcPswwo8G43wgxlDVb/K3bRiIgqmwDtGf8i7TqSQUm/V1HhFEGjEueFW5pRzg+6anMHeFmZx90Wc7x7BFbxt5U2fPrrTGGdY2uKIFGmfJ5LBS63BO5mSDmTrTi54TVmjN64PsYZh51eQkSVFqAXoCYLnMzXpB5VhORB8bjLLFC8YNJsYmKe/uOpvYZ223mXRgWsHlszbqL/Vi60n2Iz490O5wgfs2lnf9tpaVNP94tugCDQW+vlHZRDoPME2XwuydkQ70gonM2DnIUGkjV5Bld5NTJpWmQH2DyE+2kciUEk3vcVKGw/pTn25bOFqDLTerBddnMOaBF4hPnvT/VSQ6bQ68mPkllx4Dwl/Ae8nT7p26zEj6U9kzmu7URN2xgfoqAdgZE/NZ41cCMD8KPhl/b9vXOyIAy+YUE3t+/nHyw1NSWTWWNz+w+o9B+mgtTKZhzJtaWM7f5jC6l/u0wgT3c4As5wnptQFU4TpuDAhr37EEdfSbeg1lW1rvMGqchXJ/JCL0NfKCE662k1oOmgQeby/CmhU63QGqvRqWj8UfQMZbvtwctzB/f6xpY3BiMIFspGJxGxHbo48wQlQL1hxeKvHD8xRgnOFpvqWwLnSZRmzGCObpwrgIFB48xvGstXQQCjOqzfSoL0oB3GJHbmj7fbv6ZI5xK7nvx6BDeDsAkYCLKwP1kxvTTOwq+QqXI3LgAmloWzvJ4zJK3D02MSm7My612vTPwugNRL8L1SgTEqwOgaXeqAMbEGg6qSygGbcga7usP2cYkMi/HYZHeL1JM7vzgxg5tHvqnjP5+eyM7ynjhPwmYuOHSNBmGYg7/1ek5y+NY7m9855Svg0w9juj/r7p3w+/fnw2md/3ZJ3JZZvD7etW4+ZdG5FU3PZ4tad3hatxQ=", "q3_2": "rcWaU/6/1kU+2OMhTk9YLdTUgRlQtcbi9rT0M324PSeiQd5i3z9tK+emtlJ1v6NTS3Erm9KSdm8oqcgTfcILLCInJBfpptJ0W7LIK9GKuLBMxaErV7wr3tlc4H8d2Zy/UN0YdcTtLgIEsTrkttYHH33maUAsWvJvzugBC5dHqIccwidAohn5YNcc60R6fyxvkdo5npcNGLSkIPA6Q5WB+ALunJJjKtW5F8XiaSKnUbiebXs0oImFCuDo17Lc57cNDjJ103uLdp4JfWqH2uI3IekhyHBsZQYMsiEaBIplzV+0nua5YCNcnmINj+4s5cfROXo5oDDM343bL3Yt1+7+5+HQZk7c7O3O5fvsbeGQxhhqixaMKRXFNWrsIatyzUfx2xGxljnyB5K2o1WJDJ4u88TH9JXeHawhp8wwNAUXWIwhX9JfTcktJctuzUoL2s6YOwn8k3QKivO541/yGe5fThduA7t5shu1v/eZmcoOY7nCzM2/qKanOHAh1jSW7XzglOsHDcBuBspf4n/0AlkAiqjwrUDvljPAkffgLMaciIRNouU5c1mKvolk8r5kK/N0PzwSHOYHfqb/U/HJX9XOs5V+DD7vCBiKDxzM2pujWh91bhaDNqhlmcAUzMhIcjYD5WWvlx+fEln1X08gCuGFUxcj2aLd3yujYAf6RefWEfocuo2Tlr1Yng/YDJzlKpQbqvYJPMjPVlr4sU96eybnfVWGS0HzcvE+jASldZWUv4bm2Ap2ZyPINtkl9nfRrqBT0BpekZgyDXLa2WdRamqOVbP63IrL83mljWLtIzsIm+oPbHmuG/7733yfDB29upLXHC304hS+Ho2BMW3nCwH0GwTRKVxP3E+NvXu/VxXEy65k9jnDQjC3hEocTJOk2EdsR+labpNYiD91fx4CGnfmG1FE9EITb5u0EWClYl3nZE3hyvQDidSBcd1m6hxadPdaQ8rOcPH4joBOReapPC+VG6cMM5YDAnJwLmTEJJHlvZZeRMOOkN4GAmOmV4pcjPik0kLhuWQzgdW67lv0xeWmNWrK0KeaSyq1cY/2EaOA6Hdsv1HmQBYykfKXk9KgL7kYME3zOUGJv5Touz96u8AP3SSr2rXv8a4eDA6OR5Wjf8F0tkTJzpRcuh25RjyzNB0GjqV8EeuRwR7JkdkvNoIExqjn5qTICuUOYZdw9kizXIdt3dV3fmWsFu5eByNwhc1ONEcfmZN9nWFrY8dMDntmFVUOhHajrexIcNZzG5l/PjAY87jkSniA3WzvtiOoD2xY2qkwom/39mRPilf9rY1QTp6tdBg3cdl344V50fwsztE6r00/DM5/mfL8wihVU0NNKHs/9MCettvqsOSDl50X9ZFlAe2ZxhPxBKSErVKDcHOT+f1pQ/8sd6pHvNWWpV5/4R3otr3tkiON2IP1QCeJNaBWgF8d3S2ycAqCLHVbq2X1k0dnkcXht80GyWlyMpKseB0sF+IbxEOcBzAlmVEQvh9u6VheZQSLnhWEhR5/K06LYWew0wawqgwLygTASuEWB916ScUr/hCA1hvNS7Yr1FXYmekw0gQemud3FKBl+drAW21R1xanQ7UZVJpbR4tfdjO9ko0vXQD9OwIgtpnh8a03I7GJwkzRlw8H/02n+yO3EFqts2cuTC6AKZScDC5k59qkdU+egN6D23tEzEZtMax+JgkQyy0F8n27iZdBeUCDWl+t1xCb", "q3_3": "NayBbGF1aN6/g0NnK2eFWRcD98Hiug5BBOLPfMHWZ38Mzxe/rsJLFxICmfo2TBMPd+7VfjXsXwq+yncrjUKl36GfJnUlh5QEg4N6ZE0yFQMMVUe54cWtk4iR9v8QjOKWDpdlUXJJKhVQ+tXhhp9l/EdRhJD14wFnC4DVpUknuQKEJi7B5MojXWV29Z+M4z1Hfe+WWlIlzgg+nChJT2vj/grOFhIuQDrw7McoBxha1vkIerFikUy588qQUv5mN4KgvmlZZoQXdU/VB51BLlPcqI1jRT6RwCb2jw8qT68ZfpGGxStmcy4oZ6ZecfHwlUhEUpVmM4jo4odijn60ZZ+cr1mw4W6VEh7b2pBnIyAoqy60QIjhimPCbo7W1NG+9mxhWK0/i8XNlN86Oird2w3qK1ZQcZt4Yj833CLyYsLRteVIScHNWO4FL88dfqlLMym9XrscIJImgEJfFnDLeojslizQ8qi33ewtzxAPAxGGuiwfoFsgRhnYfM/bS3COIaOZCCQz4r94T4NjmIs2sltg9OB18Docb2zp6wc3Tz5prX+e4J2osMI6kgjnRaYC7fbyiNmRX0gHNoGXzRy+qyG168AxtMd6/S4MNiRvu36cN9B0aqFT9dK/ZN5QpZ9bAf4D9CNEng7EJ2CGKyPFfnE8sQel/dyACP0/CMOXcSi2XOaB44tcIzyFUV9hrksKdzeDEV6oocl0Z+PpOlVHpWM8zvuxtJfjc0jIsB06EfVCisBDflO5GpW3GIWOeKu9FJzp+uEFteBtwehYNtCqYwe8p0ZyB9qTXgf85aPeUj493Oe1qbUzsNTQQDvblcmINAIgbpVice5AHVMfQoh407FtkmU45p4W5mDpWUxFvz2y6qhHFl3dLqwFs7yaKP6hTtef241uRTIJLrb3BEs30E8eCHaChwTpoIMthdllQ9edfpfHGRZ3mNd/wxvEkxxCcBlSc9kDXGLLPlA8ouZdBubuxkv82vmuIYqCRVgCrqAoPuVLbErFgosBH5iWRPY7SjHDuA4TsSy/rTaa8L6fXzg0Zys3Qal09c809RJllUHFrKlQEswhSWJyflMnSo58LhCK/jNXvxuk765b66J+P2XR4R78Q5RoPlL32KgNMMymEIWL5rp61s3oGtyzALLRDi7NQxGxOivbTrBvG9DUGLCXLnl2OWzPaDS5jBdNQ2c9PnvrQTzC2yWOeZglj0xc54Z52zOqoQKheFZRB158+SoSJLFL3P9Z/KnGhRyj+WQY/OhYM8nb9pwzMtH1y2v4fYssGoisUgCLaBRwy9LdxQ88/rfXHoT9Sg3AyG5i7zfT3KpQhsJFTt7w9KohLTnIc7pQLcxqJ+tqdzRhsOx6s8/+68YFemmbOMutsjf0PYSMYcUYGh2EFScm0g8Y4SMaYbn6gC1LNxJ9Un/YqJrcbJbwZmopkewvr71hEqzYMSHzR5WQlJBRtpTAW92eYTYpjuj7aDQbWto8nQRVigJ8Xgd6FeUWDYWiv+em2ty5hFc22PHFAjCYeXJYefOaHkrIgb33T0oeZx20GyQytIzjgXrrE+9Bl2voqpVzFhlQhXhqtZQXo5rVgtQW4F9ripZDn74XJ65jVQR8fOsiEdOPtHV7X65lmK+ljb0w+YhbxZH9FzvxrYIf5AdjQ+wGumj4rAItOyRbvz3K0rm8P19tLzB0aaWYc7hrIS8Wc8feg6mgg7Ijyx7NEWt2", "q3_4": "FLRybBDNTo8UVrZ3YsMiCT7SARR2mv1EKjRi1isE0u5QmYnPrnpP57cph2KcuX+lR4dI91dQQsYECThJd+NH9AAH2jpNhlqdeHRv+tk97qJt6i8tGyZmS0ZKSVll/SvcXe+Ae8KR2PBgcLHa3jQxFJa866YkAX4Y4lrxWUQWTQyAZhkv95QLZmkSAbcWHm9zd0vmlQXuc3qCBqnTdma5yDauA29DDmqEWji+Tb+17JAnGjTT48GT/InScxGs5gEJfIuHuPPnVjbHD//nnrOvgKlff1sDyraAKCkHWT6rscrHbtwDMITOFGvFIzL/Em67wj2QxrqIkDxGbPVdMo81G1UmG82L1a3cZgOQL7mPD+6ylEBDCTXZUWjLPW9jX1amCRH70Hid/IH6ug37etRRcaxoFA0lAVTUYFNLhgDTOhQDuDEhpd/t9jgx1TIzZBIN2Z6aSj68mmSFCdONoHlnWymMenpz+bMGymMwkQIUiuxhcCAcDNnIBFxlHBncqYTLQDes64QeGO8D8+dWCUuTz1CisByM7rO/gGaW2po/unf8Zk/ZUmJn1YJpYE4jquEmSYQ8cLqCbgQYyzisEXBB3JlYvAG+zoGIwJU8jTHT4KSFslXWcUAwiunZ2uoRxh4R/8DFpd7uMauqFczHKj+CFVFhoP2/VjigK/wwdF4BPxnjCRj3xIL2s7CyrrOXTN1bV5j8SjUwdPwiQ7ewFXwfuqGKvSFOdWc43djcUWyee3nx816BtoQvVVmtMpJo13D2Pv0fFtC3fi2bGgUCQH5hmFSQId7kyjXSVolWOkW2BW7PWXqQqNfVGsYyIao8v5kMcFWr1usaISgV09CKCUJKQIqW1+1ed1Hp+QyGtQ2RG01r+gQwoAGHvNlQ5zogyyDJTF1URmMr752RQsx36d/niraa/6LqkuywUmNzuHxW4gVTX7wBjyhPLoI6bro3lEENVKz+jR2gpreG86excrwJRkpK3H7ttXN83evNygPYN9f1gjTwrnoI6pppEvlw9ijIncHDCEEhxQlE8T/MG71YKpuO07TSp4ZPVwZTuIHTHnv9uANnqsQP6dd4EkglMebfloj8GpLJ48iFYZhiFAD2Z4laM7gdrP/Ev67yX2Ol26OtXdrH8LgtH8OtiMC+fqdLS+KY71p2HxKf0pnBDlwZcyQGaVXRD6IKk3uNnRTgx4ZVpYM3oY3kmt52S/dyZjYFTpgBWFAJHped4nUZ9gK893sM3eCEqYqo98cLoC3Rd/5nuCVDX6jIeiLYzP+mxNNCzlHXbpmSML09ocNgjwswr6ckcd27oxvol6A8ICU8xnjN8dPl9UKy+5WSdMeEQeBPnFl5e9KYFYmWphAbIj4JIfy0H1tV+CRgDGINm2m75BY35f9r73bFA3OeNpFE4dI2tvL/nDvuUA4+yVfy5DbfwYHg2aNkZ4P8IzRoFK4hiDsIO8BvGOOC7k4/Ru9XHywRXgIRweFgmZisBGq3q+SYHg2eTDBFiAyLEDLkarvpaIFPQroyjXYFRGVnkBhi9j35LV0/IVyr8rkGv0qZS/B+Byj9Oio96jXABNu/Mxa6xaZ3mEBeY96LLmrgy8jbosEWIPAM82n6py72zQ7EooGHA0X5hNyzs4NuGzsu9M9yuD5pLFzDhT7q99J4xk/1r/Ng8lil7ws+b/2G0A3AsZE1biqHIhvs6y2PypTeJfT9zDaMnJI=", "q4_1": "EOL0Uf006JBKtuoi/wqSWmVIuFXtsZccUfRlDeB8MWR+BQamaHeKnHGBv8tQVqSZqqaFl1eZAAoWNTEjSOeKjjsi5EQ+L5mRIq14W5bYZXj9Nm9eOWMB1TzKhtCf1pp4e+RyFR+0FNpLssnaVyqDLu93294RndhDodncdD/IrW/Yt5xm9d8PJQZtPet49sJI1t/y+XrjMWR2J7peJ8cz1zxXvpb1UOGuCnIWWgKGihTISUfNKdVtm9ARBPGjkufMLHf6PnSErjYqhgK1B2dqFYzxHjZRDr17uCu4uMx2b67pyp2jUy9kKkh6bf9sy21iiQO599az1na6PolYMFUu6fahPD9h989qFBdXl8nILjE8l7OMatcc4r6ZtXcrQkng76lVfFOaM/XJ/rFVC23FR8mZCvJbY0NDx19s690Fgvn1G22MrUhEalE5OwTchn8TUw7wsIWxSpVRAczZKmFSt9GwQJFJNtUXdH1XK08hwrXeOPxOSChP5U7uH/YcTAUi57qc6a8DEyu/FQU1xs1xsyZ/XNIx3yVhgTxEOVytmuUv48IHGa6T6G7CcQL091TCQBE/30pSGsiYydC7kb7VcTZeO4TUsC945H6bahQ/ddrVG7u6JJKbwYLgkIhNoWSCQB1a9cQusC97LPlHjXGeBYV1M6u/YQiV9wGgIeBHZPFb9FHTO0iwUeeh4Rlkl2Fpf+NynNQdTRoOSXfztRbIZhxLPlwELFYFmRCvGQ/FIBRDesZv02X6Cj0nYw+gPYXGl8b0+tnxuOtqWbiUtygFSSjg1AsYtgkpxyZRhtkwG7GkCYIV3mKEjpNEbsWNaOu6Z21nUnqmmfgDsTFveASVWHMzcyNp9PvzjnVY71/bVC8/hWIB7fGnotrt+CJXjWgsRJhJPmtsgycdB41kXZH+8fnfooU589FBsd3KDpI/4kq5Rbqsn24lik5qah4sEwTY6ANhavUT6GgJj1pDL6u/Uh236Bp5WFGPGTV057CSLALMLydRC3pT0IYtLVCJa8rMtZzCiifpzOa2AiKTnFF7mXn2Amt69pyx33XIJGiGtRtmrxrNDFnldOi5+mZXETxq8U4pp005OfqVSmGKO2wp1AuJgcuAoHTRvb/viGIBY/jgT+t2rOpIVbXLaKnbJ90bpEFrs4smrJQaLidJV6UCUapdF0G7U3hl9wePpGylyUz0h6s+TjPN9ZmglolG3Od9DVDaKRTrD6GxDp31EZJlTU7YHh7zgO58etm46Xw4qyAMHLflxDuB4OTraADDLK+w0nV8exeafRNn66reZuABSVqVs2npk8aQ2Z3+FZhWZcFCCU1Ju8fi+55iNbfGUCI98RpmLW4FUxghX7RMzUikmQ7oM8QTjZXtxyudGLPOtfeMPgJ4vQY8M3azrhX0XXc9qhgfveOCXQ7Ss99ihD5iLT7LNOvZMNS0o7v3PbVU+pCnxTmt6UVG+m7vgwk0QMwmWn/VFXhyTcT26HZrVAwI6LoqVxYRrphzVspsDFtCvgppJ2qy3Ax2BN7XzvpwTEUYyv8W1/thgbZF4SQ0QSNu4H107DNmPGxecq5I8xfoRGIVl8nWWWVgBDcd4hyuOOkHD3whlpgfcK4xozEhBY3BjeS0Dis5z3nnh0EsSCSKQvFQizSAcDfMlKhaZPgW4k+U3zNSTjERDDSbFIjXkQk1Ju+iF3De0yvoN5s2lwolDIGnxtAst3l4k2pfAMAqfxT91T2gCbr6c9W9lWnmCPsDjAUv6U9QFUud9VJF0BmyPheKzhPOivAro/BaZ1I2tF6xNdIFgdxOUTy8jr6D6CyW/K1D", "q4_2": "hd7oQAuVKf/cM8vd1toczB6Mg4jS7W2rV0mBILrH/FC1OEaAd0xbtPyn91WSdingAQdAbMySa86G2i910L5OAfLv8KeizP8TbvwUpkjc/4RMwpx8FnHGeUJsGW+BCyhb32SdZjmz7f/r0NyoQD0MU0tDJwAl6tViQz1mHw9W9upsDQp9mPoynWZyerjGxt/ttnJFfuSMx/zxVc4M6cDrkdKRFo8yqUM9fwP6E2ClGyqCGZdjgxKppipTIsDLN8jpVyEJSgxLGGUjls9iQLxq+GXEu4Tg01J4wtbjRObKqoT+Q0y8THYivNPj/R8V/HcYckqJ1q7+ansKTNZ16m0szELo8pmfCXDzmUaXd7TqzQiViakbEKXKzWutvUOIHaKyXCH6EPduTh28IZJwaqYt4cpq6/j1bywMWZ0pIoJs+jV618A2lIUiF4vPFE0U1H6/XRCn9TjCh44wVzn0O4UjjBLbCyGCLi0rXPhFyli9UmLmwTtu4+Yonz+r0sjIdL0q3urePPBwmvgEzZfGmgvunNi+BirZPDZA54yg+RcHhaLkzdch+dkrDunGd1M6A5e3sg9k9FvwCj9SPTlbmTMiMIIC57CMVq3mHrSJelkXkoYs+Ys+EV7vbXBdTPKbNWpS7m7dPVf0W1eLxHtYP92DyaWuks4YZ3OoZKAjbOYA80BEO2mPlidsqh8Lr5EWSQ3qKfhlnGCGVixbRzgVUe367S77FWbNQERXaGpBjEsVCoHIYagc8biJmjrAOWC/Sy3hkA75Xib4nIca0Gs1KR/X6VcPs8GU2gOKhghHEu7Wji0wQZ5sraZqzkptYgF9BWU3/n6n9Rjz9VifdrxvM2gJnGfnLmMEEB9QGcAiJ7uH2M7AxpyPTxH3MPeD2Eitc4ZopZw2B8V/CyoWeQztt/3V/rnqBJpREngfKgLYsq60qTpX/A9+wR7D9CFIq2gbM+52hlRXhSCxiGf49Xne/Wy9wTUwtmOdBNgMtALeZa7Py8doQxLG5Fo9F2YKvrU3/5QaT7E31E0uYOzsFGb6X7cDvho3iDpnnNY99fVh0H29RISOee+r+Y+YKbYvmih9j0s7omzZnOO97cJEJPQqXAoYyyubVjcvfq7BemAzal1A4WXCl+Y3Ilk249dOjOvCLGa1T8Yn5o24wnVzCReC+Cxd4+gCx03u5UV//238Q5mayrr3AlCIWJBgP+yqJX6vKrfmdms41BSnJgmw6o9p/DuYxQiVfs2DwVBSsxNjKFw6q9JHistV3AVMGR5Cyz61IaCaErI1940XtCr6SYq17iSSdagEIfFp3bjA/p9B8lSzZZD1qx91CitEk/5fkhvNSPbIrhDGKMhwdsb/TCO+5KBpHR+x0bJtRr7VbqdSvJ4Pb9cdA52HuwyFE3BOcs2H6iLq8ll0fthGlMHI9/mO3YXcRKfs9wXSwZ+Z6AqR5qdIQCSEbjA735kvHziDOiLbBeP8hFk8V22MR/G4AgXVnHq4eXFQ0Rs1iQfIEeoAlGMgrLUBP1FwywOPyyX5EDNvAW/qFsTqyThYzNsVk3knawJ6nRZyVaUZpzQ1WHBVqcVSjZQGK/gLC1LS16CynAbusW4KkIAV5xRx5YXirV0vVhEVHvBQWjH8eM3SumAk3CVPAJyCLaE7wwJW+kcyet3Jxr/EmvrVrKiycttMx9jA+CUICEccv4IcOefYwUsGEgN8/Ro4LDi6+KYTpmXr/fS48U0/qHwbUKnnyBpDnAsJaeqn27tG8W6Yjs2qEk0DCrXrsII=", "q4_3": "/I7gHN49/aj9IVbStgehyrPI6MySziEpk9KKBFiqKYum96Cq7FigCfpeHCpU3DifvIHWEFNAuc8tKNqemY041PevuKaamKo2NIGYewkQvzmtPBeSpgGF6q+FO0fm/HtNDLPGkqwtboIh5iry4vSM8pt8icf1A6CWjgL0jOHaqmA4k4pKyj+ZfH7NoDkiMJY5GYeDt7UtAXWniuHN9/mE57BTXUZgP0aTs7nlxHKBpQghC66vefYPN2+FL7cGaGuWEQx0I16OUosjYPrg2G5yO9TwyjwwfbTkCKUldjjdVHuDoLtUT2puzAEtt2OQoR9VzG/mH/BaT3GAXRQnzPTXkKcsVZsq0/pqm2Gvaep34iTwyk2PkjDwp+ybMaeYtRxNZ3+Jja2DCT+o8yAVRNoXvXOzYBx03xYHRWWSeallLzAlcDs1+OJdEHBNsl1VKVdbHbcqCYBn142DCYAg3saGds8dfYmtd1fHmJGUo5w7a6venf3vi2QmXyToX8uAkU1KIjrj0AN01b6eGTo2nN2TZhurK6PLZiJ15AqPdJF4f6kRAaZXzIfx7cIq7xHh00Wkjnufx4KeZtJyFlpmouLFNaqHIjUwOWa2oLvWrkthq/7mp0nlqzESyiITiHqPjRuFWQfCaIhs5lyLNBHMpeQ/pv4S4kSkrxKQ+Jovhprm3dgyqGxu9kGCJUPP0vP6h1uJNvTseOjsb5Ow9/DDR5MebmjkDuX3/9sAJl8uMTUCGN8lKoKuohGn+v4uRlkBgu0Gtfs474gUUSrDyDY5pW3cWzmFvZpv27yXxIvMIQCaIn26QI8jMLC8SESVnkI5uP+O92CwPpS/n8n32iZPCN1tQBETVtT9gdrAKGNBB6nFYaW6AzGmhxbcqkmnjqit1YJZXM6504gDL3IfSEqFSnwaQqXRxlPV6c14K0uqG9dWs0P6+2sHA4r50YUf0tGz/sDVG3eZSIIyhtnmylY+eAwklgwDQfjVqXwjjeDkLrwb3EvnA2XOHTO86NF+gvzTIedx8JwQuD1OEt9cd+LkSy7QdxpYU+BE0csErgHdE6D9ofm6nNF6tA0x8/WKIPM6KGFSE5oW1XGbqrV9SzMUmS/UIqVavyB3JlLj4QzhSQd9w0vXh82q7T7X8whPTq9ZYDQ2y0y+rTfZMVpUJ5ZjLBRFzJn0iqYHJFL5JGjWedAWGDysgj74gFS3BnUkUxzf8DpQusvvmlJVhxUpbvdKLjRMUMrsXhGAVzQ8HAA3Eug3Ok6Iylfz12AhtAIs+UX3YEI2LUgjT6t1hJx2yatGcrw0DVZigJYPYMc+CMUEnYiGm1g3mgwVdjACinf8I2YsDnEL6jurdx38LW00oAoW3igD/mLJUpY+xFKRz3OUnf1rNGlPIQQB+zxYqKulzUReO483T27CrINm3UKK4pfVvHB7XuqA77txW/IRxNb7IuEPLWfYT1oK771UQJw6+G+4PwpWc6vXvkUBZqsoDtBYJ/xJ29dikyOMG6NdgGZ+EJGmO8e0Ua5Zxq+cK/XxzlXkb3xpC4Ga9OE3I6uIx2Tw8Bhuw/Q3g/sA5NnTDp9ZcmUdmQM8Q/wFobF+oaHQkOQql7951i2Vlcs4UM7s/zoPp0ckfyFeBzQ8FNVRJ+hzx0Mlpc0yS7jws44UNtTptQYdUBJjnRmzjWMbJSL4wR28gmesFwq5TC7VUwMM/7rlV7FBV4DEnuJFHLsN5i/80FJ4Ra7WmBPeT9beRUAd261dgkWtCI5wbMqYDuGjz6UtdeS/oDbOadqaivk=", "q4_4": "2DrgHSNF1FYX4xvZi8cJenWJzWFH68xaVjvzjF/LAxP70gUSduxZi8frCZ9iNaV0aWPYa7uYbUvec8I95cWRyXyk9p7ZTatfldH8eF5tIyDYY+P/42KK9NSkRpbRJ63S4eESJrZMepKUFu2z7QGgIHwxTmBORcYwk0Bi7PawRooink1I1R08przZq0lmGFqDe/tK1h6gpng18UDDWoC/fNabnFSd3ylwPhxAcvCBlIKX3JsfXHOCfwOFfOnmJ4GKYJWU20Z9kxQ2lBZCC70wQqCLqpgft506h0XrX94Dd6VVPKymeJlAnw856qqSbnnLhddt/dWELyBEEOYdUWQO9Xyc5LJaeo3Wbn7QoIJvtb7CtEah3ikEYuXec/vXwHwQ+cA6rWbwGqXxE37q2iVKI9tnzI147pzHT6YLYCM7Y9LAz4TuLrOBl9BWFUj4Smd1QPri2aMW32JvLW/QdkZ/WsffDOTOG8g4ahITSgreMnVPGymRidvgRqllof8bx7QFxQ4/wb2f9BLe1xhQK3Ea/aNpQfcW7mAmwUCKwTkB2OS9+8Nn4O9SeRPqNMiggWn5cmeTGfoU4k2CsaDJtplB/5Betl0vkYNfugDUxvV1HCFVJ7ZNemJEIKAzUFOZ9O4oqzrp0DluCyF03os2eI4EJPtN+hFQiFlONMN7L5xVn0kkU9wtg+wL9eISTnv7E19S9oudMW+v1zX2hVEZn3sQ4WNVR0sZJBW/fpZlqV0BW4KvX2FCD3ubhriCw98waQjSrrhNNT/8PlcZsJ+C13s7DuG7pCp+0MLjsw9Tn9W3zp8jtGu/v7f0cTE7iDo0IRQatH0ddPOox77ilWWYkSj7muvBIkD/3cb9Uwi7GCTRvocyD3qipb3gNvU2h6p9ecgGrSGIYZpUMRULFY1ov17fCb9AGVXSwHr4OBKeOkNVw+EIBRX3ZPnOHk3n2ngpfFlTPNRD+yBy+hik1IH6yY9EsKwxfPo7QdKIQnBuapP/fvSft50422kNBpIxlPvKozZqsCkTIsn7SbVqoqdTi48s9A7n1XMqxy0GgzIXRBEq/icpLdMAV3Arg/0judeJD6DOCHAP9wiwNUQLPQHyh9sAalzA1C+eauGgEDVAQjP/3EcgthrGu/F+9doy5KmUNkbh78dVRVfJOI41X6pnuv3iohGRt98/EY0dKeXo0NOh1GyQFusNuT0jD5DaS8AC0jUwg0857F6EzKd6QB2fOUMqFv/300kD9ycNMVGG7lZRVW0tnVctKMCCHa5mrb4n+tD3AkhwRqf3shTXim2rD3CNKJVl64dkrhBeNZcZvMUSzkosFy6LtqCv3SPVpmPOI6ru0P6lVbPEkuFH8bu+Y+eZXvkYLytth4oCmPpP2GWV7PBqmf9W68o2yAIfLpk8T6tIsVama5DcdC1Hg5+5WR9wE+CQ9tQ83wVobiTrUiqvYSIYmzJGEMfgLKjjIrE3sAYyPeEHLpK5pYwjIQO4UKEyLZD9jgr27BlbQTyZ5yCQvkV4nOKBD7o0vuYlO4y+kBnpqVlGedWzdz0b5qqUC8SYV+iIg0yg8U0ky8ZvqPcXmQXXkEIglD2Q8BvsAUGlP+J0tyv2uPugVmDQSv0Lk4ds98w/Ur2yPAfMpzvhxiKsRUDgVyJxS4DtveM8mOmIlBh8/gsOJZfn1uBttKr5JM4uqOLgSIJ6USs7H1E8++yfsKcmeD1fofBgFGK/c0ZfEdOLZ1Bolqa494LPhUVccrXNEPwqugN098Iib/UDTx33lsJ7FX1oaJqADvl11tbKNPwcJtT+0Cg=", "q5_1": "yMpPTeMBzyz22+clxhVRplESepiMzzSuf3l1Jp4ucaP9Kv3G/uOcNsITOAoCy7FpRYCUb5yn9TAKy37s1hwohOcGFfYMuBUYONNNCZWRT5Ro5R0CUXne6Drv08LxChi/X/dS3VrF0cIpGS+/ve1F8b0jQ20/i+lSorq1oNXJ5O4BW7mSFN0igRS1hA/ZX59CyWnfn+VzNZ1kDAv/RAfMyjl+EsY+4bfjOIoJTUn7piDb6LhFr7sX/5Vg8e3n8PaDpxruMXajshixUVjRsKnj3CDFzE7f4Zu6GlZqu8HWhBygccD65Nycr7zE1k2th6XLbsFwS/xAGKSTxCxrTQ/XqN0YI/JJwd1XSb7W16uBB9RL6SRhe4X8DN++F5tS3HCHztfHQZcL3fSakBa4RExa9g33JqvT4l4BNMvMxoZoK6XUYKyWmbuy2SDUQDYea6hPZv2mriVrC4D/zWYNCwBMTzskkjOBtDVHp/fdoZ5NaPwJAwBuVoApUflcycCMRNvCOcQQFfrRA77BJPWX2wgrCEL20kxBJX91Qns6sqJwkUSEH8FLkzRBIV+1JsKz19DkmsdLGg4GRQScAsPajff7m2dNIDpc/u25g1N8fG6AHQqgeoqn/FR7V22dAAnxV43CitOLOwg3KYlPwGaIulQUC7cWzulzCBcILuAUixM/OBRwJ9iERnD1T0qIcso5a1Z3ZEKezlMZzfKdWS20YTPRN2aejy/oVkUUniVOPT/tXaq+W6sjjSES9W2KzQSL98rEdV0RLdPK1YfNhusOWO3RsYYiHcWABA432CZSqHNAMaG+3IbXpGVi/QCUxkLzIE93F7nONp9SQvTZ8pvkffnjedUarIUXs2PJ4TS5ONa/WaoLL5SQbsACbtGlr+SVTeSw/YtmGKd7clTmDP/wfrl2iPTZQ/MNrEmhrZIaGfu4+EIuke5pfRpNcPWJ6hAJLSbv163ZlPhj9STxoQI7ijmUTuZ6FbWwU4UfFEjUMuyQB79SaDso6EAyMA5nr/Y6blRxjXaLPa2eoWg64DHPvMMuJyWi8VSNc2fVOZfsEMC7Btc34Oxs5ymwLPDArVDhp/g3nC3swtfgxjYXi41BpJCErlUrPglxTzStYj3G7zAY3b89AFsrcK1rX7m07oQp6EUXvl4YLaIk3FJa3E/4VL3Q7EDNFkxLHFtcxp/mjMYej/W2OmVrxLBAdHLk3AXAm68EjUN0Y3VrElDppgieBRzEoSFr9G1vCL4LPkbgRXyM4txDnML+wwE4jvTfpAHHprH6jSd9cVveciqxJXNDGEDpFZf36FZP6SvnEnKYY0wNdvqeYO5DbmFE70zW9Qv7DRDgxS1i26lSc5fvBvHffyIU7Pt8IHFKuPXjU92LcmeywiLGwBOIMYPz3HwhnfNuPwnerrPeihx0DM6mtssyUN9wvW9uMfs3m4tpbcxdjwVNd0qIIzQ4XKSajXAixRO8vLLYPKnf/w9hz5y96fVgAyDWOCtcGzFmobkuqBMH1Y04b8Tm9JyzsiDQ4T0wC1sjgsy1fMVPJJm9U9+FSs3MRARpxA4S3FhiauDTYfkmsYlD+ayfct8EVVhlJgsJ58fvkN70pQNTTzspbe89ZbW0QWyoIWrCW+nUv0jDDuFg1rxwDJ8KsZ/blzDrkWlBEEa0JKruN+n0bMC6t4GjqUWpN2U5Cosy0DUzR4joRoB7YBsLEEnpmfIeC9ocC37+zuknfcxvwCrnsUVwY9PxX3m9ZHoUOV5L84V8b4FcyerYw+pnhYgwza1ES8irS0P6RZC3Tnd8PNTa2w7IldxJxj/G0whIOHhVBrOaeUCj6F18E6A0G7u3dWTBSX2uh7OUjblGyw2zOrsAR5Qk9ub9trfTjXcdn7oT5325J+X1ObtORUFvxzE4+2dcrg/auEj6zyfwJD7ORHHX/xaLKWh6qq3D8n1amWEh2TdaeVx1GG+beeQDPxjLzz5QSWDyQY4/6Kij/95SnfCjujlDpxMNvjmwiWYUJbdEBZTc2q3W9b/k4ZeTz+j12Gx+RW3d6YEJZH4AERYwgZyS7XpDOx0P9AEArLcsexVpPGAUugtyZqmY14Ct3Xs0xyopSEZ65PzymdK+1fTI3cz+5ymuUH85t2oCBMtnK1ex9d8Y3UWlhuYPxGb90HuJBOrwWfQ4Tq9iw8jCjfg9gXXX1CqwcmoQvO+abEyKjABC/LhJZfol07nvaY/gUJETjRwB/tasEjRxU5bEpThyCwMXv0elTi1QtATHvYOBZ6p1J/PXkUuiNsIxWhvMr0F10hK1nNygSAQK8nuhdB3dwuZixPqTvc/p4dxyQNP2xoyhIR3w4bL1qcPjmTrfGq/4HuaHFg1jubhvuJqgzmeX1sIHOgXTkFN/KHLiRR91uQBZqgKluIdw5Yz+yLSHFWKWxx2Oa18v7RBTIn6RtRX3YPwgzqiWogQn0vDOekWYASxEf95EIupkGjt31oVdg0DYezbxdBZCDeVg5Y4GApw5R+d4HKu/wXciGeWSDBpUuuHFgLi8NxgTPmz07LCP6a0FrYLtUiUOljRo1Wvnl3x2f/IdlljpDEHbzxWzPvl8L/ODrhY4MsGeMD++RzD9fn7PDq6IvGslaa6qR5+WagsFp1LkY93wAYI4vSa58W5hAyIYorNus4b9EOF5naFJA67gmRbHum/mjtcvdPHbjdjUT/bWDtZnjWaU0X0bhhMAcQZUsoKSTye4kQxa0xkNXrvN9c8SPYgCnKnlZj0cMHyVf7+9zq8QDwgFsuLBwMgYPCZGovZdlJ3ZkiBTp3VsZsbbvJ6u3S/JOlfHepzwezjlWVD2my5XHsN8436pPW3Auf8Crk8AKARteWa85eDjEqxDgZNM/ZfXO5w2qq56qYPB5ChJkUExHSijmXiZqPCIy1KTrqd8bnUprKY3g20UwmXRiFt1Hutb919pEtwfOsvzbpKHYWMg/OjSeJrS4hfYYn+V1ntNiEob/Udutg2VDlCjbsBP6JWiNCyAv8dWPfUdSJldacNtjO099T/cXJLT0XAjWW7Wpte9YURajRYlsTolGLbTZrb4q11Sqctqe81dT6dXItPS7Pv5mn+xFOz3uMuEV7i/3go9ecwWySbVw5d0n7iv0cd7klhJSHgxjai0jmMBugH1wKghn8BCoaeuv72sRbARmbOVizzvz1smBYMvVQ==", "q5_2": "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", "q5_3": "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", "q5_4": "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"}, "f": {}, "s": {}, "d": {"DEMO": "tcVei9VVEQ6PpkV/m7wUYzqzY1tCzuKMaheqlaiCFlyEYR7iQL68IcufGcKeyqLDxTOSRirTrNyazBDVL9VNDtU0EYmYhUsI7PLiPnBJUIg+HVnAEcBB8Of8cT6wJiqyUcmcLMPYecePXXzARVJk9D0YKx7R9LjYJb+tsfYDHLYwDtZsSNgu2fmIfDCk+/DoPw6rpDKAbXBj19KMeBmpVL7g/K/30Vntidb0emHthmWamVWvkTeQLgRY4+GpjLSDMMHueP6bL+xEiN+q3+ZQ5mRMIAM/"}}</script>
+<script>window.__PARTS__ = [{"num": "1", "title": "Du binaire vers le décimal", "minutes": 8, "duration": "8 min", "points": 5}, {"num": "2", "title": "Du décimal vers le binaire", "minutes": 10, "duration": "10 min", "points": 5}, {"num": "3", "title": "Du binaire vers l'hexadécimal", "minutes": 6, "duration": "6 min", "points": 4}, {"num": "4", "title": "De l'hexadécimal vers le binaire", "minutes": 6, "duration": "6 min", "points": 4}, {"num": "5", "title": "Entre décimal et hexadécimal", "minutes": 10, "duration": "10 min", "points": 4}];
+window.__QCFG__ = {"q1_1": {"label": "Q1.1", "part": "1", "pts": 1}, "q1_2": {"label": "Q1.2", "part": "1", "pts": 1}, "q1_3": {"label": "Q1.3", "part": "1", "pts": 1}, "q1_4": {"label": "Q1.4", "part": "1", "pts": 1}, "q1_5": {"label": "Q1.5", "part": "1", "pts": 1}, "q2_1": {"label": "Q2.1", "part": "2", "pts": 1}, "q2_2": {"label": "Q2.2", "part": "2", "pts": 1}, "q2_3": {"label": "Q2.3", "part": "2", "pts": 1}, "q2_4": {"label": "Q2.4", "part": "2", "pts": 1}, "q2_5": {"label": "Q2.5", "part": "2", "pts": 1}, "q3_1": {"label": "Q3.1", "part": "3", "pts": 1}, "q3_2": {"label": "Q3.2", "part": "3", "pts": 1}, "q3_3": {"label": "Q3.3", "part": "3", "pts": 1}, "q3_4": {"label": "Q3.4", "part": "3", "pts": 1}, "q4_1": {"label": "Q4.1", "part": "4", "pts": 1}, "q4_2": {"label": "Q4.2", "part": "4", "pts": 1}, "q4_3": {"label": "Q4.3", "part": "4", "pts": 1}, "q4_4": {"label": "Q4.4", "part": "4", "pts": 1}, "q5_1": {"label": "Q5.1", "part": "5", "pts": 1}, "q5_2": {"label": "Q5.2", "part": "5", "pts": 1}, "q5_3": {"label": "Q5.3", "part": "5", "pts": 1}, "q5_4": {"label": "Q5.4", "part": "5", "pts": 1}};
+window.__SKCFG__ = {};</script>
+<script>/*GRADING-START*/
+var Grading = (function () {
+  "use strict";
+
+  function stripAccents(s) {
+    return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/œ/g, "oe").replace(/Œ/g, "oe").replace(/æ/g, "ae").replace(/Æ/g, "ae");
+  }
+  function norm(s) {
+    return stripAccents(String(s == null ? "" : s).toLowerCase())
+      .replace(/[\u2019\u2018'`´]/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function tokens(s) {
+    return norm(s).split(/[^a-z0-9]+/).filter(Boolean);
+  }
+  function compact(s) {
+    return norm(s).replace(/[^a-z0-9]/g, "");
+  }
+
+  // Distance de Damerau-Levenshtein (alignement optimal) : une inversion de deux lettres compte pour 1
+  function lev(a, b) {
+    if (a === b) return 0;
+    var m = a.length, n = b.length, i, j;
+    if (!m) return n;
+    if (!n) return m;
+    var d = [];
+    for (i = 0; i <= m; i++) { d[i] = [i]; }
+    for (j = 0; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) {
+      for (j = 1; j <= n; j++) {
+        var c = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+        var v = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+        if (i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1))
+          v = Math.min(v, d[i - 2][j - 2] + 1);
+        d[i][j] = v;
+      }
+    }
+    return d[m][n];
+  }
+  // Seuil adapté à la longueur du mot attendu : pas de tolérance sur les mots courts
+  function fuzzyEq(tok, word) {
+    if (tok === word) return true;
+    var L = word.length;
+    var thr = L <= 4 ? 0 : (L <= 8 ? 1 : 2);
+    if (thr === 0) return false;
+    if (Math.abs(tok.length - L) > thr) return false;
+    return lev(tok, word) <= thr;
+  }
+
+  // ---------- Nombres (locale FR) ----------
+  // Sépare la valeur numérique du reste de la saisie (qui porte l'unité)
+  function splitNum(raw) {
+    if (raw == null) return null;
+    var s = String(raw);
+    var cut = Math.max(s.lastIndexOf("="), s.lastIndexOf(":"));
+    if (cut >= 0) s = s.slice(cut + 1);
+    s = s.replace(/[\u2212\u2012\u2013\u2014\u2010\u2011]/g, "-")
+         .replace(/[\u00a0\u202f\u2009\u2007]/g, " ");
+    s = s.replace(/(\d) (?=\d{3}(?:\D|$))/g, "$1");
+    s = s.replace(/-\s+(?=\d)/g, "-");
+    s = s.replace(/,/g, ".");
+    s = s.replace(/\s*[x\u00d7*\u00b7]?\s*10\s*\^\s*\(?\s*([-+]?\d+)\s*\)?/gi, "e$1");
+    var m = s.match(/-?\d+(?:\.\d+)?(?:e[-+]?\d+)?|-?\.\d+/i);
+    if (!m) return null;
+    var txt = m[0];
+    if (/^-?e/i.test(txt)) return null;
+    var v = parseFloat(txt);
+    if (!isFinite(v)) return null;
+    return { value: v, rest: s.slice(m.index + txt.length) };
+  }
+  function parseNum(raw) {
+    var sp = splitNum(raw);
+    return sp ? sp.value : null;
+  }
+
+  // ---------- Unités ----------
+  var SUP = { "\u00b9": "1", "\u00b2": "2", "\u00b3": "3", "\u2070": "0", "\u2074": "4",
+              "\u2075": "5", "\u2076": "6", "\u2077": "7", "\u2078": "8", "\u2079": "9" };
+  function normUnit(raw) {
+    var s = stripAccents(String(raw == null ? "" : raw).toLowerCase());
+    s = s.replace(/[\u207b\u2212\u2013\u2014\u2010\u2011]/g, "-");
+    s = s.replace(/[\u00b9\u00b2\u00b3\u2070\u2074-\u2079]/g, function (c) { return SUP[c] || ""; });
+    s = s.replace(/\^/g, "");
+    s = s.replace(/[.\u00b7\u2219\u22c5*\u00d7_,;:()\[\]'"\u2019`]/g, " ");
+    s = s.replace(/\s+/g, " ").trim();
+    return s;
+  }
+  // Mots parasites fréquents autour d'une unité (« 84,8 kg au total »)
+  var UNIT_STOP = ["environ","soit","au","aux","du","de","des","la","le","les","un","une","en","par","sur","et",
+                   "total","totale","valeur","absolue","arrondi","arrondie","donc","ainsi","pres","peu","dans","cas","je","trouve"];
+  // 'ok' : unité attendue reconnue | 'missing' : aucune unité saisie | 'wrong' : autre unité
+  function unitCheck(rest, unit) {
+    var s = normUnit(rest);
+    if (!s || !/[a-z\u00b0]/.test(s)) return "missing";
+    var chunks = s.split(" ").filter(function (t) {
+      return t && UNIT_STOP.indexOf(t) < 0 && /[a-z\u00b0]/.test(t);
+    });
+    if (!chunks.length) return "missing";
+    // Une unité composée (« N.m », « m s-1 ») doit être jugée en entier, jamais sur un seul de ses morceaux
+    var forms = [chunks.join("")];
+    if (chunks.length === 1) forms.push(chunks[0]);
+    for (var i = 0; i < unit.accept.length; i++)
+      if (forms.indexOf(unit.accept[i]) >= 0) return "ok";
+    return "wrong";
+  }
+
+  function nearValue(x, g) {
+    var v = g.value;
+    if (g.abs) { x = Math.abs(x); v = Math.abs(v); }
+    var tol = Math.max(g.absTol || 0, (g.relTol || 0) * Math.abs(v));
+    return Math.abs(x - v) <= tol + 1e-12;
+  }
+  function gradeNum(ans, g) {
+    var sp = splitNum(ans);
+    if (!sp) return { ok: false, score: 0, invalid: "Aucune valeur numérique reconnue : saisis un nombre (ex. 12,5)." };
+    var cands = [g].concat(g.variants || []), best = null;
+    for (var i = 0; i < cands.length; i++) {
+      var c = cands[i];
+      if (!nearValue(sp.value, c)) continue;
+      var u = c.unit || (c === g ? g.unit : null);
+      if (!u) return { ok: true, score: 1 };
+      var r = unitCheck(sp.rest, u);
+      if (r === "ok") return { ok: true, score: 1, unit: "ok" };
+      // Une variante n'est retenue que si son unité est explicitement écrite
+      // (« 91 125 000 » sans unité ne peut pas valoir « 91,13 millions de tours »)
+      if (c.strictUnit) continue;
+      if (!best) best = { ok: true, score: 0.5, unit: r, unitLabel: u.label };
+    }
+    return best || { ok: false, score: 0 };
+  }
+
+  function tokenMatches(toks, word) {
+    for (var i = 0; i < toks.length; i++) if (fuzzyEq(toks[i], word)) return true;
+    return false;
+  }
+  function gradeKw(ans, g) {
+    var toks = tokens(ans);
+    if (!toks.length) return { ok: false, invalid: "Réponse vide." };
+    var f = g.forbid || [];
+    for (var k = 0; k < f.length; k++) if (tokenMatches(toks, f[k])) return { ok: false };
+    for (var p = 0; p < g.any.length; p++) {
+      var pattern = g.any[p], all = true;
+      for (var q = 0; q < pattern.length && all; q++) {
+        var alts = pattern[q], hit = false;
+        for (var r = 0; r < alts.length && !hit; r++) hit = tokenMatches(toks, alts[r]);
+        all = hit;
+      }
+      if (all) return { ok: true };
+    }
+    return { ok: false };
+  }
+
+  function gradeCode(ans, g) {
+    var c = compact(ans);
+    if (!c) return { ok: false, invalid: "Réponse vide." };
+    var rawNoSpace = norm(ans).replace(/\s+/g, "");
+    var rj = g.rejectRaw || [];
+    for (var i = 0; i < rj.length; i++) if (new RegExp(rj[i], "i").test(rawNoSpace)) return { ok: false };
+    var rc = g.rejectContains || [];
+    for (i = 0; i < rc.length; i++) if (c.indexOf(rc[i]) >= 0) return { ok: false };
+    var eq = g.equals || [];
+    for (i = 0; i < eq.length; i++) if (c === eq[i]) return { ok: true };
+    var ct = g.contains || [];
+    for (i = 0; i < ct.length; i++) if (c.indexOf(ct[i]) >= 0) return { ok: true };
+    return { ok: false };
+  }
+
+  function gradeIntSet(ans, g) {
+    var m = String(ans).match(/\d+/g);
+    if (!m) return { ok: false, invalid: "Aucun numéro reconnu." };
+    var set = {}, n = 0, i;
+    for (i = 0; i < m.length; i++) { if (!set[+m[i]]) { set[+m[i]] = 1; n++; } }
+    if (n !== g.value.length) return { ok: false };
+    for (i = 0; i < g.value.length; i++) if (!set[g.value[i]]) return { ok: false };
+    return { ok: true };
+  }
+
+  function yesNo(ans) {
+    var n = norm(ans).replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+    if (!n) return null;
+    var first = n.split(" ")[0];
+    if (["oui", "o", "yes", "ok", "vrai"].indexOf(first) >= 0) return true;
+    if (["non", "n", "no", "faux"].indexOf(first) >= 0) return false;
+    var neg = ["ne convient pas", "insuffisant", "pas suffisant", "sous dimensionne", "trop faible", "ne suffit pas", "incapable", "pas capable", "pas adapte", "n est pas"];
+    for (var i = 0; i < neg.length; i++) if (n.indexOf(neg[i]) >= 0) return false;
+    var pos = ["convient", "suffisant", "suffit", "bien dimensionne", "surdimensionne", "adapte", "capable", "correct"];
+    for (i = 0; i < pos.length; i++) if (n.indexOf(pos[i]) >= 0) return true;
+    return null;
+  }
+  function gradeYesNo(ans, g) {
+    var v = yesNo(ans);
+    if (v === null) return { ok: false, invalid: "Commence ta réponse par « oui » ou « non »." };
+    return { ok: v === g.value };
+  }
+
+  // ---------- Composition des vitesses (relation de Chasles) ----------
+  function termSolids(term, solids) {
+    var toks = norm(term).split(/[^a-z0-9]+/).filter(Boolean), out = [];
+    for (var i = 0; i < toks.length; i++) {
+      var t = toks[i], cands = [t];
+      if (/^v[ab]?[a-z]{2,}$/.test(t)) cands.push(t.replace(/^v[ab]?/, ""));
+      var found = null;
+      for (var key in solids) {
+        if (!Object.prototype.hasOwnProperty.call(solids, key)) continue;
+        var syn = solids[key];
+        for (var s = 0; s < syn.length && !found; s++)
+          for (var c = 0; c < cands.length && !found; c++)
+            if (fuzzyEq(cands[c], syn[s])) found = key;
+        if (found) break;
+      }
+      if (found && out[out.length - 1] !== found) out.push(found);
+    }
+    return out;
+  }
+  function gradeChasles(ans, g) {
+    var s = String(ans);
+    if (!s.trim()) return { ok: false, invalid: "Réponse vide." };
+    if (/[-\u2212]\s*v/i.test(s.replace(/\/\s*-/g, "/"))) {
+      // signe moins devant un vecteur : forme non retenue
+      return { ok: false };
+    }
+    var sides = s.split("=");
+    if (sides.length !== 2) return { ok: false, invalid: "La relation doit contenir un seul signe « = »." };
+    function parseSide(x) {
+      var terms = x.split("+"), res = [];
+      for (var i = 0; i < terms.length; i++) {
+        if (!terms[i].trim()) continue;
+        var sol = termSolids(terms[i], g.solids);
+        if (sol.length !== 2) return null;
+        res.push(sol);
+      }
+      return res;
+    }
+    var L = parseSide(sides[0]), R = parseSide(sides[1]);
+    if (!L || !R) return { ok: false };
+    if (L.length === 2 && R.length === 1) { var tmp = L; L = R; R = tmp; }
+    if (L.length !== 1 || R.length !== 2) return { ok: false };
+    var i1 = L[0][0], k1 = L[0][1];
+    if (i1 === k1) return { ok: false };
+    function same(p, a, b) { return p[0] === a && p[1] === b; }
+    var a = R[0], b = R[1];
+    var okForm =
+      (same(a, i1, a[1]) && a[1] !== i1 && a[1] !== k1 && same(b, a[1], k1)) ||
+      (same(b, i1, b[1]) && b[1] !== i1 && b[1] !== k1 && same(a, b[1], k1));
+    return { ok: !!okForm };
+  }
+
+  function grade(ans, g) {
+    if (ans == null || !String(ans).trim()) return { ok: false, score: 0, invalid: "Saisis une réponse avant de valider." };
+    var r;
+    switch (g.type) {
+      case "num": return gradeNum(ans, g);
+      case "kw": r = gradeKw(ans, g); break;
+      case "code": r = gradeCode(ans, g); break;
+      case "intset": r = gradeIntSet(ans, g); break;
+      case "yesno": r = gradeYesNo(ans, g); break;
+      case "chasles": r = gradeChasles(ans, g); break;
+      default: return { ok: false, score: 0, invalid: "Type de question inconnu." };
+    }
+    r.score = r.ok ? 1 : 0;
+    return r;
+  }
+
+  function fmt(x, d) {
+    if (d == null) d = 2;
+    return x.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+
+  return { norm: norm, tokens: tokens, compact: compact, lev: lev, fuzzyEq: fuzzyEq,
+           parseNum: parseNum, splitNum: splitNum, normUnit: normUnit, unitCheck: unitCheck,
+           yesNo: yesNo, termSolids: termSolids, grade: grade, fmt: fmt };
+})();
+if (typeof module !== "undefined") module.exports = Grading;
+/*GRADING-END*/
+</script>
+<script>(function () {
+  "use strict";
+  var G = Grading;
+  var QCFG = window.__QCFG__;          // { id: {label, grader, part, pts} }
+  var SKCFG = window.__SKCFG__;        // { id: {bg, deps, label, part, pts, criteria} }
+  var PARTS = window.__PARTS__;        // [ {num, title, minutes, duration, points} ]
+  var state = {};                      // id -> {validated, ok, score, value}
+  var sketches = {};
+  var dirty = false;
+  var MODE = null;                     // "training" | "exam"
+  var graded = false;                  // copie corrigée (toujours vrai en entraînement)
+  var CONSEIL_MIN = 300;
+
+  // ====================== CHARGE ENCODÉE (gabarit v2) ======================
+  /* Fichier protégé par proteger.py : correcteurs et corrections sont dans
+     <script type="application/json" id="charge-industrie-education">, un objet
+     { v: 2, k: clé du fichier, q: {question}, f: {groupe FAST}, s: {tracé},
+     d: {correction dessinée d'un fond} } dont chaque valeur est encodée à part.
+     Encodage : UTF-8 du JSON, XOR avec un flux mulberry32 amorcé par FNV-1a
+     (clé + ":" + préfixe + identifiant), puis base64. Le moteur ne décode
+     qu'une question validée, un groupe FAST validé, un tracé révélé, ou tout
+     à la remise de la copie ; rien de décodé n'est rangé dans un objet global.
+     C'est un encodage : réponses illisibles à l'inspection, pas inviolables.
+     Sans charge (fichier en clair), le moteur lit __QCFG__ et le DOM comme la v1. */
+  var CHARGE = (function () {
+    var el = document.getElementById("charge-industrie-education");
+    if (!el) return null;
+    try { var c = JSON.parse(el.textContent); return c && c.v === 2 ? c : null; } catch (e) { return null; }
+  })();
+  function graine(texte) {
+    var o = new TextEncoder().encode(texte), h = 0x811c9dc5;
+    for (var i = 0; i < o.length; i++) { h ^= o[i]; h = Math.imul(h, 0x01000193); }
+    return h >>> 0;
+  }
+  function dechiffrer(ident) {
+    var espace = ident.charAt(0), cle = ident.slice(2), b64 = CHARGE[espace] && CHARGE[espace][cle];
+    if (typeof b64 !== "string") return null;
+    var bin = atob(b64), n = bin.length, out = new Uint8Array(n), a = graine(CHARGE.k + ":" + ident), r = 0;
+    for (var i = 0; i < n; i++) {
+      if ((i & 3) === 0) {
+        a = (a + 0x6D2B79F5) | 0;
+        var x = Math.imul(a ^ (a >>> 15), 1 | a);
+        x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+        r = (x ^ (x >>> 14)) >>> 0;
+      }
+      out[i] = bin.charCodeAt(i) ^ ((r >>> ((i & 3) * 8)) & 255);
+    }
+    return JSON.parse(new TextDecoder("utf-8").decode(out));
+  }
+  // Correcteur et correction d'une question : { g: correcteur, e: HTML de .q-expl (null en clair) }
+  function questionSecrete(id) {
+    if (!CHARGE) return { g: QCFG[id].grader, e: null };
+    return dechiffrer("q:" + id) || { g: { type: "?" }, e: null };
+  }
+  // Groupe FAST : { g: {id de case: correcteur}, e: HTML de .q-expl }
+  function groupeSecret(root, ids) {
+    if (!CHARGE) {
+      var g = {}; ids.forEach(function (id) { g[id] = QCFG[id].grader; });
+      return { g: g, e: null };
+    }
+    return dechiffrer("f:" + root.id) || { g: {}, e: null };
+  }
+  function poserCorrection(ex, html) {
+    if (html == null) return;
+    ex.innerHTML = html;
+    ex.removeAttribute("data-chiffre");
+  }
+
+  // ====================== CHAMPS : id ou name ======================
+  // Chaque champ de formulaire porte un id ou un name (y compris dans un fichier v1 mis à niveau).
+  function nommerChamps(racine) {
+    $$("input, select, textarea", racine).forEach(function (champ, i) {
+      if (champ.id || champ.name) return;
+      var sk = champ.closest(".sketch[data-sketch]"), skid = sk ? sk.getAttribute("data-sketch") : "";
+      if (champ.hasAttribute("data-q")) champ.name = "case-" + champ.getAttribute("data-q");
+      else if (champ.hasAttribute("data-crit") && skid) champ.name = "critere-" + skid + "-" + champ.getAttribute("data-crit");
+      else if (champ.closest(".sk-corr-toggle") && skid) champ.name = "superposer-" + skid;
+      else champ.name = "champ-" + (skid ? skid + "-" : "") + i;
+    });
+  }
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function fr(x, d) { return G.fmt(x, d); }
+  // Barème (14/12/2026) : total de points arrondi au centième, virgule décimale, sans zéros inutiles (5,5 ; 7,1 ; 8).
+  function pts(x) { return (Math.round(x * 100) / 100).toLocaleString("fr-FR", { maximumFractionDigits: 2 }); }
+
+  // ====================== SCORE ======================
+  var gradedIds = Object.keys(QCFG);
+  var sketchIds = Object.keys(SKCFG);
+  var TOTAL_MIN = PARTS.reduce(function (s, p) { return s + p.minutes; }, 0);
+
+  function itemsOf(part) {
+    var out = [];
+    gradedIds.forEach(function (id) { if (QCFG[id].part === part) out.push({ id: id, pts: QCFG[id].pts }); });
+    sketchIds.forEach(function (id) { if (SKCFG[id].part === part) out.push({ id: id, pts: SKCFG[id].pts }); });
+    return out;
+  }
+  // Par partie : points possibles, points engagés (items validés) et points obtenus
+  function partStats() {
+    return PARTS.map(function (p) {
+      var possible = 0, answered = 0, earned = 0, done = 0, count = 0;
+      itemsOf(p.num).forEach(function (it) {
+        var s = state[it.id];
+        possible += it.pts; count++;
+        if (s && s.validated) { answered += it.pts; earned += (s.score || 0) * it.pts; done++; }
+      });
+      return { num: p.num, title: p.title, minutes: p.minutes, duration: p.duration,
+               weight: p.minutes / TOTAL_MIN, possible: possible, answered: answered,
+               earned: earned, done: done, count: count };
+    });
+  }
+  function note20(earned, base) { return base ? Math.round(earned / base * 200) / 10 : null; }
+  // Note provisoire : pondération renormalisée sur les seules parties déjà entamées
+  function weighted(stats, useAnswered) {
+    var num = 0, den = 0;
+    stats.forEach(function (s) {
+      var base = useAnswered ? s.answered : s.possible;
+      if (!base) return;
+      num += s.weight * (s.earned / base * 20);
+      den += s.weight;
+    });
+    return den ? Math.round(num / den * 10) / 10 : null;
+  }
+  function totals(stats) {
+    var t = { earned: 0, possible: 0, done: 0, count: 0, half: 0 };
+    stats.forEach(function (s) { t.earned += s.earned; t.possible += s.possible; t.done += s.done; t.count += s.count; });
+    gradedIds.forEach(function (id) { if (state[id] && state[id].validated && state[id].score === 0.5) t.half++; });
+    return t;
+  }
+
+  function renderRecap(stats, t) {
+    var body = $("#recap-body");
+    if (!body) return;
+    var rows = stats.map(function (s) {
+      var n = note20(s.earned, s.possible);
+      var contrib = s.possible ? Math.round(s.earned / s.possible * 20 * s.weight * 100) / 100 : 0;
+      return '<tr><th scope="row">Partie ' + s.num + " — " + s.title + "</th>" +
+        "<td>" + s.duration + "</td><td>" + fr(s.weight * 100, 1) + " %</td>" +
+        "<td>" + fr(s.earned, 1) + " / " + pts(s.possible) + " <span class=\"small\">(" + s.done + "/" + s.count + " validés)</span></td>" +
+        '<td class="rc-note">' + fr(n, 1) + "</td><td>" + fr(contrib, 2) + " pt</td></tr>";
+    });
+    body.innerHTML = rows.join("");
+  }
+
+  function updateScore() {
+    var stats = partStats(), t = totals(stats);
+    var prov = weighted(stats, true), fin = weighted(stats, false);
+    $("#score-val").innerHTML = (prov === null ? "–" : fr(prov, 1)) + "<small>/20</small>";
+    var parts = stats.filter(function (s) { return s.answered > 0; }).length;
+    if (MODE === "exam" && !graded) {
+      var filled = 0, tot = 0;
+      $$(".q[data-q] .q-input").forEach(function (i) { tot++; if (i.value.trim()) filled++; });
+      $$(".fast-q .sol input").forEach(function (i) { tot++; if (i.value.trim()) filled++; });
+      $("#score-count").textContent = filled + " réponse(s) renseignée(s) sur " + tot +
+        " · corrections et note dévoilées à la remise de la copie";
+      return;
+    }
+    $("#score-count").textContent = t.done + " item" + (t.done > 1 ? "s" : "") + " validé" + (t.done > 1 ? "s" : "") +
+      " sur " + t.count + " · " + fr(t.earned, 1) + " / " + pts(t.possible) + " points · " +
+      (parts ? parts + " partie" + (parts > 1 ? "s" : "") + " entamée" + (parts > 1 ? "s" : "") : "aucune partie entamée") +
+      (t.half ? " · " + t.half + " demi-point(s) d'unité" : "");
+    $$(".final-note").forEach(function (el) { el.textContent = fin === null ? "0,0/20" : fr(fin, 1) + "/20"; });
+    renderRecap(stats, t);
+    $$(".final-detail").forEach(function (el) {
+      el.textContent = fr(t.earned, 1) + " point(s) sur " + pts(t.possible) + " au total, dont " + t.half +
+        " demi-point(s) perdu(s) sur les unités. " + (t.count - t.done) + " item(s) non validé(s), comptés à zéro. " +
+        "La note globale n'est pas la moyenne des points : chaque partie est ramenée sur 20 puis pondérée par sa durée conseillée.";
+    });
+  }
+
+  // ====================== QUESTIONS SIMPLES ======================
+  function setStatus(root, score) {
+    root.classList.remove("is-ok", "is-ko", "is-half");
+    root.classList.add(score === 1 ? "is-ok" : (score === 0.5 ? "is-half" : "is-ko"));
+  }
+  function statusText(r) {
+    if (r.empty) return "✗ Non répondue";
+    if (r.score === 1) return "✓ Juste";
+    if (r.score === 0.5) return r.unit === "wrong" ? "≈ Valeur juste, unité incorrecte — ½ point" : "≈ Valeur juste, unité manquante — ½ point";
+    return "✗ Faux";
+  }
+  function printStat(r) {
+    if (r.empty) return "Non répondue : comptée fausse";
+    if (r.score === 1) return "Juste";
+    if (r.score === 0.5) return r.unit === "wrong" ? "Valeur juste, unité incorrecte : ½ point" : "Valeur juste, unité manquante : ½ point";
+    return "Faux";
+  }
+  function applyResult(root, id, r, correction) {
+    poserCorrection($(".q-expl", root), correction);
+    state[id] = { validated: true, ok: r.ok, score: r.score, unit: r.unit, value: $(".q-input", root).value };
+    var input = $(".q-input", root);
+    input.disabled = true;
+    input.setAttribute("aria-invalid", r.score === 1 ? "false" : "true");
+    $(".btn-validate", root).disabled = true;
+    setStatus(root, r.score);
+    $(".q-status", root).textContent = statusText(r);
+    var ps = $(".pstat", root); if (ps) ps.textContent = printStat(r);
+    var um = $(".q-unit-msg", root);
+    if (um) {
+      if (r.score === 0.5) {
+        um.textContent = (r.unit === "wrong" ? "Unité incorrecte" : "Unité manquante") +
+          " : la valeur est juste, mais l'unité attendue (" + r.unitLabel + ") vaut la moitié des points.";
+        um.hidden = false;
+      } else um.hidden = true;
+    }
+    var yours = $(".q-yours-val", root); if (yours) yours.textContent = input.value;
+    var ex = $(".q-expl", root); ex.hidden = false; ex.classList.add("reveal");
+  }
+  function validateSimple(id) {
+    var root = document.getElementById(id);
+    if (!root || MODE !== "training" || (state[id] && state[id].validated)) return;
+    var input = $(".q-input", root), msg = $(".q-msg", root);
+    var secret = questionSecrete(id);
+    var r = G.grade(input.value, secret.g);
+    if (r.invalid) { msg.textContent = r.invalid; input.focus(); return; }
+    msg.textContent = "";
+    applyResult(root, id, r, secret.e);
+    afterValidation();
+    envoyerResultat(QCFG[id].label, false);
+  }
+  function afterValidation() {
+    updateScore();
+    Object.keys(sketches).forEach(function (k) { sketches[k].checkReveal(); });
+  }
+
+  $$(".q[data-q]").forEach(function (root) {
+    var id = root.getAttribute("data-q");
+    state[id] = state[id] || { validated: false, ok: false, value: "" };
+    var input = $(".q-input", root);
+    $(".btn-validate", root).addEventListener("click", function () { validateSimple(id); });
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); validateSimple(id); } });
+    input.addEventListener("input", function () { dirty = true; $(".q-msg", root).textContent = ""; if (MODE === "exam") updateScore(); });
+  });
+
+  // ====================== FAST (groupe) ======================
+  $$(".fast-q").forEach(function (root) {
+    var btn = $(".btn-fast", root), msg = $(".q-msg", root);
+    var inputs = $$(".sol input", root);
+    inputs.forEach(function (inp) {
+      state[inp.getAttribute("data-q")] = { validated: false, ok: false, value: "" };
+      inp.addEventListener("input", function () { dirty = true; msg.textContent = ""; if (MODE === "exam") updateScore(); });
+      inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); btn.click(); } });
+    });
+    btn.addEventListener("click", function () {
+      if (MODE !== "training") return;
+      var empty = inputs.filter(function (i) { return !i.value.trim(); });
+      if (empty.length === inputs.length) { msg.textContent = "Complète au moins une case avant de valider."; inputs[0].focus(); return; }
+      if (empty.length && !btn.dataset.confirm) {
+        btn.dataset.confirm = "1";
+        btn.textContent = "Valider quand même (" + empty.length + " case" + (empty.length > 1 ? "s" : "") + " vide" + (empty.length > 1 ? "s" : "") + ")";
+        msg.textContent = "Des cases sont vides : elles seront comptées fausses et verrouillées.";
+        return;
+      }
+      msg.textContent = "";
+      gradeFast(root);
+    });
+    root.__gradeFast = function () { gradeFast(root); };
+    function gradeFast(root) {
+      var ok = 0;
+      var secret = groupeSecret(root, inputs.map(function (i) { return i.getAttribute("data-q"); }));
+      poserCorrection($(".q-expl", root), secret.e);
+      inputs.forEach(function (inp) {
+        var id = inp.getAttribute("data-q");
+        var r = inp.value.trim() ? G.grade(inp.value, secret.g[id] || { type: "?" }) : { ok: false, score: 0 };
+        state[id] = { validated: true, ok: !!r.ok, score: r.ok ? 1 : 0, value: inp.value };
+        if (r.ok) ok++;
+        inp.disabled = true;
+        var cell = inp.closest(".sol");
+        setStatus(cell, r.ok ? 1 : 0);
+        $(".mark", cell).textContent = r.ok ? "✓ Juste" : "✗ Faux";
+      });
+      btn.disabled = true;
+      btn.textContent = "Diagramme validé";
+      $(".q-status", root).textContent = ok + " case" + (ok > 1 ? "s" : "") + " juste" + (ok > 1 ? "s" : "") + " sur " + inputs.length;
+      var ex = $(".q-expl", root); ex.hidden = false; ex.classList.add("reveal");
+      afterValidation();
+      if (MODE === "training") envoyerResultat($(".q-num", root) ? $(".q-num", root).textContent : root.id, false);
+    }
+  });
+
+  // ====================== TRACÉS ======================
+  var COLORS = [["#1F5FA8", "Bleu"], ["#1B7A43", "Vert"], ["#1C2530", "Noir"]];
+  var CORR = "#C62828", TEAL = "#0E7C66", PURP = "#7B3FA0", ORNG = "#D35400";
+
+  function arrow(ctx, x1, y1, x2, y2, color, w, head) {
+    var dx = x2 - x1, dy = y2 - y1, L = Math.sqrt(dx * dx + dy * dy);
+    if (L < 0.5) return;
+    var h = Math.min(head || w * 4.5 + 4, L * 0.45), ux = dx / L, uy = dy / L;
+    ctx.save(); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = w; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * h * 0.6, y2 - uy * h * 0.6); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - ux * h - uy * h * 0.42, y2 - uy * h + ux * h * 0.42);
+    ctx.lineTo(x2 - ux * h + uy * h * 0.42, y2 - uy * h - ux * h * 0.42);
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function line(ctx, x1, y1, x2, y2, color, w, dash) {
+    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = w; ctx.lineCap = "round";
+    if (dash) ctx.setLineDash(dash);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.restore();
+  }
+  function text(ctx, s, x, y, color, size, align, weight) {
+    ctx.save(); ctx.fillStyle = color; ctx.font = (weight || "600") + " " + size + "px system-ui, Segoe UI, Arial, sans-serif";
+    ctx.textAlign = align || "left"; ctx.textBaseline = "middle";
+    ctx.lineWidth = Math.max(2, size / 5); ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.strokeText(s, x, y);
+    ctx.fillText(s, x, y); ctx.restore();
+  }
+  // Libellé vectoriel : lettre surmontée d'une flèche + indice
+  function vlabel(ctx, x, y, letter, sub, color, size, align) {
+    ctx.save();
+    var f1 = "italic 700 " + size + "px system-ui, Segoe UI, Arial, sans-serif";
+    var f2 = "600 " + Math.round(size * 0.66) + "px system-ui, Segoe UI, Arial, sans-serif";
+    ctx.font = f1; var w1 = ctx.measureText(letter).width;
+    ctx.font = f2; var w2 = sub ? ctx.measureText(sub).width + 2 : 0;
+    var total = w1 + w2, x0 = align === "right" ? x - total : (align === "center" ? x - total / 2 : x);
+    ctx.textBaseline = "middle"; ctx.lineWidth = Math.max(3, size / 4); ctx.strokeStyle = "rgba(255,255,255,.92)";
+    ctx.fillStyle = color;
+    ctx.font = f1; ctx.strokeText(letter, x0, y); ctx.fillText(letter, x0, y);
+    if (sub) { ctx.font = f2; ctx.strokeText(sub, x0 + w1 + 2, y + size * 0.32); ctx.fillText(sub, x0 + w1 + 2, y + size * 0.32); }
+    ctx.restore();
+    arrow(ctx, x0, y - size * 0.62, x0 + w1 + 2, y - size * 0.62, color, Math.max(1, size / 14), size * 0.3);
+  }
+  function cross(ctx, x, y, r, color, w) {
+    line(ctx, x - r, y - r, x + r, y + r, color, w); line(ctx, x - r, y + r, x + r, y - r, color, w);
+  }
+  function dot(ctx, x, y, r, color) { ctx.save(); ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+
+  /* =======================================================================
+     DECOR : une entrée par fond de tracé, la clé reprend le nom de l'image
+     de fond (SKCFG[...].bg). Coordonnées exprimées dans le repère du fond,
+     origine en haut à gauche de l'image, avant application des marges (pad).
+       pad  : marges ajoutées autour du fond (place pour les annotations)
+       rs   : facteur de résolution interne du canvas (2 à 3 : net au zoom 400 %)
+       pxPerCm : pixels du fond par centimètre du document d'origine
+                 (à renseigner UNIQUEMENT si une échelle doit être mesurable ;
+                  active alors l'affichage de la longueur tracée)
+       decorate(ctx)   : annotations présentes sur le DR vierge (repères, forces,
+                         échelle, axes) — visibles aussi sur les DR imprimés
+       correction(ctx) : tracé corrigé superposé, ou null s'il n'y en a pas
+     Primitives disponibles : arrow, line, text, vlabel (vecteur surmonté d'une
+     flèche), cross, dot.
+     ======================================================================= */
+  var DECOR = {
+    DEMO: {
+      pad: { t: 20, r: 180, b: 20, l: 20 }, rs: 2.4,
+      decorate: function (c) {
+        cross(c, 260, 190, 6, "#000", 2); text(c, "A", 278, 205, "#000", 20, "center", "700");
+        arrow(c, 260, 190, 260, 60, "#000", 3); vlabel(c, 272, 110, "F", "", "#000", 20);
+        text(c, "Repère", 640, 40, "#000", 18, "left", "700");
+        arrow(c, 640, 150, 720, 150, "#000", 2); arrow(c, 640, 150, 640, 70, "#000", 2);
+        vlabel(c, 728, 156, "x", "", "#000", 18); vlabel(c, 652, 74, "y", "", "#000", 18);
+      },
+      correction: "chiffre"
+    }
+  };
+
+  function distSeg(px, py, x1, y1, x2, y2) {
+    var dx = x2 - x1, dy = y2 - y1, L2 = dx * dx + dy * dy;
+    var t = L2 ? ((px - x1) * dx + (py - y1) * dy) / L2 : 0;
+    t = Math.max(0, Math.min(1, t));
+    var qx = x1 + t * dx, qy = y1 + t * dy;
+    return Math.hypot(px - qx, py - qy);
+  }
+  function strokeHit(ctx, s, x, y, r) {
+    var i;
+    if (s.t === "pen") {
+      for (i = 1; i < s.pts.length; i++)
+        if (distSeg(x, y, s.pts[i - 1][0], s.pts[i - 1][1], s.pts[i][0], s.pts[i][1]) <= r + s.w / 2) return true;
+      return s.pts.length === 1 && Math.hypot(x - s.pts[0][0], y - s.pts[0][1]) <= r + s.w / 2;
+    }
+    if (s.t === "line" || s.t === "arrow")
+      return distSeg(x, y, s.a[0], s.a[1], s.b[0], s.b[1]) <= r + s.w / 2;
+    if (s.t === "text") {
+      ctx.save(); ctx.font = "700 " + s.size + "px system-ui, Segoe UI, Arial, sans-serif";
+      var w = ctx.measureText(s.s).width; ctx.restore();
+      return x >= s.x - r && x <= s.x + w + r && y >= s.y - s.size / 2 - r && y <= s.y + s.size / 2 + r;
+    }
+    return false;
+  }
+
+  function Sketch(root) {
+    var self = this;
+    this.root = root; this.id = root.getAttribute("data-sketch");
+    this.cfg = SKCFG[this.id]; this.dec = DECOR[this.cfg.bg];
+    this.img = $(".sk-bg", root);
+    this.canvas = $("canvas", root); this.ctx = this.canvas.getContext("2d");
+    var p = this.dec.pad;
+    this.iw = +this.img.getAttribute("width"); this.ih = +this.img.getAttribute("height");
+    this.W = this.iw + p.l + p.r; this.H = this.ih + p.t + p.b; this.rs = this.dec.rs;
+    this.canvas.width = Math.round(this.W * this.rs); this.canvas.height = Math.round(this.H * this.rs);
+    this.strokes = []; this.cur = null; this.tool = "pen"; this.color = COLORS[0][0];
+    this.wFactor = 1; this.zoom = 1; this.erasing = false;
+    this.locked = false; this.revealed = false; this.showCorr = false;
+    state[this.id] = { validated: false, sketch: true, score: 0 };
+    this.selfDone = false;
+
+    $$("[data-tool]", root).forEach(function (b) {
+      b.addEventListener("click", function () { self.setTool(b.getAttribute("data-tool")); });
+    });
+    $$("[data-color]", root).forEach(function (b) {
+      b.addEventListener("click", function () {
+        self.color = b.getAttribute("data-color");
+        $$("[data-color]", root).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      });
+    });
+    $$("[data-width]", root).forEach(function (b) {
+      b.addEventListener("click", function () {
+        self.wFactor = { fin: 0.5, moyen: 1, epais: 2.1 }[b.getAttribute("data-width")];
+        $$("[data-width]", root).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      });
+    });
+    $$("[data-zoom]", root).forEach(function (b) {
+      b.addEventListener("click", function () { self.setZoom(b.getAttribute("data-zoom")); });
+    });
+    $("[data-act=drprint]", root).addEventListener("click", printDR);
+    $("[data-act=undo]", root).addEventListener("click", function () { if (!self.locked) { self.strokes.pop(); self.draw(); } });
+    var clr = $("[data-act=clear]", root), clrT;
+    clr.addEventListener("click", function () {
+      if (self.locked) return;
+      if (clr.dataset.armed) { self.strokes = []; self.draw(); delete clr.dataset.armed; clr.textContent = "Tout effacer"; clearTimeout(clrT); return; }
+      clr.dataset.armed = "1"; clr.textContent = "Confirmer l'effacement";
+      clrT = setTimeout(function () { delete clr.dataset.armed; clr.textContent = "Tout effacer"; }, 3000);
+    });
+    $("[data-act=full]", root).addEventListener("click", function () { self.toggleFull(); });
+    $(".btn-sketch", root).addEventListener("click", function () { if (MODE === "training") self.validate(); });
+    var tg = $(".sk-corr-toggle input", root);
+    tg.addEventListener("change", function () { self.showCorr = tg.checked; self.draw(); });
+    var sbtn = $(".btn-self", root);
+    if (sbtn) sbtn.addEventListener("click", function () { self.selfAssess(); });
+    this.lierCriteres();
+
+    var cv = this.canvas;
+    cv.addEventListener("pointerdown", function (e) { self.down(e); });
+    cv.addEventListener("pointermove", function (e) { self.move(e); });
+    cv.addEventListener("pointerup", function (e) { self.up(e); });
+    cv.addEventListener("pointercancel", function () { self.cur = null; self.erasing = false; self.draw(); });
+
+    if (this.img.complete && this.img.naturalWidth) this.draw();
+    else this.img.addEventListener("load", function () { self.draw(); });
+    if (!this.dec.correction) $(".sk-corr-toggle", root).remove();
+  }
+  Sketch.prototype.lierCriteres = function () {
+    var self = this;
+    $$(".selfeval input[data-crit]", this.root).forEach(function (cb) {
+      if (cb.dataset.lie) return;
+      cb.dataset.lie = "1";
+      cb.addEventListener("change", function () { dirty = true; self.refreshSelf(); });
+    });
+  };
+  // Tracé révélé d'un fichier protégé : correction écrite, grille d'auto-évaluation et dessin de correction.
+  Sketch.prototype.devoiler = function () {
+    if (!CHARGE) return;
+    var secret = dechiffrer("s:" + this.id) || {};
+    poserCorrection($(".q-expl", this.root), secret.e);
+    var se = $(".selfeval", this.root);
+    if (se && secret.c != null && se.hasAttribute("data-chiffre")) {
+      var pied = $(".se-foot", se), modele = document.createElement("div");
+      modele.innerHTML = secret.c;
+      while (modele.firstChild) se.insertBefore(modele.firstChild, pied);
+      se.removeAttribute("data-chiffre");
+      this.lierCriteres();
+      nommerChamps(this.root);
+    }
+    if (this.dec.correction === "chiffre") {
+      var dessin = dechiffrer("d:" + this.cfg.bg);
+      if (dessin) {
+        var f = new Function(dessin.p, "arrow", "line", "text", "vlabel", "cross", "dot", "CORR", "TEAL", "PURP", "ORNG", dessin.b);
+        this.dec.correction = function (c) { f(c, arrow, line, text, vlabel, cross, dot, CORR, TEAL, PURP, ORNG); };
+      } else this.dec.correction = null;
+    }
+  };
+  Sketch.prototype.setTool = function (t) {
+    this.tool = t;
+    this.root.classList.toggle("tool-erase", t === "erase");
+    $$("[data-tool]", this.root).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-tool") === t ? "true" : "false"); });
+  };
+  var SK_ZOOMS = [1, 1.5, 2, 3, 4];
+  Sketch.prototype.setZoom = function (what) {
+    var i = SK_ZOOMS.indexOf(this.zoom); if (i < 0) i = 0;
+    if (what === "in") i = Math.min(SK_ZOOMS.length - 1, i + 1);
+    else if (what === "out") i = Math.max(0, i - 1);
+    else if (what !== "keep") i = 0;
+    this.zoom = SK_ZOOMS[i];
+    var stage = $(".sk-stage", this.root);
+    // conserve le centre de la vue d'un palier à l'autre
+    var cx = (stage.scrollLeft + stage.clientWidth / 2) / Math.max(1, stage.scrollWidth);
+    var cy = (stage.scrollTop + stage.clientHeight / 2) / Math.max(1, stage.scrollHeight);
+    stage.classList.toggle("zoomed", this.zoom > 1);
+    if (this.zoom > 1) { this.canvas.style.width = this.zoom * 100 + "%"; this.canvas.style.maxWidth = "none"; }
+    else { this.canvas.style.width = ""; this.canvas.style.maxWidth = ""; }
+    $(".zoom-val", this.root).textContent = Math.round(this.zoom * 100) + " %";
+    $("[data-zoom=out]", this.root).disabled = this.zoom === SK_ZOOMS[0];
+    $("[data-zoom=in]", this.root).disabled = this.zoom === SK_ZOOMS[SK_ZOOMS.length - 1];
+    requestAnimationFrame(function () {
+      stage.scrollLeft = cx * stage.scrollWidth - stage.clientWidth / 2;
+      stage.scrollTop = cy * stage.scrollHeight - stage.clientHeight / 2;
+    });
+  };
+  Sketch.prototype.pos = function (e) {
+    var r = this.canvas.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * this.W / r.width, y: (e.clientY - r.top) * this.H / r.height, k: this.W / r.width };
+  };
+  Sketch.prototype.down = function (e) {
+    if (this.locked || e.button > 0) return;
+    var p = this.pos(e), w = Math.max(0.6, 2.6 * this.wFactor * p.k);
+    dirty = true;
+    if (this.tool === "text") { e.preventDefault(); this.textAt(e, p); return; }
+    if (this.tool === "erase") {
+      e.preventDefault(); this.canvas.setPointerCapture(e.pointerId);
+      this.erasing = true; this.eraseAt(p); return;
+    }
+    this.canvas.setPointerCapture(e.pointerId);
+    if (this.tool === "pen") this.cur = { t: "pen", pts: [[p.x, p.y]], c: this.color, w: w };
+    else this.cur = { t: this.tool, a: [p.x, p.y], b: [p.x, p.y], c: this.color, w: w };
+    e.preventDefault();
+  };
+  Sketch.prototype.eraseAt = function (p) {
+    var r = Math.max(6, 11 * p.k), ctx = this.ctx, before = this.strokes.length;
+    this.strokes = this.strokes.filter(function (s) { return !strokeHit(ctx, s, p.x, p.y, r); });
+    if (this.strokes.length !== before) this.draw();
+  };
+  Sketch.prototype.move = function (e) {
+    if (this.erasing) { this.eraseAt(this.pos(e)); return; }
+    if (!this.cur) return;
+    var p = this.pos(e);
+    if (this.cur.t === "pen") this.cur.pts.push([p.x, p.y]);
+    else { this.cur.b = [p.x, p.y]; this.measure(); }
+    this.draw();
+  };
+  Sketch.prototype.up = function () {
+    if (this.erasing) { this.erasing = false; return; }
+    if (!this.cur) return;
+    var s = this.cur; this.cur = null;
+    var keep = s.t === "pen" ? s.pts.length > 1 : Math.hypot(s.b[0] - s.a[0], s.b[1] - s.a[1]) > 3;
+    if (keep) this.strokes.push(s);
+    this.draw();
+  };
+  Sketch.prototype.measure = function () {
+    var el = $(".sk-meas", this.root);
+    if (!this.dec.pxPerCm || !this.cur || !this.cur.b) return;
+    var L = Math.hypot(this.cur.b[0] - this.cur.a[0], this.cur.b[1] - this.cur.a[1]) / this.dec.pxPerCm;
+    el.textContent = "Longueur tracée : " + fr(L, 1) + " cm";
+  };
+  Sketch.prototype.textAt = function (e, p) {
+    var self = this, stage = $(".sk-stage", this.root), r = stage.getBoundingClientRect();
+    var inp = document.createElement("input");
+    inp.className = "sk-text"; inp.type = "text"; inp.name = "texte-" + this.id; inp.setAttribute("aria-label", "Texte à placer sur le tracé");
+    inp.style.left = (e.clientX - r.left) + "px"; inp.style.top = (e.clientY - r.top - 12) + "px"; inp.style.color = this.color;
+    stage.appendChild(inp); setTimeout(function () { inp.focus(); }, 0);
+    var done = false;
+    function commit(save) {
+      if (done) return; done = true;
+      if (save && inp.value.trim()) self.strokes.push({ t: "text", x: p.x, y: p.y, s: inp.value.trim(), c: self.color, size: 17 * p.k * (0.8 + 0.3 * self.wFactor) });
+      inp.remove(); self.draw();
+    }
+    inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") commit(true); if (ev.key === "Escape") commit(false); });
+    inp.addEventListener("blur", function () { commit(true); });
+  };
+  Sketch.prototype.paint = function (ctx, opts) {
+    var p = this.dec.pad;
+    ctx.setTransform(this.rs, 0, 0, this.rs, 0, 0);
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, this.W, this.H);
+    if (this.img.naturalWidth) ctx.drawImage(this.img, p.l, p.t, this.iw, this.ih);
+    ctx.save(); ctx.translate(p.l, p.t); this.dec.decorate(ctx); ctx.restore();
+    if (opts.student) {
+      var list = this.cur ? this.strokes.concat([this.cur]) : this.strokes;
+      list.forEach(function (s) {
+        if (s.t === "pen") {
+          ctx.save(); ctx.strokeStyle = s.c; ctx.lineWidth = s.w; ctx.lineCap = "round"; ctx.lineJoin = "round";
+          ctx.beginPath(); ctx.moveTo(s.pts[0][0], s.pts[0][1]);
+          for (var i = 1; i < s.pts.length; i++) ctx.lineTo(s.pts[i][0], s.pts[i][1]);
+          ctx.stroke(); ctx.restore();
+        } else if (s.t === "line") line(ctx, s.a[0], s.a[1], s.b[0], s.b[1], s.c, s.w);
+        else if (s.t === "arrow") arrow(ctx, s.a[0], s.a[1], s.b[0], s.b[1], s.c, s.w);
+        else if (s.t === "text") text(ctx, s.s, s.x, s.y, s.c, s.size, "left", "700");
+      });
+    }
+    if (opts.corr && typeof this.dec.correction === "function") { ctx.save(); ctx.translate(p.l, p.t); this.dec.correction(ctx); ctx.restore(); }
+  };
+  Sketch.prototype.draw = function () {
+    this.paint(this.ctx, { student: true, corr: this.showCorr && this.revealed });
+  };
+  Sketch.prototype.snapshot = function (opts, maxpx) {
+    var c = document.createElement("canvas");
+    var s = Math.min(Math.max(this.rs, (maxpx || 1600) / this.W), (maxpx || 1600) / this.W);
+    c.width = Math.round(this.W * s); c.height = Math.round(this.H * s);
+    var saved = this.rs; this.rs = s;
+    this.paint(c.getContext("2d"), opts); this.rs = saved;
+    try { return c.toDataURL("image/png"); } catch (e) { return ""; }
+  };
+  Sketch.prototype.validate = function () {
+    if (this.locked) return;
+    this.locked = true; state[this.id].validated = true;
+    this.root.classList.add("locked");
+    if (this.cur) this.cur = null;
+    $$(".sk-toolbar button", this.root).forEach(function (b) {
+      var keep = ["full", "drprint"].indexOf(b.getAttribute("data-act")) >= 0 || b.hasAttribute("data-zoom");
+      if (!keep) b.disabled = true;
+    });
+    this.setZoom("keep");
+    var btn = $(".btn-sketch", this.root); btn.disabled = true; btn.textContent = "Tracé validé";
+    $(".q-status", this.root).textContent = this.strokes.length ? "Tracé enregistré" : "Tracé validé vide";
+    this.checkReveal(); this.draw();
+  };
+  Sketch.prototype.checkReveal = function () {
+    if (!this.locked || this.revealed) return;
+    var missing = (this.cfg.deps || []).filter(function (d) { return !(state[d] && state[d].validated); });
+    var wait = $(".sk-wait", this.root);
+    if (missing.length) {
+      wait.textContent = "La correction et l'auto-évaluation s'afficheront après validation de : " +
+        missing.map(function (d) { return QCFG[d].label; }).join(", ") + ".";
+      return;
+    }
+    wait.textContent = "";
+    this.devoiler();
+    this.revealed = true; this.root.classList.add("revealed");
+    var tg = $(".sk-corr-toggle input", this.root);
+    if (tg) { tg.checked = true; this.showCorr = true; }
+    var ex = $(".q-expl", this.root); ex.hidden = false; ex.classList.add("reveal");
+    var se = $(".selfeval", this.root); if (se) { se.hidden = false; se.classList.add("reveal"); }
+    this.refreshSelf();
+    this.draw();
+  };
+  Sketch.prototype.critBoxes = function () { return $$(".selfeval input[data-crit]", this.root); };
+  Sketch.prototype.refreshSelf = function () {
+    if (this.selfDone) return;
+    var n = this.critBoxes().filter(function (c) { return c.checked; }).length;
+    $(".se-score", this.root).textContent = n + " / " + this.cfg.pts + " critère" + (this.cfg.pts > 1 ? "s" : "") + " coché" + (n > 1 ? "s" : "");
+  };
+  Sketch.prototype.selfAssess = function () {
+    if (this.selfDone) return;
+    var boxes = this.critBoxes(), n = boxes.filter(function (c) { return c.checked; }).length;
+    this.selfDone = true;
+    state[this.id] = { validated: true, sketch: true, score: this.cfg.pts ? n / this.cfg.pts : 0, self: n };
+    boxes.forEach(function (c) { c.disabled = true; });
+    var btn = $(".btn-self", this.root); btn.disabled = true; btn.textContent = "Auto-évaluation validée";
+    var txt = n + " point" + (n > 1 ? "s" : "") + " sur " + this.cfg.pts + " attribué" + (n > 1 ? "s" : "") + " à ce tracé";
+    $(".se-score", this.root).textContent = txt;
+    var pr = $(".se-print", this.root); if (pr) pr.textContent = "Auto-évaluation : " + txt + ".";
+    this.root.classList.add(n === this.cfg.pts ? "is-ok" : (n ? "is-half" : "is-ko"));
+    updateScore();
+    envoyerResultat(this.cfg.label, MODE === "exam");
+  };
+
+  Sketch.prototype.toggleFull = function () {
+    var on = !this.root.classList.contains("is-full");
+    this.setZoom("reset");
+    this.root.classList.toggle("is-full", on);
+    document.body.classList.toggle("sk-full-open", on);
+    var b = $("[data-act=full]", this.root);
+    b.textContent = on ? "Quitter le plein écran" : "Plein écran";
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    if (on) this.root.scrollTop = 0; else this.root.scrollIntoView({ block: "start" });
+  };
+  Sketch.prototype.preparePrint = function () {
+    $(".sk-print-student", this.root).src = this.snapshot({ student: true, corr: false });
+    var pc = $(".sk-print-corr", this.root);
+    // Fichier protégé : le dessin de correction n'existe qu'une fois le tracé révélé.
+    if (pc) pc.src = typeof this.dec.correction === "function" ? this.snapshot({ student: false, corr: true }) : "";
+  };
+
+  $$(".sketch[data-sketch]").forEach(function (root) { var s = new Sketch(root); sketches[s.id] = s; });
+
+  // ====================== CORRECTION GLOBALE (MODE EXAMEN) ======================
+  function gradeAll() {
+    if (graded) return;
+    graded = true;
+    document.body.classList.add("graded", "corrections-open");
+    stopTimer();
+    $$(".q[data-q]").forEach(function (root) {
+      var id = root.getAttribute("data-q");
+      if (state[id] && state[id].validated) return;
+      var v = $(".q-input", root).value;
+      var secret = questionSecrete(id);
+      var r = v.trim() ? G.grade(v, secret.g) : { ok: false, score: 0 };
+      if (r.invalid) r = { ok: false, score: 0, empty: !v.trim() };
+      if (!v.trim()) r.empty = true;
+      $(".q-msg", root).textContent = "";
+      applyResult(root, id, r, secret.e);
+    });
+    $$(".fast-q").forEach(function (root) { if (root.__gradeFast) root.__gradeFast(); });
+    Object.keys(sketches).forEach(function (k) {
+      var s = sketches[k];
+      if (!s.locked) s.validate(); else s.checkReveal();
+    });
+    updateScore();
+    envoyerResultat(null, true);
+    var r = $("#recap");
+    if (r) r.scrollIntoView({ block: "start" });
+  }
+
+  var submitBtn = $("#exam-submit");
+  if (submitBtn) {
+    submitBtn.addEventListener("click", function () {
+      var missing = 0;
+      $$(".q[data-q]").forEach(function (root) { if (!$(".q-input", root).value.trim()) missing++; });
+      $$(".fast-q .sol input").forEach(function (i) { if (!i.value.trim()) missing++; });
+      if (!submitBtn.dataset.armed) {
+        submitBtn.dataset.armed = "1";
+        submitBtn.textContent = "Confirmer : corriger définitivement ma copie";
+        $("#exam-warn").textContent = (missing ? missing + " réponse(s) encore vide(s), comptée(s) fausse(s). " : "") +
+          "Après correction, plus aucune réponse ne pourra être modifiée.";
+        return;
+      }
+      $("#exam-warn").textContent = "";
+      submitBtn.disabled = true;
+      gradeAll();
+    });
+  }
+
+  // ====================== CHRONOMÈTRE ======================
+  var tStart = 0, tAcc = 0, tPaused = false, tTick = null;
+  function elapsedMs() { return tAcc + (tPaused || !tStart ? 0 : Date.now() - tStart); }
+  function hms(ms) {
+    var s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+    return h + ":" + String(m).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  }
+  function longTime(ms) {
+    var s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+    return (h ? h + " h " + String(m).padStart(2, "0") + " min" : m + " min " + String(s % 60).padStart(2, "0") + " s");
+  }
+  function renderTimer() {
+    var el = $("#timer-val");
+    if (!el) return;
+    el.textContent = hms(elapsedMs());
+    el.classList.toggle("over", elapsedMs() > CONSEIL_MIN * 60000);
+  }
+  function startTimer() { tStart = Date.now(); tTick = setInterval(renderTimer, 1000); renderTimer(); }
+  function stopTimer() {
+    if (!tPaused && tStart) { tAcc += Date.now() - tStart; tPaused = true; }
+    if (tTick) { clearInterval(tTick); tTick = null; }
+    renderTimer();
+  }
+  // ====================== RÉSULTATS (gabarit v2) ======================
+  /* À chaque validation en entraînement (question, groupe FAST, auto-évaluation
+     d'un tracé), à la remise de la copie en examen (question : null), puis après
+     chaque auto-évaluation de tracé faite après la remise : événement
+     « industrie-education:resultat » sur window, et le même contenu transmis
+     par postMessage à la fenêtre parente si le fichier est dans un cadre.
+     Aucun réseau, aucun stockage, aucune donnée personnelle (ni nom, ni réponse).
+     note_sur_20 : note globale pondérée du récapitulatif (items non validés
+     comptés à zéro) ; termine : copie remise (examen) ou tout validé. */
+  var FICHE_ID = (function () {
+    var el = document.getElementById("fiche-industrie-education");
+    try { var f = el ? JSON.parse(el.textContent) : null; if (f && typeof f.id === "string" && f.id) return f.id; } catch (e) { }
+    var nom = decodeURIComponent((location.pathname || "").split("/").pop() || "");
+    return nom.replace(/\.html?$/i, "") || document.title;
+  })();
+  function envoyerResultat(question, termine) {
+    var stats = partStats(), t = totals(stats), fin = weighted(stats, false);
+    var detail = {
+      id: FICHE_ID, mode: MODE, question: question,
+      note_sur_20: fin === null ? 0 : fin,
+      parties: stats.map(function (s) { return { num: s.num, points: Math.round(s.possible * 100) / 100, obtenus: Math.round(s.earned * 100) / 100 }; }),
+      duree_s: Math.round(elapsedMs() / 1000),
+      termine: !!termine || (MODE === "training" && t.done === t.count)
+    };
+    try { window.dispatchEvent(new CustomEvent("industrie-education:resultat", { detail: detail })); } catch (e) { }
+    try {
+      if (window.parent && window.parent !== window) window.parent.postMessage({ type: "industrie-education:resultat", resultat: detail }, "*");
+    } catch (e) { }
+  }
+
+  // ====================== CHOIX DU MODE ======================
+  function startMode(mode) {
+    MODE = mode;
+    document.body.classList.remove("no-mode");
+    document.body.classList.add(mode === "exam" ? "mode-exam" : "mode-training");
+    if (mode === "training") { graded = true; document.body.classList.add("corrections-open"); }
+    startTimer();
+    updateScore();
+    window.scrollTo(0, 0);
+    var h1 = $(".cartouche h1"); if (h1) h1.setAttribute("tabindex", "-1"), h1.focus();
+  }
+  $$(".btn-mode").forEach(function (b) {
+    b.addEventListener("click", function () { startMode(b.getAttribute("data-mode")); });
+  });
+
+  // ====================== IMPRESSION DES DOCUMENTS RÉPONSES ======================
+  /* Intitulés des documents réponses dans la fenêtre « Imprimer les DR ».
+     Clé = nom du fond ; scale:true ajoute l'avertissement d'échelle. */
+  var DR_NAMES = {
+    DEMO: { doc: "DR1", q: "Q2.1", t: "Intitulé du document réponse", scale: false }
+  };
+
+  function printDR() {
+    var order = $$(".sketch[data-sketch]").map(function (el) { return el.getAttribute("data-sketch"); });
+    var w = window.open("", "_blank");
+    if (!w) { alert("La fenêtre d'impression a été bloquée par le navigateur. Autorise les fenêtres surgissantes pour ce fichier, puis réessaie."); return; }
+    var sheets = order.map(function (id) {
+      var s = sketches[id], n = DR_NAMES[s.cfg.bg] || { doc: "DR", q: s.cfg.label, t: "" };
+      var img = s.snapshot({ student: false, corr: false }, 2400);
+      return '<section class="sheet"><header><h2><span class="dr">' + n.doc + "</span> " + n.q + " — " + n.t + "</h2>" +
+        (n.scale ? '<p class="sc">Échelle : le segment repère de la figure vaut 1 m·s<sup>-1</sup>. Imprime à 100 % (sans « ajuster à la page ») pour conserver 1 m·s<sup>-1</sup> = 3 cm ; sinon, mesure ce segment et raisonne par proportion.</p>' : "") +
+        '<p class="nm">Nom : ______________________________</p></header>' +
+        '<div class="fig"><img src="' + img + '" alt="' + n.doc + " " + n.q + '"></div></section>';
+    }).join("");
+    var css = "@page{size:A4 landscape;margin:8mm}" +
+      "*{box-sizing:border-box}body{margin:0;font:14px/1.4 system-ui,Segoe UI,Arial,sans-serif;color:#1C2530;background:#E3E5E0}" +
+      ".bar{position:sticky;top:0;display:flex;gap:12px;align-items:center;background:#1C2530;color:#fff;padding:10px 16px;z-index:5}" +
+      ".bar b{font-size:15px}.bar p{margin:0;font-size:13px;color:#D7DDE2;flex:1}" +
+      ".bar button{border:0;background:#F2B705;color:#1C2530;font-weight:700;padding:9px 16px;border-radius:2px;cursor:pointer}" +
+      ".sheet{background:#fff;width:281mm;height:194mm;margin:14px auto;padding:4mm 2mm;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(0,0,0,.15)}" +
+      ".sheet header{flex:0 0 auto;border-bottom:1.5px solid #1C2530;padding-bottom:3mm;margin-bottom:3mm}" +
+      "h2{margin:0;font-size:13pt}.dr{background:#1C2530;color:#fff;padding:1px 7px;margin-right:4px}" +
+      ".sc{margin:2mm 0 0;font-size:9.5pt}.nm{margin:2mm 0 0;font-size:10pt}" +
+      ".fig{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}" +
+      ".fig img{max-width:100%;max-height:100%;width:auto;height:auto}" +
+      "@media print{body{background:#fff}.bar{display:none}.sheet{width:auto;height:190mm;margin:0;padding:0;box-shadow:none;break-after:page}" +
+      ".sheet:last-child{break-after:auto}}";
+    w.document.write('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">' +
+      "<title>Documents réponses à imprimer</title><style>" + css + "</style></head><body>" +
+      '<div class="bar"><b>Documents réponses</b><p>Quatre pages, une par document, à imprimer en A4 paysage à 100 %.</p>' +
+      '<button type="button" onclick="window.print()">Imprimer</button></div>' + sheets +
+      "<script>window.addEventListener('load',function(){setTimeout(function(){window.print();},400);});<" + "/script></body></html>");
+    w.document.close();
+  }
+
+  // ====================== PANNEAU DOCUMENTS ======================
+  var panel = $("#docpanel"), body = $(".dp-body"), zoom = 1, currentDoc = null, lastOpener = null;
+  var ZOOMS = [0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3];
+  function setZoom(z) {
+    zoom = Math.max(ZOOMS[0], Math.min(ZOOMS[ZOOMS.length - 1], z));
+    body.style.setProperty("--z", zoom);
+    $("#dp-zoom").textContent = Math.round(zoom * 100) + " %";
+  }
+  function openDoc(key, opener) {
+    var sec = document.getElementById("doc-" + key);
+    if (!sec) return;
+    if (currentDoc === key && document.body.classList.contains("panel-open")) { closeDoc(); return; }
+    $$(".doc", panel).forEach(function (d) { d.classList.toggle("active", d === sec); });
+    $("#dp-title").innerHTML = sec.getAttribute("data-title") + "<small>" + sec.getAttribute("data-kind") + "</small>";
+    $$("[data-doc]").forEach(function (b) {
+      var on = b.getAttribute("data-doc") === key;
+      if (b.classList.contains("tab") || b.parentNode.classList.contains("dp-tabs")) b.setAttribute("aria-selected", on ? "true" : "false");
+      else b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (currentDoc !== key) { body.scrollTop = 0; setZoom(1); }
+    currentDoc = key; lastOpener = opener || lastOpener;
+    document.body.classList.add("panel-open");
+    panel.setAttribute("aria-hidden", "false");
+  }
+  function closeDoc() {
+    document.body.classList.remove("panel-open");
+    panel.setAttribute("aria-hidden", "true");
+    $$("[data-doc]").forEach(function (b) { b.setAttribute(b.classList.contains("doc-chip") ? "aria-pressed" : "aria-selected", "false"); });
+    currentDoc = null;
+    if (lastOpener && document.contains(lastOpener)) lastOpener.focus();
+  }
+  $$("[data-doc]").forEach(function (b) {
+    b.addEventListener("click", function () { openDoc(b.getAttribute("data-doc"), b); });
+  });
+  // Rail défilable (14/12/2026) : avec beaucoup de documents, boutons ▲ ▼ et onglet actif ramené en vue.
+  (function () {
+    var rail = $(".rail");
+    if (!rail) return;
+    function fleche(cls, txt, label, sens) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "rail-fleche " + cls; b.textContent = txt; b.setAttribute("aria-label", label);
+      b.addEventListener("click", function () { rail.scrollBy({ top: sens * rail.clientHeight * 0.8, behavior: "smooth" }); });
+      rail.parentNode.insertBefore(b, rail.nextSibling);
+      return b;
+    }
+    var haut = fleche("haut", "▲", "Faire défiler les documents vers le haut", -1);
+    var bas = fleche("bas", "▼", "Faire défiler les documents vers le bas", 1);
+    function maj() {
+      var deborde = rail.scrollHeight > rail.clientHeight + 2;
+      document.body.classList.toggle("rail-deborde", deborde);
+      haut.disabled = rail.scrollTop <= 1;
+      bas.disabled = rail.scrollTop + rail.clientHeight >= rail.scrollHeight - 1;
+    }
+    rail.addEventListener("scroll", maj, { passive: true });
+    window.addEventListener("resize", maj);
+    $$(".tab", rail).forEach(function (t) {
+      t.addEventListener("click", function () { if (t.scrollIntoView) t.scrollIntoView({ block: "nearest" }); });
+    });
+    $$(".doc-chip").forEach(function (c) {
+      c.addEventListener("click", function () {
+        var t = rail.querySelector('.tab[data-doc="' + c.getAttribute("data-doc") + '"]');
+        if (t && t.scrollIntoView) t.scrollIntoView({ block: "nearest" });
+      });
+    });
+    // Le rail est caché avant le choix du mode : on remesure dès qu'il change de taille (affichage, fenêtre).
+    if (window.ResizeObserver) new ResizeObserver(maj).observe(rail);
+    document.addEventListener("click", function () { setTimeout(maj, 0); }, true);
+    maj();
+  })();
+  $("#dp-close").addEventListener("click", closeDoc);
+  $("#dp-in").addEventListener("click", function () { var i = ZOOMS.indexOf(zoom); setZoom(ZOOMS[Math.min(ZOOMS.length - 1, i + 1)]); });
+  $("#dp-out").addEventListener("click", function () { var i = ZOOMS.indexOf(zoom); setZoom(ZOOMS[Math.max(0, i - 1)]); });
+  $("#dp-fit").addEventListener("click", function () { setZoom(1); });
+  $("#btn-docs").addEventListener("click", function () { openDoc(currentDoc || "DP1", this); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    var full = $(".sketch.is-full"); if (full) { sketches[full.getAttribute("data-sketch")].toggleFull(); return; }
+    if (document.body.classList.contains("panel-open")) closeDoc();
+  });
+
+  // ====================== IMPRESSION ======================
+  function preparePrint() {
+    updateScore();
+    Object.keys(sketches).forEach(function (k) { sketches[k].preparePrint(); });
+    var nom = $("#nom-eleve").value.trim();
+    $$(".print-nom").forEach(function (el) { el.textContent = nom || "________________"; });
+    var d = new Date();
+    $$(".print-date").forEach(function (el) { el.textContent = d.toLocaleDateString("fr-FR"); });
+    $$(".print-mode").forEach(function (el) {
+      el.textContent = MODE === "exam" ? (graded ? "examen (copie corrigée)" : "examen — copie non corrigée") : "entraînement";
+    });
+    $$(".print-time").forEach(function (el) { el.textContent = longTime(elapsedMs()); });
+  }
+  window.addEventListener("beforeprint", preparePrint);
+  $$(".btn-print").forEach(function (b) { b.addEventListener("click", function () { preparePrint(); window.print(); }); });
+
+  window.addEventListener("beforeunload", function (e) {
+    if (!dirty) return;
+    e.preventDefault(); e.returnValue = "";
+  });
+
+  renderTimer();
+  updateScore();
+  nommerChamps(document);
+  document.documentElement.setAttribute("data-gabarit", "2");
+  window.__app__ = { state: state, sketches: sketches, openDoc: openDoc, closeDoc: closeDoc,
+                     partStats: partStats, weighted: weighted, updateScore: updateScore,
+                     startMode: startMode, gradeAll: gradeAll, elapsedMs: elapsedMs,
+                     mode: function () { return MODE; }, isGraded: function () { return graded; } };
+})();
+</script>
+</body>
+</html>
