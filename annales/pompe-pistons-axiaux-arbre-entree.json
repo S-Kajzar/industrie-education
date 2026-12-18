@@ -1,0 +1,77 @@
+{
+  "id": "pompe-pistons-axiaux-arbre-entree",
+  "titre": "Pompe hydraulique à pistons axiaux — Bac Pro TRPM 2023",
+  "presentation": "Pompe hydraulique à pistons axiaux d'un bras de levage de bennes : statique graphique et pression des vérins, classes d'équivalence, liaisons et graphe, course, cylindrée et débit, cisaillement des cannelures de l'arbre, lecture du dessin de définition, ajustement, analyse d'une perpendicularité et contrôle sur machine à mesurer tridimensionnelle. Cinq parties, 4 heures.",
+  "fichier": "/medias/depots/pompe-pistons-axiaux-arbre-entree.html",
+  "image": {
+    "fichier": "/medias/cartes/pompe-pistons-axiaux-arbre-entree.webp",
+    "alt": "Rendu 3D en couleur du bras de levage de benne : châssis, vérin incliné, bras vert articulé et potence à crochet",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "bac-pro-trpm"
+  ],
+  "theme": "mecanique",
+  "notions": [
+    "liaisons",
+    "statique",
+    "pfs"
+  ],
+  "notions_proposees": [
+    {
+      "id": "statique-graphique",
+      "nom": "Statique graphique (trois forces concourantes)"
+    },
+    {
+      "id": "cisaillement",
+      "nom": "Cisaillement"
+    },
+    {
+      "id": "ajustements",
+      "nom": "Ajustements et tolérances ISO"
+    },
+    {
+      "id": "lecture-dessin-definition",
+      "nom": "Lecture d'un dessin de définition"
+    },
+    {
+      "id": "specification-geometrique",
+      "nom": "Spécification géométrique (ISO GPS)"
+    },
+    {
+      "id": "controle-mmt",
+      "nom": "Contrôle sur machine à mesurer tridimensionnelle"
+    }
+  ],
+  "requetes": [
+    "annale bac pro technicien d'usinage E11 2023 corrigée",
+    "bac pro TU 2023 E11 pompe à pistons axiaux",
+    "statique graphique trois forces concourantes exercice",
+    "cylindrée débit pompe à pistons exercice",
+    "cisaillement cannelures arbre exercice bac pro",
+    "analyse spécification perpendicularité exercice"
+  ],
+  "pistes_image": [
+    "Pompe hydraulique à pistons axiaux",
+    "Bras de levage de benne",
+    "Arbre cannelé usiné"
+  ],
+  "duree_min": 240,
+  "lieu": "Métropole",
+  "specialite": "Ancien Bac Pro TU · E11 Analyse et exploitation de données t",
+  "origine": {
+    "diplome": "Bac Pro TU (ancien Bac Pro TRPM)",
+    "epreuve": "E11 – Analyse et exploitation de données techniques (ancien Bac Pro TU) · Métropole",
+    "session": 2023
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-18"
+}

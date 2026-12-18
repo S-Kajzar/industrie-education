@@ -1,0 +1,69 @@
+{
+  "id": "remplisseuse-poches-bloc-transfert",
+  "titre": "Remplisseuse de poches souples — Bac Pro TRPM 2021",
+  "presentation": "Remplisseuse automatique de poches souples : sous-ensembles cinématiques, liaisons et schéma en perspective, mouvements et trajectoires, vitesses et centre instantané de rotation, statique graphique d'un vérin presseur, cisaillement d'un axe, ajustement H7/g6, lecture du dessin de définition du bloc transfert, analyse et contrôle au comparateur d'un parallélisme. Cinq parties, 4 heures.",
+  "fichier": "/medias/depots/remplisseuse-poches-bloc-transfert.html",
+  "publics": [
+    "bac-pro-trpm"
+  ],
+  "theme": "mecanique",
+  "notions": [
+    "liaisons",
+    "statique",
+    "pfs"
+  ],
+  "notions_proposees": [
+    {
+      "id": "cinematique-cir",
+      "nom": "Centre instantané de rotation"
+    },
+    {
+      "id": "statique-graphique",
+      "nom": "Statique graphique (trois forces concourantes)"
+    },
+    {
+      "id": "cisaillement",
+      "nom": "Cisaillement"
+    },
+    {
+      "id": "ajustements",
+      "nom": "Ajustements et tolérances ISO"
+    },
+    {
+      "id": "lecture-dessin-definition",
+      "nom": "Lecture d'un dessin de définition"
+    },
+    {
+      "id": "specification-geometrique",
+      "nom": "Spécification géométrique (ISO GPS)"
+    }
+  ],
+  "requetes": [
+    "annale bac pro technicien d'usinage E11 2021",
+    "bac pro TU 2021 E11 remplisseuse de poches",
+    "centre instantané de rotation exercice bac pro",
+    "statique graphique trois forces concourantes exercice",
+    "cisaillement axe exercice bac pro",
+    "contrôle parallélisme comparateur marbre exercice"
+  ],
+  "pistes_image": [
+    "Remplisseuse automatique de poches",
+    "Bloc transfert usiné en inox",
+    "Vérin pneumatique compact"
+  ],
+  "duree_min": 240,
+  "lieu": "Métropole",
+  "specialite": "Ancien Bac Pro TU · E11 Analyse et exploitation de données t",
+  "origine": {
+    "diplome": "Bac Pro TU (ancien Bac Pro TRPM)",
+    "epreuve": "E11 – Analyse et exploitation de données techniques (ancien Bac Pro TU) · Métropole",
+    "session": 2021
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-18"
+}
