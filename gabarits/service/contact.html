@@ -22,8 +22,7 @@
 <h2 id="donnees">Vos données</h2>
 <p>Le formulaire ne demande ni nom, ni adresse électronique, et l’adresse IP n’est pas conservée. Merci de n’écrire dans le message aucune information sur vous ou sur une autre personne. Le détail figure dans les <a href="{{ racine }}mentions-legales/#donnees">mentions légales</a>.</p>
 </section>
-{% elif site.contact %}
-<p>Élève, enseignant ou simple curieux : une erreur repérée, un sujet à commenter, une ressource qui vous manque, une idée ? Écrivez à <a class="contact-adresse" href="mailto:{{ site.contact }}">{{ site.contact }}</a>. Chaque message est lu.</p>
 {% else %}
-<p><span class="a-renseigner">Adresse de contact à renseigner.</span></p>
+<p>Élève, enseignant ou simple curieux : une erreur repérée, un sujet à commenter, une ressource qui vous manque, une idée ? Écrivez à {% if site.contact %}<a class="contact-adresse" href="mailto:{{ site.contact }}">{{ site.contact }}</a>{% else %}<span class="a-renseigner">adresse de contact à renseigner</span>{% endif %}. Chaque message est lu.</p>
+<p>Pour une erreur dans une ressource, indiquez son titre et la question concernée : la correction n’en sera que plus rapide. Merci de n’écrire dans le message aucune information sur une autre personne.</p>
 {% endif %}

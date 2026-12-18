@@ -17,7 +17,7 @@ Demande de Sébastien du 18/12/2026.
 ## Testé
 - Nouveau test (`tests/signalement.spec.js`, suite « code ») : page Contact sans service = ni formulaire, ni « Vos
   données », un lien vers l’adresse.
-- `npm test` : 1 857 tests verts, 4 ignorés.
+- `npm test` : 1 857 tests verts, 4 ignorés ; `npm run test:critere` vert (la page Contact garde un texte suffisant sans adresse renseignée).
 
 ## À faire par Sébastien
 - Vérifier le Top 10 sous Windows (là où le défaut se voyait).
