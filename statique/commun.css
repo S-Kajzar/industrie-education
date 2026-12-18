@@ -666,7 +666,10 @@ html.projeter-ouvert{overflow:hidden}
 @media (hover:none){:where(.vitrine,body.atelier) :is(.piste,.grille-large) .carte-collection{max-height:3em; opacity:1}}
 /* Top 10 : grand chiffre détouré devant la carte. */
 :where(.vitrine,body.atelier) .rangee-classement .piste>li{flex-basis:calc((100% - 2 * var(--marge) - (var(--visibles) - 1) * var(--ecart)) / var(--visibles) + 48px)}
-:where(.vitrine,body.atelier) .carte-rang{flex:none; align-self:flex-start; margin:18px -10px 0 0; z-index:1; font:800 7rem/.8 var(--f-titre); color:var(--papier); -webkit-text-stroke:3px var(--encre); text-shadow:var(--lueur-texte)}
+/* Chiffres (18/12/2026) : police du site (--f-affiche, Barlow Condensed servie par le site) plutôt que Bahnschrift, dont
+   le 4 et le 6 sont faits de contours qui se chevauchent : le détourage en dessinait les traits intérieurs. Par sécurité
+   (police de repli), le trait est peint sous le remplissage (paint-order) et doublé : seule sa moitié extérieure se voit. */
+:where(.vitrine,body.atelier) .carte-rang{flex:none; align-self:flex-start; margin:18px -10px 0 0; z-index:1; font:800 7rem/.8 var(--f-affiche); color:var(--papier); -webkit-text-stroke:6px var(--encre); paint-order:stroke fill; text-shadow:var(--lueur-texte)}
 html[data-theme="sombre"] .carte-rang{-webkit-text-stroke-color:var(--chiffre)}
 @media screen and (prefers-color-scheme:dark){html:not([data-theme="clair"]) .carte-rang{-webkit-text-stroke-color:var(--chiffre)}}
 :where(.vitrine,body.atelier) .notion{flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:12px; min-height:112px; padding:14px 16px; border:var(--trait-fort) solid var(--bordure); border-top:var(--rail-carte) solid var(--jaune); background:var(--papier); color:var(--encre); text-decoration:none; box-shadow:var(--lueur-carte)}
@@ -704,6 +707,7 @@ html[data-mode="projection"] :where(.vitrine,body.atelier) .bandeau-accueil{colo
 :where(.vitrine,body.atelier) .page-large .service-corps>:not(.service-bloc){grid-column:1/-1}
 :where(.vitrine,body.atelier) .service-note{margin:24px 0 0; font-size:.75rem; color:var(--encre-2)}
 :where(.vitrine,body.atelier) .page-large .service-corps p,:where(.vitrine,body.atelier) .page-large .service-corps li{max-width:none}
+:where(.vitrine,body.atelier) .contact-adresse{font-weight:700; overflow-wrap:anywhere}
 :where(.vitrine,body.atelier) 
 /* Sujets en stock (11/12/2026) : carte sans lien, « Work in progress » à la place de l'image. */
 :where(.vitrine,body.atelier) .carte-wip{cursor:default}

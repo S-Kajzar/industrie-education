@@ -225,8 +225,7 @@ SERVICE = (
      "industrie.education : la connaissance en sciences industrielles pour tous les élèves, sans distinction ni "
      "barrière financière. Gratuit, sans compte, sans cookie."),
     ("contact/", "contact", "Contact",
-     "Écrire à industrie.education : signaler une erreur, commenter un exercice ou une annale, exprimer un besoin. "
-     "Sans compte, sans adresse demandée."),
+     "Écrire à industrie.education : signaler une erreur, commenter un exercice ou une annale, exprimer un besoin."),
     ("mentions-legales/", "mentions-legales", "Mentions légales",
      "Mentions légales d’industrie.education : éditeur, hébergeur, données personnelles, source et licence de "
      "chaque image et de chaque annale."),

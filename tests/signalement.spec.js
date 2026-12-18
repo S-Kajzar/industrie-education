@@ -179,6 +179,13 @@ test.describe('site sans service, avec une adresse de contact', () => {
       expect(url.searchParams.get('body')).toContain('La réponse de la question 2 est fausse.');
     }
   });
+
+  test('page Contact : seulement l’adresse, ni formulaire ni rubrique « Vos données » (18/12/2026)', async ({ page }) => {
+    await page.goto(`${etat.serveur.adresse}contact/`);
+    await expect(page.locator('main form')).toHaveCount(0);
+    await expect(page.locator(`main a[href="mailto:${CONTACT}"]`)).toHaveCount(1);
+    await expect(page.locator('#donnees')).toHaveCount(0);
+  });
 });
 
 test.describe('service de signalement (worker)', () => {
