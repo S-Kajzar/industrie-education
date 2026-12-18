@@ -156,20 +156,6 @@
           "source": "https://pixabay.com/photos/gears-1236578/",
           "auteur": "mustangjoe"
         }
-      },
-      {
-        "id": "etudes-systemes",
-        "nom": "Études de systèmes",
-        "collections": [
-          "etude-systeme-dechargement-et-levage-de-linge"
-        ],
-        "illustration": {
-          "fichier": "medias/illustrations/bandeau-industry-6498773.jpg",
-          "alt": "Atelier de production industrielle",
-          "licence": "pixabay",
-          "source": "https://pixabay.com/photos/industry-6498773/",
-          "auteur": "richardfoulon"
-        }
       }
     ]
   },
@@ -207,7 +193,12 @@
       "hydraulique",
       "pneumatique",
       "compresseur",
-      "pompe"
+      "pompe",
+      "chaîne d'énergie",
+      "chaîne fonctionnelle",
+      "cycle de vie",
+      "ACV",
+      "éco-conception"
     ],
     "familles": [
       {
@@ -225,26 +216,12 @@
         }
       },
       {
-        "id": "rendements-ressources",
-        "nom": "Rendements et ressources",
+        "id": "chaine-energie",
+        "nom": "Chaîne d'énergie",
         "collections": [
-          "rendement-voiture",
-          "ressources-energetique",
+          "chaine-fonctionnelle",
           "refrigirateur-efficacite-energetique",
-          "math-conversion-puissancede10-pourcentage"
-        ],
-        "illustration": {
-          "fichier": "medias/illustrations/bandeau-motor-2828878.jpg",
-          "alt": "Moteur thermique d'une voiture",
-          "licence": "pixabay",
-          "source": "https://pixabay.com/photos/motor-2828878/",
-          "auteur": "k_jpg"
-        }
-      },
-      {
-        "id": "energie-electrique",
-        "nom": "Énergie électrique",
-        "collections": [
+          "rendement-voiture",
           "chaine-energie-electricite",
           "solaire-pv"
         ],
@@ -254,6 +231,22 @@
           "licence": "pixabay",
           "source": "https://pixabay.com/photos/electricity-4971002/",
           "auteur": "alexei_other"
+        }
+      },
+      {
+        "id": "acv-eco-conception",
+        "nom": "ACV et éco-conception",
+        "collections": [
+          "math-conversion-puissancede10-pourcentage",
+          "ressources-energetique",
+          "acv-agroalimentaire"
+        ],
+        "illustration": {
+          "fichier": "medias/illustrations/bandeau-wind-mills-6928590.jpg",
+          "alt": "Éoliennes dans un paysage de montagne",
+          "licence": "pixabay",
+          "source": "https://pixabay.com/photos/wind-mills-6928590/",
+          "auteur": "elg21"
         }
       }
     ]
@@ -294,16 +287,16 @@
       "numérique",
       "informatique",
       "logique",
-      "codage"
+      "codage",
+      "chaîne d'information",
+      "chaîne fonctionnelle"
     ],
     "familles": [
       {
         "id": "reseaux",
         "nom": "Réseaux et codage",
         "collections": [
-          "reseau-informatique",
-          "binaire-hexa-ipv4-ipv6",
-          "convertisseur"
+          "reseau-informatique"
         ],
         "illustration": {
           "fichier": "medias/illustrations/bandeau-internet-8198761.jpg",
@@ -314,12 +307,14 @@
         }
       },
       {
-        "id": "capteurs-conversion",
-        "nom": "Capteurs et conversion",
+        "id": "chaine-information",
+        "nom": "Chaîne d'information",
         "collections": [
           "capteurs",
           "can",
-          "labo-tp-chaine-information"
+          "labo-tp-chaine-information",
+          "convertisseur",
+          "binaire-hexa-ipv4-ipv6"
         ],
         "illustration": {
           "fichier": "medias/illustrations/bandeau-circuit-board-1429589.jpg",
@@ -342,66 +337,6 @@
           "licence": "pixabay",
           "source": "https://pixabay.com/photos/coding-924920/",
           "auteur": "stocksnap"
-        }
-      }
-    ]
-  },
-  {
-    "id": "systemes",
-    "nom": "Analyse des systèmes",
-    "court": "Systèmes",
-    "exemples": [
-      "Chaîne fonctionnelle",
-      "ACV"
-    ],
-    "mots_cles": [
-      "analyse fonctionnelle",
-      "cahier des charges",
-      "SysML",
-      "diagramme",
-      "exigence",
-      "cas d'utilisation",
-      "chaîne fonctionnelle",
-      "chaîne d'énergie",
-      "chaîne d'information",
-      "FAST",
-      "grafcet",
-      "automatisme",
-      "asservissement",
-      "régulation",
-      "maintenance",
-      "cycle de vie",
-      "ACV"
-    ],
-    "familles": [
-      {
-        "id": "chaine-fonctionnelle",
-        "nom": "Chaîne fonctionnelle",
-        "collections": [
-          "chaine-fonctionnelle",
-          "chaine-energie-information-diagramme",
-          "qcm-chaine-info-et-energie"
-        ],
-        "illustration": {
-          "fichier": "medias/illustrations/bandeau-worker-4395772.jpg",
-          "alt": "Technicien au poste de commande d'une machine",
-          "licence": "pixabay",
-          "source": "https://pixabay.com/photos/worker-4395772/",
-          "auteur": "jotoler"
-        }
-      },
-      {
-        "id": "eco-conception",
-        "nom": "Éco-conception et cycle de vie",
-        "collections": [
-          "acv-agroalimentaire"
-        ],
-        "illustration": {
-          "fichier": "medias/illustrations/bandeau-wind-mills-6928590.jpg",
-          "alt": "Éoliennes dans un paysage de montagne",
-          "licence": "pixabay",
-          "source": "https://pixabay.com/photos/wind-mills-6928590/",
-          "auteur": "elg21"
         }
       }
     ]

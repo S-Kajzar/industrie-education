@@ -213,7 +213,7 @@ test('gros dépôt : page copiée une fois dans module/, une fiche par ?ex=, une
   const exercice = lire(racine, '_site/gros-module/traction-n1/index.html');
   expect(exercice).toMatch(/<link rel="canonical" href="[^"]*\/gros-module\/traction-n1\/">/);
   expect(exercice).toContain('?ex="+encodeURIComponent(s)');
-  expect(lire(racine, '_site/gros-module/module/index.html')).toContain('"traction-n1":"traction-n1"');
+  expect(lire(racine, '_site/gros-module/module/index.html')).toContain('"traction-n1":"gros-module/traction-n1/"');
   expect(lire(racine, '_site/sitemap.xml')).toContain('/gros-module/traction-n1/</loc>');
   expect(lire(racine, '_site/sitemap.xml')).not.toContain('/gros-module/module/</loc>');
   const collection = lire(racine, '_site/gros-module/index.html');

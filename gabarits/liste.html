@@ -11,7 +11,7 @@
 {% for g in groupes -%}
 <section class="groupe" aria-labelledby="groupe-{{ g.collection.id }}">
 <div class="groupe-tete">
-<h2 id="groupe-{{ g.collection.id }}"><a href="{{ racine }}{{ g.collection.id }}/">{{ g.collection.titre }}</a></h2>
+<h2 id="groupe-{{ g.collection.id }}"><a href="{{ racine }}{{ g.collection.chemin }}">{{ g.collection.titre }}</a></h2>
 <span class="groupe-nb">{{ g.contenus|length|pluriel('contenu') }}</span>
 </div>
 <ul class="cartes">

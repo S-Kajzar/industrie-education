@@ -40,11 +40,17 @@ function collections() {
       contenus: sousDossiers(path.join(DEPOT, 'contenus', id)).map((c) => {
         const contenu = lireJSON(`contenus/${id}/${c}/contenu.json`);
         // Thème et publics hérités de la collection, sauf surcharge (TRAME § 5).
+        // 18/12/2026 : adresse écrite par la construction (adresses par famille), sinon /<collection>/<dossier>/.
         return { ...contenu, theme: contenu.theme || collection.theme, publics: contenu.publics || collection.publics,
-          collection: id, chemin: `${id}/${c}/` };
+          collection: id, dossier: `${id}/${c}/`, chemin: adresses()[`${id}/${c}`] || `${id}/${c}/` };
       }),
     };
   });
+}
+
+// Adresses des contenus publiés, écrites par la construction (etat.json → adresses) ; vide avant toute construction.
+function adresses() {
+  try { return etat().adresses || {}; } catch { return {}; }
 }
 
 // État de la publication écrit par la construction (lot 1e) : pages des fiches publiées, fiches retenues, etc.
@@ -86,7 +92,8 @@ function pagesAttendues() {
   for (const c of collections()) {
     // Seulement les contenus publiés (un brouillon n'a pas de page), et la collection s'il y en a au moins un.
     const publies = c.contenus.filter((y) => y.statut !== 'brouillon' && publiee(y.chemin));
-    if (publies.length) pages.push([`${c.id}/`, 'collection']);
+    // 18/12/2026 : une collection rangée dans une seule famille n'a plus de page (adresses par famille).
+    if (publies.length && !(etat().collections_sans_page || []).includes(c.id)) pages.push([`${c.id}/`, 'collection']);
     for (const x of publies) pages.push([x.chemin, x.mode === 'repris' ? 'contenu repris' : 'contenu']);
   }
   // Lot 3a : pages de famille (/<thème>/<famille>/), telles que la construction les a écrites.
@@ -221,15 +228,18 @@ function construire(racine, env = {}) {
 // ou #ancre) et la page propre de chacune de ses ressources viennent du même fichier, celui du module ; genre
 // « module » ou « exercice », suffixe ?ex=… ou #ancre qui ouvre la ressource dans le fichier brut.
 function autonomes() {
-  const fichierDe = (c) => (c.fichier ? path.join(DEPOT, c.fichier) : path.join(DEPOT, 'contenus', c.chemin, 'index.html'));
+  const fichierDe = (c) => (c.fichier ? path.join(DEPOT, c.fichier) : path.join(DEPOT, 'contenus', c.dossier, 'index.html'));
   const tous = contenus();
   const modules = Object.fromEntries(tous.filter((c) => c.module === true).map((c) => [c.collection, c]));
   const avecRessources = new Set(tous.filter((c) => c.ex || c.ancre).map((c) => c.collection));
   return [
     ...tous.filter((c) => !(c.ex || c.ancre) && (c.mode === 'repris' || c.fichier))
-      .map((c) => [c.chemin, fichierDe(c), c.module === true && avecRessources.has(c.collection) ? 'module' : '', '']),
+      // 18/12/2026 : fichier à plusieurs vues ouvert sur l'une d'elles (« ouvrir_ancre ») : genre « vue ».
+      .map((c) => [c.chemin, fichierDe(c), c.module === true && avecRessources.has(c.collection) ? 'module'
+        : (c.ouvrir_ancre ? 'vue' : ''), c.ouvrir_ancre ? `#${c.ouvrir_ancre}` : '']),
     ...tous.filter((c) => (c.ex || c.ancre) && modules[c.collection])
-      .map((c) => [c.chemin, fichierDe(modules[c.collection]), 'exercice', c.ex ? `?ex=${encodeURIComponent(c.ex)}` : `#${c.ancre}`]),
+      .map((c) => [c.chemin, fichierDe(modules[c.collection]), 'exercice', c.ex ? `?ex=${encodeURIComponent(c.ex)}` : `#${c.ancre}`,
+        `${'../'.repeat(c.chemin.split('/').filter(Boolean).length)}${modules[c.collection].chemin}i/`]),
     ...annales().map((a) => [a.chemin, a.fichier ? path.join(DEPOT, a.fichier) : path.join(DEPOT, 'annales', a.id, 'index.html'), '', '']),
   ];
 }

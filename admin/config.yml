@@ -225,14 +225,13 @@ collections:
         label: Thème (facultatif)
         widget: select
         required: false
-        # Six thèmes et « (Aucun) » : des boutons radio, comme avant le lot 1g, plutôt qu'une liste déroulante.
+        # Cinq thèmes et « (Aucun) » : des boutons radio, comme avant le lot 1g, plutôt qu'une liste déroulante.
         dropdown_threshold: 7
         hint: "Vide : le thème est déduit des mots-clés du titre et de la présentation (rubrique Thèmes), sinon la valeur par défaut des Réglages."
         options:
           - { value: mecanique, label: Mécanique et conception }
           - { value: energie, label: Énergie }
           - { value: numerique, label: Information et numérique }
-          - { value: systemes, label: Analyse des systèmes }
           - { value: habitat, label: Habitat et construction }
           - { value: automatisme, label: Automatisme }
       - &collection-depot
@@ -583,6 +582,12 @@ collections:
       - { name: ex, widget: hidden }
       - { name: ancre, widget: hidden }
       - { name: module, widget: hidden }
+      # 18/12/2026 : dernier mot de l'adresse /<thème>/<famille>/<adresse>/, familles où la carte est montrée aussi,
+      # section imposée sur la page de famille, vue ouverte d'un fichier à plusieurs vues.
+      - { name: adresse, widget: hidden }
+      - { name: aussi_dans, widget: hidden }
+      - { name: section, widget: hidden }
+      - { name: ouvrir_ancre, widget: hidden }
 
   # --------------------------------------------------------------------------------------------------------------
   - name: accueil
@@ -756,6 +761,7 @@ collections:
           - { name: base, widget: hidden }
           - { name: origine, widget: hidden }
           - { name: indexnow, widget: hidden }
+          - { name: adresses, widget: hidden }  # 18/12/2026 : adresses par famille, à ne jamais retirer
           - name: editeur
             label: Éditeur (mentions légales)
             widget: object

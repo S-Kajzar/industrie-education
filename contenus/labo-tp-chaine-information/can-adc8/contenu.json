@@ -20,5 +20,7 @@
   "ancre": "can",
   "statut": "relu",
   "mode": "repris",
-  "source": "S-Kajzar/LABO-TP-chaine-information : index.html#can"
+  "source": "S-Kajzar/LABO-TP-chaine-information : index.html#can",
+  "section": "labo",
+  "adresse": "labo-can-adc8"
 }
