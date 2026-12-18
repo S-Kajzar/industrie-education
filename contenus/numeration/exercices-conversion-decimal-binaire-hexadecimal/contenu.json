@@ -1,0 +1,34 @@
+{
+  "id": "exercices-conversion-decimal-binaire-hexadecimal",
+  "titre": "S'entraîner à convertir : décimal, binaire, hexadécimal",
+  "type": "exercice",
+  "duree_min": 40,
+  "description": "22 conversions de nombres de 0 à 255 entre décimal, binaire et hexadécimal, rangées par méthode et corrigées pas à pas. Mode entraînement ou mode examen.",
+  "theme": "numerique",
+  "publics": [
+    "si",
+    "sti2d",
+    "bac-pro-mspc",
+    "bts-ms"
+  ],
+  "image": {
+    "fichier": "medias/cartes/numeration-exercices-conversion-decimal-binaire-hexadecimal.webp",
+    "alt": "213 en décimal s'écrit 1101 0101 en binaire et D5 en hexadécimal, dans le tableau des puissances de 2",
+    "licence": "oeuvre-personnelle",
+    "auteur": "industrie.education",
+    "source": ""
+  },
+  "mots_cles": [
+    "Binaire",
+    "Hexadécimal",
+    "Décimal",
+    "Octet",
+    "Conversion"
+  ],
+  "fichier": "/medias/depots/exercices-conversion-decimal-binaire-hexadecimal.html",
+  "statut": "brouillon",
+  "source": {
+    "editeur": "industrie.education",
+    "licence": "oeuvre-personnelle"
+  }
+}

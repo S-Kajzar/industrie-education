@@ -1,0 +1,34 @@
+{
+  "id": "convertir-decimal-binaire-hexadecimal",
+  "titre": "Apprendre à convertir : décimal, binaire, hexadécimal",
+  "type": "cours",
+  "duree_min": 55,
+  "description": "Les quatre méthodes de conversion (binaire vers décimal, décimal vers binaire, binaire vers hexadécimal, hexadécimal vers binaire) à partir du tableau des puissances de 2, avec des manipulations interactives. 6 parties, 13 questions corrigées.",
+  "theme": "numerique",
+  "publics": [
+    "si",
+    "sti2d",
+    "bac-pro-mspc",
+    "bts-ms"
+  ],
+  "image": {
+    "fichier": "medias/cartes/numeration-convertir-decimal-binaire-hexadecimal.webp",
+    "alt": "181 en décimal s'écrit 1011 0101 en binaire et B5 en hexadécimal, avec les deux groupes de 4 bits",
+    "licence": "oeuvre-personnelle",
+    "auteur": "industrie.education",
+    "source": ""
+  },
+  "mots_cles": [
+    "Binaire",
+    "Hexadécimal",
+    "Décimal",
+    "Puissances de 2",
+    "Conversion"
+  ],
+  "fichier": "/medias/depots/convertir-decimal-binaire-hexadecimal.html",
+  "statut": "brouillon",
+  "source": {
+    "editeur": "industrie.education",
+    "licence": "oeuvre-personnelle"
+  }
+}

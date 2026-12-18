@@ -1,0 +1,15 @@
+{
+  "titre": "Convertir en décimal, binaire et hexadécimal",
+  "theme": "numerique",
+  "publics": [
+    "si",
+    "sti2d",
+    "bac-pro-mspc",
+    "bts-ms"
+  ],
+  "description": "Les quatre méthodes de conversion entre décimal, binaire et hexadécimal, avec le tableau des puissances de 2 à savoir par cœur, puis des conversions corrigées pas à pas.",
+  "ordre": [
+    "convertir-decimal-binaire-hexadecimal",
+    "exercices-conversion-decimal-binaire-hexadecimal"
+  ]
+}
