@@ -1,0 +1,86 @@
+{
+  "id": "cobot-modulaire-peinture",
+  "titre": "Cobot modulaire de peinture — Bac SI 2025",
+  "presentation": "Étude d'un robot collaboratif modulaire chargé de peindre des pièces : choix de l'architecture, graphe des liaisons et loi entrée-sortie, modèle linéaire en Python, statique et puissance des moto-réducteurs, réducteur à onde de déformation, codeurs absolus et liaison SSI, détection d'obstacle, asservissement de vitesse, diagramme états-transitions et cadence de production. Sujet complet, 5 h conseillées.",
+  "fichier": "/medias/depots/cobot-modulaire-peinture.html",
+  "image": {
+    "fichier": "/medias/cartes/cobot-modulaire-peinture.webp",
+    "alt": "Coupe en couleur d'un module articulé du cobot : moteur, frein, réducteur à onde de déformation, codeurs, électronique et liaison modulaire",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17963/17963-2025cglscin-v1.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "si"
+  ],
+  "theme": "systemes",
+  "notions": [
+    "liaisons",
+    "statique",
+    "pfs"
+  ],
+  "notions_proposees": [
+    {
+      "id": "graphe-des-liaisons",
+      "nom": "Graphe des liaisons"
+    },
+    {
+      "id": "loi-entree-sortie",
+      "nom": "Loi entrée-sortie d'un mécanisme"
+    },
+    {
+      "id": "reducteur-harmonic-drive",
+      "nom": "Réducteur à onde de déformation"
+    },
+    {
+      "id": "resolution-codeur",
+      "nom": "Résolution d'un codeur absolu"
+    },
+    {
+      "id": "liaison-serie-ssi",
+      "nom": "Liaison série synchrone (SSI)"
+    },
+    {
+      "id": "performances-asservissement",
+      "nom": "Précision et rapidité d'un asservissement"
+    },
+    {
+      "id": "diagramme-etats-transitions",
+      "nom": "Diagramme états-transitions"
+    },
+    {
+      "id": "programmation-python",
+      "nom": "Programmation Python"
+    }
+  ],
+  "requetes": [
+    "annale corrigée sciences de l'ingénieur cobot",
+    "exercice graphe des liaisons robot corrigé",
+    "principe fondamental de la statique bras robot couple moteur",
+    "réducteur harmonic drive rapport de réduction exercice",
+    "résolution codeur absolu bits exercice",
+    "temps de réponse à 5 % erreur statique exercice",
+    "diagramme états-transitions robot peinture"
+  ],
+  "pistes_image": [
+    "Bras robotisé collaboratif modulaire",
+    "Coupe d'un module articulé de robot",
+    "Pistolet de peinture monté sur un robot"
+  ],
+  "duree_min": 300,
+  "lieu": "Concours général",
+  "origine": {
+    "diplome": "Bac SI",
+    "epreuve": "Concours général des lycées",
+    "session": 2025
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17963/17963-2025cglscin-v1.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-18"
+}

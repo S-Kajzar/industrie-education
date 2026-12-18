@@ -1,0 +1,80 @@
+{
+  "id": "pivot-fusee-suspension",
+  "titre": "Pivot de fusée de suspension — BTS CPRP 2025",
+  "presentation": "Pivot de fusée de suspension automobile en alliage d'aluminium : choix du procédé de fonderie (notation des alliages, mise au mille, cadences), orientations d'usinage et mise en position sur centre multiaxe, outils modulaires et PCD, effort et puissance de perçage, départs d'usinage et brides, spécification de position, finition de l'empreinte du moule en UGV ou en électroérosion. Cinq parties, 6 heures.",
+  "fichier": "/medias/depots/pivot-fusee-suspension.html",
+  "image": {
+    "fichier": "/medias/cartes/pivot-fusee-suspension.webp",
+    "alt": "Rendu 3D d'un pivot de fusée en aluminium relié au tirant et au bras de suspension d'un train avant",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18531/18531-epreuve-e4-bts-cprp-juin-2025.zip",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "bts-cprp"
+  ],
+  "theme": "mecanique",
+  "notions": [
+    "liaisons"
+  ],
+  "notions_proposees": [
+    {
+      "id": "procedes-fonderie",
+      "nom": "Procédés de fonderie : choix, mise au mille et cadences"
+    },
+    {
+      "id": "usinage-multiaxe",
+      "nom": "Orientations d'usinage sur centre multiaxe"
+    },
+    {
+      "id": "mise-en-position",
+      "nom": "Mise en position isostatique et porte-pièces"
+    },
+    {
+      "id": "conditions-de-coupe",
+      "nom": "Conditions de coupe, effort et puissance de perçage"
+    },
+    {
+      "id": "specification-geometrique",
+      "nom": "Analyse d'une spécification géométrique (ISO GPS)"
+    },
+    {
+      "id": "electroerosion-ugv",
+      "nom": "Finition de moule : UGV et électroérosion"
+    },
+    {
+      "id": "couts-production",
+      "nom": "Coûts de production et amortissement d'un investissement"
+    }
+  ],
+  "requetes": [
+    "annale bts cprp e4 conception préliminaire",
+    "bts cprp 2025 pivot de fusée",
+    "choix procédé de fonderie exercice",
+    "mise en position isostatique exercice corrigé",
+    "effort de poussée perçage puissance de coupe exercice",
+    "électroérosion ou UGV coût finition moule"
+  ],
+  "pistes_image": [
+    "Pivot de fusée en aluminium",
+    "Centre d'usinage multiaxe",
+    "Moule de fonderie en coquille"
+  ],
+  "duree_min": 360,
+  "lieu": "Métropole",
+  "specialite": "E4 · Conception préliminaire",
+  "origine": {
+    "diplome": "BTS CPRP",
+    "epreuve": "E4 – Conception préliminaire · Métropole",
+    "session": 2025
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18531/18531-epreuve-e4-bts-cprp-juin-2025.zip",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-18"
+}

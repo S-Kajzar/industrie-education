@@ -1,0 +1,85 @@
+{
+  "id": "photobioreacteur-micro-algues",
+  "titre": "Photobioréacteur urbain à micro-algues — Bac SI 2026",
+  "presentation": "Étude d'un arbre urbain à micro-algues qui capte le CO2 : régulation de la température de la cuve (gains statiques, choix d'un correcteur), chaîne d'acquisition, diagramme d'état et algorithme de la récolte, chaîne de puissance et couple d'une pompe péristaltique, bilan énergétique et bilan carbone ; puis sciences physiques : vol parabolique en impesanteur, diffraction et incertitude. Sujet complet, 3 h 30 conseillées.",
+  "fichier": "/medias/depots/photobioreacteur-micro-algues.html",
+  "image": {
+    "fichier": "/medias/cartes/photobioreacteur-micro-algues.webp",
+    "alt": "Rendu 3D en vue éclatée d'une pompe péristaltique : carter gris, tube souple violet, porte-galets vert, réducteur et moteur",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19484/19484-26-scipcj1po1-127931.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "si"
+  ],
+  "theme": "energie",
+  "notions": [
+    "statique"
+  ],
+  "notions_proposees": [
+    {
+      "id": "regulation-correcteur",
+      "nom": "Régulation et choix d'un correcteur"
+    },
+    {
+      "id": "gain-statique",
+      "nom": "Gain statique d'un système"
+    },
+    {
+      "id": "chaine-acquisition",
+      "nom": "Chaîne d'acquisition et conversion analogique-numérique"
+    },
+    {
+      "id": "diagramme-etats",
+      "nom": "Diagramme d'états"
+    },
+    {
+      "id": "chaine-puissance",
+      "nom": "Chaîne de puissance, grandeurs d'effort et de flux"
+    },
+    {
+      "id": "bilan-energetique",
+      "nom": "Bilan énergétique et bilan carbone"
+    },
+    {
+      "id": "mouvement-champ-pesanteur",
+      "nom": "Mouvement dans un champ de pesanteur uniforme"
+    },
+    {
+      "id": "diffraction",
+      "nom": "Diffraction et incertitude-type"
+    }
+  ],
+  "requetes": [
+    "annale corrigée sciences de l'ingénieur photobioréacteur micro-algues",
+    "régulation de température correcteur PI exercice",
+    "gain statique capteur boucle ouverte exercice corrigé",
+    "diagramme d'états algorithme exercice SI",
+    "pompe péristaltique couple puissance exercice",
+    "bilan énergétique bilan carbone exercice corrigé",
+    "vol parabolique zéro-G exercice",
+    "diffraction diamètre d'un fil incertitude exercice"
+  ],
+  "pistes_image": [
+    "Arbre urbain à micro-algues",
+    "Pompe péristaltique",
+    "Photobioréacteur"
+  ],
+  "duree_min": 210,
+  "lieu": "Polynésie",
+  "origine": {
+    "diplome": "Bac SI",
+    "epreuve": "Jour 1 · Polynésie",
+    "session": 2026
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19484/19484-26-scipcj1po1-127931.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-18"
+}
