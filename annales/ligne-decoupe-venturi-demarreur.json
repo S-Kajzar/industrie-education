@@ -61,5 +61,13 @@
     "licence": "cc-by-nc-sa-2.0-fr"
   },
   "statut": "relu",
-  "mis_a_jour": "2026-12-17"
+  "mis_a_jour": "2026-12-17",
+  "image": {
+    "fichier": "/medias/cartes/ligne-decoupe-venturi-demarreur.webp",
+    "alt": "Vue d'ensemble en 3D de la ligne de découpe : convoyeurs, dépileur et presse",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/15841/15841-bp-mei-e-2-2023-metropole-dossier-candidat-copie.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  }
 }

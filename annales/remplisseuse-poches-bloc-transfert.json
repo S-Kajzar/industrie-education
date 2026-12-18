@@ -65,5 +65,13 @@
     "licence": "cc-by-nc-sa-2.0-fr"
   },
   "statut": "relu",
-  "mis_a_jour": "2026-12-18"
+  "mis_a_jour": "2026-12-18",
+  "image": {
+    "fichier": "/medias/cartes/remplisseuse-poches-bloc-transfert.webp",
+    "alt": "Vue d'ensemble en 3D de la remplisseuse de poches souples sur son bâti, avec son convoyeur",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  }
 }

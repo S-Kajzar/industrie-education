@@ -61,5 +61,13 @@
     "licence": "cc-by-nc-sa-2.0-fr"
   },
   "statut": "relu",
-  "mis_a_jour": "2026-12-15"
+  "mis_a_jour": "2026-12-15",
+  "image": {
+    "fichier": "/medias/cartes/station-epuration-relevage-pompes.webp",
+    "alt": "Vue aérienne de la station d'épuration : bâtiment de traitement des boues, digesteur et stockage du gaz",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18391/18391-btn-sujet-2i2d-sin-me3-v1-0.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  }
 }
