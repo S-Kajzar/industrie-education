@@ -30,7 +30,7 @@
   --planche-fusion:multiply; --planche-filtre:none;
   /* Accueil immersif (11/12/2026) : voile du bandeau (texte blanc à gauche, lisible sur toute photo), contour des
      cartes dans les rangées. En sombre, un contour néon cyan sépare les images à fond blanc du noir. */
-  --voile-bandeau:rgba(10,14,20,.86); --voile-bandeau-2:rgba(10,14,20,.55); --sur-photo:#FFFFFF;
+  --voile-bandeau:rgba(10,14,20,.86); --voile-bandeau-2:rgba(10,14,20,.66); --sur-photo:#FFFFFF;
   --contour-carte:var(--trait); --lueur-carte:0 0 0 transparent;
   /* Fond teinté sous l'image des cartes (fusion « multiply ») : le blanc des schémas prend la teinte, la carte
      ne paraît plus vide. En sombre, gris clair : le blanc ne éblouit plus sur le noir. */
