@@ -1,0 +1,24 @@
+{
+  "id": "formulaire-chaine-energie",
+  "titre": "Formulaire de la chaîne d'énergie",
+  "type": "formulaire",
+  "description": "Formulaire de la chaîne de puissance en carte mentale interactive : puissances, rendements, couples et vitesses de chaque bloc de la chaîne d'énergie, imprimable.",
+  "image": {
+    "fichier": "medias/cartes/chaine-fonctionnelle-formulaire.webp",
+    "alt": "Carte mentale du formulaire de la chaîne de puissance",
+    "licence": "oeuvre-personnelle",
+    "source": "https://s-kajzar.github.io/Chaine-Fonctionnelle/formulaire.html#formulaire",
+    "auteur": "industrie.education"
+  },
+  "mots_cles": [
+    "formulaire",
+    "puissance",
+    "rendement",
+    "couple",
+    "chaîne d'énergie"
+  ],
+  "statut": "relu",
+  "mode": "repris",
+  "source": "S-Kajzar/Chaine-Fonctionnelle : formulaire.html#formulaire",
+  "ouvrir_ancre": "formulaire"
+}

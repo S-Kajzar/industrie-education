@@ -49,6 +49,7 @@ import base64
 import datetime
 import difflib
 import hashlib
+import html
 import json
 import os
 import posixpath
@@ -118,6 +119,9 @@ SECTIONS_FAMILLE = (
     ("cours", "Cours", ("cours",)),
     ("formulaires", "Formulaire", ("formulaire",)),
     ("exercices", "Exercices", ("exercice", "activite", "qcm")),
+    # 18/12/2026 (Sébastien) : section « Labo » des postes du laboratoire virtuel (« section »: « labo » dans
+    # contenu.json), après les exercices.
+    ("labo", "Labo", ()),
     ("etudes", "Études de cas", ("etude",)),
 )
 ENTRAINEMENT = ("activite", "qcm")  # sous-partie « Entraînement » de la section Exercices
@@ -353,6 +357,13 @@ CHAMPS_CONTENU = {
                 "Familles), « autres », ou laissez vide : la famille de sa collection."),
     "anciennes_adresses": ("Anciennes adresses (redirections)", "Écrivez une adresse par ligne, sous la forme "
                            "collection/identifiant (ex. : ajustement/ajustement), sans le domaine."),
+    # 18/12/2026 : carte montrée aussi dans d'autres familles (une seule page, une seule adresse), et section propre.
+    "aussi_dans": ("Aussi dans (champ technique, sur GitHub)", "Corrigez « aussi_dans » sur GitHub : une liste de "
+                   "« thème/famille » (ex. : numerique/chaine-information)."),
+    "section": ("Section (champ technique, sur GitHub)", "Corrigez « section » sur GitHub : « cours », « formulaires », "
+                "« exercices », « labo » ou « etudes », ou retirez-la."),
+    "ouvrir_ancre": ("Ancre d'ouverture (champ technique, sur GitHub)", "Corrigez « ouvrir_ancre » sur GitHub : "
+                     "l'ancre (sans #) de la vue du fichier à ouvrir, ex. formulaire."),
 }
 # Lot 3a : ancienne adresse d'un contenu remplacé (« collection/identifiant »).
 ANCIENNE_ADRESSE = re.compile(r"^/?([a-z0-9]+(?:-[a-z0-9]+)*)/([a-z0-9]+(?:-[a-z0-9]+)*)/?$")
@@ -1453,6 +1464,18 @@ def charger_contenu(lecteur, organisation, chemin, collection, themes_par_id, pu
     famille = lire_famille(donnees.get("famille"), theme, collection, ou, c)
     anciennes = lire_anciennes_adresses(donnees.get("anciennes_adresses"), ou, c,
                                         f"{collection['id']}/{ident}/")
+    aussi_dans = c.doux("aussi_dans", liste_textes, donnees, "aussi_dans", ou, sinon=[])
+    # 18/12/2026 : fichier repris à plusieurs vues (#formulaire, #exercices) : la page de la fiche ouvre celle-ci.
+    ouvrir_ancre = donnees.get("ouvrir_ancre")
+    if not vide(ouvrir_ancre) and not (isinstance(ouvrir_ancre, str) and IDENTIFIANT_EX.match(ouvrir_ancre)):
+        c.avertir("ouvrir_ancre", f"Ancre d'ouverture invalide « {str(ouvrir_ancre)[:40]} » dans {ou}, ignorée.")
+        ouvrir_ancre = None
+    section = donnees.get("section")
+    sections_connues = [ident_section for ident_section, _, _ in SECTIONS_FAMILLE]
+    if not vide(section) and section not in sections_connues:
+        c.avertir("section", f"Section inconnue « {str(section)[:40]} » dans {ou}, ignorée. Sections possibles : "
+                             f"{', '.join(sections_connues)}.")
+        section = None
     mots_cles = c.doux("mots_cles", liste_textes, donnees, "mots_cles", ou, sinon=[])
     requetes = c.doux("requetes", liste_textes, donnees, "requetes", ou, sinon=[])
     description = texte_a_completer(donnees, "description", ou, c, TEXTE_MIN)
@@ -1495,6 +1518,9 @@ def charger_contenu(lecteur, organisation, chemin, collection, themes_par_id, pu
         "type": type_,
         "type_nom": TYPES[type_],
         "niveau": niveau,
+        "section": section or None,  # 18/12/2026 : section propre (« labo ») sur les pages de famille
+        "ouvrir_ancre": ouvrir_ancre or None,
+        "aussi_dans": aussi_dans,  # 18/12/2026 : « thème/famille » où la carte est montrée aussi
         "partie": partie,  # sous-partie des exercices sur les pages de famille et de collection (11/12/2026)
         "duree_min": duree_min,
         "mots_cles": mots_cles,
@@ -1798,7 +1824,8 @@ def sections_famille(contenus):
     groupe sans titre), puis « Entraînement » (activités et QCM)."""
     sections = []
     for ident, titre, types in SECTIONS_FAMILLE:
-        liste = [c for c in contenus if c["type"] in types]
+        # 18/12/2026 : « section » d'un contenu (ex. labo, ou cours pour un outil) l'emporte sur son type.
+        liste = [c for c in contenus if c.get("section") == ident or (not c.get("section") and c["type"] in types)]
         if not liste:
             continue
         groupes = []
@@ -2294,6 +2321,13 @@ class Constructeur:
                             f"n’est du thème « {t['nom']} », la famille ne les montre pas.",
                             f"Dans /admin/ (Thèmes → Familles), rangez-la dans une famille du thème "
                             f"« {autre['theme']['nom']} »."))
+        connues = {f"{t['id']}/{f['id']}" for t in self.themes for f in t["familles"]}
+        for c in self.contenus:
+            for cle in c["aussi_dans"]:
+                if cle not in connues:
+                    self.alertes.append(alerte(
+                        c["source"], f"« aussi_dans » de « {c['titre']} » : famille inconnue « {cle} », ignorée.",
+                        f"Écrivez « thème/famille » parmi : {', '.join(sorted(connues))}."))
         for t in self.themes:
             t["avec_familles"] = bool(t["familles"]) and t["nb"] > SEUIL_FAMILLES
             t["tuiles"] = []
@@ -2306,6 +2340,10 @@ class Constructeur:
                 c["famille_filtre"] = (c["famille"] or autres)["id"]  # filtre Famille du catalogue
             for f in [*t["familles"], autres]:
                 contenus = [c for c in du_theme if (c["famille"] or autres) is f]
+                # 18/12/2026 : cartes d'autres familles (« aussi_dans »), sans page en double : elles mènent à leur
+                # adresse unique.
+                cle = f"{t['id']}/{f['id']}"
+                contenus += [c for c in self.contenus if cle in c["aussi_dans"] and c not in contenus]
                 if not contenus:
                     continue
                 place = {col: i for i, col in enumerate(f["collections"])}
@@ -2423,6 +2461,12 @@ class Constructeur:
         self.accueil["vignettes_publiees"] = {k: self.images.publier(v, "vignette-photo")
                                               for k, v in self.accueil["vignettes"].items()}
         self.accueil["pages_publiees"] = {k: self.images.publier(v, "bandeau") for k, v in self.accueil["pages"].items()}
+        # 18/12/2026 (Sébastien) : la tuile Annales d'une page de discipline porte la photo du bandeau de la page
+        # Annales (accueil.json → pages.annales), recadrée comme une carte.
+        bandeau_annales = self.accueil["pages"].get("annales")
+        self.accueil["annales_carte"] = self.images.publier(
+            {**bandeau_annales, "alt": bandeau_annales.get("alt") or "Bureau avec un ordinateur portable et un carnet"},
+            "carte") if bandeau_annales else None
         self.accueil["filieres_publiees"] = {k: self.images.publier(v, "vignette-photo")
                                              for k, v in self.accueil["filieres"].items()}
 
@@ -2590,6 +2634,7 @@ class Constructeur:
                     self.page_a_venir(section)
             self.pages_service()
             self.pages_des_anciennes_adresses()
+            self.pages_des_redirections()
             self.ecrire_admin()  # hors du sitemap : self.pages n'en garde pas trace
             self.ecrire_sitemap_robots()
         except BaseException:
@@ -2839,6 +2884,7 @@ class Constructeur:
                 lignes=[f"{exemples} · {pluriel(len(familles), 'famille')} · "
                         f"{compte_cartes(theme['nb'], theme['nb_annales'])}"],
                 annales=[a for a in self.annales if a["theme"] is theme], planche=theme["planche"],
+                image_annales=self.accueil.get("annales_carte"),
             )
             return
         self.rendre(
@@ -2909,6 +2955,15 @@ class Constructeur:
                 script = self.aiguillage_module(contenu["collection"], None)
                 if script:
                     debut_tete = str(module.debut_tete_module(script))
+            elif contenu["ouvrir_ancre"]:
+                # 18/12/2026 : sans ancre, la page ouvre la vue de la fiche ; titre et description de la fiche en tête
+                # de <head> (le fichier, inchangé, garde les siens après).
+                script = (f'<script>/* industrie.education : vue ouverte par cette page */if(!location.hash)history.'
+                          f'replaceState(null,"",location.pathname+location.search+"#"+'
+                          f'{json.dumps(contenu["ouvrir_ancre"])});</script>')
+                debut_tete = str(module.debut_tete_module(
+                    script, f"{contenu['titre']} — {contenu['collection']['titre']}",
+                    couper(contenu["description"], DESCRIPTION_PAGE_MAX)))
             page = envelopper(
                 source, self.lecteur.rel(contenu["html"]),
                 str(module.tete(racine, self.site, ref)),
@@ -3030,6 +3085,39 @@ class Constructeur:
                 fichier.write_text(gabarit.render(site=self.site, racine=racine, cible=f"{racine}{contenu['chemin']}",
                                                   titre=contenu["titre"], ancien=chemin), encoding="utf-8")
                 ecrites[chemin] = contenu["titre"]
+
+    def pages_des_redirections(self):
+        """18/12/2026 (réorganisation des disciplines) : catalogue/redirections.json → « redirections », objet
+        { ancienne adresse : nouvelle adresse } (chemins sans domaine, ex. « systemes/ » : « energie/ »), pour les pages
+        qui ne sont pas des fiches (discipline, famille, collection supprimées) ou qui mènent à une annale. Une page de
+        correspondance noindex par ancienne adresse, hors du sitemap. Une adresse encore prise par une page publiée,
+        ou une cible qui n'est pas une page du site, est signalée et sautée. Fichier facultatif."""
+        fichier = self.racine / "catalogue" / "redirections.json"
+        if not fichier.is_file():
+            return
+        donnees = self.lecteur.json(fichier, dict).get("redirections") or {}
+        gabarit = self.env.get_template("correspondance.html")
+        for ancienne, cible in sorted(donnees.items()):
+            ancienne = ancienne.strip("/") + "/"
+            cible = "" if cible.strip("/") == "" else cible.strip("/") + "/"
+            page = self.sortie / ancienne / "index.html"
+            if page.exists():
+                self.alertes.append(alerte("catalogue/redirections.json", f"Redirection « {ancienne} » : l'adresse est "
+                                           "encore une page publiée, la redirection n'est pas écrite.",
+                                           "Retirez cette ligne, ou la page qui occupe l'adresse."))
+                continue
+            if not (self.sortie / cible / "index.html").exists():
+                self.alertes.append(alerte("catalogue/redirections.json", f"Redirection « {ancienne} » : la cible "
+                                           f"« {cible} » n'est pas une page du site, la redirection n'est pas écrite.",
+                                           "Corrigez la cible (chemin d'une page publiée, sans domaine)."))
+                continue
+            trouve = re.search(r"<title>(.*?)</title>", (self.sortie / cible / "index.html").read_text(encoding="utf-8"),
+                               re.S)
+            titre = html.unescape(trouve.group(1)).split(" — ")[0].strip() if trouve else self.site["nom"]
+            racine = self.prefixe(ancienne)
+            page.parent.mkdir(parents=True, exist_ok=True)
+            page.write_text(gabarit.render(site=self.site, racine=racine, cible=f"{racine}{cible}", titre=titre,
+                                           ancien=ancienne), encoding="utf-8")
 
     def copier_ressources(self, contenu):
         cible = self.sortie / contenu["chemin"]

@@ -11,7 +11,7 @@
 <ul class="cartes tuiles">
 {% for f in theme.tuiles %}{{ tuile(racine, f.chemin, theme.court, f.nom, f.nb|pluriel('contenu'), f.repartition, f.exemples, f.image_publiee) }}
 {% endfor -%}
-{% if annales %}{{ tuile(racine, 'annales/', theme.court, 'Annales', annales|length|pluriel('sujet'), 'Sujets d’examen corrigés et interactifs', annales[:3]|map(attribute='titre')|list, none) }}
+{% if annales %}{{ tuile(racine, 'annales/', theme.court, 'Annales', annales|length|pluriel('sujet'), 'Sujets d’examen corrigés et interactifs', annales[:3]|map(attribute='titre')|list, image_annales) }}
 {% endif -%}
 </ul>
 </div>

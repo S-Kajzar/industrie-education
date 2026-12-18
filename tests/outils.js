@@ -227,7 +227,9 @@ function autonomes() {
   const avecRessources = new Set(tous.filter((c) => c.ex || c.ancre).map((c) => c.collection));
   return [
     ...tous.filter((c) => !(c.ex || c.ancre) && (c.mode === 'repris' || c.fichier))
-      .map((c) => [c.chemin, fichierDe(c), c.module === true && avecRessources.has(c.collection) ? 'module' : '', '']),
+      // 18/12/2026 : fichier à plusieurs vues ouvert sur l'une d'elles (« ouvrir_ancre ») : genre « vue ».
+      .map((c) => [c.chemin, fichierDe(c), c.module === true && avecRessources.has(c.collection) ? 'module'
+        : (c.ouvrir_ancre ? 'vue' : ''), c.ouvrir_ancre ? `#${c.ouvrir_ancre}` : '']),
     ...tous.filter((c) => (c.ex || c.ancre) && modules[c.collection])
       .map((c) => [c.chemin, fichierDe(modules[c.collection]), 'exercice', c.ex ? `?ex=${encodeURIComponent(c.ex)}` : `#${c.ancre}`]),
     ...annales().map((a) => [a.chemin, a.fichier ? path.join(DEPOT, a.fichier) : path.join(DEPOT, 'annales', a.id, 'index.html'), '', '']),

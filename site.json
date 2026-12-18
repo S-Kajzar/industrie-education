@@ -48,7 +48,7 @@
   },
   "depot_rapide": {
     "type": "exercice",
-    "theme": "systemes",
+    "theme": "mecanique",
     "collection": "exercices",
     "source": {
       "editeur": "industrie.education",

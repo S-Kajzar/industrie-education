@@ -8,7 +8,7 @@
   ],
   "depots": {
     "ACV-agroalimentaire": {
-      "theme": "systemes"
+      "theme": "energie"
     },
     "Ajustement": {
       "theme": "mecanique",
@@ -34,11 +34,8 @@
     "chaine-energie-electricite": {
       "theme": "energie"
     },
-    "chaine-energie-information-diagramme": {
-      "theme": "systemes"
-    },
     "Chaine-Fonctionnelle": {
-      "theme": "systemes",
+      "theme": "energie",
       "gros": true
     },
     "CINEMATIQUE": {
@@ -51,9 +48,6 @@
     "Energetique": {
       "theme": "energie",
       "gros": true
-    },
-    "etude-systeme-dechargement-et-levage-de-linge": {
-      "theme": "mecanique"
     },
     "Frottement-et-roulement": {
       "theme": "mecanique",
@@ -89,9 +83,6 @@
         "bts-ms",
         "bac-pro-mspc"
       ]
-    },
-    "qcm-chaine-info-et-energie": {
-      "theme": "systemes"
     },
     "RDM": {
       "theme": "mecanique",
@@ -148,10 +139,13 @@
     "acc-test2": "supprimé (décision du 8/12)",
     "annales-sources": "privé (décision du 8/12)",
     "carte-vent-arome": "hors sujet (décision du 8/12)",
+    "chaine-energie-information-diagramme": "doublon de Chaine-Fonctionnelle, supprimé du site (décision du 18/12/2026)",
     "efficacit-nerg-tique-r-frig-rateur": "vide (décision du 8/12)",
+    "etude-systeme-dechargement-et-levage-de-linge": "sujet publié en annale (levage-dechargement-sacs-linge), carte retirée (décision du 18/12/2026)",
     "force-moment": "repris dans Modelisation-des-actions-mecanique (décision du 8/12)",
     "industrie-education": "ce dépôt",
     "industrie.education": "ancienne vitrine (décision du 8/12)",
+    "qcm-chaine-info-et-energie": "doublon de Chaine-Fonctionnelle, supprimé du site (décision du 18/12/2026)",
     "QCM-chaine-information": "doublon : qcm-chaine-info-et-energie est gardé (décision du 8/12)",
     "RDM-Cisaillement": "doublon : RDM est gardé, supprimé de GitHub (décision du 8/12)",
     "RDM-traction": "doublon : RDM est gardé, supprimé de GitHub (décision du 8/12)",

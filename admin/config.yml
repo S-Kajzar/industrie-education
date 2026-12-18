@@ -225,14 +225,13 @@ collections:
         label: Thème (facultatif)
         widget: select
         required: false
-        # Six thèmes et « (Aucun) » : des boutons radio, comme avant le lot 1g, plutôt qu'une liste déroulante.
+        # Cinq thèmes et « (Aucun) » : des boutons radio, comme avant le lot 1g, plutôt qu'une liste déroulante.
         dropdown_threshold: 7
         hint: "Vide : le thème est déduit des mots-clés du titre et de la présentation (rubrique Thèmes), sinon la valeur par défaut des Réglages."
         options:
           - { value: mecanique, label: Mécanique et conception }
           - { value: energie, label: Énergie }
           - { value: numerique, label: Information et numérique }
-          - { value: systemes, label: Analyse des systèmes }
           - { value: habitat, label: Habitat et construction }
           - { value: automatisme, label: Automatisme }
       - &collection-depot

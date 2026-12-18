@@ -13,5 +13,8 @@
   },
   "ancre": "niv1",
   "statut": "relu",
-  "mode": "repris"
+  "mode": "repris",
+  "aussi_dans": [
+    "numerique/chaine-information"
+  ]
 }

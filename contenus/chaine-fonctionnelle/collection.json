@@ -1,6 +1,6 @@
 {
   "titre": "Chaîne fonctionnelle",
-  "theme": "systemes",
+  "theme": "energie",
   "publics": [
     "si",
     "sti2d"
@@ -10,12 +10,13 @@
     "cours-chaine-fonctionnelle",
     "cours-chaine-energie",
     "cours-chaine-information",
+    "formulaire-chaine-energie",
     "chaines-information-energie",
     "qcm-energie",
     "formulaire"
   ],
   "pages_d_origine": {
-    "formulaire.html": "formulaire",
+    "formulaire.html": "formulaire-chaine-energie",
     "index.html": "module"
   }
 }
