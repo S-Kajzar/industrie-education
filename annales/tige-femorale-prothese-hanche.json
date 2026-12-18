@@ -1,0 +1,81 @@
+{
+  "id": "tige-femorale-prothese-hanche",
+  "titre": "Prothèse de hanche, tige fémorale — BTS CPRP 2024",
+  "presentation": "Tige fémorale d'une prothèse de hanche en alliage de titane : respect des exigences réglementaire, économique et énergétique (lopin, four à induction, seuil de rentabilité), cadence de frappe et durée de vie des matrices de forge, choix entre centre 4 axes, tour 4 axes et tour 5 axes, analyse d'une localisation et porte-pièce, foret étagé, puissance de coupe, avant-projet de phase, puis coût du brut en impression 3D métallique. Quatre parties, 6 heures.",
+  "fichier": "/medias/depots/tige-femorale-prothese-hanche.html",
+  "image": {
+    "fichier": "/medias/cartes/tige-femorale-prothese-hanche.webp",
+    "alt": "Rendu 3D en couleur du porte-pièce de la tige fémorale : mandrin gris, mâchoires vertes, mors jaunes, tige rouge en place",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17403/17403-e4-bts-cprp-2024-sujet.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "bts-cprp"
+  ],
+  "theme": "mecanique",
+  "notions": [
+    "liaisons"
+  ],
+  "notions_proposees": [
+    {
+      "id": "couts-production",
+      "nom": "Coûts de production et seuil de rentabilité"
+    },
+    {
+      "id": "forgeage",
+      "nom": "Forgeage : choix de la presse, cadence et durée de vie des matrices"
+    },
+    {
+      "id": "usinage-multiaxe",
+      "nom": "Choix d'un procédé d'usinage multiaxe"
+    },
+    {
+      "id": "specification-geometrique",
+      "nom": "Analyse d'une spécification géométrique (ISO GPS)"
+    },
+    {
+      "id": "mise-en-position",
+      "nom": "Mise en position isostatique et porte-pièces"
+    },
+    {
+      "id": "conditions-de-coupe",
+      "nom": "Conditions de coupe et puissance de coupe"
+    },
+    {
+      "id": "fabrication-additive",
+      "nom": "Fabrication additive métallique : orientation et coût"
+    }
+  ],
+  "requetes": [
+    "annale bts cprp e4 conception préliminaire",
+    "bts cprp 2024 prothèse de hanche",
+    "tige fémorale usinage cône exercice",
+    "seuil de rentabilité four à induction exercice",
+    "durée de vie matrice de forge relavage",
+    "analyse spécification localisation exercice corrigé",
+    "impression 3D métallique coût pièce exercice"
+  ],
+  "pistes_image": [
+    "Prothèse de hanche en titane",
+    "Tour 5 axes",
+    "Impression 3D métallique sur lit de poudre"
+  ],
+  "duree_min": 360,
+  "lieu": "Métropole",
+  "specialite": "E4 · Conception préliminaire",
+  "origine": {
+    "diplome": "BTS CPRP",
+    "epreuve": "E4 – Conception préliminaire · Métropole",
+    "session": 2024
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/17403/17403-e4-bts-cprp-2024-sujet.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-18"
+}
