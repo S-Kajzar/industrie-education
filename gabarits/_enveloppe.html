@@ -40,10 +40,10 @@
 
 {#- Bouton « Signaler / commenter » en bas de chaque ressource (lot 3s, page Contact du 13/12/2026) : il ouvre, sur
     place, le formulaire de contact avec la ressource déjà choisie. Sans service de signalement (site.json →
-    « signalement » vide), le même formulaire prépare un courriel vers site.contact (contact.js) ; sans contact non
-    plus, le bouton mène à la page Contact. -#}
+    « signalement » vide), le bouton mène à la page Contact (décision de Sébastien, 18/12/2026 : plus de courriel
+    prérempli qui ouvre la messagerie du visiteur ; les boutons du gabarit de conversion restent alors masqués). -#}
 {% macro signaler(c, racine, site, url_absolue) -%}
-{% if site.signalement or site.contact -%}
+{% if site.signalement -%}
 {{ formulaire_contact(site, racine, url_absolue, ressource=c) }}
 {%- else -%}
 <a class="signaler btn-contour" href="{{ racine }}contact/">Signaler / commenter</a>

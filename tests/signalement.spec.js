@@ -3,7 +3,7 @@
 //   - Avec service (site.json → « signalement ») : formulaire replié sous chaque contenu, ressource fixée ; page
 //     Contact avec la liste des sujets ; « Sujet » affiché seulement pour une erreur ou un commentaire ; envoi sans
 //     quitter la page ; aucun champ personnel ; rien n'est envoyé au chargement.
-//   - Sans service, avec une adresse de contact : le même formulaire prépare un courriel prérempli.
+//   - Sans service, avec une adresse de contact : le bouton mène à la page Contact, qui ne montre que l'adresse.
 //   - Service (signalement/worker.mjs) : contrôles, motifs, piège à robots, origine, texte inerte, réponses JSON/HTML.
 'use strict';
 
@@ -161,23 +161,11 @@ test.describe('site avec le service de signalement', () => {
 test.describe('site sans service, avec une adresse de contact', () => {
   const etat = siteFactice({ signalement: '', contact: CONTACT }, 4421);
 
-  test('le formulaire prépare un courriel prérempli (motif, sujet, message)', async ({ page }) => {
+  test('le bouton « Signaler / commenter » mène à la page Contact, sans formulaire (18/12/2026)', async ({ page }) => {
     await page.goto(`${etat.serveur.adresse}essai/deux/`);
-    const formulaire = page.locator('.contenu-signaler form[data-signaler]');
-    await expect(formulaire).toHaveAttribute('data-courriel', CONTACT);
-    await page.locator('.contenu-signaler summary').click();
-    await page.fill('#signaler-message', 'La réponse de la question 2 est fausse.');
-    const [requete] = await Promise.all([
-      page.waitForEvent('request', (r) => r.url().startsWith('mailto:'), { timeout: 5000 }).catch(() => null),
-      page.getByRole('button', { name: 'Préparer le courriel' }).click(),
-    ]);
-    await expect(page.locator('.signaler-etat')).toContainText('messagerie');
-    if (requete) {
-      const url = new URL(requete.url());
-      expect(url.pathname).toBe(CONTACT);
-      expect(url.searchParams.get('subject')).toBe('Signaler une erreur : Contenu deux');
-      expect(url.searchParams.get('body')).toContain('La réponse de la question 2 est fausse.');
-    }
+    await expect(page.locator('.contenu-signaler form')).toHaveCount(0);
+    await page.locator('.contenu-signaler').getByRole('link', { name: 'Signaler / commenter' }).click();
+    await expect(page).toHaveURL(/\/contact\/$/);
   });
 
   test('page Contact : seulement l’adresse, ni formulaire ni rubrique « Vos données » (18/12/2026)', async ({ page }) => {

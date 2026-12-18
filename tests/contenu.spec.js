@@ -27,8 +27,8 @@ test('« Signaler / commenter » en bas de chaque contenu', async ({ page }) => 
   await page.goto(`demo-leviers/${milieu}/`);
   const lien = page.locator('.contenu-signaler .signaler');
   await expect(lien).toHaveText('Signaler / commenter');
-  // Avec une adresse de contact ou un service : formulaire replié (tests/signalement.spec.js) ; sinon, page Contact.
-  if (site.contact || site.signalement) await expect(page.locator('.contenu-signaler form[data-signaler]')).toHaveCount(1);
+  // Avec un service : formulaire replié (tests/signalement.spec.js) ; sinon, page Contact (18/12/2026).
+  if (site.signalement) await expect(page.locator('.contenu-signaler form[data-signaler]')).toHaveCount(1);
   else await expect(lien).toHaveAttribute('href', '../../contact/');
 });
 
