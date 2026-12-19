@@ -556,8 +556,11 @@ notion + filière. Le référencement s'ouvre à la bascule ; tout ce qui suit e
 ### 12.1 Socle technique (lot 1)
 
 - Titre et description uniques par page, générés depuis les données. Modèles : contenu « {Titre} — {type} corrigé
-  de {collection} ({filières}) | industrie.education » ; annale « {Titre} : sujet corrigé interactif ({filières}) », complété
-  de « {diplôme} {session} {épreuve} » seulement si `afficher_origine` vaut `true`. Test : aucun doublon, longueur raisonnable.
+  de {collection} ({filières}) | industrie.education » ; annale « Sujet {diplôme} {session} {option ou
+  spécialité} {centre hors Métropole} corrigé - {système} » (70 caractères au plus, révisé le 19/12/2026 : les mots
+  tapés par les élèves d'abord), ou « {Titre} : sujet corrigé interactif ({filières}) » si `afficher_origine` vaut
+  `false` ; page d'une année « Sujets {diplôme} {session} corrigés : {options} » ; page propre d'une ressource de module
+  « {Titre}, exercice corrigé — {collection} » avec un bandeau HTML qui lui est propre. Test : aucun doublon, longueur raisonnable.
 - URL propres et stables, `canonical` sur chaque page, `sitemap.xml` avec `lastmod`, `robots.txt` à la racine du
   domaine.
 - Fil d'Ariane visible sur toutes les pages internes.

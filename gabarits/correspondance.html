@@ -1,13 +1,16 @@
 {#- Page de correspondance (lot 1-A, TRAME § 5) : ancien nom de page d'un dépôt repris (cours-statique-analytique.html…),
     écrite dans le dossier de chaque contenu repris de la collection, pour que les liens relatifs d'origine du fichier,
-    jamais modifié, mènent à la nouvelle adresse. Toujours noindex, hors du sitemap ; redirection immédiate, et lien
-    pour qui n'est pas redirigé. Marquée data-correspondance (tests/outils.js : pagesConstruites ne la compte pas). -#}
+    jamais modifié, mènent à la nouvelle adresse. Hors du sitemap ; redirection immédiate, et lien pour qui n'est pas
+    redirigé. 19/12/2026 (référencement) : site indexable, plus de noindex mais une adresse canonique vers la cible,
+    pour que Google reporte sur la nouvelle adresse ce qu'il avait indexé à l'ancienne (noindex en préproduction). Marquée data-correspondance (tests/outils.js : pagesConstruites ne la compte pas). -#}
 <!doctype html>
 <html lang="fr" data-correspondance>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+{% if site.indexable and canonique %}<link rel="canonical" href="{{ canonique }}">
+{% else %}<meta name="robots" content="noindex, nofollow">
+{% endif %}
 <meta http-equiv="refresh" content="0; url={{ cible }}">
 <title>Page déplacée : {{ titre }} — {{ site.nom }}</title>
 <meta name="description" content="Ancienne adresse ({{ ancien }}) : la page « {{ titre }} » a changé d’adresse.">
