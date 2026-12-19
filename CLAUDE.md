@@ -84,7 +84,10 @@ la note de livraison du lot (`livraisons/<lot>.md`) ; on ne la tranche pas seul.
   statut `relu`. Seul Sébastien le pose, depuis le back-office. L'import des fichiers déposés (`outils/importer.py`)
   ne pose `relu` que si Sébastien a coché la case « Déjà relus et testés : publier dès l'import » dans le dépôt (et
   si le fichier passe les contrôles et le 20/20) ; Claude ne la coche jamais. Sinon, l'import crée des brouillons.
-- **Référencement** : aucune page créée seulement pour se classer ; aucune génération d'articles en masse.
+- **Référencement** : aucune page créée seulement pour se classer ; aucune génération d'articles en masse. Titres des
+  fiches (19/12/2026) : annale « <filière> <année> - <système> » (l'adresse sujet-corrige-… en est tirée), cours ou
+  exercice avec le mot que tape l'élève, notion d'abord (« Torseur d'action mécanique : cours »). Tout nouveau champ
+  d'une fiche se déclare dans `admin/config.yml` (champ caché au besoin), sinon l'alignement de l'import le supprime.
 - **Thème sombre des exercices** (décision de Sébastien, 11/12/2026) : tout exercice ou annale produit à partir de
   `production/gabarit-exercice-interactif.html` garde le repère `<meta name="ie-theme" content="clair sombre">`, le script
   de thème et les jetons sombres du gabarit, sans couleur en dur dans le contenu (DESIGN § 2 bis). Les contenus déjà

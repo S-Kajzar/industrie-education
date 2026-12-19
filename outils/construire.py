@@ -431,6 +431,21 @@ def identifiant_de(texte):
     return re.sub(r"[^a-z0-9]+", "-", cle_tri(texte)).strip("-")
 
 
+def signaler_tiret_long(c, ou, **textes):
+    """19/12/2026 (décision de Sébastien) : pas de tiret long « — » dans le texte d'une fiche (signature d'IA) ;
+    signalé dans le résumé de publication, sans rien retenir."""
+    for champ, texte in textes.items():
+        if isinstance(texte, str) and "—" in texte:
+            c.avertir(champ, f"Tiret long « — » dans le champ « {champ} » de {ou}.",
+                      "Remplacez-le par un tiret simple « - » (règle du 19/12/2026 : le tiret long passe pour une "
+                      "signature d'IA).")
+
+
+def mots_du_titre(titre):
+    """Mots de plus de trois lettres, sans accent ni pluriel simple (« Torseurs » → « torseur »)."""
+    return {m.rstrip("s") for m in re.findall(r"[a-z0-9]+", cle_tri(titre)) if len(m) > 3}
+
+
 def adresse_annale(ident, titre):
     """19/12/2026 : « sujet-corrige-bac-sti2d-2026-<id> », tirée du titre « Bac STI2D 2026 - … » (même forme que
     celle qu'écrit outils/importer.py) ; None si le titre n'a pas cette forme."""
@@ -1536,6 +1551,7 @@ def charger_contenu(lecteur, organisation, chemin, collection, themes_par_id, pu
     mots_cles = c.doux("mots_cles", liste_textes, donnees, "mots_cles", ou, sinon=[])
     requetes = c.doux("requetes", liste_textes, donnees, "requetes", ou, sinon=[])
     description = texte_a_completer(donnees, "description", ou, c, TEXTE_MIN)
+    signaler_tiret_long(c, ou, titre=titre, description=description)
     if not description:
         description = f"{titre} : {TYPES[type_].lower()} corrigé et interactif de sciences industrielles."
     niveau = c.doux("niveau", niveau_valide, donnees, ou)
@@ -1763,6 +1779,7 @@ def charger_annales(lecteur, themes, publics, reserves_annales, notions, verific
         if not titre:
             titre = ident.replace("-", " ").capitalize()
         presentation = texte_a_completer(donnees, "presentation", ou, c, TEXTE_MIN, PRESENTATION_MAX)
+        signaler_tiret_long(c, ou, titre=titre, presentation=presentation)
         if not presentation:
             presentation = f"{titre} : annale corrigée et interactive de sciences industrielles."
         publics_annale = lire_publics(donnees.get("publics"), publics_par_id, ou, c)
@@ -1863,6 +1880,10 @@ def charger_annales(lecteur, themes, publics, reserves_annales, notions, verific
                 {"libelle": "Annales", "chemin": "annales/"},
                 *([{"libelle": publics_annale[0]["nom"], "chemin": f"annales/{publics_annale[0]['id']}/"}]
                   if publics_annale else []),
+                # 19/12/2026 (maillage) : la page de la session (/annales/<filière>/<année>/), quand elle existe.
+                *([{"libelle": str(session), "chemin": f"annales/{publics_annale[0]['id']}/{session}/"}]
+                  if publics_annale and montrer and isinstance(session, int) and not isinstance(session, bool)
+                  and session else []),
                 {"libelle": titre, "chemin": None},
             ],
         }
@@ -2340,6 +2361,20 @@ class Constructeur:
         for contenu in self.contenus:
             notions = set(contenu["notions"])
             contenu["annales_liees"] = [a for a in self.annales if notions & set(a["notions"])][:5]
+        # 19/12/2026 (maillage, plan SEO) : d'un cours vers les exercices de sa collection ou des mêmes notions, d'un
+        # exercice (ou d'une autre ressource) vers les cours de sa collection ou des mêmes notions ; même collection
+        # d'abord, puis le plus de notions communes ; cinq exercices ou trois cours au plus.
+        for contenu in self.contenus:
+            notions = set(contenu["notions"])
+            cours = contenu["type"] == "cours"
+            voisins = [c for c in self.contenus if c is not contenu
+                       and (c["collection"]["id"] == contenu["collection"]["id"] or notions & set(c["notions"]))
+                       and (c["type"] != "cours" if cours else c["type"] == "cours")]
+            mots = mots_du_titre(contenu["titre"])
+            voisins.sort(key=lambda c: (c["collection"]["id"] != contenu["collection"]["id"],
+                                        -len(notions & set(c["notions"])), -len(mots & mots_du_titre(c["titre"])),
+                                        cle_tri(c["titre"])))
+            contenu["contenus_voisins"] = voisins[:5 if cours else 3]
 
         # Images des pages publiées : crédit saisi dans la fiche, ou case de risque (classe Images). Les images des
         # brouillons sont seulement diagnostiquées, en avertissement.
