@@ -1,0 +1,85 @@
+{
+  "id": "suspension-vtt-automatique",
+  "titre": "Suspension de VTT automatique — Bac SI 2026",
+  "presentation": "Étude d'un contrôle automatique de suspension arrière de VTT : affaissement initial et ressort pneumatique (statique), temps de déblocage (chaîne de puissance, roue et vis sans fin, caractéristique du moteur), capteur d'accélération sur bus I2C, résolution, diagramme d'état et programme Python ; puis sciences physiques : effet Doppler et moteur ionique à iode. Sujet complet, 3 h 30 conseillées.",
+  "fichier": "/medias/depots/suspension-vtt-automatique.html",
+  "image": {
+    "fichier": "/medias/cartes/suspension-vtt-automatique.webp",
+    "alt": "Rendu 3D gris de la commande de blocage d'une suspension : moteur à courant continu, vis sans fin et roue dentée",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19302/19302-sujet-bac-si-2026-controle-suspension-vtt.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "si"
+  ],
+  "theme": "mecanique",
+  "notions": [
+    "statique"
+  ],
+  "notions_proposees": [
+    {
+      "id": "principe-fondamental-statique",
+      "nom": "Principe fondamental de la statique"
+    },
+    {
+      "id": "pression-force-surface",
+      "nom": "Pression, force et surface"
+    },
+    {
+      "id": "chaine-puissance",
+      "nom": "Chaîne de puissance, rapport de transmission et rendement"
+    },
+    {
+      "id": "caracteristique-moteur",
+      "nom": "Caractéristique couple-vitesse d'un moteur"
+    },
+    {
+      "id": "bus-i2c",
+      "nom": "Trame I2C et registre de configuration"
+    },
+    {
+      "id": "diagramme-etats",
+      "nom": "Diagramme d'états et programme Python"
+    },
+    {
+      "id": "effet-doppler",
+      "nom": "Effet Doppler"
+    },
+    {
+      "id": "particule-champ-electrique",
+      "nom": "Mouvement d'une particule chargée dans un champ électrique"
+    }
+  ],
+  "requetes": [
+    "annale corrigée sciences de l'ingénieur suspension VTT",
+    "affaissement suspension ressort pneumatique exercice",
+    "roue et vis sans fin rapport de transmission rendement exercice",
+    "caractéristique couple vitesse moteur exercice corrigé",
+    "trame I2C registre exercice SI",
+    "diagramme d'état programme python exercice",
+    "effet Doppler téléphone exercice",
+    "moteur ionique théorème de l'énergie cinétique exercice"
+  ],
+  "pistes_image": [
+    "Suspension de VTT",
+    "Vis sans fin",
+    "Moteur à courant continu"
+  ],
+  "duree_min": 210,
+  "lieu": "Centres étrangers",
+  "origine": {
+    "diplome": "Bac SI",
+    "epreuve": "Jour 1 · Centres étrangers",
+    "session": 2026
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19302/19302-sujet-bac-si-2026-controle-suspension-vtt.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-19"
+}
