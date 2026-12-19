@@ -1,0 +1,81 @@
+{
+  "id": "voliere-cascade-parc-zoologique",
+  "titre": "BTS Électrotechnique 2025 - Volière et cascade d'un zoo",
+  "presentation": "Raccordement d'une grande volière au poste HTA/BT d'un parc zoologique : bilan de puissance et coefficient de simultanéité, transformateur et groupe électrogène de secours, section d'un câble enterré en aluminium, chute de tension, courant de court-circuit et pouvoir de coupure, protection des personnes en schéma TN ; puis motopompe de la cascade (débit, Bernoulli, choix sur catalogue) et mode éco par variateur avec bilan économique. Quatre parties, 4 heures conseillées.",
+  "fichier": "/medias/depots/voliere-cascade-parc-zoologique.html",
+  "image": {
+    "fichier": "/medias/cartes/voliere-cascade-parc-zoologique.webp",
+    "alt": "Motopompe centrifuge à moteur électrique utilisée pour alimenter la cascade",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18556/18556-25eqcep-e4-sujet-1.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "bts-electrotechnique"
+  ],
+  "theme": "energie",
+  "notions_proposees": [
+    {
+      "id": "bilan-de-puissances",
+      "nom": "Bilan de puissances (Boucherot) et coefficients Ku, Ks"
+    },
+    {
+      "id": "section-conducteurs",
+      "nom": "Détermination de la section des conducteurs"
+    },
+    {
+      "id": "chute-de-tension",
+      "nom": "Chute de tension en ligne"
+    },
+    {
+      "id": "courant-court-circuit",
+      "nom": "Calcul d'un courant de court-circuit (méthode des impédances)"
+    },
+    {
+      "id": "schema-liaison-terre",
+      "nom": "Schémas de liaison à la terre et longueur maximale protégée"
+    },
+    {
+      "id": "relation-bernoulli",
+      "nom": "Relation de Bernoulli et puissance hydraulique"
+    },
+    {
+      "id": "variation-vitesse-pompe",
+      "nom": "Variation de vitesse d'une pompe et économies d'énergie"
+    },
+    {
+      "id": "temps-retour-investissement",
+      "nom": "Temps de retour sur investissement"
+    }
+  ],
+  "requetes": [
+    "annale corrigée bts électrotechnique e4 2025",
+    "exercice coefficient de simultanéité bilan de puissance",
+    "section câble enterré aluminium K4 K5 K6 K7 exercice",
+    "calcul courant de court-circuit RT XT exercice",
+    "relation de Bernoulli puissance hydraulique pompe exercice",
+    "variateur pompe économies d'énergie exercice"
+  ],
+  "pistes_image": [
+    "Cascade artificielle et sa motopompe",
+    "Volière géante d'un parc zoologique",
+    "Poste HTA/BT et groupe électrogène"
+  ],
+  "duree_min": 240,
+  "lieu": "Métropole",
+  "specialite": "E4 · Conception, étude préliminaire",
+  "origine": {
+    "diplome": "BTS Électrotechnique",
+    "epreuve": "E4 – Conception, étude préliminaire · Métropole",
+    "session": 2025
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18556/18556-25eqcep-e4-sujet-1.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-19"
+}

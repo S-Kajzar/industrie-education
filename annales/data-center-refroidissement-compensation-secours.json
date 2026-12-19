@@ -1,0 +1,81 @@
+{
+  "id": "data-center-refroidissement-compensation-secours",
+  "titre": "BTS Électrotechnique 2026 - Data center à faible impact",
+  "presentation": "Intégration d'une unité de refroidissement supplémentaire dans un data center : choix du disjoncteur, section du câble, chute de tension et protection des personnes en schéma TN, bilan de puissance et taux de charge des transformateurs, compensation d'énergie réactive, énergie d'une ASI à volant d'inertie, autonomie des groupes électrogènes, PUE et bilan carbone de deux options tarifaires. Cinq parties, 4 heures conseillées.",
+  "fichier": "/medias/depots/data-center-refroidissement-compensation-secours.html",
+  "image": {
+    "fichier": "/medias/cartes/data-center-refroidissement-compensation-secours.webp",
+    "alt": "Vue en coupe d'une tour de data center refroidie en free-cooling : air extérieur, système de ventilation et étages de baies informatiques",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19636/19636-26eqcepme1-dossier-presentation-questionnement.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "bts-electrotechnique"
+  ],
+  "theme": "energie",
+  "notions_proposees": [
+    {
+      "id": "bilan-de-puissances",
+      "nom": "Bilan de puissances (Boucherot) et taux de charge d'un transformateur"
+    },
+    {
+      "id": "compensation-energie-reactive",
+      "nom": "Compensation d'énergie réactive"
+    },
+    {
+      "id": "choix-disjoncteur",
+      "nom": "Choix d'un disjoncteur : pôles, pouvoir de coupure, réglages"
+    },
+    {
+      "id": "section-conducteurs",
+      "nom": "Détermination de la section des conducteurs"
+    },
+    {
+      "id": "schema-liaison-terre",
+      "nom": "Schémas de liaison à la terre et longueur maximale protégée"
+    },
+    {
+      "id": "energie-cinetique-rotation",
+      "nom": "Énergie stockée dans un volant d'inertie"
+    },
+    {
+      "id": "efficacite-energetique-pue",
+      "nom": "Efficacité énergétique d'un data center (PUE)"
+    },
+    {
+      "id": "bilan-carbone",
+      "nom": "Bilan carbone"
+    }
+  ],
+  "requetes": [
+    "annale corrigée bts électrotechnique e4 2026",
+    "exercice compensation énergie réactive taux de charge transformateur",
+    "section câble aluminium K1 K2 K3 exercice",
+    "longueur maximale protégée schéma TN exercice",
+    "énergie volant d'inertie ASI exercice",
+    "PUE data center exercice"
+  ],
+  "pistes_image": [
+    "Data center en free-cooling",
+    "Volant d'inertie d'une alimentation sans interruption",
+    "Groupe électrogène en conteneur"
+  ],
+  "duree_min": 240,
+  "lieu": "Métropole",
+  "specialite": "E4 · Conception, étude préliminaire",
+  "origine": {
+    "diplome": "BTS Électrotechnique",
+    "epreuve": "E4 – Conception, étude préliminaire · Métropole",
+    "session": 2026
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19636/19636-26eqcepme1-dossier-presentation-questionnement.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-19"
+}
