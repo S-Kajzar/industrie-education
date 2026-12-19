@@ -2804,6 +2804,7 @@ class Constructeur:
             return {}
         base = self.site["base"].strip("/")
         visites = {}
+        correspondances = self.correspondances_audience()
         if not isinstance(brutes, dict):
             return visites
         for chemin, nb in brutes.items():
@@ -2812,8 +2813,35 @@ class Constructeur:
             chemin = chemin.strip("/")
             if base and (chemin == base or chemin.startswith(base + "/")):
                 chemin = chemin[len(base):].strip("/")
+            chemin = correspondances.get(chemin, chemin)
             visites[chemin] = visites.get(chemin, 0) + nb
         return visites
+
+    def correspondances_audience(self):
+        """19/12/2026 : ancienne adresse → adresse actuelle (chemins sans barres obliques), pour compter les visites
+        d'une page avant un changement d'adresse (adresses par familles, adresse propre des annales, redirections
+        du catalogue, anciennes adresses des fiches). Sans cela, le Top 10 se vide à chaque changement d'adresse."""
+        brutes = [*self.redirections_auto, *self.renvois_annales]
+        fichier = self.racine / "catalogue" / "redirections.json"
+        if fichier.is_file():
+            try:
+                brutes += list((json.loads(fichier.read_text(encoding="utf-8")).get("redirections") or {}).items())
+            except (OSError, ValueError, AttributeError):
+                pass
+        modules = [m for col in self.collections for m in col.get("modules", [])]
+        for contenu in [*self.contenus, *modules]:
+            brutes += [(a, contenu["chemin"]) for a in contenu.get("anciennes_adresses") or []]
+        table = {}
+        for ancienne, cible in brutes:
+            if isinstance(ancienne, str) and isinstance(cible, str) and ancienne.strip("/"):
+                table[ancienne.strip("/")] = cible.strip("/")
+        for ancienne in table:  # chaînes de renvois (ancienne → intermédiaire → actuelle), sans boucle
+            cible, vues = table[ancienne], {ancienne}
+            while cible in table and cible not in vues:
+                vues.add(cible)
+                cible = table[cible]
+            table[ancienne] = cible
+        return table
 
     def par_audience(self, cartes, periode):
         """Cartes classées par visites sur la période (« 7 » ou « 30 » jours), d'après .cache/audience.json.

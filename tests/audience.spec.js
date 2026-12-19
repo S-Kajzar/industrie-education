@@ -56,6 +56,26 @@ test.describe('Top 10 d’après l’audience GoatCounter', () => {
     expect(cartesDe(html, 'Ressources populaires')).toBeNull();
   });
 
+  test('visites des anciennes adresses comptées pour la page actuelle (changement d’adresse, 19/12/2026)', () => {
+    const racine = depotFactice((ecrire) => {
+      ecrire('catalogue/accueil.json', { rangees: RANGEES });
+      ecrire('catalogue/redirections.json', { redirections: { 'vieux/un/': 'essai/un/', 'vieux/deux/': 'vieux/un/' } });
+      ecrire('.cache/audience.json', {
+        periodes: {
+          // « un » : 2 visites à l'adresse actuelle + 2 à l'ancienne ; « deux » (chaîne de renvois) idem pour « un ».
+          7: { [`${BASE}essai/un/`]: 2, [`${BASE}vieux/un/`]: 2, [`${BASE}vieux/deux/`]: 1,
+            [`${BASE}essai/deux/`]: 4, [`${BASE}essai/trois/`]: 3 },
+          30: {},
+        },
+      });
+    });
+    const resultat = construire(racine);
+    const html = resultat.status === 0 ? fs.readFileSync(path.join(racine, '_site', 'index.html'), 'utf8') : '';
+    fs.rmSync(racine, { recursive: true, force: true });
+    expect(resultat.status, resultat.stderr).toBe(0);
+    expect(cartesDe(html, 'Top 10 du moment')).toEqual(['Contenu un', 'Contenu deux', 'Contenu trois']);
+  });
+
   test('trop peu de cartes au-dessus du seuil : rangée masquée, jamais un faux classement', () => {
     const { resultat, html } = accueil({
       periodes: { 7: { [`${BASE}essai/un/`]: 30, [`${BASE}essai/deux/`]: 2 }, 30: {} },
