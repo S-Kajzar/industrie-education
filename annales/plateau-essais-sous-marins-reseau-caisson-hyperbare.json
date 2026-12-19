@@ -1,6 +1,7 @@
 {
   "id": "plateau-essais-sous-marins-reseau-caisson-hyperbare",
   "titre": "Bac STI2D 2026 - Plateau sous-marin et réseau du caisson",
+  "adresse": "sujet-corrige-bac-sti2d-2026-plateau-essais-sous-marins-reseau-caisson-hyperbare",
   "presentation": "Étude du plateau technique d'une compagnie d'expertises sous-marines : coût et bilan carbone de l'eau des petits bassins (remplissage ou traitement), débit et compression d'une caméra haute vitesse, charges et rigidité d'un pont roulant, épaisseur du radier, puis adressage du réseau des invités (masque, hôtes, bail DHCP), acquisition de la pression d'un caisson hyperbare (quantum, résolution) et décodage de paquets Ethernet (adresses MAC et IP, ASCII). Sept parties, 3 h 30 conseillées.",
   "fichier": "/medias/depots/plateau-essais-sous-marins-reseau-caisson-hyperbare.html",
   "image": {

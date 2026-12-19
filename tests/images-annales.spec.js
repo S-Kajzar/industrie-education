@@ -366,6 +366,16 @@ test('afficher_origine à true : l’origine apparaît dans la fiche, le titre e
   expect(fs.readFileSync(path.join(site, 'annales', 'index.html'), 'utf8')).toContain('Brevet Zéphyr 1987 Épreuve Quokka');
 }));
 
+test('19/12/2026 : annale au titre « <filière> <année> - <système> » sans adresse : publiée sous sujet-corrige-…, renvoi depuis l’id', () => avecConstruction((ecrire) => {
+  ecrire('annales/essai-relu.json', annale('essai-relu', { titre: 'BTS MS 2026 - Système d’essai' }));
+}, (resultat, site) => {
+  expect(resultat.status, resultat.stderr).toBe(0);
+  const page = fs.readFileSync(path.join(site, 'annales', 'sujet-corrige-bts-ms-2026-essai-relu', 'index.html'), 'utf8');
+  expect(page).toContain('<h1');
+  const renvoi = fs.readFileSync(path.join(site, 'annales', 'essai-relu', 'index.html'), 'utf8');
+  expect(renvoi).toMatch(/http-equiv="refresh" content="0; ?url=[^"]*annales\/sujet-corrige-bts-ms-2026-essai-relu\/"/);
+}));
+
 // --------------------------------------------------------------------------------------------------------------
 test.describe('site factice illustré, dans le navigateur', () => {
   let racine;

@@ -4,10 +4,16 @@
   "adresse": "sujet-corrige-bac-si-2025-hydrolienne-canalisation-eau-potable",
   "presentation": "Étude d'une hydrolienne installée dans une conduite d'eau potable : couple des pales, chaîne de puissance et énergie annuelle, efficacité et asservissement de la vitesse, choix d'un correcteur, théorème du moment dynamique pour le frein, adressage IP d'un sous-réseau et trame Modbus. Puis sciences physiques : mouvement d'une puce et transferts thermiques dans un igloo. Sujet complet, 3 h 30 conseillées.",
   "fichier": "/medias/depots/hydrolienne-canalisation-eau-potable.html",
+  "image": {
+    "fichier": "medias/cartes/hydrolienne-canalisation-eau-potable.webp",
+    "alt": "Vue 3D de la canalisation équipée de trois hydroliennes",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18258/18258-25-scipcj1g11-v1-0.pdf",
+    "auteur": "Sujet d'examen publié par éduscol"
+  },
   "publics": [
     "si"
   ],
-  "lieu": "Centres étrangers",
   "theme": "energie",
   "notions": [
     "dynamique"
@@ -56,6 +62,7 @@
     "Local technique souterrain de génératrices"
   ],
   "duree_min": 210,
+  "lieu": "Centres étrangers",
   "origine": {
     "diplome": "Bac SI",
     "epreuve": "Jour 1 · Centres étrangers",
@@ -68,12 +75,5 @@
     "licence": "cc-by-nc-sa-2.0-fr"
   },
   "statut": "relu",
-  "mis_a_jour": "2026-12-10",
-  "image": {
-    "fichier": "medias/cartes/hydrolienne-canalisation-eau-potable.webp",
-    "alt": "Vue 3D de la canalisation équipée de trois hydroliennes",
-    "licence": "cc-by-nc-sa-2.0-fr",
-    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18258/18258-25-scipcj1g11-v1-0.pdf",
-    "auteur": "Sujet d'examen publié par éduscol"
-  }
+  "mis_a_jour": "2026-12-10"
 }

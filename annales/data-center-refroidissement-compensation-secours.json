@@ -1,6 +1,7 @@
 {
   "id": "data-center-refroidissement-compensation-secours",
   "titre": "BTS Électrotechnique 2026 - Data center à faible impact",
+  "adresse": "sujet-corrige-bts-electrotechnique-2026-data-center-refroidissement-compensation-secours",
   "presentation": "Intégration d'une unité de refroidissement supplémentaire dans un data center : choix du disjoncteur, section du câble, chute de tension et protection des personnes en schéma TN, bilan de puissance et taux de charge des transformateurs, compensation d'énergie réactive, énergie d'une ASI à volant d'inertie, autonomie des groupes électrogènes, PUE et bilan carbone de deux options tarifaires. Cinq parties, 4 heures conseillées.",
   "fichier": "/medias/depots/data-center-refroidissement-compensation-secours.html",
   "image": {

@@ -4,11 +4,16 @@
   "adresse": "sujet-corrige-bac-sti2d-2025-station-epuration-degrilleur-cables",
   "presentation": "Étude d'une station d'épuration qui méthanise ses boues : choix du type de traitement, bilan carbone de la digestion, réseau IP de surveillance, centrifugation, implantation d'une torchère ; puis un dégrilleur à câbles : ACV et choix d'épaisseur de la poche de raclage, chaîne de puissance du levage, cycle de dégrillage, trajectoire et course du vérin, pression de contact. Huit parties, 4 heures conseillées.",
   "fichier": "/medias/depots/station-epuration-degrilleur-cables.html",
+  "image": {
+    "fichier": "medias/cartes/station-epuration-degrilleur-cables.webp",
+    "alt": "Simulation de résistance des matériaux de la poche de raclage du dégrilleur",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18390/18390-btn-sujet-2i2d-itec-me3-v1-0.pdf",
+    "auteur": "Sujet d'examen publié par éduscol"
+  },
   "publics": [
     "sti2d"
   ],
-  "lieu": "Métropole",
-  "specialite": "ITEC",
   "theme": "mecanique",
   "notions": [
     "cinematique-graphique",
@@ -58,6 +63,8 @@
     "Torchère de biogaz"
   ],
   "duree_min": 240,
+  "lieu": "Métropole",
+  "specialite": "ITEC",
   "origine": {
     "diplome": "Bac STI2D",
     "epreuve": "ITEC · Métropole · sujet de remplacement (septembre)",
@@ -70,12 +77,5 @@
     "licence": "cc-by-nc-sa-2.0-fr"
   },
   "statut": "relu",
-  "mis_a_jour": "2026-12-10",
-  "image": {
-    "fichier": "medias/cartes/station-epuration-degrilleur-cables.webp",
-    "alt": "Simulation de résistance des matériaux de la poche de raclage du dégrilleur",
-    "licence": "cc-by-nc-sa-2.0-fr",
-    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18390/18390-btn-sujet-2i2d-itec-me3-v1-0.pdf",
-    "auteur": "Sujet d'examen publié par éduscol"
-  }
+  "mis_a_jour": "2026-12-10"
 }

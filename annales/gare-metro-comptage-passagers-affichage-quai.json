@@ -1,6 +1,7 @@
 {
   "id": "gare-metro-comptage-passagers-affichage-quai",
   "titre": "Bac STI2D 2026 - Gare de métro et comptage des passagers",
+  "adresse": "sujet-corrige-bac-sti2d-2026-gare-metro-comptage-passagers-affichage-quai",
   "presentation": "Étude d'une gare souterraine d'une ligne de métro automatique : émissions de gaz à effet de serre et gain de temps, flux de voyageurs, béton bas carbone, éclairage des trains selon le cycle circadien (algorigramme, énergie), chaîne de puissance d'un escalier mécanique, puis comptage des passagers à bord (trame hexadécimale, durée de transmission), adressage IP du réseau de la gare (masques, sous-réseaux) et page web d'affichage du remplissage des voitures (JavaScript). Sept parties, 3 h 30 conseillées.",
   "fichier": "/medias/depots/gare-metro-comptage-passagers-affichage-quai.html",
   "image": {

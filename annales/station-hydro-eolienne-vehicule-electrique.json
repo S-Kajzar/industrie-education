@@ -15,8 +15,6 @@
   "publics": [
     "sti2d"
   ],
-  "lieu": "Polynésie",
-  "specialite": "EE",
   "theme": "energie",
   "notions": [
     "statique"
@@ -69,6 +67,8 @@
     "Voiture électrique branchée à une borne"
   ],
   "duree_min": 210,
+  "lieu": "Polynésie",
+  "specialite": "EE",
   "origine": {
     "diplome": "Bac STI2D",
     "epreuve": "EE · Polynésie",

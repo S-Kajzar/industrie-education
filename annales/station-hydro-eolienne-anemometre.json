@@ -15,8 +15,6 @@
   "publics": [
     "sti2d"
   ],
-  "lieu": "Polynésie",
-  "specialite": "SIN",
   "theme": "energie",
   "notions": [
     "statique"
@@ -73,6 +71,8 @@
     "Éoliennes sur une crête au bord de l'océan"
   ],
   "duree_min": 210,
+  "lieu": "Polynésie",
+  "specialite": "SIN",
   "origine": {
     "diplome": "Bac STI2D",
     "epreuve": "SIN · Polynésie",
