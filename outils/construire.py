@@ -1002,6 +1002,25 @@ def dates_ajout(racine):
     return dates
 
 
+def dates_modification(racine):
+    """Date du dernier commit de chaque fichier de contenus/, annales/ et medias/depots/ : « lastmod » du sitemap
+    (TRAME § 12.1). Sans historique git : dictionnaire vide, le sitemap s'écrit sans lastmod."""
+    import subprocess
+    try:
+        sortie = subprocess.run(["git", "-C", str(racine), "log", "--format=@%cs", "--name-only",
+                                 "--", "contenus", "annales", "medias/depots"],
+                                capture_output=True, text=True, timeout=60).stdout
+    except (OSError, subprocess.SubprocessError):
+        return {}
+    dates, courante = {}, ""
+    for ligne in sortie.splitlines():
+        if ligne.startswith("@"):
+            courante = ligne[1:]
+        elif ligne.strip():
+            dates.setdefault(ligne.strip(), courante)  # du plus récent au plus ancien : la première vue est la dernière
+    return dates
+
+
 def charger_a_venir(lecteur):
     """catalogue/a-venir.json : Labo et Maquettes « à venir » (titre, promesse, planche facultative)."""
     donnees = lecteur.json(lecteur.racine / "catalogue" / "a-venir.json", dict)
@@ -1110,6 +1129,12 @@ def lire_notions(donnees, ou, notions_connues, c):
     return list(dict.fromkeys(connues))
 
 
+def diplome_public(public):
+    """« Bac SI », « Bac STI2D », « BTS MS », « Bac Pro TRPM » : le nom de la filière tel qu'on le cherche."""
+    nom = public["nom"]
+    return nom if nom.split()[0] in ("Bac", "BTS", "CAP") else f"Bac {nom}"
+
+
 def couper(texte, maximum, fin="…"):
     """Texte raccourci à « maximum » caractères au plus (lot 1g) : en fin de phrase si une phrase complète tient dans
     les deux tiers de la place, sinon entre deux mots, suivi de « … ». Jamais au milieu d'un mot."""
@@ -1127,6 +1152,7 @@ def couper(texte, maximum, fin="…"):
 
 
 TITRE_PAGE_MAX = 60
+TITRE_ANNALE_MAX = 70
 DESCRIPTION_PAGE_MAX = 160
 
 
@@ -2266,6 +2292,7 @@ class Constructeur:
         # brouillons sont seulement diagnostiquées, en avertissement.
         self.images = Images(self.lecteur)
         self.dates_ajout = None
+        self.sources_page = {}  # chemin publié → fichiers sources (relatifs au dépôt), pour le lastmod du sitemap
         for objet in [*self.contenus, *self.annales]:
             self.images.evaluer(objet["image"])
         for theme in self.themes:
@@ -3022,6 +3049,7 @@ class Constructeur:
             self.ecrire(chemin, page)
             if not contenu["module"]:  # lot 3a : la page d'un module (?ex=) est publiée, hors du sitemap
                 self.pages.append(chemin)
+                self.noter_sources(chemin, contenu["source"], contenu["html"])
         if contenu["ressources"]:
             self.copier_ressources(contenu)
 
@@ -3075,19 +3103,24 @@ class Constructeur:
         racine = self.prefixe(chemin)
         source = externaliser_images(source, self.sortie / f"{collection['id']}/{DOSSIER_MODULE}/",
                                      f"{racine}{collection['id']}/{DOSSIER_MODULE}/i/")
-        titre_page = f"{contenu['titre']} — {collection['titre']}"
+        # 19/12/2026 (référencement) : le type et « corrigé » dans le titre, les mots que tapent les élèves
+        # (« lecture pied à coulisse exercice »), raccourci entre deux mots (TITRE_ANNALE_MAX).
+        nature = {"exercice": "exercice corrigé", "qcm": "QCM corrigé", "etude": "étude de cas corrigée",
+                  "cours": "cours"}.get(contenu["type"], contenu["type_nom"].lower())
+        titre_page = couper(f"{contenu['titre']}, {nature} — {collection['titre']}", TITRE_ANNALE_MAX)
         module = self.env.get_template("_enveloppe.html").module
         ref = self.referencement(chemin, titre_page, contenu["description"], contenu, contenu["fil"])
         page = envelopper(
             source, self.lecteur.rel(module_fiche["html"]),
             str(module.tete(racine, self.site, ref)),
-            str(module.haut(contenu, racine, self.site)),
+            str(module.haut(contenu, racine, self.site, fiche_ressource=collection["titre"])),
             str(module.bas(contenu, racine, self.site, self.url_absolue(chemin))),
             str(module.debut_tete_module(self.aiguillage_module(collection, contenu, racine), titre_page,
                                          couper(contenu["description"], DESCRIPTION_PAGE_MAX))),
         )
         self.ecrire(chemin, page)
         self.pages.append(chemin)
+        self.noter_sources(chemin, contenu["source"], module_fiche["html"])
 
     def pages_de_correspondance(self, collection):
         """Lot 1-A (TRAME § 5) : dans le dossier de chaque contenu repris de la collection, une page noindex par ancien
@@ -3111,7 +3144,8 @@ class Constructeur:
                     contenu["chemin"] if visee is contenu else collection["chemin"])
                 titre = visee["titre"] if visee else collection["titre"]
                 (dossier / nom).write_text(gabarit.render(site=self.site, racine=racine, cible=f"{racine}{chemin}",
-                                                          titre=titre, ancien=nom), encoding="utf-8")
+                                                          titre=titre, ancien=nom,
+                                                          canonique=self.url_absolue(chemin)), encoding="utf-8")
 
     def pages_des_anciennes_adresses(self):
         """Lot 3a : à chaque ancienne adresse d'un contenu (« anciennes_adresses », fiche qu'il remplace), une page de
@@ -3135,7 +3169,8 @@ class Constructeur:
                 racine = self.prefixe(chemin)
                 fichier.parent.mkdir(parents=True, exist_ok=True)
                 fichier.write_text(gabarit.render(site=self.site, racine=racine, cible=f"{racine}{contenu['chemin']}",
-                                                  titre=contenu["titre"], ancien=chemin), encoding="utf-8")
+                                                  titre=contenu["titre"], ancien=chemin,
+                                                  canonique=self.url_absolue(contenu["chemin"])), encoding="utf-8")
                 ecrites[chemin] = contenu["titre"]
 
     def pages_des_redirections(self):
@@ -3169,7 +3204,7 @@ class Constructeur:
             racine = self.prefixe(ancienne)
             page.parent.mkdir(parents=True, exist_ok=True)
             page.write_text(gabarit.render(site=self.site, racine=racine, cible=f"{racine}{cible}", titre=titre,
-                                           ancien=ancienne), encoding="utf-8")
+                                           ancien=ancienne, canonique=self.url_absolue(cible)), encoding="utf-8")
 
     def copier_ressources(self, contenu):
         cible = self.sortie / contenu["chemin"]
@@ -3181,15 +3216,42 @@ class Constructeur:
             else:
                 shutil.copy2(element, cible / element.name)
 
+    def noter_sources(self, chemin, fiche, html):
+        """Fichiers dont dépend une page (fiche et fichier HTML), pour le lastmod du sitemap."""
+        sources = [str(fiche).split(" (")[0]]
+        if html:
+            sources.append(self.lecteur.rel(html))
+        self.sources_page[chemin] = sources
+
     def titre_annale(self, annale):
-        """Modèle de TRAME § 12.1 ; l'origine n'y figure que si elle est affichée. Lot 1g : le titre de la fiche est
-        raccourci entre deux mots (60 caractères au plus), suivi du suffixe du site."""
-        titre = f"{couper(annale['titre'], TITRE_PAGE_MAX)} : sujet corrigé interactif"
-        if annale["filieres"]:
-            titre += f" ({annale['filieres']})"
-        if annale["origine_texte"]:
-            titre += f" — {annale['origine_texte']}"
-        return f"{titre} — {self.site['nom']}"
+        """Titre de la page d'une annale (TRAME § 12.1, révisé le 19/12/2026 pour le référencement) : les mots que tapent
+        les élèves d'abord, « Sujet {diplôme} {session} {option ou spécialité} {lieu} corrigé », puis le système étudié.
+        Exemple : « Sujet BTS MS 2025 option D corrigé - Élévateur à ciseaux pour PMR ». Google coupe vers
+        60 caractères : le tout est raccourci entre deux mots (TITRE_ANNALE_MAX), au détriment du nom du système.
+        Sans origine affichée, ou sans « — {diplôme} {session} » à la fin du titre de la fiche, l'ancien modèle reste."""
+        systeme, _, examen = annale["titre"].rpartition(" — ")
+        if not annale["origine_texte"] or not systeme:
+            titre = f"{couper(annale['titre'], TITRE_PAGE_MAX)} : sujet corrigé interactif"
+            if annale["filieres"]:
+                titre += f" ({annale['filieres']})"
+            if annale["origine_texte"]:
+                titre += f" — {annale['origine_texte']}"
+            return f"{titre} — {self.site['nom']}"
+        court = annale.get("specialite_court") or ""
+        if court.lower().startswith("option "):
+            court = "option " + court.split(" ", 1)[1]
+        elif not re.fullmatch(r"[A-Z0-9]{2,5}|[EU]\d{1,2}[a-z]?", court):
+            court = ""
+        if court and court in examen.split():
+            court = ""
+        # « Métropole » est le cas par défaut : seuls les autres centres (Polynésie, Centres étrangers, Concours
+        # général…) sont cherchés avec leur nom ; ils passent avant le nom du système, raccourci au besoin.
+        lieu = annale.get("lieu") or ""
+        if lieu.lower().startswith("métropole"):
+            lieu = ""
+        tete = " ".join(x for x in ("Sujet", examen, court, lieu, "corrigé") if x)
+        titre = f"{tete} - {systeme}"
+        return couper(titre, TITRE_ANNALE_MAX)
 
     def page_annale(self, annale):
         """Le fichier autonome, enveloppé ; la fiche indexable est placée au-dessus de lui, dans l'enveloppe."""
@@ -3208,6 +3270,7 @@ class Constructeur:
         )
         self.ecrire(chemin, page)
         self.pages.append(chemin)
+        self.noter_sources(chemin, annale["source"], annale["html"])
         if annale["dossier_ressources"]:
             cible = self.sortie / chemin
             for element in sorted(annale["dossier_ressources"].iterdir()):
@@ -3327,12 +3390,16 @@ class Constructeur:
                 specialites = sorted({a["specialite_court"] for a in du_jour if a["specialite_court"]}, key=cle_tri)
                 self.rendre(
                     "annales.html", f"annales/{public['id']}/{session}/",
-                    f"Annales {public['nom']} {session} : sujets corrigés et interactifs",
+                    # 19/12/2026 : les mots que tapent les élèves (« sujet … corrigé »), le diplôme en entier.
+                    f"Sujets {diplome_public(public)} {session} corrigés"
+                    + (f" : {', '.join(codes)}" if (codes := [x for x in specialites if re.fullmatch(
+                        r"Option [A-Z]|[A-Z0-9]{2,5}|[EU]\d{1,2}[a-z]?", x) and x not in public["nom"].split()])
+                       else " et interactifs"),
                     f"Sujets d'examen {public['nom']} {session} corrigés et interactifs"
                     + (f" ({', '.join(specialites)})" if specialites else "")
                     + " : entraînement question par question, gratuit et sans compte.",
                     registre="vitrine", avec_bande=False, rubrique="annales",
-                    h1=f"Annales {public['nom']} {session}", lignes=[pluriel(len(du_jour), "sujet")],
+                    h1=f"Sujets {diplome_public(public)} {session} corrigés", lignes=[pluriel(len(du_jour), "sujet")],
                     photo_page=photo_filiere,
                     filiere=public, publics=self.publics, annales=du_jour, filtres=filtres_annales(du_jour),
                     sessions_filiere=sessions, session_page=session, preparation=[],
@@ -3384,7 +3451,7 @@ class Constructeur:
             fichier = self.sortie / ancien / "index.html"
             fichier.parent.mkdir(parents=True, exist_ok=True)
             fichier.write_text(gabarit.render(site=self.site, racine=racine, cible=f"{racine}{cible}", titre=titre,
-                                              ancien=f"/{ancien}"), encoding="utf-8")
+                                              ancien=f"/{ancien}", canonique=self.url_absolue(cible)), encoding="utf-8")
 
     def ecrire_llms(self):
         """llms.txt (proposition llmstxt.org, 12/12/2026) : présentation du site et liens vers les pages pivots, en
@@ -3413,8 +3480,11 @@ class Constructeur:
     def ecrire_sitemap_robots(self):
         lignes = ['<?xml version="1.0" encoding="UTF-8"?>',
                   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+        dates = dates_modification(self.racine) if self.sources_page else {}
         for chemin in self.pages:
-            lignes.append(f"  <url><loc>{echapper_xml(self.url_absolue(chemin))}</loc></url>")
+            jours = [dates[f] for f in self.sources_page.get(chemin, ()) if dates.get(f)]
+            date = f"<lastmod>{max(jours)}</lastmod>" if jours else ""
+            lignes.append(f"  <url><loc>{echapper_xml(self.url_absolue(chemin))}</loc>{date}</url>")
         lignes.append("</urlset>")
         (self.sortie / "sitemap.xml").write_text("\n".join(lignes) + "\n", encoding="utf-8")
         admin = f"{self.site['base']}admin/"

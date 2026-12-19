@@ -77,12 +77,16 @@ test('aucun lien interne cassé', async ({ browser, baseURL }) => {
 });
 
 // Lot 1-A : pages de correspondance des anciens noms de pages des dépôts repris (cours-statique-analytique.html…) :
-// noindex, et leur redirection comme leur lien mènent à une page publiée du site (jamais à une autre correspondance).
-test('pages de correspondance : noindex, elles mènent à une page publiée', () => {
+// noindex (préproduction) ou adresse canonique vers la cible (site indexable, 19/12/2026), et leur redirection comme
+// leur lien mènent à une page publiée du site (jamais à une autre correspondance).
+test('pages de correspondance : noindex ou canonique, elles mènent à une page publiée', () => {
   const problemes = [];
   for (const chemin of pagesDeCorrespondance()) {
     const texte = fs.readFileSync(fichierDePage(chemin), 'utf8');
-    if (!/<meta name="robots" content="noindex/.test(texte)) problemes.push(`${chemin} : sans noindex`);
+    const canonique = (texte.match(/<link rel="canonical" href="([^"]+)">/) || [])[1];
+    if (site.indexable ? !canonique : !/<meta name="robots" content="noindex/.test(texte)) {
+      problemes.push(`${chemin} : ${site.indexable ? 'sans adresse canonique' : 'sans noindex'}`);
+    }
     const refresh = (texte.match(/http-equiv="refresh" content="0; url=([^"]+)"/) || [])[1];
     const lien = (texte.match(/<a href="([^"]+)"/) || [])[1];
     if (!refresh || refresh !== lien) problemes.push(`${chemin} : redirection et lien différents (${refresh} / ${lien})`);

@@ -171,6 +171,7 @@
 {% if not site.indexable %}<meta name="robots" content="noindex, nofollow">
 {% endif %}{% if ref %}{% from "_referencement.html" import referencement %}{{ referencement(ref, site) }}
 {% endif %}<link rel="icon" href="{{ racine }}_/icones/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="{{ racine }}_/icones/icone-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="{{ racine }}_/icones/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ racine }}_/icones/apple-touch-icon.png">
 <link rel="manifest" href="{{ racine }}_/icones/manifeste.webmanifest">
@@ -184,7 +185,18 @@
 {#- data-page : identifiant de la page, seule propriété des événements de mesure d'audience (commun.js).
     Avis « sans JavaScript » (correctif du lot 1g) : un fichier autonome peut ne rien afficher sans JavaScript (accueil
     construit par script) ; son corps n'est pas modifié, l'enveloppe le dit. -#}
-{% macro haut(c, racine, site, avec_fiche=false) -%}
+{#- 19/12/2026 (référencement) : page propre d'une ressource de module. Toutes ces pages partagent le même fichier ;
+    ce bandeau court, écrit en HTML, donne à chacune un texte qui lui est propre, lisible sans JavaScript. -#}
+{% macro fiche_de_ressource(c, collection) -%}
+<section class="enveloppe-fiche enveloppe-fiche-ressource" aria-label="Présentation de la ressource">
+<div class="enveloppe-fiche-interieur">
+<p class="enveloppe-fiche-surtitre">{{ c.type_nom }}{% if c.type in ('exercice', 'qcm') %} interactif corrigé{% elif c.type == 'cours' %} interactif{% endif %} · {{ collection }}</p>
+<p class="enveloppe-fiche-titre"><strong>{{ c.titre }}</strong>{% if c.description %} : {{ c.description }}{% endif %}</p>
+</div>
+</section>
+{%- endmacro %}
+
+{% macro haut(c, racine, site, avec_fiche=false, fiche_ressource=none) -%}
 {{ debut() }}
 <header class="enveloppe-tete" data-page="{{ c.id }}"{% if c.type == 'annale' %} data-annale{% endif %}><div class="enveloppe-tete-interieur">
 <a class="logo" href="{{ racine }}">{{ site.nom }}</a>
@@ -193,6 +205,7 @@
 <noscript><p class="enveloppe-sans-js">Cette ressource est interactive : activez JavaScript dans le navigateur pour l’afficher.</p></noscript>
 </div></header>
 {% if avec_fiche %}{{ fiche(c, racine) }}
+{% elif fiche_ressource %}{{ fiche_de_ressource(c, fiche_ressource) }}
 {% endif %}{{ fin() }}
 {%- endmacro %}
 
