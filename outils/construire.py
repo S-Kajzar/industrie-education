@@ -3101,9 +3101,13 @@ class Constructeur:
             module = self.env.get_template("_enveloppe.html").module
             racine = self.prefixe(chemin)
             ref = None if contenu["module"] else self.referencement(
-                chemin, f"{contenu['titre']} - {contenu['collection']['titre']}", contenu["description"], contenu,
+                chemin, self.titre_ressource(contenu, contenu["collection"]), contenu["description"], contenu,
                 contenu["fil"])
-            debut_tete = ""
+            # 19/12/2026 (référencement) : titre et description de la fiche en tête de <head> ; ceux du fichier, qui
+            # dataient de l'ancien site, sont retirés de l'en-tête (corps inchangé).
+            debut_tete = "" if contenu["module"] else str(module.debut_tete(
+                self.titre_ressource(contenu, contenu["collection"]),
+                couper(contenu["description"], DESCRIPTION_PAGE_MAX)))
             if contenu["module"]:
                 # 14/12/2026 : images intégrées sorties dans module/i/, partagées avec les pages des exercices ;
                 # l'ancienne adresse d'un exercice (?ex=… ou #ancre) renvoie vers sa page.
@@ -3170,6 +3174,16 @@ class Constructeur:
                     'else if(x!==s)location.replace(t[x]?r+t[x]+location.hash:m+"?ex="+encodeURIComponent(x)+location.hash);')
         return f'<script>/* industrie.education : adresse propre de chaque exercice */(function(){{{code}}})()</script>'
 
+    @staticmethod
+    def titre_ressource(contenu, collection):
+        """« Lecture du micromètre, exercice corrigé - Pied à coulisse… » : le type et « corrigé » dans le titre, sauf
+        si le titre de la fiche les dit déjà (« Traction : cours de RDM (1.1) »)."""
+        nature = {"exercice": "exercice corrigé", "qcm": "QCM corrigé", "etude": "étude de cas corrigée",
+                  "cours": "cours"}.get(contenu["type"], contenu["type_nom"].lower())
+        deja = re.search(rf"\b{re.escape(cle_tri(nature.split()[0]))}", cle_tri(contenu["titre"]))
+        titre = contenu["titre"] if deja else f"{contenu['titre']}, {nature}"
+        return couper(f"{titre} - {collection['titre']}", TITRE_ANNALE_MAX)
+
     def page_exercice_module(self, contenu, collection):
         """14/12/2026 (référencement) : page d'un exercice de module, /<collection>/<id>/ : la page du module,
         enveloppée avec la fiche de l'exercice (titre, description, canonical, données structurées), qui ouvre
@@ -3186,9 +3200,7 @@ class Constructeur:
                                      f"{racine}{collection['id']}/{DOSSIER_MODULE}/i/")
         # 19/12/2026 (référencement) : le type et « corrigé » dans le titre, les mots que tapent les élèves
         # (« lecture pied à coulisse exercice »), raccourci entre deux mots (TITRE_ANNALE_MAX).
-        nature = {"exercice": "exercice corrigé", "qcm": "QCM corrigé", "etude": "étude de cas corrigée",
-                  "cours": "cours"}.get(contenu["type"], contenu["type_nom"].lower())
-        titre_page = couper(f"{contenu['titre']}, {nature} - {collection['titre']}", TITRE_ANNALE_MAX)
+        titre_page = self.titre_ressource(contenu, collection)
         module = self.env.get_template("_enveloppe.html").module
         ref = self.referencement(chemin, titre_page, contenu["description"], contenu, contenu["fil"])
         page = envelopper(
