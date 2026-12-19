@@ -1,6 +1,7 @@
 {
   "id": "suspension-vtt-automatique",
-  "titre": "Suspension de VTT automatique — Bac SI 2026",
+  "titre": "Bac SI 2026 - Suspension de VTT automatique",
+  "adresse": "sujet-corrige-bac-si-2026-suspension-vtt-automatique",
   "presentation": "Étude d'un contrôle automatique de suspension arrière de VTT : affaissement initial et ressort pneumatique (statique), temps de déblocage (chaîne de puissance, roue et vis sans fin, caractéristique du moteur), capteur d'accélération sur bus I2C, résolution, diagramme d'état et programme Python ; puis sciences physiques : effet Doppler et moteur ionique à iode. Sujet complet, 3 h 30 conseillées.",
   "fichier": "/medias/depots/suspension-vtt-automatique.html",
   "image": {
