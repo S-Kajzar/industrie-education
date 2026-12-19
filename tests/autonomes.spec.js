@@ -11,7 +11,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { test, expect } = require('@playwright/test');
-const { SITE, stylesDuCorps, commeExternalise, autonomes } = require('./outils');
+const { SITE, stylesDuCorps, commeExternalise, autonomes, sansTitreDuFichier } = require('./outils');
 
 const ENVELOPPE = /<!-- début de l’enveloppe industrie\.education -->[\s\S]*?<!-- fin de l’enveloppe industrie\.education -->/g;
 
@@ -37,8 +37,8 @@ test.describe('le fichier publié est l’original, plus les seuls ajouts de l�
       // Annale, module : images intégrées servies à côté de la page (outils/outils.js, commeExternalise) ; ressource
       // d'un module : celles de la page du module.
       if (genre === 'exercice') expect(debutTete).toContain('<title>');
-      expect(publie.replace(ENVELOPPE, '')).toBe(genre === 'exercice' ? commeExternalise(source, images)
-        : (annale || (genre && genre !== 'vue') ? commeExternalise(source) : source));
+      expect(publie.replace(ENVELOPPE, '')).toBe(sansTitreDuFichier(genre === 'exercice' ? commeExternalise(source, images)
+        : (annale || (genre && genre !== 'vue') ? commeExternalise(source) : source), enTete ? debutTete : ''));
       // Tête juste avant </head>, bandeau juste après <body…>, pied juste avant le dernier </body>. Le texte d'un
       // script peut contenir « </head> » ou « <body> » (annale qui imprime ses documents réponses) : on vérifie ce qui
       // entoure chaque bloc, pas la première occurrence de la balise.

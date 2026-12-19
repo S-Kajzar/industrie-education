@@ -2098,8 +2098,19 @@ def envelopper(source, ou, tete, haut, bas, debut_tete=""):
     fin_head, debut_body, fin_body = reperes.fins_head[0], reperes.debuts_body[0], reperes.fins_body[0]
     if not debut_head <= fin_head < debut_body <= fin_body:
         raise ErreurConstruction(f"{ou} : balises <head> et <body> dans un ordre inattendu.")
-    return (source[:debut_head] + debut_tete + source[debut_head:fin_head] + tete + source[fin_head:debut_body]
+    entete = source[debut_head:fin_head]
+    # 19/12/2026 (référencement) : quand l'enveloppe donne le titre et la description de la page, ceux de l'en-tête du
+    # fichier sont retirés (une page = un seul <title>, une seule description). Le corps n'est jamais touché.
+    if TITRE_ENTETE.search(debut_tete):
+        entete = TITRE_ENTETE.sub("", entete)
+    if DESCRIPTION_ENTETE.search(debut_tete):
+        entete = DESCRIPTION_ENTETE.sub("", entete)
+    return (source[:debut_head] + debut_tete + entete + tete + source[fin_head:debut_body]
             + haut + source[debut_body:fin_body] + bas + source[fin_body:])
+
+
+TITRE_ENTETE = re.compile(r"[ \t]*<title\b[^>]*>.*?</title\s*>[ \t]*\n?", re.I | re.S)
+DESCRIPTION_ENTETE = re.compile(r"[ \t]*<meta\b(?=[^>]*\bname\s*=\s*[\"']?description\b)[^>]*>[ \t]*\n?", re.I)
 
 
 # ---------------------------------------------------------------------------
