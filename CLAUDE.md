@@ -26,7 +26,12 @@ la note de livraison du lot (`livraisons/<lot>.md`) ; on ne la tranche pas seul.
   provenance sans paramètres, taille d'écran ; événements : nom et identifiant de page). Même exception pour Umami Cloud
   si `site.json` → `umami` contient l'ID du site : le même `mesure.js` envoie les mêmes données en POST à
   `https://gateway.umami.is/api/send` (plus la langue). Jamais de script tiers (`cloud.umami.is/script.js`,
-  `gc.zgo.at`), jamais de cookie ni de bandeau, jamais Google Analytics. Lot 3s : le formulaire « Signaler une erreur »
+  `gc.zgo.at`). Google Analytics 4 (décision de Sébastien du 19/12/2026, qui remplace « jamais de cookie ni de bandeau,
+  jamais Google Analytics ») : seulement si `site.json` → `ga4` contient un ID de mesure, et seulement après « Accepter »
+  sur le bandeau de `mesure.js` (« Refuser » aussi simple, choix gardé 6 mois sans cookie, bouton « Cookies » pour le
+  changer). Avant la réponse ou après un refus : aucune requête vers Google, pas de mode consentement avancé. C'est le
+  seul script tiers (`googletagmanager.com/gtag/js`), adresse de page sans paramètres, signaux Google coupés. Aucun
+  autre cookie, aucun autre traceur. Lot 3s : le formulaire « Signaler une erreur »
   envoie, au seul clic sur « Envoyer », la page, le type, l'endroit et le message à l'adresse de `site.json` →
   `signalement` (service `signalement/`), et rien d'autre ; aucune requête au chargement. Pas de Google Fonts, pas de CDN : les
   polices et bibliothèques sont copiées dans le dépôt. Le back-office `/admin/` (Sveltia CMS) est une exception
