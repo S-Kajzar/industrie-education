@@ -26,11 +26,13 @@ test.describe('le fichier publié est l’original, plus les seuls ajouts de l�
       // Une annale reçoit en plus, en premier, le titre et la description du site juste après <meta charset>.
       const annale = chemin.startsWith('annales/');
       // Module et ses ressources (14/12/2026) : en premier, le script qui donne son adresse à chaque ressource.
-      const enTete = annale || genre;
+      // 19/12/2026 : tout fichier autonome hors page de module reçoit aussi le titre et la description de sa fiche.
+      const enTete = annale || genre || blocs.length === 4;
+      if (genre !== 'module') expect(blocs, 'titre de la fiche en tête de <head>').toHaveLength(4);
       const [debutTete, tete, haut, bas, ...reste] = enTete ? blocs : ['', ...blocs];
       expect(reste).toHaveLength(0);
       expect(bas).toBeTruthy();
-      if (annale) expect(debutTete).toContain('<title>');
+      if (annale || !genre) expect(debutTete).toContain('<title>');
       if (genre === 'vue') expect(debutTete).toContain('vue ouverte par cette page');
       else if (genre) expect(debutTete).toContain('adresse propre de chaque exercice');
       if (genre === 'vue') expect(debutTete).toContain('<title>');

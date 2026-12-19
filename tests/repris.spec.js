@@ -12,6 +12,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { test, expect, CADRE_VELO } = require('./site-demo');
 const REPONSES = require('./reponses-cadre-velo');
+const { sansTitreDuFichier } = require('./outils');
 
 const CHEMIN = 'statique/cadre-velo/';
 const SOURCE = CADRE_VELO;
@@ -38,9 +39,11 @@ async function tracer(page, croquis, x1, y1, x2, y2) {
 test('le fichier publié est l’original, plus les seuls ajouts de l’enveloppe, à leur place', ({ demo }) => {
   const original = fs.readFileSync(SOURCE, 'utf8');
   const publie = fs.readFileSync(path.join(demo.racine, '_site', CHEMIN, 'index.html'), 'utf8');
-  const [tete, haut, bas, ...reste] = publie.match(ENVELOPPE) || [];
+  // 19/12/2026 : en premier, le titre et la description de la fiche (ceux de l'en-tête du fichier sont retirés).
+  const [debutTete, tete, haut, bas, ...reste] = publie.match(ENVELOPPE) || [];
   expect(reste).toHaveLength(0);
-  expect(publie.replace(ENVELOPPE, '')).toBe(original);
+  expect(debutTete).toContain('<title>');
+  expect(publie.replace(ENVELOPPE, '')).toBe(sansTitreDuFichier(original, debutTete));
   // tête juste avant </head>, bandeau juste après <body…>, pied juste avant le dernier </body>
   expect(publie.indexOf(tete) + tete.length).toBe(publie.indexOf('</head>'));
   const body = publie.match(/<body[^>]*>/)[0];

@@ -270,7 +270,9 @@ function commeExternalise(source, prefixe = 'i/') {
 // 19/12/2026 (référencement) : quand l'enveloppe donne le titre (et la description) de la page, ceux de l'en-tête du
 // fichier sont retirés, le corps restant intact (outils/construire.py, envelopper). Même retrait, pour comparer.
 function sansTitreDuFichier(html, debutTete) {
-  const fin = html.search(/<\/head\s*>/i);
+  // Fin de l'en-tête : le dernier </head> avant <body> (un commentaire ou un script peut citer « </head> » plus tôt).
+  const body = html.search(/<body[\s>]/i);
+  const fin = html.slice(0, body < 0 ? html.length : body).search(/<\/head\s*>(?![\s\S]*<\/head\s*>)/i);
   let tete = html.slice(0, fin);
   if (/<title\b/i.test(debutTete)) tete = tete.replace(/[ \t]*<title\b[^>]*>[\s\S]*?<\/title\s*>[ \t]*\n?/gi, '');
   if (/<meta\b(?=[^>]*\bname\s*=\s*["']?description\b)/i.test(debutTete)) {
