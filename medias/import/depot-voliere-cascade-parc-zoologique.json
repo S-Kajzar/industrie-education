@@ -1,0 +1,14 @@
+{
+ "type": "annale",
+ "deja_relus": true,
+ "ressources": [
+  {
+   "fichier": "/medias/import/voliere-cascade-parc-zoologique.html",
+   "image": "/medias/import/voliere-cascade-parc-zoologique.webp",
+   "alt": "Motopompe centrifuge à moteur électrique utilisée pour alimenter la cascade",
+   "licence": "cc-by-nc-sa-2.0-fr",
+   "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18556/18556-25eqcep-e4-sujet-1.pdf",
+   "auteur": "Sujet d'examen publié par éduscol"
+  }
+ ]
+}
