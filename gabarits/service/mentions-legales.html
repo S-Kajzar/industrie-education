@@ -29,13 +29,24 @@
 
 <section class="service-bloc" aria-labelledby="donnees">
 <h2 id="donnees">Données personnelles et cookies</h2>
-<p>Le site ne dépose aucun cookie et ne collecte aucune donnée personnelle : pas de compte, {% if site.signalement %}aucun formulaire qui demande un nom ou une adresse{% else %}pas de formulaire{% endif %}, pas de traceur. Aucune police, image ou programme n’est chargé depuis un autre site{% if site.goatcounter or site.umami %}, et les seules requêtes vers un autre site sont celles de la mesure d’audience{% endif %}.</p>
-{% if site.goatcounter or site.umami -%}
-<p>La fréquentation est mesurée avec {% if site.goatcounter %}GoatCounter (goatcounter.com){% endif %}{% if site.goatcounter and site.umami %} et {% endif %}{% if site.umami %}Umami (umami.is){% endif %}, sans cookie ni bandeau : le programme d’envoi est servi par ce site, et {% if site.goatcounter and site.umami %}ces services ne conservent{% else %}ce service ne conserve{% endif %} que des statistiques globales et anonymes (pages vues, navigateur, langue, taille d’écran, pays, site d’où l’on arrive). Le texte d’une recherche et les paramètres d’adresse ne sont pas transmis.</p>
-<p>Quelques actions sont aussi comptées, de façon anonyme : commencer une annale en entraînement ou en examen, faire corriger sa copie, l’imprimer, projeter une page. Seul l’identifiant de la page est transmis, jamais une réponse saisie ni une information sur la personne.</p>
+{% if site.ga4 -%}
+<p>Le site ne demande ni compte ni nom, {% if site.signalement %}aucun formulaire ne demande un nom ou une adresse{% else %}et il n’a pas de formulaire{% endif %}. Les polices, images et programmes sont servis par ce site. Seule exception, et seulement si vous l’acceptez sur le bandeau : Google Analytics (voir plus bas).</p>
 {%- else -%}
+<p>Le site ne dépose aucun cookie et ne collecte aucune donnée personnelle : pas de compte, {% if site.signalement %}aucun formulaire qui demande un nom ou une adresse{% else %}pas de formulaire{% endif %}, pas de traceur. Aucune police, image ou programme n’est chargé depuis un autre site{% if site.goatcounter or site.umami %}, et les seules requêtes vers un autre site sont celles de la mesure d’audience{% endif %}.</p>
+{%- endif %}
+{% if site.goatcounter or site.umami -%}
+<p>La fréquentation est mesurée avec {% if site.goatcounter %}GoatCounter (goatcounter.com){% endif %}{% if site.goatcounter and site.umami %} et {% endif %}{% if site.umami %}Umami (umami.is){% endif %}, sans cookie ni consentement à donner : le programme d’envoi est servi par ce site, et {% if site.goatcounter and site.umami %}ces services ne conservent{% else %}ce service ne conserve{% endif %} que des statistiques globales et anonymes (pages vues, navigateur, langue, taille d’écran, pays, site d’où l’on arrive). Le texte d’une recherche et les paramètres d’adresse ne sont pas transmis.</p>
+<p>Quelques actions sont aussi comptées, de façon anonyme : commencer une annale en entraînement ou en examen, faire corriger sa copie, l’imprimer, projeter une page, et le temps de consultation d’une page par paliers (1, 3, 10, 30, 60 et 120 minutes d’activité). Seuls l’adresse de la page et le palier sont transmis, jamais une réponse saisie ni une information sur la personne.</p>
+{% endif -%}
+{% if site.ga4 -%}
+<h3 id="google-analytics">Google Analytics, avec votre accord</h3>
+<p>Pour comprendre comment le site est utilisé (pages consultées, parcours d’une page à l’autre, temps passé) et l’améliorer, nous utilisons Google Analytics 4, service de Google Ireland Limited, <strong>seulement si vous cliquez sur « Accepter »</strong> sur le bandeau. Sans réponse ou après « Refuser », rien n’est envoyé à Google. Votre choix est gardé 6 mois dans votre navigateur, sans cookie, et vous pouvez le changer à tout moment : <button type="button" class="pied-bouton" data-consentement hidden>modifier mon choix</button>.</p>
+<p>Après accord, Google Analytics dépose des cookies de mesure (_ga, _ga_…, 13 mois au plus) et reçoit l’adresse de la page sans paramètres, le site d’où l’on arrive, le navigateur, l’appareil et une localisation approximative. Les signaux Google et la personnalisation des annonces sont désactivés, les données sont conservées 2 mois et servent uniquement à améliorer le site : elles ne sont ni revendues ni croisées avec d’autres données. Google peut traiter ces données aux États-Unis, dans le cadre de protection des données UE–États-Unis auquel il adhère.</p>
+<p>Si vous avez moins de 15 ans, demandez à un parent avant d’accepter. Vous pouvez aussi simplement refuser : le site fonctionne de la même façon.</p>
+{%- elif not (site.goatcounter or site.umami) -%}
 <p>Aucune mesure d’audience n’est active.</p>
 {%- endif %}
+
 {% if site.signalement -%}
 <p>Le formulaire de contact (page Contact et bouton « Signaler / commenter ») envoie seulement l’adresse de la page, le motif, le profil s’il est indiqué (élève, enseignant, entreprise…), la ressource et l’endroit concernés et le message saisi, sans nom, adresse électronique ni adresse IP. Le service de réception (Cloudflare Workers) n’en garde aucun journal ; le message devient un ticket dans un dépôt privé de l’auteur sur GitHub, lu par lui seul, puis effacé six mois après son traitement. Merci de n’écrire dans le message aucune information sur vous ou sur une autre personne.</p>
 {% endif -%}

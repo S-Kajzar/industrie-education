@@ -728,6 +728,12 @@ def charger_site(lecteur):
         )
     site["goatcounter"] = code.strip()
     site["goatcounter_compteur"] = GOATCOUNTER_COMPTEUR.format(code=site["goatcounter"]) if site["goatcounter"] else ""
+    # Google Analytics 4 (décision du porteur, 19/12/2026) : « ga4 » = ID de mesure (G-XXXXXXXXXX). mesure.js ne charge
+    # gtag.js qu'après « Accepter » sur le bandeau de consentement ; vide = ni bandeau ni Google.
+    ga4 = site.get("ga4") or ""
+    if not isinstance(ga4, str) or (ga4.strip() and not re.fullmatch(r"G-[A-Z0-9]{4,16}", ga4.strip().upper())):
+        raise ErreurConstruction("site.json : « ga4 » doit être vide ou contenir l'ID de mesure GA4 (ex. « G-ABC123DEF4 »).")
+    site["ga4"] = ga4.strip().upper()
     for champ in ("editeur", "hebergeur"):
         # Le back-office n'écrit pas un champ facultatif vide : un éditeur entièrement vide peut être absent.
         site[champ] = {} if site.get(champ) is None else site[champ]
@@ -3735,7 +3741,7 @@ class Constructeur:
                                        "**incomplètes** (Réglages du site : " + ", ".join(manquantes) + ")"),
             "- Ouvert aux moteurs de recherche (indexable) : " + ("**oui**" if self.site["indexable"] else
                                                                   "**non** (préproduction)"),
-            "- Mesure d’audience : " + (" + ".join(n for n, v in (("**GoatCounter**", self.site["goatcounter"]), ("**Umami**", self.site["umami"])) if v) or "**aucune**"),
+            "- Mesure d’audience : " + (" + ".join(n for n, v in (("**GoatCounter**", self.site["goatcounter"]), ("**Umami**", self.site["umami"]), ("**GA4 après consentement**", self.site["ga4"])) if v) or "**aucune**"),
             "",
         ]
         return "\n".join(lignes)
@@ -3766,7 +3772,7 @@ class Constructeur:
             f"(dont {repris} autonome{'s' if repris > 1 else ''}), {pluriel(len(self.annales), 'annale')}, "
             f"{pluriel(len(self.images.publiees), 'image')} traitée{'s' if len(self.images.publiees) > 1 else ''}.",
             "Indexation : " + ("autorisée." if self.site["indexable"] else "interdite (noindex, robots.txt fermé)."),
-            "Mesure d’audience : " + (" + ".join(n for n, v in (("GoatCounter", self.site["goatcounter"]), ("Umami", self.site["umami"])) if v) + "." if (self.site["goatcounter"] or self.site["umami"]) else "aucune (site.json, « goatcounter » et « umami » vides)."),
+            "Mesure d’audience : " + (" + ".join(n for n, v in (("GoatCounter", self.site["goatcounter"]), ("Umami", self.site["umami"]), ("GA4 après consentement", self.site["ga4"])) if v) + "." if (self.site["goatcounter"] or self.site["umami"] or self.site["ga4"]) else "aucune (site.json, « goatcounter » et « umami » vides)."),
         ]
         brouillons = [b["fiche"] for b in self.brouillons]
         if brouillons:

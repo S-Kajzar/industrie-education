@@ -373,6 +373,7 @@ body.atelier .index-themes a:hover{background:var(--jaune-pale)}
 :where(.vitrine,body.atelier) .pied-liens{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:0 20px}
 :where(.vitrine,body.atelier) .pied-liens a{display:inline-flex; align-items:center; min-height:44px}
 :where(.vitrine,body.atelier) .pied-mention{margin:0; align-self:center}
+:where(.vitrine,body.atelier) .pied-bouton{display:inline-flex; align-items:center; min-height:44px; padding:0; border:0; background:none; color:inherit; font:inherit; text-decoration:underline; cursor:pointer}
 :where(.vitrine,body.atelier) .cartouche .carte-badges{margin-bottom:8px}
 
 /* ---------- charte atelier : cartouche, consignes, parties, barre de question, données, tableau ----------

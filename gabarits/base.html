@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="{{ racine }}_/commun.css{{ v('commun.css') }}">
 <script src="{{ racine }}_/commun.js{{ v('commun.js') }}" defer></script>
 <script src="{{ racine }}_/projeter.js{{ v('projeter.js') }}" defer></script>
-{% if site.goatcounter or site.umami %}<script src="{{ racine }}_/mesure.js{{ v('mesure.js') }}"{% if site.goatcounter %} data-goatcounter="{{ site.goatcounter_compteur }}"{% endif %}{% if site.umami %} data-umami="{{ site.umami }}"{% endif %} defer></script>
+{% if site.goatcounter or site.umami or site.ga4 %}<script src="{{ racine }}_/mesure.js{{ v('mesure.js') }}"{% if site.goatcounter %} data-goatcounter="{{ site.goatcounter_compteur }}"{% endif %}{% if site.umami %} data-umami="{{ site.umami }}"{% endif %}{% if site.ga4 %} data-ga4="{{ site.ga4 }}"{% endif %} defer></script>
 {% endif %}</head>
 <body class="{{ registre }}{% if avec_bande %} avec-bande{% endif %}" data-page="{{ chemin.rstrip('/') or 'accueil' }}">
 <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -45,9 +45,10 @@
 <li><a href="{{ racine }}a-propos/">À propos</a></li>
 <li><a href="{{ racine }}contact/">Contact</a></li>
 <li><a href="{{ racine }}mentions-legales/">Mentions légales</a></li>
-</ul>
+{% if site.ga4 %}<li><button type="button" class="pied-bouton" data-consentement hidden>Cookies</button></li>
+{% endif %}</ul>
 </nav>
-<p class="pied-mention">Gratuit, sans compte, sans cookie.</p>
+<p class="pied-mention">Gratuit, sans compte{% if not site.ga4 %}, sans cookie{% endif %}.</p>
 </div>
 </footer>
 </body>

@@ -37,6 +37,7 @@ const SUITES = {
     'catalogue', // filtres et recherche, site d'essai « démonstration » (lot 1h : venu de « publication »)
     'chaine', // contrôle 20/20 avant construction, sur des fichiers factices
     'coherence', // règles de construction (filières, notions, thèmes, mentions, sources) et leur rendu
+    'consentement', // GA4 après « Accepter » seulement, choix gardé, paliers de temps actif (site factice)
     'conformite', // conformité des données au back-office, sans navigateur (outils/conformite-admin.js)
     'contenu', // gabarit « contenu », site d'essai « démonstration » (lot 1h : venu de « publication »)
     'construction', // erreurs de contenu et de code de outils/construire.py, dépôts factices

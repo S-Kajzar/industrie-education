@@ -793,6 +793,12 @@ collections:
             required: false
             hint: "Vide : Umami désactivé. Renseigné : chaque page compte aussi sa visite sur Umami Cloud, sans cookie. C'est le « Website ID » d'Umami (Settings → Websites → Edit), 36 caractères."
             pattern: ['^$|^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$', "L'ID du site Umami : 36 caractères, ex. 0f3c4b5a-1234-4cde-9abc-0123456789ab."]
+          - name: ga4
+            label: ID de mesure Google Analytics 4 (avec bandeau de consentement)
+            widget: string
+            required: false
+            hint: "Vide : ni bandeau ni Google. Renseigné : un bandeau propose Refuser / Accepter ; Google Analytics n'est chargé qu'après Accepter. C'est l'ID du flux Web dans GA4 (Administration → Flux de données), ex. G-ABC123DEF4."
+            pattern: ['^$|^G-(?:[A-Z]|[a-z0-9]){4,16}$', "L'ID de mesure GA4 : « G- » suivi de lettres et chiffres, ex. G-ABC123DEF4."]
           - name: signalement
             label: Adresse du service de signalement
             widget: string

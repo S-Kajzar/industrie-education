@@ -206,8 +206,9 @@ async function stylesDuCorps(browser, adresse, apres) {
   await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
   const styles = await page.evaluate((proprietes) => [...document.body.querySelectorAll('*')]
     // Bouton « Signaler / commenter » du gabarit ([data-ie-signaler]) : caché dans le fichier seul, montré par
-    // l'enveloppe (statique/contact.js) ; seul écart voulu.
-    .filter((e) => !e.closest('.enveloppe-tete, .enveloppe-pied, .enveloppe-fiche, .enveloppe-ancre, [data-ie-signaler]'))
+    // l'enveloppe (statique/contact.js) ; seul écart voulu. Bandeau de consentement GA4 ([data-ie-consentement], 19/12/2026) :
+    // ajouté par mesure.js en fin de <body>, isolé dans un shadow DOM, il ne change aucun style du fichier.
+    .filter((e) => !e.closest('.enveloppe-tete, .enveloppe-pied, .enveloppe-fiche, .enveloppe-ancre, [data-ie-signaler], [data-ie-consentement]'))
     .map((e) => {
       const s = getComputedStyle(e);
       return `${e.tagName}.${typeof e.className === 'string' ? e.className : ''} ${proprietes.map((p) => s[p]).join('|')}`;

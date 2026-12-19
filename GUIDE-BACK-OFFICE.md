@@ -455,6 +455,30 @@ hors de GoatCounter : le service gratuit est tenu par une seule personne.
 **Conditions** : gratuit pour un usage raisonnable (« petite ou moyenne entreprise » acceptée par GoatCounter ; à
 revérifier si le site dépasse plusieurs centaines de milliers de pages vues par mois). Historique sans limite.
 
+
+### Google Analytics 4, avec consentement (19/12/2026)
+
+Réglage **ID de mesure Google Analytics 4** (`site.json` → `ga4`, ex. `G-78D4LKTWJ8`). Vide : ni bandeau ni Google.
+Renseigné : un bandeau en bas de l'écran propose **Refuser** et **Accepter** ; Google Analytics n'est chargé qu'après
+Accepter. Le choix est gardé 6 mois ; le bouton **Cookies** du pied de page (et « modifier mon choix » dans les
+mentions légales) le rouvre. Le conteneur Google Tag Manager n'est pas utilisé.
+
+À régler une fois dans GA4 (Administration) :
+1. **Collecte et conservation des données → Conservation des données** : 2 mois pour les données d'événement et
+   d'utilisateur ; « Réinitialiser à chaque nouvelle activité » désactivé.
+2. **Collecte des données → Signaux Google** : désactivés. **Données détaillées sur la localisation et l'appareil** :
+   désactivées pour toutes les régions.
+3. **Personnalisation des annonces** : désactivée pour tous les pays.
+4. **Associations de produits** : aucune (pas de Google Ads, pas de Search Console liée tant qu'on n'en a pas besoin).
+5. **Paramètres du compte → Partage des données** : tout décocher.
+6. **Flux de données → Web → Mesure améliorée** : garder Pages vues et Défilements ; couper Recherche sur le site
+   (le texte d'une recherche ne doit pas partir) et Interactions avec les formulaires.
+
+Où lire le temps passé : **Rapports → Engagement → Pages et écrans**, colonne « Durée d'engagement moyenne », et
+l'événement `temps_actif` (paramètre `palier_min`). Pour tous les visiteurs, y compris ceux qui refusent :
+GoatCounter, événements `temps/<adresse>/<n>min` (nombre de visites qui atteignent 1, 3, 10, 30, 60, 120 min
+d'activité sur la page).
+
 ---
 
 ## 8. Bandeau d'état, « À corriger » et alerte e-mail
