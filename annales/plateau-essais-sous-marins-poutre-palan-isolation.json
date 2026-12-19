@@ -1,0 +1,81 @@
+{
+  "id": "plateau-essais-sous-marins-poutre-palan-isolation",
+  "titre": "Bac STI2D 2026 - Plateau sous-marin et bâtiment technique",
+  "presentation": "Étude du plateau technique d'une compagnie d'expertises sous-marines : coût et bilan carbone de l'eau des petits bassins (remplissage ou traitement), débit et compression d'une caméra haute vitesse, charges et rigidité d'un pont roulant, épaisseur du radier, puis dimensionnement de la poutre IPE du palan d'un nouveau hangar (moment fléchissant, contrainte, flèche) et déperditions thermiques du bâtiment (résistances thermiques, loi de Fourier). Six parties, 3 h 30 conseillées.",
+  "fichier": "/medias/depots/plateau-essais-sous-marins-poutre-palan-isolation.html",
+  "image": {
+    "fichier": "/medias/cartes/plateau-essais-sous-marins-poutre-palan-isolation.webp",
+    "alt": "Vue 3D du plateau technique : grand bassin, fosse, petits bassins et portique",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19315/19315-sujet-bac-sti2d-2i2d-2026-ac-plateau-technique-comex-antilles-guyane.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "sti2d"
+  ],
+  "theme": "habitat",
+  "notions_proposees": [
+    {
+      "id": "bilan-carbone",
+      "nom": "Bilan carbone"
+    },
+    {
+      "id": "energie-electrique",
+      "nom": "Puissance et énergie électrique"
+    },
+    {
+      "id": "debit-numerique",
+      "nom": "Débit de données et compression"
+    },
+    {
+      "id": "flexion",
+      "nom": "Flexion et flèche d'une poutre"
+    },
+    {
+      "id": "pression",
+      "nom": "Pression"
+    },
+    {
+      "id": "coefficient-de-securite",
+      "nom": "Contrainte et coefficient de sécurité"
+    },
+    {
+      "id": "resistance-thermique",
+      "nom": "Résistance thermique d'une paroi"
+    },
+    {
+      "id": "deperditions-thermiques",
+      "nom": "Flux et déperditions thermiques"
+    }
+  ],
+  "requetes": [
+    "annale corrigée sti2d architecture et construction 2026",
+    "poutre IPE flèche moment fléchissant exercice",
+    "résistance thermique paroi exercice sti2d",
+    "déperditions thermiques bâtiment pourcentage exercice",
+    "pont roulant indice de rigidité exercice",
+    "débit caméra haute vitesse exercice sti2d"
+  ],
+  "pistes_image": [
+    "Bassin d'essais sous-marins",
+    "Pont roulant au-dessus d'un bassin",
+    "Hangar avec palan sur poutre IPE"
+  ],
+  "duree_min": 210,
+  "lieu": "Antilles-Guyane",
+  "specialite": "AC",
+  "origine": {
+    "diplome": "Bac STI2D",
+    "epreuve": "AC · Antilles-Guyane",
+    "session": 2026
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19315/19315-sujet-bac-sti2d-2i2d-2026-ac-plateau-technique-comex-antilles-guyane.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-19"
+}

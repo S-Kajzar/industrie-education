@@ -1,0 +1,81 @@
+{
+  "id": "plateau-essais-sous-marins-reseau-caisson-hyperbare",
+  "titre": "Bac STI2D 2026 - Plateau sous-marin et réseau du caisson",
+  "presentation": "Étude du plateau technique d'une compagnie d'expertises sous-marines : coût et bilan carbone de l'eau des petits bassins (remplissage ou traitement), débit et compression d'une caméra haute vitesse, charges et rigidité d'un pont roulant, épaisseur du radier, puis adressage du réseau des invités (masque, hôtes, bail DHCP), acquisition de la pression d'un caisson hyperbare (quantum, résolution) et décodage de paquets Ethernet (adresses MAC et IP, ASCII). Sept parties, 3 h 30 conseillées.",
+  "fichier": "/medias/depots/plateau-essais-sous-marins-reseau-caisson-hyperbare.html",
+  "image": {
+    "fichier": "/medias/cartes/plateau-essais-sous-marins-reseau-caisson-hyperbare.webp",
+    "alt": "Rendu 3D d'un caisson hyperbare blanc à hublots bleus installé dans un conteneur, avec ses bouteilles d'air comprimé rouges",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19478/19478-26-2d2idsinag1.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "sti2d"
+  ],
+  "theme": "numerique",
+  "notions_proposees": [
+    {
+      "id": "bilan-carbone",
+      "nom": "Bilan carbone"
+    },
+    {
+      "id": "debit-numerique",
+      "nom": "Débit de données et compression"
+    },
+    {
+      "id": "pression",
+      "nom": "Pression"
+    },
+    {
+      "id": "adressage-ip",
+      "nom": "Adressage IP et masque de sous-réseau"
+    },
+    {
+      "id": "dhcp",
+      "nom": "Bail DHCP"
+    },
+    {
+      "id": "conversion-analogique-numerique",
+      "nom": "Conversion analogique-numérique et quantum"
+    },
+    {
+      "id": "trame-ethernet",
+      "nom": "Trame Ethernet et adresses MAC"
+    },
+    {
+      "id": "codage-ascii",
+      "nom": "Codage hexadécimal et ASCII"
+    }
+  ],
+  "requetes": [
+    "annale corrigée sti2d systèmes d'information et numérique 2026",
+    "masque de sous-réseau /24 nombre d'hôtes exercice",
+    "décoder trame ethernet adresse mac ip exercice",
+    "quantum convertisseur analogique numérique 14 bits exercice",
+    "bail dhcp exercice sti2d",
+    "débit caméra haute vitesse exercice sti2d"
+  ],
+  "pistes_image": [
+    "Caisson hyperbare",
+    "Bassin d'essais sous-marins",
+    "Capture de trame Ethernet"
+  ],
+  "duree_min": 210,
+  "lieu": "Antilles-Guyane",
+  "specialite": "SIN",
+  "origine": {
+    "diplome": "Bac STI2D",
+    "epreuve": "SIN · Antilles-Guyane",
+    "session": 2026
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19478/19478-26-2d2idsinag1.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-19"
+}

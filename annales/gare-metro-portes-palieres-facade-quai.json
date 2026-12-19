@@ -1,0 +1,88 @@
+{
+  "id": "gare-metro-portes-palieres-facade-quai",
+  "titre": "Bac STI2D 2026 - Gare de métro, portes palières et façade de quai",
+  "presentation": "Étude d'une gare souterraine d'une ligne de métro automatique : émissions de gaz à effet de serre et gain de temps, flux de voyageurs, béton bas carbone, éclairage des trains selon le cycle circadien (algorigramme, énergie), chaîne de puissance d'un escalier mécanique, puis cinématique de fermeture des portes palières (énergie cinétique, phases du mouvement) et choix du verre de la façade de quai (poussée de foule, simulation, coefficient de sécurité). Six parties, 3 h 30 conseillées.",
+  "fichier": "/medias/depots/gare-metro-portes-palieres-facade-quai.html",
+  "image": {
+    "fichier": "/medias/cartes/gare-metro-portes-palieres-facade-quai.webp",
+    "alt": "Façade de quai vitrée d'une gare de métro souterraine, vue depuis les voies",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19513/19513-26-2d2iditecme3.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "sti2d"
+  ],
+  "theme": "mecanique",
+  "notions": [
+    "dynamique"
+  ],
+  "notions_proposees": [
+    {
+      "id": "bilan-carbone",
+      "nom": "Bilan carbone"
+    },
+    {
+      "id": "beton-bas-carbone",
+      "nom": "Béton bas carbone et empreinte du ciment"
+    },
+    {
+      "id": "energie-electrique",
+      "nom": "Puissance et énergie électrique"
+    },
+    {
+      "id": "algorigramme",
+      "nom": "Algorigramme"
+    },
+    {
+      "id": "chaine-de-puissance",
+      "nom": "Chaîne de puissance"
+    },
+    {
+      "id": "energie-cinetique",
+      "nom": "Énergie cinétique"
+    },
+    {
+      "id": "mouvement-uniformement-varie",
+      "nom": "Mouvement uniformément varié"
+    },
+    {
+      "id": "choix-materiau",
+      "nom": "Choix d'un matériau"
+    },
+    {
+      "id": "coefficient-securite",
+      "nom": "Contrainte admissible et coefficient de sécurité"
+    }
+  ],
+  "requetes": [
+    "annale corrigée sti2d innovation technologique et écoconception",
+    "exercice énergie cinétique porte palière corrigé",
+    "mouvement uniformément accéléré phases vitesse exercice sti2d",
+    "choix verre feuilleté coefficient de sécurité exercice",
+    "béton bas carbone ciment CEM III exercice",
+    "cycle circadien éclairage train énergie exercice"
+  ],
+  "pistes_image": [
+    "Train de métro automatique en tunnel",
+    "Façade de quai vitrée à portes palières",
+    "Entrée d'une gare de métro"
+  ],
+  "duree_min": 210,
+  "lieu": "Métropole",
+  "specialite": "ITEC",
+  "origine": {
+    "diplome": "Bac STI2D",
+    "epreuve": "ITEC · Métropole · sujet de remplacement (septembre)",
+    "session": 2026
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19513/19513-26-2d2iditecme3.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-19"
+}

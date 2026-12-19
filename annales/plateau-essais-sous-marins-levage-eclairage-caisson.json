@@ -1,0 +1,81 @@
+{
+  "id": "plateau-essais-sous-marins-levage-eclairage-caisson",
+  "titre": "Bac STI2D 2026 - Plateau sous-marin, levage et éclairage",
+  "presentation": "Étude du plateau technique d'une compagnie d'expertises sous-marines : coût et bilan carbone de l'eau des petits bassins (remplissage ou traitement), débit et compression d'une caméra haute vitesse, charges et rigidité d'un pont roulant, épaisseur du radier, puis choix du moteur de levage du pont roulant (puissances, rendements, vitesses) et éclairage LED d'un caisson hyperbare (éclairement, puissance, alimentation, indice IP). Six parties, 3 h 30 conseillées.",
+  "fichier": "/medias/depots/plateau-essais-sous-marins-levage-eclairage-caisson.html",
+  "image": {
+    "fichier": "/medias/cartes/plateau-essais-sous-marins-levage-eclairage-caisson.webp",
+    "alt": "Caisson hyperbare cylindrique blanc avec ses hublots, ses manomètres et sa porte d'accès",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19316/19316-sujet-bac-sti2d-2i2d-2026-ee-plateau-technique-comex-antilles-guyane.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "sti2d"
+  ],
+  "theme": "energie",
+  "notions_proposees": [
+    {
+      "id": "bilan-carbone",
+      "nom": "Bilan carbone"
+    },
+    {
+      "id": "energie-electrique",
+      "nom": "Puissance et énergie électrique"
+    },
+    {
+      "id": "debit-numerique",
+      "nom": "Débit de données et compression"
+    },
+    {
+      "id": "pression",
+      "nom": "Pression"
+    },
+    {
+      "id": "chaine-de-puissance",
+      "nom": "Chaîne de puissance et rendements"
+    },
+    {
+      "id": "vitesse-de-rotation",
+      "nom": "Vitesse de rotation et rapport de réduction"
+    },
+    {
+      "id": "eclairement",
+      "nom": "Éclairement et intensité lumineuse"
+    },
+    {
+      "id": "indice-de-protection",
+      "nom": "Indice de protection IP"
+    }
+  ],
+  "requetes": [
+    "annale corrigée sti2d énergies et environnement 2026",
+    "choix moteur palan pont roulant exercice",
+    "rendement réducteur tambour puissance exercice sti2d",
+    "éclairement intensité lumineuse ruban LED exercice",
+    "indice de protection IP67 exercice",
+    "débit caméra haute vitesse exercice sti2d"
+  ],
+  "pistes_image": [
+    "Bassin d'essais sous-marins",
+    "Pont roulant au-dessus d'un bassin",
+    "Caisson hyperbare"
+  ],
+  "duree_min": 210,
+  "lieu": "Antilles-Guyane",
+  "specialite": "EE",
+  "origine": {
+    "diplome": "Bac STI2D",
+    "epreuve": "EE · Antilles-Guyane",
+    "session": 2026
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19316/19316-sujet-bac-sti2d-2i2d-2026-ee-plateau-technique-comex-antilles-guyane.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-19"
+}

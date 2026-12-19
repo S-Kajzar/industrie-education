@@ -1,0 +1,84 @@
+{
+  "id": "plateau-essais-sous-marins-caisson-hyperbare-hublots",
+  "titre": "Bac STI2D 2026 - Plateau sous-marin et caisson hyperbare",
+  "presentation": "Étude du plateau technique d'une compagnie d'expertises sous-marines : coût et bilan carbone de l'eau des petits bassins (remplissage ou traitement), débit et compression d'une caméra haute vitesse, charges et rigidité d'un pont roulant, épaisseur du radier, puis dimensionnement des hublots d'un caisson hyperbare (pressions, abaque) et rampes d'accès du chariot brancard (statique, choix du matériau, coefficient de sécurité). Six parties, 3 h 30 conseillées.",
+  "fichier": "/medias/depots/plateau-essais-sous-marins-caisson-hyperbare-hublots.html",
+  "image": {
+    "fichier": "/medias/cartes/plateau-essais-sous-marins-caisson-hyperbare-hublots.webp",
+    "alt": "Rendu 3D d'un caisson hyperbare blanc avec ses hublots bleus",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19477/19477-26-2d2iditecag1.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "sti2d"
+  ],
+  "theme": "mecanique",
+  "notions": [
+    "statique"
+  ],
+  "notions_proposees": [
+    {
+      "id": "bilan-carbone",
+      "nom": "Bilan carbone"
+    },
+    {
+      "id": "energie-electrique",
+      "nom": "Puissance et énergie électrique"
+    },
+    {
+      "id": "debit-numerique",
+      "nom": "Débit de données et compression"
+    },
+    {
+      "id": "flexion",
+      "nom": "Flexion et flèche d'une poutre"
+    },
+    {
+      "id": "pression",
+      "nom": "Pression"
+    },
+    {
+      "id": "statique",
+      "nom": "Statique du solide"
+    },
+    {
+      "id": "choix-materiau",
+      "nom": "Choix d'un matériau (diagramme d'Ashby)"
+    },
+    {
+      "id": "coefficient-de-securite",
+      "nom": "Contrainte et coefficient de sécurité"
+    }
+  ],
+  "requetes": [
+    "annale corrigée sti2d itec 2026",
+    "caisson hyperbare hublot pression exercice",
+    "pont roulant indice de rigidité exercice",
+    "débit caméra haute vitesse exercice sti2d",
+    "coefficient de sécurité rampe exercice corrigé",
+    "statique force composantes exercice sti2d"
+  ],
+  "pistes_image": [
+    "Caisson hyperbare thérapeutique",
+    "Bassin d'essais sous-marins",
+    "Pont roulant au-dessus d'un bassin"
+  ],
+  "duree_min": 210,
+  "lieu": "Antilles-Guyane",
+  "specialite": "ITEC",
+  "origine": {
+    "diplome": "Bac STI2D",
+    "epreuve": "ITEC · Antilles-Guyane",
+    "session": 2026
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19477/19477-26-2d2iditecag1.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-19"
+}
