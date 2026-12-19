@@ -1,0 +1,87 @@
+{
+  "id": "catamaran-electrique-foils",
+  "titre": "Catamaran électrique à foils — Bac SI 2026",
+  "presentation": "Étude d'un catamaran électrique de location qui vole grâce à trois foils : vitesse de déjaugeage (principe fondamental de la dynamique), choix d'un correcteur de hauteur de vol, stabilité, autonomie de la batterie, pont diviseur, CAN et programme d'alerte en Python, codeur incrémental, trame FSK et bit de parité ; puis sciences physiques : mouvement sur un plan incliné et bilan thermique d'un avion. Sujet complet, 3 h 30 conseillées.",
+  "fichier": "/medias/depots/catamaran-electrique-foils.html",
+  "image": {
+    "fichier": "/medias/cartes/catamaran-electrique-foils.webp",
+    "alt": "Rendu 3D d'un catamaran électrique à foils : deux coques blanches, sièges bleus, foils avant et arrière, moteur et hélice",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19289/19289-sujet-bac-2026-si-j1-catamaran-electrique-foils.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "si"
+  ],
+  "theme": "energie",
+  "notions": [
+    "dynamique",
+    "pfs"
+  ],
+  "notions_proposees": [
+    {
+      "id": "principe-fondamental-dynamique",
+      "nom": "Principe fondamental de la dynamique"
+    },
+    {
+      "id": "regulation-correcteur",
+      "nom": "Régulation et choix d'un correcteur"
+    },
+    {
+      "id": "autonomie-batterie",
+      "nom": "Autonomie d'une batterie"
+    },
+    {
+      "id": "chaine-acquisition",
+      "nom": "Chaîne d'acquisition et conversion analogique-numérique"
+    },
+    {
+      "id": "codeur-incremental",
+      "nom": "Codeur incrémental"
+    },
+    {
+      "id": "transmission-numerique",
+      "nom": "Transmission numérique, modulation FSK et parité"
+    },
+    {
+      "id": "mouvement-plan-incline",
+      "nom": "Mouvement sur un plan incliné"
+    },
+    {
+      "id": "transferts-thermiques",
+      "nom": "Transferts thermiques et premier principe"
+    }
+  ],
+  "requetes": [
+    "annale corrigée sciences de l'ingénieur catamaran à foils",
+    "vitesse de déjaugeage foil exercice",
+    "choix d'un correcteur asservissement exercice corrigé",
+    "autonomie batterie profondeur de décharge exercice",
+    "pont diviseur CAN quantum exercice corrigé",
+    "codeur incrémental comptage décomptage python",
+    "modulation FSK bit de parité exercice",
+    "plan incliné deuxième loi de Newton exercice",
+    "flux thermique fuselage avion exercice"
+  ],
+  "pistes_image": [
+    "Catamaran électrique à foils",
+    "Foil",
+    "Codeur incrémental"
+  ],
+  "duree_min": 210,
+  "lieu": "Métropole",
+  "origine": {
+    "diplome": "Bac SI",
+    "epreuve": "Jour 1 · Métropole",
+    "session": 2026
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19289/19289-sujet-bac-2026-si-j1-catamaran-electrique-foils.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-19"
+}
