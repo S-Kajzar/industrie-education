@@ -1,6 +1,6 @@
 {
   "id": "exercice-torseurs",
-  "titre": "Torseurs : les bases",
+  "titre": "Exercices corrigés sur les torseurs",
   "type": "exercice",
   "description": "Écrire le torseur d'une action mécanique en un point et le transporter : agrafeuse, roue hélicoïdale, transmission par courroies, barre coudée et clé à cliquet.",
   "image": {

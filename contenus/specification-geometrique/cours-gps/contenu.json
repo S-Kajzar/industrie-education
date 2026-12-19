@@ -1,6 +1,6 @@
 {
   "id": "cours-gps",
-  "titre": "La cotation GPS",
+  "titre": "Cotation GPS : cours de spécification géométrique",
   "type": "cours",
   "description": "Pourquoi la cotation GPS, lire un cadre de tolérance, les 14 symboles, les zones de tolérance, la méthode du tableau d'analyse, le contrôle sur MMT.",
   "image": {

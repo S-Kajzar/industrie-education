@@ -1,6 +1,6 @@
 {
   "id": "automate-programmable-logique-contacts",
-  "titre": "L'automate programmable et la logique à contacts",
+  "titre": "Automate programmable et langage ladder : cours",
   "type": "cours",
   "duree_min": 70,
   "description": "Découvrir comment un automate programmable lit ses entrées, exécute son programme et commande ses sorties, puis écrire ses premiers réseaux en schéma à contacts : marche-arrêt, bascules et fronts. 4 parties, 15 questions corrigées.",

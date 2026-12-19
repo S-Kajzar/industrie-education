@@ -1,4 +1,4 @@
-// Chaque page de TRAME § 3 (sauf « annale », lot 2) : existe, lang="fr", un seul h1, un titre, une description,
+// Chaque page de TRAME § 3 (sauf « annale », lot 2) : existe, lang="fr", un seul h1, un seul titre, une seule description,
 // noindex en préproduction, focus visible ; s'affiche aussi sans JavaScript (pour un fichier autonome : l'enveloppe et
 // son avis « sans JavaScript »).
 'use strict';
@@ -23,6 +23,10 @@ test.describe('pages de TRAME § 3', () => {
         const description = await page.locator('meta[name="description"]').first().getAttribute('content');
         expect((description || '').trim().length).toBeGreaterThan(20);
       }
+      // 19/12/2026 (référencement) : un seul <title> et une seule description, fichier autonome compris (l'enveloppe
+      // retire ceux de l'en-tête du fichier quand elle donne les siens).
+      expect(await page.locator('head > title').count()).toBe(1);
+      expect(await page.locator('meta[name="description"]').count()).toBeLessThanOrEqual(1);
       if (!autonome) {
         await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
         // Un seul h1, affiché.

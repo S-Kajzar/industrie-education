@@ -1,6 +1,6 @@
 {
   "id": "cours-torseur",
-  "titre": "Torseur d'action mécanique",
+  "titre": "Torseur d'action mécanique : cours",
   "type": "cours",
   "description": "Cours interactif : écrire une action mécanique sous forme de torseur, changer de point de réduction et additionner des torseurs, avec un simulateur, un exemple pas à pas et un quiz.",
   "image": {
