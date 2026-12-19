@@ -431,6 +431,14 @@ def identifiant_de(texte):
     return re.sub(r"[^a-z0-9]+", "-", cle_tri(texte)).strip("-")
 
 
+def adresse_annale(ident, titre):
+    """19/12/2026 : « sujet-corrige-bac-sti2d-2026-<id> », tirée du titre « Bac STI2D 2026 - … » (même forme que
+    celle qu'écrit outils/importer.py) ; None si le titre n'a pas cette forme."""
+    examen = re.fullmatch(r"((?:Bac|BTS|CAP)\b.*?\b(?:19|20)\d\d) - .+", titre or "")
+    adresse = f"sujet-corrige-{identifiant_de(examen.group(1))}-{ident}" if examen else None
+    return adresse if adresse and IDENTIFIANT.match(adresse) else None
+
+
 def pluriel(nombre, mot, mot_pluriel=None):
     """« 1 contenu », « 3 contenus »."""
     return f"{nombre} {mot if nombre <= 1 else (mot_pluriel or mot + 's')}"
@@ -1738,7 +1746,6 @@ def charger_annales(lecteur, themes, publics, reserves_annales, notions, verific
                                       and adresse not in reserves_annales):
             c.avertir("adresse", f"Adresse invalide « {str(adresse)[:60]} » dans {ou}, ignorée : l'identifiant est pris.")
             adresse = None
-        adresse = adresse or ident
 
         depose = c("fichier", fichier_depose, lecteur, donnees, ou, organisation == "plat")
         source_html = dossier_ressources = None
@@ -1769,6 +1776,15 @@ def charger_annales(lecteur, themes, publics, reserves_annales, notions, verific
             c.avertir("afficher_origine", f"Champ « afficher_origine » invalide dans {ou} : true ou false attendu ; "
                                           "l’origine n’est pas affichée.")
         afficher = afficher is True
+        # Sans adresse dans la fiche (fiche créée hors de l'import, ou champ perdu), la même forme est déduite du titre
+        # « <filière> <année> - <système> » (règle des titres du 19/12/2026). Sinon, l'id.
+        adresse = adresse or adresse_annale(ident, titre)
+        if not adresse:
+            c.avertir("adresse", f"Annale publiée à l’ancienne adresse /annales/{ident}/ ({ou}) : son titre n’a pas la "
+                                 "forme « BTS MS 2026 - Système ».",
+                      "Donnez au titre la forme « <filière> <année> - <système> » : l’adresse "
+                      "/annales/sujet-corrige-<filière>-<année>-<id>/ en est tirée, l’ancienne y renvoie.")
+            adresse = ident
         mis_a_jour = c.doux("mis_a_jour", date_facultative, donnees, "mis_a_jour", ou, sinon="")
         notions_annale = lire_notions(donnees, ou, notions, c)
         duree_min = c.doux("duree_min", entier_positif, donnees, "duree_min", ou)

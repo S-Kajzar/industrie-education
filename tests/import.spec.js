@@ -555,6 +555,18 @@ test('lot 1h : fichier identique déjà déposé : rien de créé, retiré de me
   expect(lireJSON(racine, 'contenus/exercices/cotation/contenu.json').image).toBeUndefined();
 }));
 
+test('19/12/2026 : annale au titre « <filière> <année> - <système> » : adresse sujet-corrige-… écrite et gardée par l’alignement', () => avecDepot((ecrire) => {
+  const bloc = { ...BLOC, id: 'gare-essai-quai', titre: 'Bac STI2D 2026 - Gare d’essai, quai' };
+  ecrire('medias/import/gare.html', fichier({ titre: bloc.titre, bloc }));
+}, (racine) => {
+  const r = importer(racine);
+  expect(r.status, r.stderr).toBe(0);
+  const fiche = lireJSON(racine, 'annales/gare-essai-quai.json');
+  // Champ caché de admin/config.yml : outils/format-donnees.js ne doit pas le perdre (10 annales sans adresse le 19/12).
+  expect(fiche.adresse).toBe('sujet-corrige-bac-sti2d-2026-gare-essai-quai');
+  expect(Object.keys(fiche).slice(0, 3)).toEqual(['id', 'titre', 'adresse']);
+}));
+
 test('lot 1h : titre déjà utilisé : fiche suffixée (-2), signalée dans le résumé et le bandeau', () => avecDepot((ecrire) => {
   ecrire('medias/depots/ajustements.html', fichier({ titre: 'Ajustements', accueil: 'Version déjà en ligne.' }));
   ecrire('contenus/exercices/collection.json', { titre: 'Exercices', theme: 'mecanique', publics: ['si'], description: 'Exercices déposés.' });

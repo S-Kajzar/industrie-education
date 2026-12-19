@@ -309,6 +309,9 @@ collections:
         widget: string
         required: false
         hint: "Repris du fichier à l'import, en entier. Le site le raccourcit lui-même là où il le faut (titre de l'onglet, cartes)."
+      # 19/12/2026 : adresse de la page (/annales/sujet-corrige-<diplôme>-<année>-<id>/), écrite par l'import puis
+      # figée. Champ caché déclaré ici pour que l'alignement (outils/format-donnees.js) et le back-office la gardent.
+      - { name: adresse, widget: hidden }
       - name: presentation
         label: Présentation
         widget: text

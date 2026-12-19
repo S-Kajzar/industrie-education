@@ -4,11 +4,16 @@
   "adresse": "sujet-corrige-bts-ms-2026-renovation-energetique-hotel-extension",
   "presentation": "Étude de la rénovation énergétique d'un hôtel : eau chaude sanitaire solaire, climatisation VRV 3 tubes, ventilation double flux, traitement d'air d'un jardin d'hiver et départ de chauffage. Cinq parties, 4 heures conseillées.",
   "fichier": "/medias/depots/renovation-energetique-hotel-extension.html",
+  "image": {
+    "fichier": "medias/cartes/renovation-energetique-hotel-extension.webp",
+    "alt": "Schéma hydraulique de l'installation d'eau chaude solaire et de ventilation",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19461/19461-26mse8b-sujet.pdf",
+    "auteur": "Sujet d'examen publié par éduscol"
+  },
   "publics": [
     "bts-ms"
   ],
-  "lieu": "Métropole",
-  "specialite": "Option B · Systèmes énergétiques et fluidiques",
   "theme": "energie",
   "notions_proposees": [
     {
@@ -53,6 +58,8 @@
     "Groupe extérieur de climatisation sur toiture"
   ],
   "duree_min": 240,
+  "lieu": "Métropole",
+  "specialite": "Option B · Systèmes énergétiques et fluidiques",
   "origine": {
     "diplome": "BTS MS",
     "epreuve": "E8 – Intégration d'un bien (ex E4) · option B, systèmes énergétiques et fluidiques · Métropole",
@@ -65,12 +72,5 @@
     "licence": "cc-by-nc-sa-2.0-fr"
   },
   "statut": "relu",
-  "mis_a_jour": "2026-12-10",
-  "image": {
-    "fichier": "medias/cartes/renovation-energetique-hotel-extension.webp",
-    "alt": "Schéma hydraulique de l'installation d'eau chaude solaire et de ventilation",
-    "licence": "cc-by-nc-sa-2.0-fr",
-    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/19461/19461-26mse8b-sujet.pdf",
-    "auteur": "Sujet d'examen publié par éduscol"
-  }
+  "mis_a_jour": "2026-12-10"
 }

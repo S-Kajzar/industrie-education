@@ -4,10 +4,16 @@
   "adresse": "sujet-corrige-bac-si-2025-robot-assistance-mobilite-chaise",
   "presentation": "Étude d'un robot qui transforme une chaise en fauteuil roulant d'intérieur : trajectoires et course du vérin d'aide à la verticalisation, chaîne de puissance, modèle multiphysique et vitesse, énergie et autonomie, pont diviseur et conversion analogique-numérique, programme Python. Puis sciences physiques : effet photovoltaïque et orbite géostationnaire. Sujet complet, 3 h 30 conseillées.",
   "fichier": "/medias/depots/robot-assistance-mobilite-chaise.html",
+  "image": {
+    "fichier": "medias/cartes/robot-assistance-mobilite-chaise.webp",
+    "alt": "Robot d'assistance à la mobilité, vue d'ensemble",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18369/18369-25-scipcj1me3.pdf",
+    "auteur": "Sujet d'examen publié par éduscol"
+  },
   "publics": [
     "si"
   ],
-  "lieu": "Métropole",
   "theme": "mecanique",
   "notions": [
     "cinematique-graphique"
@@ -56,6 +62,7 @@
     "Télécommande à joystick de fauteuil électrique"
   ],
   "duree_min": 210,
+  "lieu": "Métropole",
   "origine": {
     "diplome": "Bac SI",
     "epreuve": "Jour 1 · Métropole · sujet de remplacement (septembre)",
@@ -68,12 +75,5 @@
     "licence": "cc-by-nc-sa-2.0-fr"
   },
   "statut": "relu",
-  "mis_a_jour": "2026-12-10",
-  "image": {
-    "fichier": "medias/cartes/robot-assistance-mobilite-chaise.webp",
-    "alt": "Robot d'assistance à la mobilité, vue d'ensemble",
-    "licence": "cc-by-nc-sa-2.0-fr",
-    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18369/18369-25-scipcj1me3.pdf",
-    "auteur": "Sujet d'examen publié par éduscol"
-  }
+  "mis_a_jour": "2026-12-10"
 }

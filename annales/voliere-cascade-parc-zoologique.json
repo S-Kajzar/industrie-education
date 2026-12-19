@@ -1,6 +1,7 @@
 {
   "id": "voliere-cascade-parc-zoologique",
   "titre": "BTS Électrotechnique 2025 - Volière et cascade d'un zoo",
+  "adresse": "sujet-corrige-bts-electrotechnique-2025-voliere-cascade-parc-zoologique",
   "presentation": "Raccordement d'une grande volière au poste HTA/BT d'un parc zoologique : bilan de puissance et coefficient de simultanéité, transformateur et groupe électrogène de secours, section d'un câble enterré en aluminium, chute de tension, courant de court-circuit et pouvoir de coupure, protection des personnes en schéma TN ; puis motopompe de la cascade (débit, Bernoulli, choix sur catalogue) et mode éco par variateur avec bilan économique. Quatre parties, 4 heures conseillées.",
   "fichier": "/medias/depots/voliere-cascade-parc-zoologique.html",
   "image": {
