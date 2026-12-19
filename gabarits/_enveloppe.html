@@ -28,6 +28,10 @@
 {% macro suite(c, racine) -%}
 {% set annale = c.type == 'annale' -%}
 {#- Audit SEO du 11/12/2026 : d'un contenu vers les annales qui travaillent les mêmes notions (inverse de « Pour réviser »). -#}
+{#- 19/12/2026 (maillage) : d'un cours vers ses exercices, d'un exercice vers ses cours (mêmes notions). -#}
+{% if c.get('contenus_voisins') -%}
+<p class="contenu-annales">{{ "S’entraîner" if c.type == 'cours' else "Revoir le cours" }} : {% for v in c.contenus_voisins %}<a href="{{ racine }}{{ v.chemin }}">{{ v.titre }}</a>{% if c.type == 'cours' %} ({{ v.type_nom|lower }}){% endif %}{{ ', ' if not loop.last }}{% endfor %}.</p>
+{% endif -%}
 {% if c.get('annales_liees') -%}
 <p class="contenu-annales">S’entraîner sur un sujet d’examen : {% for a in c.annales_liees %}<a href="{{ racine }}{{ a.chemin }}">{{ a.titre }}</a>{{ ', ' if not loop.last }}{% endfor %}.</p>
 {% endif -%}

@@ -376,6 +376,26 @@ test('19/12/2026 : annale au titre « <filière> <année> - <système> » sans a
   expect(renvoi).toMatch(/http-equiv="refresh" content="0; ?url=[^"]*annales\/sujet-corrige-bts-ms-2026-essai-relu\/"/);
 }));
 
+test('19/12/2026 : tiret long d’une fiche signalé ; maillage cours ↔ exercices de la collection ; session dans le fil d’Ariane', () => avecConstruction((ecrire) => {
+  ecrire('contenus/essai/cours-essai/contenu.json', {
+    id: 'cours-essai', titre: 'Cours d’essai — avec tiret long', type: 'cours', niveau: 1, description: 'Cours factice pour le maillage.',
+    mode: 'natif', statut: 'relu',
+  });
+  ecrire('contenus/essai/cours-essai/index.html', '<p>Cours factice.</p>\n');
+  ecrire('annales/essai-relu.json', annale('essai-relu', { titre: 'BTS MS 2026 - Système d’essai', origine: { diplome: 'BTS MS', epreuve: 'E4', session: 2026 }, afficher_origine: true }));
+}, (resultat, site) => {
+  expect(resultat.status, resultat.stderr).toBe(0);
+  const signal = lireEtat(site).a_corriger.a_completer.find((f) => f.id === 'cours-essai');
+  expect(signal.avertissements.map((a) => a.message).join('\n')).toContain('Tiret long « — » dans le champ « titre »');
+  const cours = fs.readFileSync(path.join(site, 'essai', 'cours-essai', 'index.html'), 'utf8');
+  expect(cours).toMatch(/S’entraîner : <a href="[^"]*essai\/quatre\/">Contenu quatre<\/a> \(exercice\)/);
+  const exercice = fs.readFileSync(path.join(site, 'essai', 'quatre', 'index.html'), 'utf8');
+  // Trois cours au plus (le dépôt factice en a quatre dans la collection).
+  expect(exercice.match(/<p class="contenu-annales">Revoir le cours : (.*?)<\/p>/)[1].match(/<a /g)).toHaveLength(3);
+  const annalePage = fs.readFileSync(path.join(site, 'annales', 'sujet-corrige-bts-ms-2026-essai-relu', 'index.html'), 'utf8');
+  expect(annalePage).toMatch(/"name":"2026"/);
+}));
+
 // --------------------------------------------------------------------------------------------------------------
 test.describe('site factice illustré, dans le navigateur', () => {
   let racine;
