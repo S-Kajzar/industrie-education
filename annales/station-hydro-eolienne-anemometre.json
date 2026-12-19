@@ -1,6 +1,7 @@
 {
   "id": "station-hydro-eolienne-anemometre",
-  "titre": "Station hydro-éolienne et anémomètre — Bac STI2D 2026",
+  "titre": "Bac STI2D 2026 - Station hydro-éolienne et anémomètre",
+  "adresse": "sujet-corrige-bac-sti2d-2026-station-hydro-eolienne-anemometre",
   "presentation": "Étude d'une station hydro-éolienne insulaire : stockage d'énergie par pompage, part des énergies renouvelables et émissions de CO2, véhicules électriques connectés au réseau, réseau IP du parc éolien, puis acquisition de la vitesse et de la direction du vent par un anémomètre à ultrasons (composition de vecteurs, trame CIBus, pseudo-code, programme Arduino) et liaisons série d'une éolienne (modèle OSI, RS-485, ModBus et Can-Bus). Sept parties, 3 h 30 conseillées.",
   "fichier": "/medias/depots/station-hydro-eolienne-anemometre.html",
   "image": {

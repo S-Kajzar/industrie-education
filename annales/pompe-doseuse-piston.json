@@ -1,6 +1,7 @@
 {
   "id": "pompe-doseuse-piston",
-  "titre": "Pompe doseuse à piston — BTS CPI 2024",
+  "titre": "BTS CPI 2024 - Pompe doseuse à piston",
+  "adresse": "sujet-corrige-bts-cpi-2024-pompe-doseuse-piston",
   "presentation": "Étude d'une pompe doseuse volumétrique à course réglable par excentrique : classes d'équivalence, liaisons et degré d'hyperstatisme du mécanisme de réglage, vitesses par équiprojectivité, débit et puissances, statique graphique du coulisseau, chaîne énergétique, simulation et indices de performance de la bielle, estampage, roulements à contact oblique et coussinet, clavette et manchon d'accouplement. Cinq parties, 6 heures.",
   "fichier": "/medias/depots/pompe-doseuse-piston.html",
   "image": {

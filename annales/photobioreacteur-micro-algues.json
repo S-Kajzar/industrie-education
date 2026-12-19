@@ -1,6 +1,7 @@
 {
   "id": "photobioreacteur-micro-algues",
-  "titre": "Photobioréacteur urbain à micro-algues — Bac SI 2026",
+  "titre": "Bac SI 2026 - Photobioréacteur urbain à micro-algues",
+  "adresse": "sujet-corrige-bac-si-2026-photobioreacteur-micro-algues",
   "presentation": "Étude d'un arbre urbain à micro-algues qui capte le CO2 : régulation de la température de la cuve (gains statiques, choix d'un correcteur), chaîne d'acquisition, diagramme d'état et algorithme de la récolte, chaîne de puissance et couple d'une pompe péristaltique, bilan énergétique et bilan carbone ; puis sciences physiques : vol parabolique en impesanteur, diffraction et incertitude. Sujet complet, 3 h 30 conseillées.",
   "fichier": "/medias/depots/photobioreacteur-micro-algues.html",
   "image": {

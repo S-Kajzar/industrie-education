@@ -1,6 +1,7 @@
 {
   "id": "ligne-decoupe-venturi-demarreur",
-  "titre": "Ligne de découpe : venturi et démarreur — Bac Pro MSPC 2023",
+  "titre": "Bac Pro MSPC 2023 - Ligne de découpe : venturi et démarreur",
+  "adresse": "sujet-corrige-bac-pro-mspc-2023-ligne-decoupe-venturi-demarreur",
   "presentation": "Ligne de découpe de tapis isolants : seuil de rentabilité d'un investissement, soufflage des ventouses par un module venturi (schémas pneumatique et électrique), grafcet et temporisation d'automate, démarreur progressif et couplage d'un moteur asynchrone, diagnostic d'une table élévatrice hydraulique, consignation et VAT. Sept parties, 4 heures.",
   "fichier": "/medias/depots/ligne-decoupe-venturi-demarreur.html",
   "publics": [

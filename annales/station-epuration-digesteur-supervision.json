@@ -1,6 +1,7 @@
 {
   "id": "station-epuration-digesteur-supervision",
-  "titre": "Station d'épuration et digesteur — Bac STI2D 2025",
+  "titre": "Bac STI2D 2025 - Station d'épuration et digesteur",
+  "adresse": "sujet-corrige-bac-sti2d-2025-station-epuration-digesteur-supervision",
   "presentation": "Étude d'une station d'épuration qui méthanise ses boues : choix du type de traitement, bilan carbone de la digestion, réseau IP de surveillance, centrifugation, implantation d'une torchère ; puis surveillance du digesteur : chaîne d'information d'une sonde PT100, conditionnement, quantum et résolution d'un CAN, choix d'un bus de terrain en zone ATEX, adresse binaire, trame et codage ASCII, script Python d'alarmes et volume de stockage. Huit parties, 4 heures conseillées.",
   "fichier": "/medias/depots/station-epuration-digesteur-supervision.html",
   "publics": [

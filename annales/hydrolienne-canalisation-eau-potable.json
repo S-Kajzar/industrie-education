@@ -1,6 +1,7 @@
 {
   "id": "hydrolienne-canalisation-eau-potable",
-  "titre": "Hydrolienne de canalisation d'eau — Bac SI 2025",
+  "titre": "Bac SI 2025 - Hydrolienne de canalisation d'eau",
+  "adresse": "sujet-corrige-bac-si-2025-hydrolienne-canalisation-eau-potable",
   "presentation": "Étude d'une hydrolienne installée dans une conduite d'eau potable : couple des pales, chaîne de puissance et énergie annuelle, efficacité et asservissement de la vitesse, choix d'un correcteur, théorème du moment dynamique pour le frein, adressage IP d'un sous-réseau et trame Modbus. Puis sciences physiques : mouvement d'une puce et transferts thermiques dans un igloo. Sujet complet, 3 h 30 conseillées.",
   "fichier": "/medias/depots/hydrolienne-canalisation-eau-potable.html",
   "publics": [

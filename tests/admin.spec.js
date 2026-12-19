@@ -286,7 +286,7 @@ test.describe('_site/admin/ : construit, hors du site public', () => {
     expect(fs.readFileSync(path.join(ADMIN, 'config.yml'), 'utf8')).toBe(SOURCE);
     const page = fs.readFileSync(path.join(ADMIN, 'index.html'), 'utf8');
     expect(page).toContain('<meta name="robots" content="noindex, nofollow">');
-    expect(page).toContain('<title>Administration — industrie.education</title>');
+    expect(page).toContain('<title>Administration - industrie.education</title>');
     expect(page).toContain('<script src="./sveltia-cms.js"></script>');
     expect(page).toContain(`<link rel="cms-config-url" type="application/yaml" href="${site.base}admin/config.yml">`);
     expect(page).not.toMatch(/<script[^>]+src="https?:/);

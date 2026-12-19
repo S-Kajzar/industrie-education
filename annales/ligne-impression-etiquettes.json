@@ -1,6 +1,7 @@
 {
   "id": "ligne-impression-etiquettes",
-  "titre": "Ligne d'impression d'étiquettes — BTS Électrotechnique 2024",
+  "titre": "BTS Électrotechnique 2024 - Ligne d'impression d'étiquettes",
+  "adresse": "sujet-corrige-bts-electrotechnique-2024-ligne-impression-etiquettes",
   "presentation": "Modernisation d'une ligne d'impression d'étiquettes et raccordement au TGBT : bilan de puissances, taux de charge du transformateur et compensation d'énergie réactive, protection contre les contacts indirects en TNS, courants de court-circuit, choix d'un disjoncteur, filiation et section d'un câble, couple et vitesse du moteur d'un dérouleur, réseau EtherCAT, capteur 4-20 mA et identification de Broïda, retour sur investissement. Cinq parties, 4 heures conseillées.",
   "fichier": "/medias/depots/ligne-impression-etiquettes.html",
   "image": {

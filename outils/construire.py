@@ -309,6 +309,8 @@ CHAMPS_ANNALE = {
     "id": ("Identifiant (adresse de la page)", "Remettez l'identifiant d'origine, qui est le nom du fichier de la fiche "
            "(minuscules sans accent, chiffres et tirets) : il ne se change plus après la création."),
     "titre": ("Titre", "Écrivez le titre de l'annale."),
+    "adresse": ("Adresse (champ technique, sur GitHub)", "Corrigez « adresse » sur GitHub : minuscules sans accent, "
+                "chiffres et tirets (ex. « sujet-corrige-bts-ms-2026-renovation-energetique-hotel »), ou retirez-la."),
     "presentation": ("Présentation", f"Écrivez deux ou trois phrases ({TEXTE_MIN} à {PRESENTATION_MAX} caractères) : le "
                      "système étudié, les parties, la durée."),
     "fichier": ("Fichier HTML du sujet", "Téléversez le fichier HTML autonome livré par le projet Claude."),
@@ -1129,6 +1131,13 @@ def lire_notions(donnees, ou, notions_connues, c):
     return list(dict.fromkeys(connues))
 
 
+def nom_du_systeme(titre):
+    """« BTS MS 2026 - Rénovation énergétique d'un hôtel » (titre de fiche d'annale depuis le 19/12/2026) ou l'ancien
+    « Rénovation énergétique d'un hôtel — BTS MS 2026 » : « Rénovation énergétique d'un hôtel »."""
+    trouve = re.fullmatch(r"(?:Bac|BTS|CAP)\b.*?\b(?:19|20)\d\d - (.+)", titre.strip())
+    return trouve.group(1) if trouve else titre.split(" — ")[0]
+
+
 def diplome_public(public):
     """« Bac SI », « Bac STI2D », « BTS MS », « Bac Pro TRPM » : le nom de la filière tel qu'on le cherche."""
     nom = public["nom"]
@@ -1716,6 +1725,14 @@ def charger_annales(lecteur, themes, publics, reserves_annales, notions, verific
             c.noter("id", f"Identifiant d’annale en double : « {ident} » ({vus[ident]} et {ou}).",
                     "Créez l'annale sous un autre identifiant.")
         vus.setdefault(ident, ou)
+        # 19/12/2026 (référencement, décision de Sébastien) : adresse de la page, écrite une fois dans la fiche
+        # (« sujet-corrige-bts-ms-2026-<id> ») et figée ensuite ; l'ancienne /annales/<id>/ y renvoie. À défaut, l'id.
+        adresse = donnees.get("adresse")
+        if not vide(adresse) and not (isinstance(adresse, str) and IDENTIFIANT.match(adresse)
+                                      and adresse not in reserves_annales):
+            c.avertir("adresse", f"Adresse invalide « {str(adresse)[:60]} » dans {ou}, ignorée : l'identifiant est pris.")
+            adresse = None
+        adresse = adresse or ident
 
         depose = c("fichier", fichier_depose, lecteur, donnees, ou, organisation == "plat")
         source_html = dossier_ressources = None
@@ -1778,7 +1795,7 @@ def charger_annales(lecteur, themes, publics, reserves_annales, notions, verific
                                             "statut": "relu", "avertissements": c.avertissements})
         if problemes_source:
             resultat["sources_a_regulariser"].append({
-                "fiche": ou, "titre": titre, "chemin": f"annales/{ident}/",
+                "fiche": ou, "titre": titre, "chemin": f"annales/{adresse}/",
                 "message": " ".join(problemes_source),
                 "correction": "Remplissez « Source et licence du sujet » dans la fiche : éditeur, adresse du document "
                               "d’origine et licence (attribution obligatoire pour un sujet d’éduscol)."})
@@ -1811,7 +1828,7 @@ def charger_annales(lecteur, themes, publics, reserves_annales, notions, verific
             # La session ne sert au tri et au filtre que si l'origine est affichée (sinon, rien ne la révèle).
             "session": session if montrer and isinstance(session, int) and not isinstance(session, bool) else 0,
             "mis_a_jour": mis_a_jour,
-            "chemin": f"annales/{ident}/",
+            "chemin": f"annales/{adresse}/",
             "html": source_html,
             "dossier_ressources": dossier_ressources,
             "source": ou,
@@ -2235,6 +2252,9 @@ class Constructeur:
                                   self.notions, self.verifications, self.theme_defaut)
         self.collections, self.contenus_par_id = contenus["collections"], contenus["publies"]
         self.annales = annales["publiees"]
+        # Ancienne adresse /annales/<id>/ d'une annale qui a reçu son adresse propre (19/12/2026) : renvoi.
+        self.renvois_annales = [(f"annales/{a['id']}/", a["chemin"]) for a in self.annales
+                                if a["chemin"] != f"annales/{a['id']}/"]
         self.retenues = [*contenus["retenues"], *annales["retenues"]]
         self.brouillons = [*contenus["brouillons"], *annales["brouillons"]]
         self.nouvelles_versions = [*contenus["nouvelles_versions"], *annales["nouvelles_versions"]]
@@ -2650,7 +2670,7 @@ class Constructeur:
             url_absolue=self.url_absolue(chemin),
             # Lot 1g : titre raccourci entre deux mots (60 caractères au plus) avant le suffixe du site ;
             # description de 160 caractères au plus, coupée en fin de phrase ou entre deux mots.
-            titre_document=titre if chemin == "" else f"{couper(titre, TITRE_PAGE_MAX)} — {self.site['nom']}",
+            titre_document=titre if chemin == "" else f"{couper(titre, TITRE_PAGE_MAX)} - {self.site['nom']}",
             description=couper(description, DESCRIPTION_PAGE_MAX),
             registre=registre,
             avec_bande=contexte.pop("avec_bande", registre == "atelier"),
@@ -2976,7 +2996,7 @@ class Constructeur:
         homonymes = sum(1 for f in theme["tuiles"] if f["nom"] == famille["nom"])
         nom = famille["nom"] if homonymes == 1 else f"{famille['nom']} ({famille['id']})"
         self.rendre(
-            "famille.html", famille["chemin"], f"{nom} — {theme['court']}",
+            "famille.html", famille["chemin"], f"{nom} - {theme['court']}",
             f"{nom} ({theme['nom']}) : {famille['repartition']}, corrigés et interactifs. "
             + ", ".join(famille["exemples"]) + ".",
             h1=famille["nom"], theme=theme, famille=famille,
@@ -3013,14 +3033,14 @@ class Constructeur:
                     "<head> ni <body> (le gabarit « contenu » les fournit)."
                 )
             self.rendre(
-                "contenu.html", chemin, f"{contenu['titre']} — {contenu['collection']['titre']}",
+                "contenu.html", chemin, f"{contenu['titre']} - {contenu['collection']['titre']}",
                 contenu["description"], c=contenu, corps=source,
             )
         else:
             module = self.env.get_template("_enveloppe.html").module
             racine = self.prefixe(chemin)
             ref = None if contenu["module"] else self.referencement(
-                chemin, f"{contenu['titre']} — {contenu['collection']['titre']}", contenu["description"], contenu,
+                chemin, f"{contenu['titre']} - {contenu['collection']['titre']}", contenu["description"], contenu,
                 contenu["fil"])
             debut_tete = ""
             if contenu["module"]:
@@ -3037,7 +3057,7 @@ class Constructeur:
                           f'replaceState(null,"",location.pathname+location.search+"#"+'
                           f'{json.dumps(contenu["ouvrir_ancre"])});</script>')
                 debut_tete = str(module.debut_tete_module(
-                    script, f"{contenu['titre']} — {contenu['collection']['titre']}",
+                    script, f"{contenu['titre']} - {contenu['collection']['titre']}",
                     couper(contenu["description"], DESCRIPTION_PAGE_MAX)))
             page = envelopper(
                 source, self.lecteur.rel(contenu["html"]),
@@ -3107,7 +3127,7 @@ class Constructeur:
         # (« lecture pied à coulisse exercice »), raccourci entre deux mots (TITRE_ANNALE_MAX).
         nature = {"exercice": "exercice corrigé", "qcm": "QCM corrigé", "etude": "étude de cas corrigée",
                   "cours": "cours"}.get(contenu["type"], contenu["type_nom"].lower())
-        titre_page = couper(f"{contenu['titre']}, {nature} — {collection['titre']}", TITRE_ANNALE_MAX)
+        titre_page = couper(f"{contenu['titre']}, {nature} - {collection['titre']}", TITRE_ANNALE_MAX)
         module = self.env.get_template("_enveloppe.html").module
         ref = self.referencement(chemin, titre_page, contenu["description"], contenu, contenu["fil"])
         page = envelopper(
@@ -3181,12 +3201,14 @@ class Constructeur:
         ou une cible qui n'est pas une page du site, est signalée et sautée. Fichier facultatif."""
         fichier = self.racine / "catalogue" / "redirections.json"
         donnees = dict(self.redirections_auto)  # pages de collection remplacées par leur famille
+        donnees.update(self.renvois_annales)
         if fichier.is_file():
             donnees.update(self.lecteur.json(fichier, dict).get("redirections") or {})
         gabarit = self.env.get_template("correspondance.html")
         for ancienne, cible in sorted(donnees.items()):
             ancienne = ancienne.strip("/") + "/"
             cible = "" if cible.strip("/") == "" else cible.strip("/") + "/"
+            cible = dict(self.renvois_annales).get(cible, cible)  # jamais de chaîne de renvois vers une annale
             page = self.sortie / ancienne / "index.html"
             if page.exists():
                 self.alertes.append(alerte("catalogue/redirections.json", f"Redirection « {ancienne} » : l'adresse est "
@@ -3200,7 +3222,8 @@ class Constructeur:
                 continue
             trouve = re.search(r"<title>(.*?)</title>", (self.sortie / cible / "index.html").read_text(encoding="utf-8"),
                                re.S)
-            titre = html.unescape(trouve.group(1)).split(" — ")[0].strip() if trouve else self.site["nom"]
+            titre = re.sub(r"\s[—-]\s" + re.escape(self.site["nom"]) + r"$", "", html.unescape(trouve.group(1)).strip()) \
+                if trouve else self.site["nom"]
             racine = self.prefixe(ancienne)
             page.parent.mkdir(parents=True, exist_ok=True)
             page.write_text(gabarit.render(site=self.site, racine=racine, cible=f"{racine}{cible}", titre=titre,
@@ -3228,15 +3251,21 @@ class Constructeur:
         les élèves d'abord, « Sujet {diplôme} {session} {option ou spécialité} {lieu} corrigé », puis le système étudié.
         Exemple : « Sujet BTS MS 2025 option D corrigé - Élévateur à ciseaux pour PMR ». Google coupe vers
         60 caractères : le tout est raccourci entre deux mots (TITRE_ANNALE_MAX), au détriment du nom du système.
-        Sans origine affichée, ou sans « — {diplôme} {session} » à la fin du titre de la fiche, l'ancien modèle reste."""
-        systeme, _, examen = annale["titre"].rpartition(" — ")
+        Sans origine affichée, ou sans « {diplôme} {session} - » en tête du titre de la fiche, l'ancien modèle reste."""
+        # Titre de fiche « BTS MS 2026 - Rénovation énergétique d'un hôtel » (19/12/2026), ou ancien
+        # « Rénovation énergétique d'un hôtel — BTS MS 2026 ».
+        trouve = re.fullmatch(r"((?:Bac|BTS|CAP)\b.*?\b(?:19|20)\d\d) - (.+)", annale["titre"])
+        if trouve:
+            examen, systeme = trouve.groups()
+        else:
+            systeme, _, examen = annale["titre"].rpartition(" — ")
         if not annale["origine_texte"] or not systeme:
             titre = f"{couper(annale['titre'], TITRE_PAGE_MAX)} : sujet corrigé interactif"
             if annale["filieres"]:
                 titre += f" ({annale['filieres']})"
             if annale["origine_texte"]:
-                titre += f" — {annale['origine_texte']}"
-            return f"{titre} — {self.site['nom']}"
+                titre += f" - {annale['origine_texte']}"
+            return f"{titre} - {self.site['nom']}"
         court = annale.get("specialite_court") or ""
         if court.lower().startswith("option "):
             court = "option " + court.split(" ", 1)[1]
@@ -3290,7 +3319,7 @@ class Constructeur:
                                        "Corrigez le fichier sur GitHub."))
             donnees = {}
         sujets = donnees.get("sujets") if isinstance(donnees, dict) else None
-        publies = {cle_tri(a["titre"].split(" — ")[0]) for a in self.annales}
+        publies = {cle_tri(nom_du_systeme(a["titre"])) for a in self.annales}
         par_filiere = {p["id"]: [] for p in self.publics}
         for s in sujets if isinstance(sujets, list) else []:
             if not isinstance(s, dict) or s.get("filiere") not in par_filiere or vide(s.get("titre")):

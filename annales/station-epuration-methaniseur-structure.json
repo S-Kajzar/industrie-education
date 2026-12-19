@@ -1,6 +1,7 @@
 {
   "id": "station-epuration-methaniseur-structure",
-  "titre": "Station d'épuration et méthaniseur — Bac STI2D 2025",
+  "titre": "Bac STI2D 2025 - Station d'épuration et méthaniseur",
+  "adresse": "sujet-corrige-bac-sti2d-2025-station-epuration-methaniseur-structure",
   "presentation": "Étude d'une station d'épuration qui méthanise ses boues : choix du type de traitement, bilan carbone de la digestion, réseau IP de surveillance, centrifugation, implantation d'une torchère ; puis affaiblissement acoustique des murs du local des compresseurs, surface d'influence, moment fléchissant et flèche de la poutre IPE qui porte les centrifugeuses, résistance thermique et bilan de chaleur du méthaniseur. Huit parties, 4 heures conseillées.",
   "fichier": "/medias/depots/station-epuration-methaniseur-structure.html",
   "image": {

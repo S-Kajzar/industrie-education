@@ -1,6 +1,7 @@
 {
   "id": "centrale-geothermie-marine",
-  "titre": "Centrale de géothermie marine — BTS MS 2024",
+  "titre": "BTS MS 2024 - Centrale de géothermie marine",
+  "adresse": "sujet-corrige-bts-ms-2024-centrale-geothermie-marine",
   "presentation": "Centrale de géothermie marine alimentant un réseau de chaleur et un réseau de froid : diagramme des exigences, bilans de puissance d'une thermo-frigo pompe, tracé de cycles R134a sur le diagramme enthalpique et diagnostic d'un manque de fluide, COP de Carnot et raccordement des évaporateurs en série, pertes de charge et puissance de pompage, dimensionnement d'une conduite gaz et de sa capacité tampon, encrassement d'un échangeur à plaques (ΔTLM), groupe de maintien de pression et chronogrammes. Cinq parties, 4 heures conseillées.",
   "fichier": "/medias/depots/centrale-geothermie-marine.html",
   "image": {

@@ -125,7 +125,9 @@
 {% macro fiche(c, racine) -%}
 <section class="enveloppe-fiche" aria-label="Fiche de l’annale">
 <div class="enveloppe-fiche-interieur">
-<p class="enveloppe-fiche-surtitre">Annale corrigée et interactive{% if c.filieres %} · {{ c.filieres }}{% endif %}{% if c.origine_texte %} · {{ c.origine_texte }}{% endif %}</p>
+{#- 19/12/2026 : « sujet d'examen corrigé », les mots que cherchent les élèves ; l'origine (diplôme, session, épreuve)
+    n'est plus répétée ici, elle a sa ligne « Origine » juste en dessous. -#}
+<p class="enveloppe-fiche-surtitre">Sujet d’examen corrigé et interactif{% if c.filieres and not c.origine_texte %} · {{ c.filieres }}{% endif %}</p>
 <dl class="enveloppe-fiche-infos">
 {% if c.duree_min %}<div><dt>Durée</dt><dd>{{ c.duree_min|duree }}</dd></div>
 {% endif %}{% if c.publics %}<div><dt>{{ 'Filières' if c.publics|length > 1 else 'Filière' }}</dt><dd>{% for p in c.publics %}<a href="{{ racine }}annales/{{ p.id }}/">{{ p.nom }}</a>{{ ', ' if not loop.last }}{% endfor %}</dd></div>

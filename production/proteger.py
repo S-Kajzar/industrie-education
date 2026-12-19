@@ -52,7 +52,9 @@ TAILLE_MAX = 5 * 1024 * 1024
 # Celle de la v2 est vérifiée par les tests du dépôt contre production/gabarit-exercice-interactif.html.
 MOTEURS = {
     "v1": "3d442494ec6a982d3bf52f5e8e6a54f70bf458f99dd11811eca8ba9686b22498",
-    "v2": "881fea940c0c7c3bb49e2838a0f9865388f5b352edb681556606f3983cceed0f",
+    "v2": "2dbcaba3c40cb17f7a5ffcead398a0b34c2a781667047088fba5ece1ec55342c",
+    # moteur v2 du 14/12 au 19/12/2026 (tirets longs « — » dans les libellés) : accepté tel quel
+    "v2-b": "881fea940c0c7c3bb49e2838a0f9865388f5b352edb681556606f3983cceed0f",
     # moteur v2 d'avant le 14/12/2026 (points non arrondis, rail non défilable) : accepté tel quel
     "v2-a": "9f4cfbcc3c97c99775781fdc193bc10f05509737a8ac6dd8b6d0a10d13ec1c46",
 }

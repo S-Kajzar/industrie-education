@@ -1,6 +1,7 @@
 {
   "id": "catamaran-electrique-foils",
-  "titre": "Catamaran électrique à foils — Bac SI 2026",
+  "titre": "Bac SI 2026 - Catamaran électrique à foils",
+  "adresse": "sujet-corrige-bac-si-2026-catamaran-electrique-foils",
   "presentation": "Étude d'un catamaran électrique de location qui vole grâce à trois foils : vitesse de déjaugeage (principe fondamental de la dynamique), choix d'un correcteur de hauteur de vol, stabilité, autonomie de la batterie, pont diviseur, CAN et programme d'alerte en Python, codeur incrémental, trame FSK et bit de parité ; puis sciences physiques : mouvement sur un plan incliné et bilan thermique d'un avion. Sujet complet, 3 h 30 conseillées.",
   "fichier": "/medias/depots/catamaran-electrique-foils.html",
   "image": {

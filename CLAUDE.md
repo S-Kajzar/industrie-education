@@ -71,8 +71,8 @@ la note de livraison du lot (`livraisons/<lot>.md`) ; on ne la tranche pas seul.
   l'ouverture aux moteurs le 12/12/2026) : une annale produite depuis S-Kajzar/annales-d-pot qui passe les contrôles
   et le 20/20 est publiée directement, sans relecture préalable. Claude la verse sur `main` (fiche au statut `relu`,
   ou dépôt avec « Déjà relus et testés » coché), sans pull request ni validation dans le back-office. Sébastien relit
-  en ligne et signale les corrections. Le titre de la fiche finit par la filière et l'année (« Station d'épuration et
-  dégrilleur — Bac STI2D 2025 », 60 caractères au plus) ; le fichier HTML, lui, reste neutre. Quand Sébastien estime
+  en ligne et signale les corrections. Le titre de la fiche commence par la filière et l'année (« Bac STI2D 2025 - Station
+  d'épuration et dégrilleur », 60 caractères au plus, décision de Sébastien du 19/12/2026) ; le fichier HTML, lui, reste neutre. Quand Sébastien estime
   le nombre critique atteint, il le dit et la règle ci-dessous redevient la seule.
 - **Relecture humaine** : une annale ou un article au statut `brouillon` n'est jamais publié. Les réponses
   attendues d'une annale ne sont jamais publiées sans le statut `relu` posé par Sébastien. Claude ne pose jamais le
@@ -86,6 +86,11 @@ la note de livraison du lot (`livraisons/<lot>.md`) ; on ne la tranche pas seul.
   publiés ne sont pas transformés tant que Sébastien ne l'a pas demandé.
 
 ## Langue
+
+- **Pas de tiret long** (décision de Sébastien, 19/12/2026) : le tiret cadratin « — » passe pour une signature d'IA et
+  ne se tape pas au clavier. Dans tout texte visible produit à partir de maintenant (titres et descriptions des fiches,
+  gabarits, exercices, cours, annales, documentation), on écrit le tiret simple « - ». Le corps des contenus repris
+  reste inchangé.
 
 Interface, contenus, documentation, messages de commit et commentaires : en français. Noms de fichiers et
 d'identifiants : minuscules, sans accent, avec des tirets.

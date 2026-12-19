@@ -1,6 +1,7 @@
 {
   "id": "pince-pneumatique-croisillon",
-  "titre": "Pince pneumatique de robot — Bac Pro TRPM 2026",
+  "titre": "Bac Pro TRPM 2026 - Pince pneumatique de robot",
+  "adresse": "sujet-corrige-bac-pro-trpm-2026-pince-pneumatique-croisillon",
   "presentation": "Pince pneumatique de robot à industrialiser : ajustements et sous-ensembles cinématiques, liaisons et schéma cinématique, course d'ouverture par tracé de trajectoires, statique graphique (croisillon et mâchoire), cisaillement d'un axe en aluminium, choix entre brut scié et brut moulé, centre d'usinage 5 axes et robots, mise en position, choix de forets et conditions de coupe, gain de productivité d'une fraise, programme de surfaçage, capabilité machine (droite de Henry) et carte de contrôle. Trois parties, 6 heures avec la lecture.",
   "fichier": "/medias/depots/pince-pneumatique-croisillon.html",
   "image": {

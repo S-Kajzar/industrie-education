@@ -1,6 +1,7 @@
 {
   "id": "station-epuration-degrilleur-cables",
-  "titre": "Station d'épuration et dégrilleur — Bac STI2D 2025",
+  "titre": "Bac STI2D 2025 - Station d'épuration et dégrilleur",
+  "adresse": "sujet-corrige-bac-sti2d-2025-station-epuration-degrilleur-cables",
   "presentation": "Étude d'une station d'épuration qui méthanise ses boues : choix du type de traitement, bilan carbone de la digestion, réseau IP de surveillance, centrifugation, implantation d'une torchère ; puis un dégrilleur à câbles : ACV et choix d'épaisseur de la poche de raclage, chaîne de puissance du levage, cycle de dégrillage, trajectoire et course du vérin, pression de contact. Huit parties, 4 heures conseillées.",
   "fichier": "/medias/depots/station-epuration-degrilleur-cables.html",
   "publics": [
