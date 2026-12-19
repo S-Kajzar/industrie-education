@@ -659,6 +659,11 @@ class Importeur:
         fiche = {"_type": type_, "id": ident}
         if titre:
             fiche["titre"] = titre
+            # 19/12/2026 (référencement) : adresse propre de l'annale, écrite une fois à l'import et figée ensuite :
+            # « BTS MS 2026 - Rénovation… » → /annales/sujet-corrige-bts-ms-2026-<id>/.
+            examen = re.fullmatch(r"((?:Bac|BTS|CAP)\b.*?\b(?:19|20)\d\d) - .+", titre) if annale else None
+            if examen:
+                fiche["adresse"] = f"sujet-corrige-{identifiant(examen.group(1))}-{ident}"
         fiche["presentation" if annale else "description"] = presentation
 
         # Filières

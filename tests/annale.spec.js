@@ -127,7 +127,7 @@ test('fiche compacte au-dessus du sujet : informations, « Pour réviser », cr�
   const baseURL = essai.adresse;
   const { erreurs } = await ouvrir(page, baseURL);
   // Titre et description du site inchangés (premiers <title> et meta description du document).
-  expect(await page.title()).toBe(`${ANNALE.titre} : sujet corrigé interactif (BTS MS) — industrie.education`);
+  expect(await page.title()).toBe(`${ANNALE.titre} : sujet corrigé interactif (BTS MS) - industrie.education`);
   // Lot 1g : description de la page raccourcie à 160 caractères, coupée entre deux mots ou en fin de phrase.
   const description = await page.locator('meta[name="description"]').first().getAttribute('content');
   expect(description.length).toBeLessThanOrEqual(160);
@@ -136,7 +136,7 @@ test('fiche compacte au-dessus du sujet : informations, « Pour réviser », cr�
   const fiche = page.locator('.enveloppe-fiche');
   await expect(fiche).not.toContainText(ANNALE.titre);
   await expect(fiche).not.toContainText(ANNALE.presentation);
-  await expect(fiche.locator('.enveloppe-fiche-surtitre')).toHaveText('Annale corrigée et interactive · BTS MS');
+  await expect(fiche.locator('.enveloppe-fiche-surtitre')).toHaveText('Sujet d’examen corrigé et interactif · BTS MS');
   const info = (terme) => fiche.locator('.enveloppe-fiche-infos > div').filter({ has: page.locator('dt', { hasText: terme }) }).locator('dd');
   await expect(info('Durée')).toHaveText('5 h');
   await expect(info('Filière').getByRole('link', { name: 'BTS MS' })).toHaveAttribute('href', '../../annales/bts-ms/');

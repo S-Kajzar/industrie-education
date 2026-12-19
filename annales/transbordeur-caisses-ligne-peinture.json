@@ -1,6 +1,7 @@
 {
   "id": "transbordeur-caisses-ligne-peinture",
-  "titre": "Transbordeur de caisses automobiles — BTS MS 2025",
+  "titre": "BTS MS 2025 - Transbordeur de caisses automobiles",
+  "adresse": "sujet-corrige-bts-ms-2025-transbordeur-caisses-ligne-peinture",
   "presentation": "Étude d'un transbordeur de caisses automobiles en ligne de peinture : temps de cycle et taux de charge, adhérence et frottement sur la table basculante, couple de freinage à travers un motoréducteur et des engrenages, choix et paramétrage d'un variateur de vitesse, télémètre 4-20 mA, conversion analogique-numérique et adressage automate. Quatre parties, 4 heures conseillées.",
   "fichier": "/medias/depots/transbordeur-caisses-ligne-peinture.html",
   "publics": [

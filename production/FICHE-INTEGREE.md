@@ -147,6 +147,6 @@ existante. Sans `id` dans le bloc, un fichier au même titre crée une nouvelle 
 - L'intérieur du fichier n'est jamais réécrit par le site.
 - `afficher_origine` vient de la fiche intégrée (absent : `false`) ; Sébastien peut le changer dans le back-office.
 - Annales produites depuis S-Kajzar/annales-d-pot, tant que le site n'est pas ouvert (décision du 10/12/2026, voir
-  CLAUDE.md) : le titre finit par « — <filière> <année> » (Bac SI, Bac STI2D, BTS MS, Bac Pro MSPC ; 60 caractères
-  au plus), l'image de la carte est tirée du sujet (licence du sujet, adresse du sujet en source) et l'annale est
+  CLAUDE.md) : le titre commence par « <filière> <année> - » (« BTS MS 2026 - Rénovation énergétique d'un hôtel » ;
+  Bac SI, Bac STI2D, BTS MS, Bac Pro MSPC ; 60 caractères au plus ; jamais de tiret long « — », décision du 19/12/2026), l'image de la carte est tirée du sujet (licence du sujet, adresse du sujet en source) et l'annale est
   publiée directement (« Relu »). Sinon, l'image et le statut « Relu » restent des décisions de Sébastien.

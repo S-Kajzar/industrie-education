@@ -1,6 +1,7 @@
 {
   "id": "cobot-modulaire-peinture",
-  "titre": "Cobot modulaire de peinture — Bac SI 2025",
+  "titre": "Bac SI 2025 - Cobot modulaire de peinture",
+  "adresse": "sujet-corrige-bac-si-2025-cobot-modulaire-peinture",
   "presentation": "Étude d'un robot collaboratif modulaire chargé de peindre des pièces : choix de l'architecture, graphe des liaisons et loi entrée-sortie, modèle linéaire en Python, statique et puissance des moto-réducteurs, réducteur à onde de déformation, codeurs absolus et liaison SSI, détection d'obstacle, asservissement de vitesse, diagramme états-transitions et cadence de production. Sujet complet, 5 h conseillées.",
   "fichier": "/medias/depots/cobot-modulaire-peinture.html",
   "image": {

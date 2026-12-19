@@ -1,6 +1,7 @@
 {
   "id": "station-hydro-eolienne-calage-pales",
-  "titre": "Station hydro-éolienne et calage des pales — Bac STI2D 2026",
+  "titre": "Bac STI2D 2026 - Station hydro-éolienne et calage des pales",
+  "adresse": "sujet-corrige-bac-sti2d-2026-station-hydro-eolienne-calage-pales",
   "presentation": "Étude d'une station hydro-éolienne insulaire : stockage d'énergie par pompage, part des énergies renouvelables et émissions de CO2, véhicules électriques connectés au réseau, réseau IP du parc éolien, puis dimensionnement des vérins hydrauliques de calage des pales (liaisons, loi entrée-sortie, diamètre du piston), validation des servomoteurs d'orientation de la nacelle (couple, réducteur) et résistance du mât (actions mécaniques, sollicitations, simulation par éléments finis). Huit parties, 3 h 30 conseillées.",
   "fichier": "/medias/depots/station-hydro-eolienne-calage-pales.html",
   "image": {

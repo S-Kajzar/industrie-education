@@ -53,6 +53,7 @@ Place dans le <head> du HTML, juste avant </head>, le bloc invisible <script typ
 - Remplis toujours la source d'une annale (editeur, url exacte du fichier source, licence) : l'attribution des sujets d'éduscol est obligatoire. Remplis aussi type, id, publics, theme, notions (identifiants connus seulement ; les autres dans notions_proposees), origine, requetes et pistes_image.
 - Pour un exercice ("type": "exercice") : remplis aussi niveau et collection, l'identifiant de la collection du site où le ranger (par exemple "statique") ; sans collection, le site prend celle du dépôt, sinon celle de ses Réglages.
 - Titre et presentation : en entier, sans les raccourcir ; aucune limite de longueur, le site raccourcit lui-même son titre de page et sa description.
+- Jamais de tiret long « — » dans le texte produit : tiret simple « - » (décision du 19/12/2026).
 - id : celui d'une fiche existante fait du fichier sa nouvelle version à relire ; un nouvel id crée une nouvelle fiche.
 - Aucun statut dans le bloc : seul Sébastien publie (statut « Relu », ou case « Déjà relus et testés » cochée au dépôt).
 - Le bloc doit être du JSON valide (vérifie-le dans le script de génération).

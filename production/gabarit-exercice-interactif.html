@@ -27,7 +27,7 @@
      (modes, chronomètre, notation pondérée, impression, tracés, protection,
      envoi des résultats).
      =================================================================== -->
-<title>[Titre de l'exercice] — exercice interactif</title>
+<title>[Titre de l'exercice] - exercice interactif</title>
 <meta name="description" content="[Notions travaillées dans l'exercice.]">
 <!-- Thème sombre : ce fichier suit le réglage du site (ne pas retirer ces deux lignes ; l'enveloppe du site passe
      aussi en sombre quand elle voit ce repère). -->
@@ -749,7 +749,7 @@ body:not(.mode-training) .only-training,body:not(.mode-exam) .only-exam{display:
               <div class="sk-print-wrap print-only"><p>Tracé de l'élève</p><img class="sk-print sk-print-student" alt="Tracé de l'élève">
                 <p>Correction superposée au document réponse</p><img class="sk-print sk-print-corr" alt="Correction du tracé"></div>
               <div class="selfeval" hidden>
-                <p class="se-title">Auto-évaluation — 3 points sur les 5 de la partie 2</p>
+                <p class="se-title">Auto-évaluation - 3 points sur les 5 de la partie 2</p>
                 <p class="se-lead">Compare ton tracé à la correction ci-dessous, puis coche uniquement ce que ton tracé comporte réellement. Sois honnête : c'est toi qui repères ce qu'il te reste à travailler.</p>
                 <label class="se-item"><input type="checkbox" data-crit="0" id="crit-sk_q2_3-0"><span>Premier critère observable sur le tracé.</span></label><label class="se-item"><input type="checkbox" data-crit="1" id="crit-sk_q2_3-1"><span>Deuxième critère observable sur le tracé.</span></label><label class="se-item"><input type="checkbox" data-crit="2" id="crit-sk_q2_3-2"><span>Troisième critère observable sur le tracé.</span></label>
                 <div class="se-foot"><button type="button" class="btn btn-self">Valider mon auto-évaluation</button>
@@ -1216,7 +1216,7 @@ if (typeof module !== "undefined") module.exports = Grading;
     var rows = stats.map(function (s) {
       var n = note20(s.earned, s.possible);
       var contrib = s.possible ? Math.round(s.earned / s.possible * 20 * s.weight * 100) / 100 : 0;
-      return '<tr><th scope="row">Partie ' + s.num + " — " + s.title + "</th>" +
+      return '<tr><th scope="row">Partie ' + s.num + " - " + s.title + "</th>" +
         "<td>" + s.duration + "</td><td>" + fr(s.weight * 100, 1) + " %</td>" +
         "<td>" + fr(s.earned, 1) + " / " + pts(s.possible) + " <span class=\"small\">(" + s.done + "/" + s.count + " validés)</span></td>" +
         '<td class="rc-note">' + fr(n, 1) + "</td><td>" + fr(contrib, 2) + " pt</td></tr>";
@@ -1258,7 +1258,7 @@ if (typeof module !== "undefined") module.exports = Grading;
   function statusText(r) {
     if (r.empty) return "✗ Non répondue";
     if (r.score === 1) return "✓ Juste";
-    if (r.score === 0.5) return r.unit === "wrong" ? "≈ Valeur juste, unité incorrecte — ½ point" : "≈ Valeur juste, unité manquante — ½ point";
+    if (r.score === 0.5) return r.unit === "wrong" ? "≈ Valeur juste, unité incorrecte - ½ point" : "≈ Valeur juste, unité manquante - ½ point";
     return "✗ Faux";
   }
   function printStat(r) {
@@ -1416,7 +1416,7 @@ if (typeof module !== "undefined") module.exports = Grading;
                  (à renseigner UNIQUEMENT si une échelle doit être mesurable ;
                   active alors l'affichage de la longueur tracée)
        decorate(ctx)   : annotations présentes sur le DR vierge (repères, forces,
-                         échelle, axes) — visibles aussi sur les DR imprimés
+                         échelle, axes) - visibles aussi sur les DR imprimés
        correction(ctx) : tracé corrigé superposé, ou null s'il n'y en a pas
      Primitives disponibles : arrow, line, text, vlabel (vecteur surmonté d'une
      flèche), cross, dot.
@@ -1875,7 +1875,7 @@ if (typeof module !== "undefined") module.exports = Grading;
     var sheets = order.map(function (id) {
       var s = sketches[id], n = DR_NAMES[s.cfg.bg] || { doc: "DR", q: s.cfg.label, t: "" };
       var img = s.snapshot({ student: false, corr: false }, 2400);
-      return '<section class="sheet"><header><h2><span class="dr">' + n.doc + "</span> " + n.q + " — " + n.t + "</h2>" +
+      return '<section class="sheet"><header><h2><span class="dr">' + n.doc + "</span> " + n.q + " - " + n.t + "</h2>" +
         (n.scale ? '<p class="sc">Échelle : le segment repère de la figure vaut 1 m·s<sup>-1</sup>. Imprime à 100 % (sans « ajuster à la page ») pour conserver 1 m·s<sup>-1</sup> = 3 cm ; sinon, mesure ce segment et raisonne par proportion.</p>' : "") +
         '<p class="nm">Nom : ______________________________</p></header>' +
         '<div class="fig"><img src="' + img + '" alt="' + n.doc + " " + n.q + '"></div></section>';
@@ -1990,7 +1990,7 @@ if (typeof module !== "undefined") module.exports = Grading;
     var d = new Date();
     $$(".print-date").forEach(function (el) { el.textContent = d.toLocaleDateString("fr-FR"); });
     $$(".print-mode").forEach(function (el) {
-      el.textContent = MODE === "exam" ? (graded ? "examen (copie corrigée)" : "examen — copie non corrigée") : "entraînement";
+      el.textContent = MODE === "exam" ? (graded ? "examen (copie corrigée)" : "examen - copie non corrigée") : "entraînement";
     });
     $$(".print-time").forEach(function (el) { el.textContent = longTime(elapsedMs()); });
   }

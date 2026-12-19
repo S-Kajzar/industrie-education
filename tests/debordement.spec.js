@@ -68,11 +68,11 @@ test('titre de page raccourci entre deux mots (60 caractères + suffixe), descri
   for (const chemin of ['essai/un/', 'annales/extreme/']) {
     await page.goto(essai.adresse + chemin);
     const titre = await page.title();
-    const [debut] = titre.split(/ : sujet corrigé interactif| — /);
+    const [debut] = titre.split(/ : sujet corrigé interactif| - /);
     expect(debut.length, titre).toBeLessThanOrEqual(60);
     expect(debut, titre).toMatch(/…$/);
     expect(TITRE.startsWith(debut.replace(/…$/, '')), titre).toBe(true);
-    expect(titre.endsWith(`— ${site.nom}`), titre).toBe(true);
+    expect(titre.endsWith(`- ${site.nom}`), titre).toBe(true);
     const description = await page.locator('meta[name="description"]').first().getAttribute('content');
     expect(description.length, description).toBeLessThanOrEqual(160);
     expect(description).toMatch(/[.…]$/);

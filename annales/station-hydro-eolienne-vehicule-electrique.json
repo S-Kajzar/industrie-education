@@ -1,6 +1,7 @@
 {
   "id": "station-hydro-eolienne-vehicule-electrique",
-  "titre": "Station hydro-éolienne et véhicule V2G — Bac STI2D 2026",
+  "titre": "Bac STI2D 2026 - Station hydro-éolienne et véhicule V2G",
+  "adresse": "sujet-corrige-bac-sti2d-2026-station-hydro-eolienne-vehicule-electrique",
   "presentation": "Étude d'une station hydro-éolienne insulaire : stockage d'énergie par pompage, part des énergies renouvelables et émissions de CO2, véhicules électriques connectés au réseau, réseau IP du parc éolien, puis technologies des turbines et des pompes, et réversibilité de la chaîne de puissance d'un véhicule électrique. Sept parties, 3 h 30 conseillées.",
   "fichier": "/medias/depots/station-hydro-eolienne-vehicule-electrique.html",
   "image": {

@@ -1,6 +1,7 @@
 {
   "id": "ascenseur-service-patinage",
-  "titre": "Ascenseur de service : patinage en montée — BTS MS 2024",
+  "titre": "BTS MS 2024 - Ascenseur de service : patinage en montée",
+  "adresse": "sujet-corrige-bts-ms-2024-ascenseur-service-patinage",
   "presentation": "Diagnostic d'un ascenseur de service qui signale un patinage en montée : lecture des schémas électriques (chaîne de sécurité, alimentation et chronogramme du frein), protections, puissance et courant du moteur, paramétrage d'un variateur de fréquence, temporisation d'antipatinage, frein à tambour (liaisons, couple de freinage, ressorts de compression), contacts de frein en SysML. Quatre parties, 4 heures.",
   "fichier": "/medias/depots/ascenseur-service-patinage.html",
   "image": {

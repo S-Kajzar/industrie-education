@@ -1,6 +1,7 @@
 {
   "id": "vehicule-livraison-urbaine",
-  "titre": "Véhicule électrique de livraison urbaine — BTS CPI 2025",
+  "titre": "BTS CPI 2025 - Véhicule électrique de livraison urbaine",
+  "adresse": "sujet-corrige-bts-cpi-2025-vehicule-livraison-urbaine",
   "presentation": "Étude d'un véhicule électrique de livraison à pédalier générateur : CIR et rayon de braquage, épure de Jeantaud et conception d'une biellette de direction réglable, bilan énergétique et autonomie, génératrice à pédales (transmission à engrenages, train épicycloïdal), amortisseur (statique graphique, hyperstatisme), freinage en descente (théorèmes généraux, adhérence) et simulation par éléments finis du triangle avant. Six parties, 6 heures.",
   "fichier": "/medias/depots/vehicule-livraison-urbaine.html",
   "image": {

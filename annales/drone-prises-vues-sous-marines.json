@@ -1,6 +1,7 @@
 {
   "id": "drone-prises-vues-sous-marines",
-  "titre": "Drone de prises de vues sous-marines — Bac SI 2025",
+  "titre": "Bac SI 2025 - Drone de prises de vues sous-marines",
+  "adresse": "sujet-corrige-bac-si-2025-drone-prises-vues-sous-marines",
   "presentation": "Étude d'un drone submersible de prises de vues : énergie de la batterie et autonomie, flottabilité et lest, équilibre statique en tangage et roulis, principe fondamental de la dynamique et poussée des propulseurs, modèle multiphysique, taille des images et des vidéos, fonction Python ; puis sciences physiques : diffraction et incertitude, mouvement circulaire d'une exoplanète. Sujet complet, 3 h 30 conseillées.",
   "fichier": "/medias/depots/drone-prises-vues-sous-marines.html",
   "image": {
