@@ -1,0 +1,77 @@
+{
+  "id": "eolienne-multiplicateur-pitch",
+  "titre": "BTS MS 2025 - Éolienne : multiplicateur et pitch",
+  "adresse": "sujet-corrige-bts-ms-2025-eolienne-multiplicateur-pitch",
+  "presentation": "Éolienne de 2 MW équipée par erreur du multiplicateur d'un autre modèle : analyse fonctionnelle (FAST), génératrice asynchrone à double alimentation (fréquence de synchronisme, glissement, puissances au stator et au rotor), réaction aux bourrasques, schéma cinématique et rapports d'un train épicycloïdal et d'un train à axes fixes, nombres de dents à entraxe imposé, schéma hydraulique du vérin de pitch, capteur de position et bilan des solutions. Cinq parties, 4 heures conseillées.",
+  "fichier": "/medias/depots/eolienne-multiplicateur-pitch.html",
+  "image": {
+    "fichier": "/medias/cartes/eolienne-multiplicateur-pitch.webp",
+    "alt": "Rendu 3D de la nacelle ouverte d'une éolienne de 2 MW : multiplicateur, génératrice et moyeu du rotor",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18791/18791-25msu4c-v1.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "bts-ms"
+  ],
+  "theme": "energie",
+  "notions": [
+    "cinematique-graphique"
+  ],
+  "notions_proposees": [
+    {
+      "id": "machine-asynchrone-double-alimentation",
+      "nom": "Machine asynchrone à double alimentation : glissement et puissances"
+    },
+    {
+      "id": "train-epicycloidal",
+      "nom": "Rapport de transmission d'un train épicycloïdal"
+    },
+    {
+      "id": "engrenages-entraxe",
+      "nom": "Engrenages : rapport, module et entraxe"
+    },
+    {
+      "id": "schema-cinematique",
+      "nom": "Schéma cinématique d'un multiplicateur"
+    },
+    {
+      "id": "schema-hydraulique",
+      "nom": "Lecture d'un schéma hydraulique"
+    },
+    {
+      "id": "capteur-position",
+      "nom": "Capteur de position analogique et étalonnage"
+    }
+  ],
+  "requetes": [
+    "annale corrigée bts ms systèmes éoliens",
+    "machine asynchrone double alimentation glissement exercice corrigé",
+    "train épicycloïdal rapport de transmission exercice corrigé",
+    "multiplicateur éolienne exercice",
+    "angle de pitch éolienne vérin hydraulique",
+    "bts maintenance des systèmes éolien E4"
+  ],
+  "pistes_image": [
+    "Nacelle d'éolienne ouverte",
+    "Multiplicateur d'éolienne",
+    "Vérin de pitch"
+  ],
+  "duree_min": 240,
+  "lieu": "Métropole",
+  "specialite": "Option C · Systèmes éoliens",
+  "origine": {
+    "diplome": "BTS MS",
+    "epreuve": "E8 – Intégration d'un bien (ex E4) · option C, systèmes éoliens · Métropole",
+    "session": 2025
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18791/18791-25msu4c-v1.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-19"
+}

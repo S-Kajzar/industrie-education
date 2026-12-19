@@ -1,0 +1,70 @@
+{
+  "id": "eau-glacee-hopital-cta",
+  "titre": "BTS MS 2025 - Eau glacée et CTA d'un hôpital",
+  "adresse": "sujet-corrige-bts-ms-2025-eau-glacee-hopital-cta",
+  "presentation": "Production d'eau glacée d'un hôpital : circuit condenseur de trois groupes froids, cycles frigorifiques du R134a sur le diagramme enthalpique, choix d'une pompe et de son démarreur progressif, régulation des aéroréfrigérants, récupération de chaleur pour l'eau chaude sanitaire, rétrofit du fluide et TEWI, puis maintenance d'une centrale de traitement d'air de bloc opératoire (filtres, diagramme de l'air humide). Six parties, 4 heures conseillées.",
+  "fichier": "/medias/depots/eau-glacee-hopital-cta.html",
+  "image": {
+    "fichier": "/medias/cartes/eau-glacee-hopital-cta.webp",
+    "alt": "Tuyauteries calorifugées et vannes du circuit d'eau glacée raccordées à un groupe froid",
+    "licence": "cc-by-nc-sa-2.0-fr",
+    "source": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18793/18793-25msu4b-v1.pdf",
+    "auteur": "Sujet d'examen publié par éduscol",
+    "risque_accepte": false
+  },
+  "publics": [
+    "bts-ms"
+  ],
+  "theme": "energie",
+  "notions_proposees": [
+    {
+      "id": "cycle-frigorifique",
+      "nom": "Cycle frigorifique sur le diagramme enthalpique"
+    },
+    {
+      "id": "choix-pompe",
+      "nom": "Choix d'une pompe : point de fonctionnement et HMT"
+    },
+    {
+      "id": "demarreur-progressif",
+      "nom": "Choix et réglage d'un démarreur progressif"
+    },
+    {
+      "id": "air-humide",
+      "nom": "Diagramme de l'air humide : mélange et soufflage"
+    },
+    {
+      "id": "tewi",
+      "nom": "Impact environnemental d'une installation frigorifique (TEWI)"
+    }
+  ],
+  "requetes": [
+    "annale corrigée bts ms systèmes énergétiques et fluidiques",
+    "diagramme enthalpique r134a exercice corrigé",
+    "choix pompe point de fonctionnement exercice",
+    "diagramme de l'air humide cta exercice corrigé",
+    "tewi calcul exercice",
+    "bts maintenance des systèmes option b E4"
+  ],
+  "pistes_image": [
+    "Groupe froid à eau",
+    "Aéroréfrigérant",
+    "Centrale de traitement d'air"
+  ],
+  "duree_min": 240,
+  "lieu": "Métropole",
+  "specialite": "Option B · Systèmes énergétiques et fluidiques",
+  "origine": {
+    "diplome": "BTS MS",
+    "epreuve": "E8 – Intégration d'un bien (ex E4) · option B, systèmes énergétiques et fluidiques · Métropole",
+    "session": 2025
+  },
+  "afficher_origine": true,
+  "source": {
+    "editeur": "éduscol STI",
+    "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/18793/18793-25msu4b-v1.pdf",
+    "licence": "cc-by-nc-sa-2.0-fr"
+  },
+  "statut": "relu",
+  "mis_a_jour": "2026-12-19"
+}
